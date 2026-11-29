@@ -81,4 +81,4 @@ Handoff: [HANDOFF.md](./HANDOFF.md)
 
 **Текущий релиз:** `metka-233` / веб `v0.233` / desktop `1.2.17` — [MARKER_233.md](./MARKER_233.md), `js/release-marker.js`. Desktop .app: [DESKTOP_APP.md](./DESKTOP_APP.md).
 
-Откат perf chrome/chart по-прежнему **`metka-181`** — не удалять, см. [PERF_CHROME_CHART.md](./PERF_CHROME_CHART.md).
+Заметки по perf chrome/chart: [PERF_CHROME_CHART.md](./PERF_CHROME_CHART.md). Тег `metka-181` снят.

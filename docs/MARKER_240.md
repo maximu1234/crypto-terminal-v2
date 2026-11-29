@@ -2,8 +2,7 @@
 
 **Тег:** `metka-240`  
 **Desktop:** `desktop-v1.2.23`, `desktop-win-v1.2.23`  
-**Откат:** `metka-239` / `desktop-v1.2.22`  
-**Откат chrome/chart:** `metka-181`
+**Откат:** `metka-239` / `desktop-v1.2.22`
 
 ## Что вошло
 

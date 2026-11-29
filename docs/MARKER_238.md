@@ -2,8 +2,7 @@
 
 **Тег:** `metka-238`  
 **Desktop:** `desktop-v1.2.21`, `desktop-win-v1.2.21`  
-**Откат:** `metka-237` / `desktop-v1.2.20`  
-**Откат chrome/chart:** `metka-181`
+**Откат:** `a74a909e` (бывшая metka-237) / `desktop-v1.2.20`
 
 ## Что вошло
 
