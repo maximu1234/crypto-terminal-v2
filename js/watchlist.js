@@ -42,7 +42,7 @@ createRSIChart,
 updateRsiBandLayout,
 updateRsiLevelLinesLayout,
 linkPairedChartTimeScales
-} from "./chart-import.js?v=6fc4370c";
+} from "./chart-import.js?v=2c93614d";
 
 import {
 formatPrice
@@ -63,16 +63,16 @@ getScreenerWidgetOscillator,
 isScreenerHistogramOscillator,
 setScreenerAoData,
 setScreenerMacdData
-} from "./screener-widget-oscillator.js?v=48adb16b";
+} from "./screener-widget-oscillator.js?v=dff529da";
 
 import {
 createDashboardChartWidget,
 mountDashboardChartInteractions
-} from "./chart-widget-host.js?v=14b46dd7";
+} from "./chart-widget-host.js?v=396ebcb6";
 
 import {
 mountWidgetTabletChart
-} from "./tablet-widget-chart.js?v=cc355c7b";
+} from "./tablet-widget-chart.js?v=7e47bdf4";
 
 import {
 subscribeKline,
@@ -125,7 +125,7 @@ getWidgetFlagHtml,
 wireWidgetFlagUi,
 updateWidgetFlagUi,
 bindWidgetFlagGlobalListeners
-} from "./widget-favorite-flag.js?v=27a9ffbb";
+} from "./widget-favorite-flag.js?v=13ad11f4";
 
 function escapeHtml(
 value
@@ -198,7 +198,7 @@ return;
 
 const mod =
 await import(
-"./trade-widget-mount.js?v=eab37470"
+"./trade-widget-mount.js?v=e0722762"
 );
 
 mountTradeOnDashboardWidget =

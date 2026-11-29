@@ -9,7 +9,7 @@ parseDrawColor
 
 import {
 isCoarseTouchViewport
-} from "../chart-import.js?v=6fc4370c";
+} from "../chart-import.js?v=2c93614d";
 
 import {
 STROKE,
@@ -59,13 +59,13 @@ calcPositionVolumeUsd
 
 import {
 applyPositionVolumeFromDrawing
-} from "../trade-volume-presets.js?v=b555b7f6";
+} from "../trade-volume-presets.js?v=b1c8ea24";
 
 import {
 stashDrawingStopsFromDrawing,
 clearDrawingStopsPending,
 hasDrawingStopsPending
-} from "../trade-auto-stops.js?v=7b5229a3";
+} from "../trade-auto-stops.js?v=b62c8f91";
 
 import {
 touchShapeRevision
@@ -271,7 +271,7 @@ isPositionRiskInputFocused as isPositionRiskInputFocusedMoved,
 captureCurrentStyleSnapshot as captureCurrentStyleSnapshotMoved,
 applyDefaultStyleToTarget as applyDefaultStyleToTargetMoved,
 applyNamedTemplate as applyNamedTemplateMoved
-} from "./draw-style-controls.js?v=b4e5fd0a";
+} from "./draw-style-controls.js?v=5a7e81f8";
 export function createDrawStyleBar(
 deps
 ){

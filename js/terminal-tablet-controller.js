@@ -15,7 +15,7 @@ normalCrosshairOptions,
 positionTabletProbeCrosshair,
 tabletProbeCrosshairOptions,
 TABLET_USE_CUSTOM_TOUCH_PAN
-} from "./chart-import.js?v=6fc4370c";
+} from "./chart-import.js?v=2c93614d";
 
 import {
 createTabletGesturePolicy

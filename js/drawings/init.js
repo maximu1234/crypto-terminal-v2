@@ -50,7 +50,7 @@ ensureDomChartCrosshair,
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack,
 fullCrosshairOptions
-} from "../chart-import.js?v=6fc4370c";
+} from "../chart-import.js?v=2c93614d";
 
 import {
 STROKE,
@@ -152,7 +152,7 @@ updateChartRulerLabelEl
 
 import {
 mountTabletDrawInput
-} from "../drawings-tablet-input.js?v=3c2fc556";
+} from "../drawings-tablet-input.js?v=8c917f87";
 
 import {
 cloneDrawingsForUndo,
@@ -161,23 +161,23 @@ createDrawUndoStack
 
 import {
 createDrawDesktopSelection
-} from "./draw-edit-desktop.js?v=646c85c5";
+} from "./draw-edit-desktop.js?v=1efd3027";
 
 import {
 createDrawingsPersist
-} from "./drawings-persist.js?v=98ba7596";
+} from "./drawings-persist.js?v=6af0468b";
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=dcc1281f";
+} from "./draw-style-bar.js?v=bf8d6a99";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=7ad8b364";
+} from "./draw-alerts-chart.js?v=8ede6e91";
 
 import {
 createDrawPlacement
-} from "./draw-placement.js?v=801d0104";
+} from "./draw-placement.js?v=b6e087cc";
 
 import {
 createDrawTextEditor,
@@ -206,15 +206,15 @@ createBrushPlacement
 
 import {
 createDrawEditInteraction
-} from "./draw-edit-interaction.js?v=8bd85c90";
+} from "./draw-edit-interaction.js?v=a2373fa1";
 
 import {
 createDrawChartInput
-} from "./draw-chart-input.js?v=86ff9b7a";
+} from "./draw-chart-input.js?v=ac3552de";
 
 import {
 createDrawPriceScale
-} from "./draw-price-scale.js?v=a0cf9673";
+} from "./draw-price-scale.js?v=6e78ac33";
 
 import {
 createDrawRedrawLoop
@@ -324,6 +324,9 @@ applyRemoteDrawingsToChart as applyRemoteDrawingsToChartMoved,
 syncDrawingsFromStorageNow as syncDrawingsFromStorageNowMoved,
 defaultHrayAnchorTime as defaultHrayAnchorTimeMoved
 } from "./draw-session.js?v=62988438";
+let drawingsOwnerSeq =
+0;
+
 export function initDrawings({
 
 chart,
@@ -364,6 +367,9 @@ sharedStyleBarSync = null,
 clearPeerSelections = null
 
 }){
+
+const drawingsOwnerId =
+++drawingsOwnerSeq;
 
 const coordChart =
 timeChart ||
@@ -1484,7 +1490,9 @@ baseline
 : null,
 initialPositionTpSl,
 touchStorageSnap,
-storageKeySuffix
+storageKeySuffix,
+ownerId:
+drawingsOwnerId
 }));
 
 /** Эфемерные фигуры (не в localStorage) — переживают reload poller'а. */
@@ -3391,6 +3399,15 @@ return;
 if(
 e.detail?.local
 ){
+
+if(
+e.detail.owner !==
+drawingsOwnerId
+){
+loadDrawings();
+updateStyleBar();
+}
+
 touchStorageSnap();
 scheduleRedraw();
 return;
@@ -3574,7 +3591,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=e9de36be"
+"../alerts-cloud-sync.js?v=6759519a"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({
@@ -3863,6 +3880,7 @@ getTool: ()=> tool,
 getSelectedId: ()=> selectedId,
 getSelectedIds: selectedIdsList,
 getSelected,
+getSymbol,
 getPlacement: ()=> placement,
 getDrawings: ()=> drawings,
 getDesktopEdit: ()=> desktopEdit,
@@ -4006,6 +4024,12 @@ false
 refreshDrawToolsAccessUi,
 clearAllDrawings:
 clearAllDrawingsOnChart,
+setDrawingsHidden,
+setDrawMagnetSticky,
+getDrawingsHidden:()=>
+drawingsHidden,
+getDrawMagnetSticky:()=>
+drawMagnetSticky,
 
 scheduleRedraw,
 scheduleDragRedraw,

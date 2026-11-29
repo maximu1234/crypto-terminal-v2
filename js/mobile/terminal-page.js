@@ -3,7 +3,7 @@
  */
 import {
   mountMobileReadOnlyChart
-} from "./chart-lite.js?v=d465b538";
+} from "./chart-lite.js?v=8da95dea";
 import {
   mountMobileTerminalCoins
 } from "./terminal-coins.js?v=625e4c05";
@@ -15,14 +15,14 @@ import {
   cancelOpenOrder,
   openMarket,
   closeMarket
-} from "./trade-lite.js?v=c5b94542";
+} from "./trade-lite.js?v=9dbb05b5";
 import {
   initMobileAlertsLite,
   listMobileAlerts,
   createMobilePriceAlert,
   removeMobileAlert,
   formatMobileAlertLine
-} from "./alerts-lite.js?v=28ba0da7";
+} from "./alerts-lite.js?v=c658ebc9";
 
 const STORAGE_SYMBOL = "mc-mobile-terminal-symbol-v1";
 const STORAGE_TF = "mc-mobile-terminal-tf-v1";

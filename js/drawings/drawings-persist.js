@@ -120,7 +120,8 @@ onDrawUndoPush =
 null,
 initialPositionTpSl,
 touchStorageSnap,
-storageKeySuffix = ""
+storageKeySuffix = "",
+ownerId = null
 } =
 deps;
 
@@ -672,7 +673,8 @@ new CustomEvent(
 {
 detail:{
 symbol: getSymbol(),
-local: true
+local: true,
+owner: ownerId
 }
 }
 )

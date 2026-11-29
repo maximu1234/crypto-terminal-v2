@@ -7,7 +7,7 @@ computeChartFutureMarginBars,
 computeCoinsChartViewportPlan,
 equalizeLinkedPanePriceScales,
 syncLinkedChartTimescales
-} from "../chart-import.js?v=6fc4370c";
+} from "../chart-import.js?v=2c93614d";
 
 import {
 terminalVisibleBars,
@@ -25,7 +25,7 @@ isChromeOverlayActive
 
 import {
 isCoinsPaneHeightDrag
-} from "../terminal-layout-resize.js?v=671925b0";
+} from "../terminal-layout-resize.js?v=69678e76";
 
 import {
 CHART_REDRAW_REASON

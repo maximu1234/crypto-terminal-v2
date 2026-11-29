@@ -18,11 +18,11 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=6fc4370c";
+} from "./chart-import.js?v=2c93614d";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=fab8db4b";
+} from "./terminal/terminal-prefs.js?v=3d3e4098";
 
 import {
 calculateRSI,
@@ -57,7 +57,7 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=14b46dd7";
+} from "./chart-widget-host.js?v=396ebcb6";
 
 function buildBodyHtml(
 showRsi
@@ -386,12 +386,28 @@ h <
 return;
 }
 
+if(
+rsiChartEl
+){
+rsiChartEl.style.width =
+"";
+rsiChartEl.style.height =
+"";
+}
+
+if(
+typeof rsiChart.syncSize ===
+"function"
+){
+rsiChart.syncSize();
+}else{
 rsiChart.applyOptions({
 width:
 w,
 height:
 h
 });
+}
 
 applyRsiFixedPriceScale(
 rsiChart,
@@ -872,12 +888,38 @@ h <
 return 0;
 }
 
+chartContainer.style.width =
+"";
+chartContainer.style.height =
+"";
+
+const nextW =
+chartContainer.clientWidth;
+const nextH =
+chartContainer.clientHeight;
+
+if(
+nextW <
+2 ||
+nextH <
+2
+){
+return 0;
+}
+
+if(
+typeof chart.syncSize ===
+"function"
+){
+chart.syncSize();
+}else{
 chart.applyOptions({
 width:
-w,
+nextW,
 height:
-h
+nextH
 });
+}
 
 ensureRsiChart();
 syncRsiPaneSize();
@@ -1623,6 +1665,8 @@ getTf:()=>
 tf,
 getChartEl:()=>
 chartContainer,
+getRsiChart:()=>
+rsiChart,
 load,
 destroy,
 syncChartSize,

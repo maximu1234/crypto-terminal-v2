@@ -19,7 +19,7 @@ applyTabletRsiChartOptions,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=6fc4370c";
+} from "./chart-import.js?v=2c93614d";
 
 import {
 isIpadWebViewport
@@ -61,7 +61,7 @@ createScreenerMacdChart,
 isScreenerHistogramOscillator,
 setScreenerAoData,
 setScreenerMacdData
-} from "./screener-widget-oscillator.js?v=48adb16b";
+} from "./screener-widget-oscillator.js?v=dff529da";
 
 import {
 shouldIgnoreTypingHotkey
@@ -1174,7 +1174,7 @@ const {
 mountWidgetTabletChart
 } =
 await import(
-"./tablet-widget-chart.js?v=cc355c7b"
+"./tablet-widget-chart.js?v=7e47bdf4"
 );
 
 if(

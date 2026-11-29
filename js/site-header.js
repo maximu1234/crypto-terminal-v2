@@ -241,7 +241,7 @@ scriptStatus
 }
 
 const layoutPicker =
-mainCell.querySelector(
+document.querySelector(
 ".coins-layout-picker-wrap"
 );
 

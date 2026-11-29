@@ -8,7 +8,7 @@ linkPairedChartTimeScales,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars
-} from "../chart-import.js?v=6fc4370c";
+} from "../chart-import.js?v=2c93614d";
 
 import {
 calculateAwesomeOscillator,
@@ -27,11 +27,11 @@ suppressTerminalHistoryLazyLoad
 
 import {
 isCoinsPaneHeightDrag
-} from "../terminal-layout-resize.js?v=671925b0";
+} from "../terminal-layout-resize.js?v=69678e76";
 
 import {
 syncPaneViewportAfterData
-} from "./indicator-pane-viewport.js?v=64f9e29b";
+} from "./indicator-pane-viewport.js?v=1c97af36";
 
 export const AO_PANE_ID =
 "ao";

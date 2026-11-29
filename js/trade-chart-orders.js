@@ -3,7 +3,7 @@
  */
 import {
   getLoadedTradeExchangeModules
-} from "./trade/module-router.js?v=61933497";
+} from "./trade/module-router.js?v=adbd3f72";
 
 function mod() {
   return getLoadedTradeExchangeModules();
@@ -15,4 +15,8 @@ export function createTradeChartOrders(...args) {
 
 export function initTradeChartOrders(...args) {
   return mod()?.initTradeChartOrders?.(...args) || null;
+}
+
+export function listCachedOpenOrders(...args) {
+  return mod()?.listCachedOpenOrders?.(...args) || [];
 }

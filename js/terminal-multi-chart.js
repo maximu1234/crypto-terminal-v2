@@ -1,25 +1,45 @@
 /**
- * Несколько графиков одной монеты на Терминале (разные ТФ).
- * Слот 0 — существующий #chart-wrap (только меньше в сетке; код не трогаем).
- * Слоты 1–3 — тот же bootstrap, что у виджета Скринера.
+ * Сетка графиков Терминала, до 3×3.
+ * У ячейки своя монета и свой таймфрейм.
+ * Котировки и счёт общие. Рисунки монеты одни на биржу.
  */
 import {
 createTerminalScreenerChartPane
-} from "./terminal-screener-chart-pane.js?v=ea53c8d2";
+} from "./terminal-screener-chart-pane.js?v=1b48e42d";
+
+import {
+initWidgetDrawings
+} from "./chart-widget-host.js?v=396ebcb6";
+
+import {
+mountPriceAlertUi
+} from "./price-alert-ui.js?v=f5dc1133";
+
+import {
+createTradePlusMenuHandler
+} from "./trade-order-plus-ui.js?v=ea2ee1b9";
+
+import {
+openWidgetMarketPosition
+} from "./trade-market-entry.js?v=f2a7176d";
+
+import {
+getActiveTradeVolumeUsdt,
+switchTradeVolumeSymbol
+} from "./trade-volume-presets.js?v=b1c8ea24";
+
+import {
+mountCellTradeLines
+} from "./terminal/terminal-cell-trade-lines.js?v=db4ea29a";
 
 const STORAGE_LAYOUT =
+"terminal_chart_layout_id_v2";
+
+const STORAGE_CELLS =
+"terminal_chart_cells_v2";
+
+const LEGACY_LAYOUT =
 "terminal_chart_layout_count_v1";
-
-const STORAGE_TFS =
-"terminal_chart_layout_tfs_v1";
-
-const DEFAULT_TFS =
-[
-"60",
-"15",
-"240",
-"5"
-];
 
 const TF_OPTIONS =
 [
@@ -53,12 +73,44 @@ const TF_OPTIONS =
 ]
 ];
 
-let layoutCount =
-1;
-let paneTfs =
+const LOOK_KEY =
+"terminal_chart_look_v1";
+
+const LEGACY_GRID =
+{
+"1":
+"1x1",
+"2":
+"1x2",
+"3":
+"1x3",
+"4":
+"2x2",
+"5":
+"2x3",
+"6":
+"2x3",
+"9":
+"3x3"
+};
+
+const DEFAULT_TF =
 [
-...DEFAULT_TFS
+"60",
+"15",
+"240",
+"5",
+"60",
+"15",
+"240",
+"5",
+"60"
 ];
+
+let layoutId =
+"1x1";
+let activeSlot =
+0;
 let deps =
 null;
 let gridEl =
@@ -68,67 +120,249 @@ null;
 /** @type {Map<number, object>} */
 const extraPanes =
 new Map();
+/** @type {{symbol:string, tf:string}[]} */
+let cells =
+[];
 
 let visibilityObserver =
 null;
 let primaryRsiHome =
 null;
+let toolbarArmed =
+false;
 
-function readLayout(){
+function parseLayout(
+id
+){
 
-const n =
-Number(
-localStorage.getItem(
-STORAGE_LAYOUT
-)
+const raw =
+String(
+id ||
+""
+);
+const pair =
+raw.match(
+/^([1-3])x([1-3])$/
 );
 
-return [
+if(
+pair
+){
+const rows =
+Number(
+pair[1]
+);
+const cols =
+Number(
+pair[2]
+);
+
+return {
+id:
+`${rows}x${cols}`,
+rows,
+cols,
+count:
+rows *
+cols
+};
+}
+
+if(
+LEGACY_GRID[
+raw
+]
+){
+return parseLayout(
+LEGACY_GRID[
+raw
+]
+);
+}
+
+return {
+id:
+"1x1",
+rows:
 1,
-2,
-3,
-4
-].includes(
-n
-)
-? n
-: 1;
+cols:
+1,
+count:
+1
+};
 
 }
 
-export function getStoredTerminalLayoutCount(){
+function layoutSpec(
+id =
+layoutId
+){
 
-return readLayout();
-
-}
-
-export function isTerminalMultiChartLayout(){
-
-return readLayout() >
-1;
+return parseLayout(
+id
+);
 
 }
 
-function saveLayout(
+export function terminalLayoutCellCount(
+id =
+layoutId
+){
+
+return layoutSpec(
+id
+).count;
+
+}
+
+function axisPx(
 count
 ){
 
-localStorage.setItem(
-STORAGE_LAYOUT,
-String(
+if(
+count <=
+1
+){
+return 12;
+}
+
+if(
+count <=
+3
+){
+return 11;
+}
+
+if(
+count <=
+6
+){
+return 10;
+}
+
+return 9;
+
+}
+
+function timeScalePx(
 count
-)
+){
+
+if(
+count <=
+1
+){
+return 28;
+}
+
+if(
+count <=
+3
+){
+return 22;
+}
+
+if(
+count <=
+6
+){
+return 18;
+}
+
+return 16;
+
+}
+
+function normalizeSymbol(
+symbol
+){
+
+return String(
+symbol ||
+""
+).replace(
+/\.P$/i,
+""
+).trim().toUpperCase();
+
+}
+
+function readLayoutId(){
+
+const stored =
+localStorage.getItem(
+STORAGE_LAYOUT
+);
+
+if(
+stored
+){
+return layoutSpec(
+stored
+).id;
+}
+
+const legacy =
+String(
+localStorage.getItem(
+LEGACY_LAYOUT
+) ||
+""
+);
+
+if(
+legacy
+){
+return layoutSpec(
+legacy
+).id;
+}
+
+return "1x1";
+
+}
+
+function readLook(){
+
+return localStorage.getItem(
+LOOK_KEY
+) ===
+"standard"
+? "standard"
+: "clean";
+
+}
+
+function saveLook(
+look
+){
+
+localStorage.setItem(
+LOOK_KEY,
+look ===
+"standard"
+? "standard"
+: "clean"
 );
 
 }
 
-function readTfs(){
+function saveLayoutId(){
+
+localStorage.setItem(
+STORAGE_LAYOUT,
+layoutId
+);
+
+}
+
+function readCells(){
 
 try{
 const raw =
 JSON.parse(
 localStorage.getItem(
-STORAGE_TFS
+STORAGE_CELLS
 ) ||
 "null"
 );
@@ -138,49 +372,102 @@ if(
 raw
 )
 ){
-return [
-...DEFAULT_TFS
-];
+return [];
 }
 
-return DEFAULT_TFS.map(
+return raw.map(
 (
-tf,
+row,
 i
-)=>
+)=>(
+{
+symbol:
+normalizeSymbol(
+row?.symbol
+),
+tf:
 String(
-raw[
+row?.tf ||
+DEFAULT_TF[
 i
 ] ||
-tf
+"60"
+)
+}
 )
 );
 }catch{
-return [
-...DEFAULT_TFS
-];
+return [];
 }
 
 }
 
-function saveTfs(){
+function saveCells(){
 
 localStorage.setItem(
-STORAGE_TFS,
+STORAGE_CELLS,
 JSON.stringify(
-paneTfs
+cells
 )
 );
 
 }
 
-function tfSelectHtml(
+function ensureCell(
+slot
+){
+
+while(
+cells.length <=
+slot
+){
+cells.push(
+{
+symbol:
+"",
+tf:
+DEFAULT_TF[
+cells.length
+] ||
+"60"
+}
+);
+}
+
+const row =
+cells[
+slot
+];
+
+if(
+!row.symbol
+){
+row.symbol =
+normalizeSymbol(
+deps?.getSymbol?.()
+);
+}
+
+if(
+!row.tf
+){
+row.tf =
+DEFAULT_TF[
+slot
+] ||
+"60";
+}
+
+return row;
+
+}
+
+function tfOptionsHtml(
 slot,
 value
 ){
 
-const options =
-TF_OPTIONS.map(
+return TF_OPTIONS.map(
 ([
 v,
 label
@@ -190,7 +477,383 @@ label
 ""
 );
 
-return `<select class="coins-chart-slot-tf" data-slot="${slot}" aria-label="Таймфрейм графика ${slot + 1}">${options}</select>`;
+}
+
+function slotBarHtml(
+slot,
+tf
+){
+
+return `
+<span class="coins-chart-slot-symbol" data-slot="${slot}"></span>
+<select class="coins-chart-slot-tf" data-slot="${slot}" aria-label="Таймфрейм ячейки ${slot + 1}">${tfOptionsHtml(slot, tf)}</select>
+<span class="coins-chart-slot-trade">
+<button type="button" class="coins-cell-buy" data-side="Buy" title="Купить по рынку" aria-label="Купить по рынку">↑</button>
+<button type="button" class="coins-cell-sell" data-side="Sell" title="Продать по рынку" aria-label="Продать по рынку">↓</button>
+</span>`;
+
+}
+
+function symbolOfSlot(
+slot
+){
+
+if(
+slot ===
+0
+){
+return normalizeSymbol(
+deps?.getSymbol?.()
+);
+}
+
+return ensureCell(
+slot
+).symbol;
+
+}
+
+function tfOfSlot(
+slot
+){
+
+if(
+slot ===
+0
+){
+return String(
+deps?.getPrimaryTf?.() ||
+"60"
+);
+}
+
+return ensureCell(
+slot
+).tf;
+
+}
+
+function setSlotLabel(
+slot
+){
+
+const el =
+gridEl?.querySelector(
+`.coins-chart-slot-symbol[data-slot="${slot}"]`
+);
+
+if(
+el
+){
+el.textContent =
+symbolOfSlot(
+slot
+);
+}
+
+}
+
+function syncTfButtons(
+tf
+){
+
+document.querySelectorAll(
+".tf-btn"
+).forEach(
+btn=>{
+btn.classList.toggle(
+"active",
+btn.dataset.tf ===
+tf
+);
+}
+);
+
+}
+
+function applyAxisFonts(){
+
+const px =
+axisPx(
+terminalLayoutCellCount()
+);
+
+deps?.getPrimaryChart?.()?.setAxisLabelPx?.(
+px
+);
+deps?.getPrimaryRsiChart?.()?.setAxisLabelPx?.(
+px
+);
+
+for(
+const pane of
+extraPanes.values()
+){
+pane.api?.chart?.setAxisLabelPx?.(
+px
+);
+pane.api?.getRsiChart?.()?.setAxisLabelPx?.(
+px
+);
+}
+
+const count =
+terminalLayoutCellCount();
+
+document.body.dataset.gridCount =
+String(
+count
+);
+document.body.dataset.gridRows =
+String(
+layoutSpec().rows
+);
+document.body.style.setProperty(
+"--coins-time-h",
+`${timeScalePx(count)}px`
+);
+
+}
+
+function armedDrawTool(){
+
+const tools =
+activeSlot >
+0
+? extraPanes.get(
+activeSlot
+)?.drawingTools
+: deps?.getDrawingTools?.();
+
+return tools?.getTool?.() ||
+"cursor";
+
+}
+
+function adoptDrawTool(
+prev,
+slot
+){
+
+const from =
+prev >
+0
+? extraPanes.get(
+prev
+)?.drawingTools
+: deps?.getDrawingTools?.();
+const tool =
+from?.getTool?.() ||
+"cursor";
+
+if(
+tool !==
+"cursor"
+){
+
+if(
+prev >
+0
+){
+from?.setTool?.(
+"cursor"
+);
+}else{
+deps?.getDrawingTools?.()?.setTool?.(
+"cursor"
+);
+}
+
+if(
+slot >
+0
+){
+extraPanes.get(
+slot
+)?.drawingTools?.setTool?.(
+tool
+);
+}else{
+deps?.getDrawingTools?.()?.setTool?.(
+tool
+);
+}
+
+}
+
+deps?.getDrawingTools?.()?.syncStyleBar?.();
+
+}
+
+function setActive(
+slot
+){
+
+const count =
+terminalLayoutCellCount();
+
+if(
+slot <
+0 ||
+slot >=
+count
+){
+return;
+}
+
+const prevSlot =
+activeSlot;
+
+activeSlot =
+slot;
+
+gridEl?.querySelectorAll(
+".coins-chart-slot"
+).forEach(
+el=>{
+el.classList.toggle(
+"is-active",
+Number(
+el.dataset.slot
+) ===
+slot
+);
+}
+);
+
+const sym =
+symbolOfSlot(
+slot
+);
+const tf =
+tfOfSlot(
+slot
+);
+
+if(
+sym
+){
+deps?.setHeaderSymbol?.(
+sym
+);
+switchTradeVolumeSymbol(
+sym
+);
+}
+
+syncTfButtons(
+tf
+);
+
+if(
+prevSlot !==
+slot
+){
+adoptDrawTool(
+prevSlot,
+slot
+);
+}
+
+}
+
+function placeCellMarket(
+slot,
+side,
+btn
+){
+
+const sym =
+symbolOfSlot(
+slot
+);
+
+if(
+!sym
+){
+return;
+}
+
+const volumeUsdt =
+getActiveTradeVolumeUsdt(
+sym
+);
+
+void openWidgetMarketPosition(
+{
+symbol:
+sym,
+side,
+volumeUsdt,
+btn
+}
+);
+
+}
+
+function bindSlotChrome(
+slotEl,
+slot,
+onTf
+){
+
+slotEl.addEventListener(
+"pointerdown",
+e=>{
+
+const changing =
+activeSlot !==
+slot;
+const armed =
+changing &&
+armedDrawTool() !==
+"cursor";
+
+setActive(
+slot
+);
+
+if(
+armed
+){
+e.stopPropagation();
+}
+
+},
+true
+);
+
+slotEl.querySelectorAll(
+".coins-cell-buy, .coins-cell-sell"
+).forEach(
+btn=>{
+btn.addEventListener(
+"click",
+e=>{
+e.stopPropagation();
+setActive(
+slot
+);
+placeCellMarket(
+slot,
+btn.dataset.side,
+btn
+);
+}
+);
+}
+);
+
+slotEl.querySelector(
+".coins-chart-slot-tf"
+)?.addEventListener(
+"change",
+e=>{
+onTf(
+e.target.value
+);
+}
+);
 
 }
 
@@ -232,7 +895,7 @@ document.createElement(
 "div"
 );
 slot0.className =
-"coins-chart-slot coins-chart-slot--0";
+"coins-chart-slot coins-chart-slot--0 is-active";
 slot0.dataset.slot =
 "0";
 
@@ -243,11 +906,11 @@ document.createElement(
 bar0.className =
 "coins-chart-slot-bar";
 bar0.innerHTML =
-tfSelectHtml(
+slotBarHtml(
 0,
-paneTfs[
+tfOfSlot(
 0
-]
+)
 );
 
 stack.insertBefore(
@@ -264,31 +927,30 @@ slot0.appendChild(
 chartWrap
 );
 
-bar0.querySelector(
-".coins-chart-slot-tf"
-)?.addEventListener(
-"change",
-e=>{
-const tf =
-e.target.value;
+bindSlotChrome(
+slot0,
+0,
+tf=>{
+
 if(
 !tf ||
 tf ===
-paneTfs[
+tfOfSlot(
 0
-]
+)
 ){
 return;
 }
-paneTfs[
-0
-] =
-tf;
-saveTfs();
+
 deps?.setPrimaryTf?.(
 tf
 );
+
 }
+);
+
+setSlotLabel(
+0
 );
 
 }
@@ -309,18 +971,443 @@ return;
 }
 
 if(
-pane?.slotEl
+pane.slotEl
 ){
 visibilityObserver?.unobserve?.(
 pane.slotEl
 );
 }
 
+pane.disposeLines?.();
+pane.disposePlus?.();
+pane.disposeResize?.();
+pane.drawingTools?.destroy?.();
 pane.api?.destroy?.();
 pane.slotEl?.remove();
 extraPanes.delete(
 slot
 );
+
+}
+
+function armToolbarOnce(){
+
+if(
+toolbarArmed
+){
+return;
+}
+
+toolbarArmed =
+true;
+
+const armActiveCellTool =
+e=>{
+
+const btn =
+e.target?.closest?.(
+"[data-draw-tool]"
+);
+
+if(
+!btn?.closest?.(
+"#draw-toolbar"
+) ||
+activeSlot <=
+0 ||
+btn.classList.contains(
+"draw-tool-hide-drawings"
+) ||
+btn.classList.contains(
+"draw-tool-magnet"
+) ||
+btn.classList.contains(
+"draw-tool-clear-all"
+)
+){
+return;
+}
+
+e.preventDefault();
+e.stopPropagation();
+extraPanes.get(
+activeSlot
+)?.drawingTools?.pickDrawTool?.(
+btn.dataset.drawTool,
+e.pointerType
+);
+deps?.getDrawingTools?.()?.syncStyleBar?.();
+
+};
+
+document.addEventListener(
+"draw-pick-tool",
+e=>{
+
+if(
+activeSlot <=
+0
+){
+return;
+}
+
+const next =
+e.detail?.tool;
+
+if(
+!next ||
+!e.target?.closest?.(
+"#draw-toolbar, .draw-tools, [data-draw-toolbar]"
+)
+){
+return;
+}
+
+e.stopPropagation();
+extraPanes.get(
+activeSlot
+)?.drawingTools?.pickDrawTool?.(
+next,
+e.detail?.pointerType
+);
+deps?.getDrawingTools?.()?.syncStyleBar?.();
+
+},
+true
+);
+
+document.addEventListener(
+"pointerdown",
+armActiveCellTool,
+true
+);
+
+document.addEventListener(
+"click",
+armActiveCellTool,
+true
+);
+
+document.addEventListener(
+"click",
+e=>{
+
+const clear =
+e.target?.closest?.(
+".draw-tool-clear-all"
+);
+
+if(
+!clear?.closest?.(
+"#draw-toolbar"
+) ||
+activeSlot <=
+0
+){
+return;
+}
+
+e.preventDefault();
+e.stopPropagation();
+
+},
+true
+);
+
+document.addEventListener(
+"pointerdown",
+e=>{
+
+const clear =
+e.target?.closest?.(
+".draw-tool-clear-all"
+);
+
+if(
+!clear?.closest?.(
+"#draw-toolbar"
+) ||
+activeSlot <=
+0
+){
+return;
+}
+
+e.preventDefault();
+e.stopPropagation();
+const pane =
+extraPanes.get(
+activeSlot
+);
+pane?.drawingTools?.clearAllDrawings?.();
+const sym =
+normalizeSymbol(
+pane?.symbol
+);
+
+for(
+const other of
+extraPanes.values()
+){
+
+if(
+other !==
+pane &&
+normalizeSymbol(
+other.symbol
+) ===
+sym
+){
+other.drawingTools?.onSymbolChange?.();
+}
+
+}
+
+},
+true
+);
+
+document.addEventListener(
+"click",
+e=>{
+
+const hide =
+e.target?.closest?.(
+".draw-tool-hide-drawings"
+);
+const magnet =
+e.target?.closest?.(
+".draw-tool-magnet"
+);
+
+if(
+(
+!hide &&
+!magnet
+) ||
+!e.target?.closest?.(
+"#draw-toolbar"
+) ||
+terminalLayoutCellCount() <=
+1
+){
+return;
+}
+
+e.preventDefault();
+e.stopPropagation();
+
+const primary =
+deps?.getDrawingTools?.();
+const activeTools =
+activeSlot >
+0
+? extraPanes.get(
+activeSlot
+)?.drawingTools
+: primary;
+
+if(
+hide
+){
+
+const next =
+!activeTools?.getDrawingsHidden?.();
+primary?.setDrawingsHidden?.(
+next
+);
+
+for(
+const pane of
+extraPanes.values()
+){
+pane.drawingTools?.setDrawingsHidden?.(
+next
+);
+}
+
+}
+
+if(
+magnet
+){
+
+const next =
+!activeTools?.getDrawMagnetSticky?.();
+primary?.setDrawMagnetSticky?.(
+next
+);
+
+for(
+const pane of
+extraPanes.values()
+){
+pane.drawingTools?.setDrawMagnetSticky?.(
+next
+);
+}
+
+}
+
+},
+true
+);
+
+window.addEventListener(
+"pointerup",
+()=>{
+
+if(
+activeSlot <=
+0
+){
+return;
+}
+
+deps?.getDrawingTools?.()?.syncStyleBar?.();
+
+}
+);
+
+}
+
+function wireExtraPane(
+pane
+){
+
+const api =
+pane.api;
+const chart =
+api?.chart;
+const series =
+api?.series;
+
+if(
+!chart ||
+!series
+){
+return;
+}
+
+const chartEl =
+api.getChartEl();
+
+pane.drawingTools =
+initWidgetDrawings(
+{
+chart,
+series,
+wrapEl:
+chartEl,
+uiRoot:
+chartEl,
+toolsRoot:
+document.getElementById(
+"draw-toolbar"
+),
+getSymbol:()=>
+pane.symbol,
+getTf:()=>
+pane.tf,
+getCandles:()=>
+api.getCandles(),
+isActive:()=>
+activeSlot ===
+pane.slot,
+bindToolbar:
+false,
+mountStyleBar:
+false,
+barPosKey:
+`draw_bar_cell_${pane.slot}`,
+drawPriceAlerts:
+true
+}
+);
+
+pane.disposePlus =
+mountPriceAlertUi(
+{
+chart,
+series,
+wrapEl:
+chartEl ||
+pane.body,
+getSymbol:()=>
+pane.symbol,
+getTf:()=>
+pane.tf,
+getDrawingTools:()=>
+pane.drawingTools,
+scheduleRedraw:()=>{
+pane.drawingTools?.scheduleRedraw?.();
+},
+onCrosshairSuppress:()=>{},
+onCrosshairRelease:()=>{},
+onPlusActivate:
+createTradePlusMenuHandler(
+{
+getSymbol:()=>
+pane.symbol,
+getTf:()=>
+pane.tf,
+scheduleRedraw:()=>{
+pane.drawingTools?.scheduleRedraw?.();
+},
+getMarkPrice:()=>{
+
+const rows =
+api.getCandles();
+const last =
+rows[
+rows.length -
+1
+];
+
+return Number(
+last?.close
+) ||
+0;
+
+}
+}
+)
+}
+);
+
+pane.disposeLines =
+mountCellTradeLines(
+{
+chartEl:
+chartEl ||
+api.getChartEl(),
+series,
+getSymbol:()=>
+pane.symbol
+}
+);
+
+const resizeObserver =
+new ResizeObserver(
+()=>{
+pane.api?.syncChartSize?.();
+pane.drawingTools?.resize?.();
+}
+);
+
+if(
+chartEl
+){
+resizeObserver.observe(
+chartEl
+);
+}
+
+pane.disposeResize =
+()=>
+resizeObserver.disconnect();
+
+applyAxisFonts();
 
 }
 
@@ -332,6 +1419,10 @@ destroyExtraPane(
 slot
 );
 
+const row =
+ensureCell(
+slot
+);
 const slotEl =
 document.createElement(
 "div"
@@ -350,15 +1441,9 @@ document.createElement(
 bar.className =
 "coins-chart-slot-bar";
 bar.innerHTML =
-tfSelectHtml(
+slotBarHtml(
 slot,
-paneTfs[
-slot
-] ||
-DEFAULT_TFS[
-slot
-] ||
-"15"
+row.tf
 );
 
 const body =
@@ -379,35 +1464,31 @@ slotEl
 );
 
 const api =
-createTerminalScreenerChartPane({
+createTerminalScreenerChartPane(
+{
 mountEl:
 body,
 showRsi:
 true
-});
+}
+);
 
 const pane =
 {
 slot,
 slotEl,
+body,
+symbol:
+row.symbol,
 tf:
-paneTfs[
-slot
-] ||
-DEFAULT_TFS[
-slot
-] ||
-"15",
+row.tf,
 api
 };
 
-bar.querySelector(
-".coins-chart-slot-tf"
-)?.addEventListener(
-"change",
-e=>{
-const tf =
-e.target.value;
+bindSlotChrome(
+slotEl,
+slot,
+tf=>{
 
 if(
 !tf ||
@@ -419,14 +1500,18 @@ return;
 
 pane.tf =
 tf;
-paneTfs[
+ensureCell(
 slot
-] =
+).tf =
 tf;
-saveTfs();
+saveCells();
+setActive(
+slot
+);
 void loadExtraPane(
 pane
 );
+
 }
 );
 
@@ -434,38 +1519,184 @@ extraPanes.set(
 slot,
 pane
 );
-
+setSlotLabel(
+slot
+);
 observeExtraPaneVisibility(
+pane
+);
+void loadExtraPane(
 pane
 );
 
 }
 
-function syncTfBars(){
+function ensureVisibilityObserver(){
 
-gridEl?.querySelectorAll(
-".coins-chart-slot-tf"
-).forEach(
-select=>{
+if(
+visibilityObserver
+){
+return;
+}
+
+visibilityObserver =
+new IntersectionObserver(
+entries=>{
+
+for(
+const entry of
+entries
+){
+
 const slot =
 Number(
-select.dataset.slot
+entry.target?.dataset?.slot
 );
+const pane =
+extraPanes.get(
+slot
+);
+
 if(
-Number.isFinite(
-slot
-) &&
-paneTfs[
-slot
-]
+!pane
 ){
-select.value =
-paneTfs[
-slot
-];
+continue;
 }
+
+pane.api?.setStreamPaused?.(
+!entry.isIntersecting
+);
+
+}
+
+},
+{
+root:
+null,
+threshold:
+0.08
 }
 );
+
+}
+
+function observeExtraPaneVisibility(
+pane
+){
+
+ensureVisibilityObserver();
+
+if(
+pane?.slotEl
+){
+visibilityObserver.observe(
+pane.slotEl
+);
+}
+
+}
+
+async function loadExtraPane(
+pane
+){
+
+if(
+!pane?.symbol ||
+!pane.api
+){
+return;
+}
+
+await pane.api.load(
+pane.symbol,
+pane.tf
+);
+
+if(
+!pane.drawingTools
+){
+wireExtraPane(
+pane
+);
+applyAxisFonts();
+}
+
+pane.drawingTools?.onSymbolChange?.();
+pane.drawingTools?.scheduleRedraw?.();
+scheduleAxisSync();
+
+}
+
+let primaryTimeHome =
+null;
+
+function rememberHome(
+el,
+slot
+){
+
+if(
+!el ||
+slot
+){
+return slot;
+}
+
+return {
+parent:
+el.parentElement,
+next:
+el.nextElementSibling
+};
+
+}
+
+function parkInSlot(
+el,
+slot0
+){
+
+if(
+el &&
+slot0 &&
+el.parentElement !==
+slot0
+){
+slot0.appendChild(
+el
+);
+}
+
+}
+
+function restoreHome(
+el,
+home
+){
+
+if(
+!el ||
+!home?.parent ||
+el.parentElement ===
+home.parent
+){
+return;
+}
+
+if(
+home.next &&
+home.next.parentElement ===
+home.parent
+){
+home.parent.insertBefore(
+el,
+home.next
+);
+}else{
+home.parent.appendChild(
+el
+);
+}
 
 }
 
@@ -475,6 +1706,10 @@ const rsiWrap =
 document.getElementById(
 "rsi-wrap"
 );
+const timeScale =
+document.getElementById(
+"chart-time-scale"
+);
 const stack =
 document.getElementById(
 "charts-stack-panes"
@@ -483,6 +1718,8 @@ const slot0 =
 gridEl?.querySelector(
 ".coins-chart-slot--0"
 );
+const count =
+terminalLayoutCellCount();
 
 if(
 !rsiWrap ||
@@ -491,64 +1728,48 @@ if(
 return;
 }
 
-if(
-!primaryRsiHome
-){
 primaryRsiHome =
-{
-parent:
-rsiWrap.parentElement,
-next:
-rsiWrap.nextElementSibling
-};
-}
+rememberHome(
+rsiWrap,
+primaryRsiHome
+);
+primaryTimeHome =
+rememberHome(
+timeScale,
+primaryTimeHome
+);
 
 if(
-layoutCount >
+count >
 1 &&
 slot0
 ){
-
-if(
-rsiWrap.parentElement !==
+parkInSlot(
+rsiWrap,
 slot0
-){
-slot0.appendChild(
-rsiWrap
 );
-}
-
+parkInSlot(
+timeScale,
+slot0
+);
 deps?.setRsiPaneActive?.(
 true
 );
 return;
-
 }
 
-const home =
-primaryRsiHome;
-
 if(
-home?.parent &&
-rsiWrap.parentElement !==
-home.parent
+count <=
+1
 ){
-
-if(
-home.next &&
-home.next.parentElement ===
-home.parent
-){
-home.parent.insertBefore(
+restoreHome(
+timeScale,
+primaryTimeHome
+);
+restoreHome(
 rsiWrap,
-home.next
+primaryRsiHome
 );
-}else{
-home.parent.appendChild(
-rsiWrap
-);
-}
-
 }
 
 const showRsi =
@@ -570,22 +1791,28 @@ if(
 return;
 }
 
+const spec =
+layoutSpec();
+const count =
+spec.count;
+
 gridEl.className =
-`coins-multi-chart-grid coins-multi-chart-grid--${layoutCount}`;
+"coins-multi-chart-grid";
+gridEl.style.gridTemplateColumns =
+`repeat(${spec.cols}, minmax(0, 1fr))`;
+gridEl.style.gridTemplateRows =
+`repeat(${spec.rows}, minmax(0, 1fr))`;
 document.body.classList.toggle(
 "coins-multi-chart-on",
-layoutCount >
+count >
 1
 );
-
-document.body.classList.toggle(
-"coins-drawings-ui-off",
-layoutCount >
-1
+document.body.classList.remove(
+"coins-drawings-ui-off"
 );
 
 if(
-layoutCount >
+count >
 1
 ){
 deps?.onMultiChartLayout?.();
@@ -593,46 +1820,193 @@ deps?.onMultiChartLayout?.();
 deps?.onSingleChartLayout?.();
 }
 
-document.querySelector(
-".coins-tf-desktop"
-)?.classList.toggle(
-"hidden",
-layoutCount >
-1
-);
-
 syncPrimaryRsiDom();
+applyAxisFonts();
+setSlotLabel(
+0
+);
+window.dispatchEvent(
+new Event(
+"resize"
+)
+);
 
 }
 
-function triggerSecondaryReload(){
+function chartList(){
+
+const list =
+[];
+const push =
+chart=>{
 
 if(
-layoutCount <=
-1
+chart &&
+!list.includes(
+chart
+)
+){
+list.push(
+chart
+);
+}
+
+};
+
+push(
+deps?.getPrimaryChart?.()
+);
+push(
+deps?.getPrimaryRsiChart?.()
+);
+
+for(
+const pane of
+extraPanes.values()
+){
+push(
+pane.api?.chart
+);
+push(
+pane.api?.getRsiChart?.()
+);
+}
+
+return list;
+
+}
+
+const axisBound =
+new WeakSet();
+
+function bindAxisSync(
+chart
+){
+
+if(
+!chart ||
+axisBound.has(
+chart
+)
 ){
 return;
 }
 
-void reloadSecondaryPanes();
+axisBound.add(
+chart
+);
+
+try{
+chart.timeScale?.().subscribeVisibleLogicalRangeChange?.(
+scheduleAxisSync
+);
+}catch{
+/* ignore */
+}
+
+}
+
+function syncAxisWidths(){
+
+const charts =
+chartList();
+
+for(
+const chart of
+charts
+){
+bindAxisSync(
+chart
+);
+}
+
+let width =
+64;
+
+for(
+const chart of
+charts
+){
+const need =
+chart.measurePriceAxis?.();
+
+if(
+Number.isFinite(
+need
+)
+){
+width =
+Math.max(
+width,
+need
+);
+}
+}
+
+for(
+const chart of
+charts
+){
+chart.setAxisWidth?.(
+width
+);
+}
+
+}
+
+function applyLook(){
+
+const look =
+readLook();
+
+for(
+const chart of
+chartList()
+){
+chart.setChartLook?.(
+look
+);
+}
+
+}
+
+let axisSyncTimer =
+0;
+
+function scheduleAxisSync(){
+
+if(
+axisSyncTimer
+){
+return;
+}
+
+axisSyncTimer =
+window.setTimeout(
+()=>{
+axisSyncTimer =
+0;
+syncAxisWidths();
+},
+80
+);
 
 }
 
 function applyLayout(
-count,
-{
-reloadPrimary =
-true
-} = {}
+nextId
 ){
 
-layoutCount =
-count;
-saveLayout(
-count
-);
+layoutId =
+layoutSpec(
+nextId
+).id;
+saveLayoutId();
 ensureGridDom();
 applyLayoutClass();
+
+const count =
+terminalLayoutCellCount();
 
 for(
 const slot of [
@@ -671,136 +2045,194 @@ slot
 
 }
 
-syncTfBars();
-pickerUi?.syncIcon?.();
-
 if(
-layoutCount >
-1 &&
-reloadPrimary &&
-paneTfs[
-0
-] &&
-deps?.getPrimaryTf?.() !==
-paneTfs[
-0
-]
+activeSlot >=
+count
 ){
-deps.setPrimaryTf?.(
-paneTfs[
+setActive(
 0
-]
 );
-return;
+}else{
+setActive(
+activeSlot
+);
 }
 
-void triggerSecondaryReload();
+pickerUi?.syncIcon?.();
 
 requestAnimationFrame(
 ()=>{
 deps?.scheduleResizeCharts?.();
+
+for(
+const pane of
+extraPanes.values()
+){
+pane.api?.syncChartSize?.();
+pane.drawingTools?.resize?.();
+}
+
+applyAxisFonts();
+syncAxisWidths();
+applyLook();
+
+requestAnimationFrame(
+()=>{
+
+for(
+const pane of
+extraPanes.values()
+){
+pane.api?.syncChartSize?.();
+pane.drawingTools?.resize?.();
+}
+
+}
+);
 }
 );
 
 }
 
-function ensureVisibilityObserver(){
+export function getStoredTerminalLayoutCount(){
+
+return terminalLayoutCellCount(
+readLayoutId()
+);
+
+}
+
+export function isTerminalMultiChartLayout(){
+
+return getStoredTerminalLayoutCount() >
+1;
+
+}
+
+export function getTerminalLayoutCount(){
+
+return terminalLayoutCellCount();
+
+}
+
+export function consumeTerminalGridCoin(
+symbol
+){
+
+const sym =
+normalizeSymbol(
+symbol
+);
+const count =
+terminalLayoutCellCount();
 
 if(
-visibilityObserver
+!sym ||
+count <=
+1 ||
+activeSlot <=
+0
 ){
-return;
+return false;
 }
 
-visibilityObserver =
-new IntersectionObserver(
-entries=>{
-for(
-const entry of
-entries
-){
-const slot =
-Number(
-entry.target?.dataset?.slot
+const row =
+ensureCell(
+activeSlot
 );
+row.symbol =
+sym;
+saveCells();
+
 const pane =
 extraPanes.get(
-slot
+activeSlot
 );
+
 if(
-!pane
-){
-continue;
-}
-pane.api?.setStreamPaused?.(
-!entry.isIntersecting
-);
-}
-},
-{
-root:
-null,
-threshold:
-0.08
-}
-);
-
-}
-
-function observeExtraPaneVisibility(
 pane
 ){
-
-ensureVisibilityObserver();
-
-if(
-pane?.slotEl
-){
-visibilityObserver?.observe?.(
-pane.slotEl
+pane.symbol =
+sym;
+setSlotLabel(
+activeSlot
 );
-}
-
-}
-
-async function loadExtraPane(
+void loadExtraPane(
 pane
-){
-
-const symbol =
-deps?.getSymbol?.();
-
-if(
-!symbol ||
-!pane?.api
-){
-return;
+);
 }
 
-await pane.api.load(
-symbol,
-pane.tf
+deps?.setHeaderSymbol?.(
+sym
 );
+return true;
+
+}
+
+export function consumeTerminalGridTimeframe(
+tf
+){
+
+const count =
+terminalLayoutCellCount();
+
+if(
+!tf ||
+count <=
+1 ||
+activeSlot <=
+0
+){
+return false;
+}
+
+const pane =
+extraPanes.get(
+activeSlot
+);
+
+if(
+!pane ||
+pane.tf ===
+tf
+){
+syncTfButtons(
+tf
+);
+return true;
+}
+
+pane.tf =
+tf;
+ensureCell(
+activeSlot
+).tf =
+tf;
+saveCells();
+
+const select =
+pane.slotEl?.querySelector(
+".coins-chart-slot-tf"
+);
+
+if(
+select
+){
+select.value =
+tf;
+}
+
+syncTfButtons(
+tf
+);
+void loadExtraPane(
+pane
+);
+return true;
 
 }
 
 export async function reloadSecondaryPanes(){
-
-if(
-layoutCount <=
-1
-){
-return;
-}
-
-const symbol =
-deps?.getSymbol?.();
-
-if(
-!symbol
-){
-return;
-}
 
 await Promise.all(
 [
@@ -815,101 +2247,48 @@ pane
 
 }
 
-export function getTerminalLayoutCount(){
-
-return layoutCount;
-
-}
-
-export function initTerminalMultiChart(
-options
+export function pickToolOnActiveCell(
+tool
 ){
-
-deps =
-options;
-layoutCount =
-readLayout();
-paneTfs =
-readTfs();
 
 if(
-options.getPrimaryTf?.()
+activeSlot <=
+0 ||
+!tool
 ){
-paneTfs[
-0
-] =
-options.getPrimaryTf();
+return false;
 }
 
-ensureGridDom();
-applyLayoutClass();
-
-for(
-let slot =
-1;
-slot <
-layoutCount;
-slot++
-){
-createExtraPane(
-slot
+extraPanes.get(
+activeSlot
+)?.drawingTools?.pickDrawTool?.(
+tool
 );
+deps?.getDrawingTools?.()?.syncStyleBar?.();
+return true;
+
 }
 
-syncTfBars();
+export function isTerminalPrimaryCellActive(){
 
-pickerUi =
-options.mountPicker?.({
-getCount:()=>
-layoutCount,
-onSelect:
-count=>{
-applyLayout(
-count
-);
+return activeSlot <=
+0;
+
 }
-});
 
-pickerUi?.syncIcon?.();
+export function activeGridStyleDelegate(){
 
 if(
-layoutCount >
-1
+activeSlot <=
+0
 ){
-if(
-paneTfs[
-0
-] &&
-options.getPrimaryTf?.() !==
-paneTfs[
-0
-]
-){
-options.setPrimaryTf?.(
-paneTfs[
-0
-]
-);
-}else{
-triggerSecondaryReload();
+return null;
 }
 
-requestAnimationFrame(
-()=>{
-options.scheduleResizeCharts?.();
-}
-);
-
-}
-
-return {
-reloadSecondaryPanes,
-scheduleSecondaryReload:
-triggerSecondaryReload,
-applyLayout,
-getLayoutCount:()=>
-layoutCount
-};
+return extraPanes.get(
+activeSlot
+)?.drawingTools?.getStyleBarDelegate?.() ||
+null;
 
 }
 
@@ -923,25 +2302,111 @@ if(
 return;
 }
 
-paneTfs[
-0
-] =
-tf;
-saveTfs();
-
-if(
-gridEl
-){
 const select =
-gridEl.querySelector(
+gridEl?.querySelector(
 '.coins-chart-slot-tf[data-slot="0"]'
 );
+
 if(
 select
 ){
 select.value =
 tf;
 }
+
+if(
+activeSlot ===
+0
+){
+syncTfButtons(
+tf
+);
 }
+
+}
+
+export function initTerminalMultiChart(
+options
+){
+
+deps =
+options;
+layoutId =
+readLayoutId();
+cells =
+readCells();
+activeSlot =
+0;
+ensureGridDom();
+applyLayoutClass();
+armToolbarOnce();
+
+const count =
+terminalLayoutCellCount();
+
+for(
+let slot =
+1;
+slot <
+count;
+slot++
+){
+createExtraPane(
+slot
+);
+}
+
+pickerUi =
+options.mountPicker?.(
+{
+getLayout:()=>
+layoutId,
+onSelect:
+applyLayout,
+getLook:
+readLook,
+onLook(
+look
+){
+saveLook(
+look
+);
+applyLook();
+}
+}
+);
+
+pickerUi?.syncIcon?.();
+setActive(
+0
+);
+
+if(
+count >
+1
+){
+requestAnimationFrame(
+()=>{
+options.scheduleResizeCharts?.();
+applyAxisFonts();
+syncAxisWidths();
+applyLook();
+}
+);
+}
+
+return {
+reloadSecondaryPanes,
+scheduleSecondaryReload(){
+setSlotLabel(
+0
+);
+},
+applyLayout,
+consumeTimeframe:
+consumeTerminalGridTimeframe,
+getLayoutCount:()=>
+terminalLayoutCellCount()
+};
 
 }

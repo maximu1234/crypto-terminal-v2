@@ -4,6 +4,11 @@ isTerminalReplayActive
 } from "./terminal-replay.js?v=1b9e6de6";
 
 import {
+activeGridStyleDelegate,
+pickToolOnActiveCell
+} from "../terminal-multi-chart.js?v=62575ddf";
+
+import {
 btcQuoteButtonLabel,
 ensureBtcQuoteCandles,
 isBtcQuoteActive,
@@ -1604,6 +1609,30 @@ if(
 !host.drawingTools
 ){
 return null;
+}
+
+const gridDelegate =
+activeGridStyleDelegate();
+
+if(
+gridDelegate
+){
+
+const gridTool =
+gridDelegate.getTool?.() ??
+"cursor";
+const gridSelected =
+gridDelegate.getSelectedId?.() ??
+null;
+
+if(
+gridTool !==
+"cursor" ||
+gridSelected
+){
+return gridDelegate;
+}
+
 }
 
 const overlays =
@@ -3216,6 +3245,15 @@ return;
 }
 
 e.preventDefault();
+
+if(
+pickToolOnActiveCell(
+tool
+)
+){
+return;
+}
+
 host.drawingTools.pickDrawTool(
 tool
 );
@@ -4435,7 +4473,7 @@ if(
 ){
 host.terminalAlgoEarlyT3ListMod =
 await import(
-"../algo-trading/terminal-early-t3-list.js?v=68e5cdd5"
+"../algo-trading/terminal-early-t3-list.js?v=339e262e"
 );
 }
 host.terminalAlgoEarlyT3ListMod.mountTerminalAlgoEarlyT3List();

@@ -19,7 +19,7 @@ hideTabletProbeHorizInStack
 import {
 chartPlotMetrics,
 isClientOnChartPriceScale
-} from "./chart-factory.js?v=cad6901f";
+} from "./chart-factory.js?v=26340308";
 
 export function linkChartsCrosshair({
 mainChart,

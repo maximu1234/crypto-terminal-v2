@@ -7,7 +7,7 @@ import {
 positionTabletProbeCrosshair,
 hideTabletProbeCrosshair,
 isTabletChartViewport
-} from "../chart-import.js?v=6fc4370c";
+} from "../chart-import.js?v=2c93614d";
 
 import {
 TERMINAL_VISIBLE_BARS,
@@ -17,6 +17,10 @@ terminalHistoryInitialRequests
 import {
 quoteCandlesToBtc
 } from "../chart/btc-quote.js?v=2aa65b9c";
+
+import {
+isTerminalPrimaryCellActive
+} from "../terminal-multi-chart.js?v=62575ddf";
 
 import {
 mountChartSymbolFullName
@@ -35,7 +39,7 @@ import {
 buildChartDisplayCandles,
 settleCoinsChartViewport,
 scheduleResizeCharts
-} from "./terminal-chart-layout.js?v=bf7df56c";
+} from "./terminal-chart-layout.js?v=b58449fc";
 
 import {
 suppressTerminalHistoryLazyLoad
@@ -60,13 +64,13 @@ const {
 initWidgetDrawings
 } =
 await import(
-"../chart-widget-host.js?v=14b46dd7"
+"../chart-widget-host.js?v=396ebcb6"
 );
 const {
 initChartIndicators
 } =
 await import(
-"../chart-indicators.js?v=b89e2210"
+"../chart-indicators.js?v=23e57036"
 );
 const {
 createPattern12EarlyT3Indicator
@@ -219,7 +223,7 @@ deps.drawingTools?.getTool?.() ??
 );
 
 void import(
-"../price-alert-ui.js?v=dbe964b8"
+"../price-alert-ui.js?v=f5dc1133"
 ).then(
 ({
 mountPriceAlertUi
@@ -474,7 +478,8 @@ getTf: ()=> deps.currentTF,
 getCandles: ()=> quoteCandlesToBtc(replayVisibleCandles(deps.candles)),
 isActive: ()=>
 deps.activeDrawPane ===
-"chart",
+"chart" &&
+isTerminalPrimaryCellActive(),
 getStyleDelegate: ()=>
 deps.overlayStyleBarDelegateIfNeeded(),
 abortTabletChartGesture:()=>{
@@ -1064,7 +1069,7 @@ const {
 createTradePlusMenuHandler
 } =
 await import(
-"../trade-order-plus-ui.js?v=f9cf25dc"
+"../trade-order-plus-ui.js?v=ea2ee1b9"
 );
 
 tradePlusHandler =
@@ -1095,7 +1100,7 @@ const {
 mountPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=dbe964b8"
+"../price-alert-ui.js?v=f5dc1133"
 );
 
 let disposeAlertUi =
@@ -1155,7 +1160,7 @@ const {
 mountPriceAlertUi: mountRsiPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=dbe964b8"
+"../price-alert-ui.js?v=f5dc1133"
 );
 
 mountRsiPriceAlertUi(

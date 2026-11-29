@@ -6,6 +6,10 @@ isTerminalPage
 } from "./terminal-state.js?v=4747a92f";
 
 import {
+consumeTerminalGridCoin
+} from "../terminal-multi-chart.js?v=62575ddf";
+
+import {
 isTerminalReplayActive
 } from "./terminal-replay.js?v=1b9e6de6";
 
@@ -37,7 +41,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=0b1f3172";
+} from "../alert-monitor.js?v=1480760b";
 
 import {
 getFavoriteGroup,
@@ -100,7 +104,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=bff8797e"
+"../trade-open-positions.js?v=ffac0d05"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;
@@ -1855,6 +1859,14 @@ div.onclick = async e=>{
 
 if(
 e.target.closest(".coin-flag-wrap")
+){
+return;
+}
+
+if(
+consumeTerminalGridCoin(
+item.symbol
+)
 ){
 return;
 }

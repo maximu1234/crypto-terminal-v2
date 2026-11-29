@@ -216,6 +216,7 @@ this.barSpacing = 8;
 this.panPx = 0;
 this.axisW = options.axisWidth || 64;
 this.axisMin = this.axisW;
+this.axisLabelPx = 12;
 this.timeH = 0;
 this.rightOffsetBars = 12;
 this.rightMarginRatio = 0;
@@ -732,10 +733,42 @@ this.panPx
 
 }
 
-fitPriceAxis(){
+axisLabelFont(){
 
-if(!this.scale || !this.layout){
-return false;
+return `${this.axisLabelPx}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
+
+}
+
+setAxisLabelPx(px){
+
+const next =
+Math.max(
+8,
+Math.min(
+12,
+Math.round(
+Number(px) || 12
+)
+)
+);
+
+if(
+next ===
+this.axisLabelPx
+){
+return;
+}
+
+this.axisLabelPx =
+next;
+this.scheduleRebuild();
+
+}
+
+measurePriceAxis(){
+
+if(!this.scale || !this.layout || !this.hctx){
+return 64;
 }
 
 const ctx =
@@ -750,7 +783,7 @@ this.layout.plotH,
 this.priceScaleMode
 );
 
-ctx.font = AXIS_LABEL_FONT;
+ctx.font = this.axisLabelFont();
 
 let labelW =
 0;
@@ -769,8 +802,95 @@ if(
 last &&
 Number.isFinite(last.close)
 ){
-ctx.font =
-"12px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif";
+labelW = Math.max(
+labelW,
+ctx.measureText(fmt(last.close)).width
+);
+}
+
+return Math.min(
+120,
+Math.max(
+56,
+Math.ceil(labelW) + 18
+)
+);
+
+}
+
+setAxisWidth(px){
+
+const next =
+Math.max(
+56,
+Math.min(
+120,
+Math.round(
+Number(px) || 64
+)
+)
+);
+
+this.axisWidthLock = next;
+this.axisMin = next;
+
+if(this.axisW === next){
+return;
+}
+
+this.axisW = next;
+this.scheduleRebuild();
+
+}
+
+fitPriceAxis(){
+
+if(this.axisWidthLock){
+
+if(this.axisW !== this.axisWidthLock){
+this.axisW = this.axisWidthLock;
+return true;
+}
+
+return false;
+}
+
+if(!this.scale || !this.layout){
+return false;
+}
+
+const ctx =
+this.hctx;
+const fmt =
+this.formatAxisPrice || formatPrice;
+const ticks =
+nicePriceTicks(
+this.scale.min,
+this.scale.max,
+this.layout.plotH,
+this.priceScaleMode
+);
+
+ctx.font = this.axisLabelFont();
+
+let labelW =
+0;
+
+for(const price of ticks){
+labelW = Math.max(
+labelW,
+ctx.measureText(fmt(price)).width
+);
+}
+
+const last =
+this.candles[this.candles.length - 1];
+
+if(
+last &&
+Number.isFinite(last.close)
+){
+ctx.font = this.axisLabelFont();
 labelW = Math.max(
 labelW,
 ctx.measureText(fmt(last.close)).width
@@ -922,6 +1042,8 @@ ctx.lineWidth = 1;
 ctx.textBaseline = "middle";
 
 if(!this.scale){
+ctx.fillStyle = "rgba(255,255,255,0.12)";
+ctx.fillRect(plotRight, 0, 1, cssH);
 this.drawTimeAxis();
 this.afterDraw?.();
 return;
@@ -962,7 +1084,7 @@ ctx.strokeStyle =
 this.showGrid || this.opaque
 ? GRID
 : "rgba(0,0,0,0)";
-ctx.font = AXIS_LABEL_FONT;
+ctx.font = this.axisLabelFont();
 ctx.fillStyle = axisInk();
 ctx.textAlign = this.alignAxisLabelsLeft ? "left" : "right";
 ctx.beginPath();
@@ -1436,13 +1558,14 @@ stripW,
 stripH
 );
 }
-ctx.font = FONT;
+ctx.font = this.axisLabelFont();
 ctx.fillStyle = axisInk();
 ctx.textAlign = "center";
-ctx.textBaseline = "top";
+ctx.textBaseline = "middle";
 
 const y =
-Math.round((stripY + 4) * dpr) / dpr;
+stripY +
+stripH / 2;
 const plotW =
 plotRight - plotLeft;
 let densestStepSec =
@@ -1657,10 +1780,15 @@ candle.close >= candle.open
 : appearanceColor("priceHudDown");
 const text =
 (this.formatAxisPrice || formatPrice)(candle.close);
-ctx.font = AXIS_LABEL_FONT;
+ctx.font = this.axisLabelFont();
 ctx.textBaseline = "middle";
 ctx.textAlign = "left";
-const tagH = 16;
+const tagH =
+Math.max(
+12,
+this.axisLabelPx +
+4
+);
 const tagX =
 layout.plotRight;
 const tagW =

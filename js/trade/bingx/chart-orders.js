@@ -21,6 +21,49 @@ registerChartScaleLabelProvider
 const BADGE_LEFT =
 12;
 
+let publishedOpenOrders =
+[];
+
+export function listCachedOpenOrders(
+symbol
+){
+
+const sym =
+String(
+symbol ||
+""
+).trim().toUpperCase();
+
+if(
+!sym
+){
+return [];
+}
+
+return publishedOpenOrders.filter(
+row=>
+String(
+row?.symbol ||
+""
+).toUpperCase() ===
+sym
+);
+
+}
+
+function publishOpenOrders(
+list
+){
+
+publishedOpenOrders =
+Array.isArray(
+list
+)
+? list.slice()
+: [];
+
+}
+
 function escapeHtml(
 value
 ){
@@ -1277,6 +1320,12 @@ o=>
 o.orderId !==
 order.orderId
 );
+publishedOpenOrders =
+publishedOpenOrders.filter(
+o=>
+o.orderId !==
+order.orderId
+);
 scheduleDraw();
 window.dispatchEvent(
 new CustomEvent(
@@ -1552,6 +1601,10 @@ if(
 scheduleDraw();
 return;
 }
+
+publishOpenOrders(
+result.orders
+);
 
 const symNorm =
 symbol.toUpperCase();

@@ -1857,10 +1857,87 @@ size
 
 }
 
+function styleDraw(host){
+
+const delegate =
+host.getStyleDelegate?.();
+
+if(
+!delegate?.getSelected
+){
+return host;
+}
+
+const selected =
+delegate.getSelected();
+const drawings =
+delegate.getDrawings?.() ||
+[];
+const pinnedId =
+host.positionRiskShapeId;
+const ownsPosition =
+(
+selected &&
+host.isPositionType?.(
+selected.type
+)
+) ||
+(
+Array.isArray(
+drawings
+) &&
+drawings.some(
+d=>
+d?.id ===
+pinnedId &&
+host.isPositionType?.(
+d.type
+)
+)
+);
+
+if(
+!ownsPosition
+){
+return host;
+}
+
+return {
+getSelected(){
+return delegate.getSelected?.() ??
+host.getSelected?.();
+},
+getDrawings(){
+return delegate.getDrawings?.() ??
+host.getDrawings?.() ??
+[];
+},
+getSymbol(){
+return delegate.getSymbol?.() ??
+host.getSymbol?.();
+},
+saveDrawings(){
+(
+delegate.saveDrawings ||
+host.saveDrawings
+)?.();
+},
+redraw(){
+(
+delegate.redraw ||
+host.redraw
+)?.();
+}
+};
+
+}
+
 export function resolvePositionRiskTarget(host){
 
 const sel =
-host.getSelected();
+styleDraw(
+host
+).getSelected();
 
 if(
 sel &&
@@ -1876,7 +1953,9 @@ host.positionRiskShapeId
 ){
 
 const pinned =
-host.getDrawings().find(
+styleDraw(
+host
+).getDrawings().find(
 d=>
 d.id ===
 host.positionRiskShapeId &&
@@ -1987,7 +2066,9 @@ delete sel.riskUsd;
 host.touchShapeRevisionFn(
 sel
 );
-host.saveDrawings();
+styleDraw(
+host
+).saveDrawings();
 
 }
 
@@ -2015,7 +2096,9 @@ host.saveUserPrefs(prefs);
 
 }
 
-host.redraw();
+styleDraw(
+host
+).redraw();
 
 }
 
@@ -2047,13 +2130,9 @@ return;
 }
 
 const symbol =
-String(
-host.getSymbol?.() ||
-""
-).replace(
-/\.P$/i,
-""
-).trim().toUpperCase();
+resolveTradeSymbol(
+host
+);
 
 host.applyPositionVolumeFromDrawing(
 {
@@ -2206,7 +2285,9 @@ tpPrice
 export function resolveTradeSymbol(host){
 
 return String(
-host.getSymbol?.() ||
+styleDraw(
+host
+).getSymbol?.() ||
 ""
 ).replace(
 /\.P$/i,
@@ -2459,7 +2540,9 @@ return false;
 }
 
 const sel =
-host.getSelected();
+styleDraw(
+host
+).getSelected?.();
 
 if(
 !sel ||

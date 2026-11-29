@@ -13,7 +13,7 @@ applyRsiSeriesColorMode,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 syncLinkedChartTimescales
-} from "./chart-import.js?v=6fc4370c";
+} from "./chart-import.js?v=2c93614d";
 
 import {
 applyLiveSeriesUpdate,
@@ -43,7 +43,7 @@ ALGO_TICKER_SCAN_HISTORY_REQUESTS
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=79420b83";
+} from "./indicators/rsi-pane.js?v=3959e1db";
 
 import {
 buildChartRsiPoints
@@ -62,7 +62,7 @@ bindLiveCandleCatchup
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=fa110317";
+} from "./algo-trading-list.js?v=4b37e75b";
 
 import {
 mountAlgoTickerScanUi
@@ -85,7 +85,7 @@ mountAlgoRuntimeUi
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=156b2da5";
+} from "./algo-trading/bot-strategy-ui.js?v=1f6667e8";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,7 +101,7 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=20574c0a";
+} from "./algo-trading/bot-session-log-server-ui.js?v=63a5bc5f";
 
 import {
 syncBotStrategiesToMain
@@ -109,15 +109,15 @@ syncBotStrategiesToMain
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=c18175a3";
+} from "./algo-trading/trade/boot.js?v=40f7f439";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=fdaff6ac";
+} from "./algo-trading/drawings.js?v=2cd6f5b9";
 
 import {
 mountAlgoTradingIndicators
-} from "./algo-trading/indicators.js?v=c7b716d7";
+} from "./algo-trading/indicators.js?v=4d1a66b1";
 
 import {
 mountAlgoPatternEntryOverlay
@@ -125,11 +125,11 @@ mountAlgoPatternEntryOverlay
 
 import {
 mountRsiTouchFlipHost
-} from "./algo-trading/rsi-touch-flip-panel.js?v=dad6513b";
+} from "./algo-trading/rsi-touch-flip-panel.js?v=6f6ad0c4";
 
 import {
 mountMacdFlipTouchHost
-} from "./algo-trading/macd-flip-touch-panel.js?v=c8667924";
+} from "./algo-trading/macd-flip-touch-panel.js?v=723d62b7";
 
 import {
 loadRsiTouchFlipPrefs,
@@ -259,7 +259,7 @@ syncRsiLevelDom as syncRsiLevelDomEl,
 setRsiHud as setRsiHudEl,
 lastRsiValue as lastRsiValueFromCandles,
 layoutRsiPane
-} from "./algo-trading/page-rsi.js?v=60ada037";
+} from "./algo-trading/page-rsi.js?v=78cfc0b7";
 
 import {
 bindAlgoStatsPanelResize

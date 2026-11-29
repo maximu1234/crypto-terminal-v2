@@ -14,7 +14,7 @@ normalizeHtfTf
 
 import {
 syncPaneViewportAfterData
-} from "./indicator-pane-viewport.js?v=64f9e29b";
+} from "./indicator-pane-viewport.js?v=1c97af36";
 
 export const RSI_PANE_ID =
 "rsi";

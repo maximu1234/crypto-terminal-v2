@@ -703,6 +703,7 @@ engine.priceLineVisible = false;
 engine.lastValueVisible = false;
 }
 const rangeListeners = new Set();
+const afterDrawListeners = new Set();
 /*
  * Guide panes must rebuild on every main view change. rangesClose in
  * notifyRange would skip sub-0.25-bar pans, so time labels on RSI stayed
@@ -2296,6 +2297,19 @@ paintStudies();
 paintMarkers();
 notifyRange();
 notifyPriceRange();
+
+for(
+const listener of afterDrawListeners
+){
+
+try{
+listener();
+}catch{
+/* overlay paint must not break the frame */
+}
+
+}
+
 };
 engine.onLive = ()=>{
 
@@ -2536,6 +2550,12 @@ rangeListeners.add(listener);
 },
 unsubscribeVisibleLogicalRangeChange(listener){
 rangeListeners.delete(listener);
+},
+subscribeAfterDraw(listener){
+afterDrawListeners.add(listener);
+},
+unsubscribeAfterDraw(listener){
+afterDrawListeners.delete(listener);
 },
 subscribeGuideViewChange(listener){
 guideViewListeners.add(listener);
@@ -3067,6 +3087,8 @@ applyOptions(options){
 if(options?.width || options?.height){
 container.style.width = options.width ? `${options.width}px` : container.style.width;
 container.style.height = options.height ? `${options.height}px` : container.style.height;
+engine.syncCanvasSize();
+engine.scheduleRebuild();
 }
 
 const right = options?.rightPriceScale;
@@ -3216,6 +3238,7 @@ null
 engine._ro?.disconnect();
 guideViewListeners.clear();
 rangeListeners.clear();
+afterDrawListeners.clear();
 priceRangeListeners.clear();
 clickListeners.clear();
 crosshairListeners.clear();
@@ -3241,6 +3264,12 @@ crosshairListeners.add(listener);
 },
 unsubscribeCrosshairMove(listener){
 crosshairListeners.delete(listener);
+},
+subscribeAfterDraw(listener){
+afterDrawListeners.add(listener);
+},
+unsubscribeAfterDraw(listener){
+afterDrawListeners.delete(listener);
 },
 setCrosshairPosition(){},
 clearCrosshairPosition(){},
@@ -3276,6 +3305,30 @@ paintStudies();
 engine.scheduleRebuild();
 }
 
+},
+setAxisLabelPx(px){
+engine.setAxisLabelPx?.(px);
+},
+measurePriceAxis(){
+return engine.measurePriceAxis?.() || engine.axisW || 64;
+},
+setAxisWidth(px){
+engine.setAxisWidth?.(px);
+},
+setChartLook(look){
+const clean = look === "clean";
+engine.chartLook = clean ? "clean" : "standard";
+engine.showGrid = !clean;
+if(!pane){
+engine.priceLineVisible = true;
+}
+engine.scheduleRebuild();
+},
+syncSize(){
+container.style.width = "";
+container.style.height = "";
+engine.syncCanvasSize();
+engine.scheduleRebuild();
 }
 };
 

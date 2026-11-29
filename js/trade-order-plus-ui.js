@@ -3,27 +3,27 @@
  */
 import {
 getActiveTradeVolumeUsdt
-} from "./trade-volume-presets.js?v=b555b7f6";
+} from "./trade-volume-presets.js?v=b1c8ea24";
 
 import {
 formatPrice
-} from "./chart-import.js?v=6fc4370c";
+} from "./chart-import.js?v=2c93614d";
 
 import {
 createPriceAlert
-} from "./alerts.js?v=a805b2b1";
+} from "./alerts.js?v=e7b290d7";
 
 import {
 isCloudLoggedInEffective
-} from "./cloud-sync.js?v=b1af1a51";
+} from "./cloud-sync.js?v=e2e84565";
 
 import {
 getTelegramChatId
-} from "./alerts-cloud-sync.js?v=e9de36be";
+} from "./alerts-cloud-sync.js?v=6759519a";
 
 import {
 getActiveTradeConfig
-} from "./trade/module-router.js?v=61933497";
+} from "./trade/module-router.js?v=adbd3f72";
 
 import {
 computePlusMenuPosition
@@ -264,7 +264,8 @@ new CustomEvent(
 async function placeOrder(
 kind,
 price,
-sym
+sym,
+markPrice
 ){
 
 const api =
@@ -319,7 +320,13 @@ kind,
 price,
 volumeUsdt,
 markPrice:
-getMarkPrice()
+Number.isFinite(
+markPrice
+) &&
+markPrice >
+0
+? markPrice
+: getMarkPrice()
 }
 );
 
@@ -397,6 +404,7 @@ closeMenu();
 }
 
 const mark =
+ctx.getMarkPrice?.() ||
 getMarkPrice();
 const above =
 mark >
@@ -497,7 +505,8 @@ return;
 void placeOrder(
 kind,
 price,
-sym
+sym,
+ctx.getMarkPrice?.()
 );
 
 }
@@ -549,7 +558,8 @@ true
 export function createTradePlusMenuHandler({
 getSymbol,
 getTf,
-scheduleRedraw
+scheduleRedraw,
+getMarkPrice: getCellMarkPrice = null
 }){
 
 return (
@@ -563,6 +573,14 @@ if(
 )
 ){
 return;
+}
+
+if(
+typeof getCellMarkPrice ===
+"function"
+){
+ctx.getMarkPrice =
+getCellMarkPrice;
 }
 
 openMenu(
