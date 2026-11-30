@@ -7,7 +7,7 @@ waitForSiteCssReady
 
 import {
 jsImport
-} from "./asset-manifest.js?v=4a86721b";
+} from "./asset-manifest.js?v=70a30c82";
 
 import {
 isAlgoBotLiteShell

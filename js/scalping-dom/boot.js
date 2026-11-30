@@ -4,7 +4,7 @@
  */
 import {
 cssUrl
-} from "../asset-manifest.js?v=4a86721b";
+} from "../asset-manifest.js?v=70a30c82";
 
 import {
 isTerminalPageOnly
@@ -19,7 +19,7 @@ unmountScalpingDomHost
 
 import {
 createDepthFeed
-} from "./depth-feed.js?v=9658428a";
+} from "./depth-feed.js?v=9beb33c0";
 
 import {
 createLadderUi
