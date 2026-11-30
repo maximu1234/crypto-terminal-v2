@@ -16,17 +16,17 @@ removeAlert,
 stripAlertFlagsNotInRegistry,
 removeAllAlerts,
 alertExchangeId
-} from "./alerts.js?v=3be341d3";
+} from "./alerts.js?v=03433e72";
 
 import {
 buildAlertChartUrl
-} from "./alert-deep-link-exchange.js?v=8d19cdcf";
+} from "./alert-deep-link-exchange.js?v=b771b283";
 
 import {
 getTelegramChatId,
 initAlertsCloudSync,
 pullAlertHistoryFromCloud
-} from "./alerts-cloud-sync.js?v=5da0bf87";
+} from "./alerts-cloud-sync.js?v=2be5890e";
 
 import {
 readAlertTokenSync
@@ -39,11 +39,11 @@ onCloudSyncChange,
 getCloudUserEmail,
 pullDeviceStateFromCloud,
 ensureCloudLoginResolved
-} from "./cloud-sync.js?v=e618686b";
+} from "./cloud-sync.js?v=6774547d";
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=b19f4cdb";
+} from "./auth-ui.js?v=924d6b0d";
 
 import {
 TELEGRAM_BOT_USERNAME,

@@ -1198,6 +1198,41 @@ font-size:11px;
 line-height:16px;
 }
 
+/*
+ * Бейджи позиции и СЛ/ТП: при нескольких ячейках меньше.
+ * Один график — прежний размер (базовые правила trade-chart-overlay.css).
+ * Касается и основной ячейки (overlay), и дополнительных (coins-cell-trade-badges).
+ */
+body.terminal-page[data-grid-count="2"] .trade-pos-badge,
+body.terminal-page[data-grid-count="3"] .trade-pos-badge{
+transform:translateY(-50%) scale(0.957);
+}
+
+body.terminal-page[data-grid-count="2"] .trade-pos-handles,
+body.terminal-page[data-grid-count="3"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.87);
+}
+
+body.terminal-page[data-grid-count="4"] .trade-pos-badge,
+body.terminal-page[data-grid-count="5"] .trade-pos-badge,
+body.terminal-page[data-grid-count="6"] .trade-pos-badge{
+transform:translateY(-50%) scale(0.85);
+}
+
+body.terminal-page[data-grid-count="4"] .trade-pos-handles,
+body.terminal-page[data-grid-count="5"] .trade-pos-handles,
+body.terminal-page[data-grid-count="6"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.773);
+}
+
+body.terminal-page[data-grid-count="9"] .trade-pos-badge{
+transform:translateY(-50%) scale(0.744);
+}
+
+body.terminal-page[data-grid-count="9"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.676);
+}
+
 body.terminal-page .coins-chart-slot-tf{
 height:24px;
 padding:0 6px;
