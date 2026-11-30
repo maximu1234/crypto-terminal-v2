@@ -12,7 +12,7 @@ Railway, в `.app` — через IPC. **Не** делать веб «как des
 | | Vercel | .app |
 |---|---|---|
 | Логин-стенка | email+пароль, весь HTML | нет |
-| Bybit терминал / вотчлист / дневник | `js/trade-web/*` → Railway `/trade/*` | `cryptoTerminalDesktop.trading` IPC |
+| Bybit терминал / дневник | `js/trade-web/*` → Railway `/trade/*` | `cryptoTerminalDesktop.trading` IPC |
 | BingX торговля | нет (пока пользователь не попросит) | да |
 | Live-бот Алго | нет | да |
 | Скрипт / страница Алго | тоггл в Системных, default off | то же |

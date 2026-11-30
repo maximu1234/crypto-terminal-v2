@@ -4,7 +4,7 @@
  */
 import {
   rsiTouchFlipSplitIndex
-} from "./rsi-touch-flip-walkforward.js?v=b45eb6ca";
+} from "./rsi-touch-flip-walkforward.js?v=3bf28998";
 
 export const RSI_TOUCH_FLIP_EQUITY_TRAIN_COLOR =
 "#2dd4bf";

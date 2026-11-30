@@ -32,6 +32,16 @@
       "permanent": false
     },
     {
+      "source": "/watchlist",
+      "destination": "/screener",
+      "permanent": false
+    },
+    {
+      "source": "/watchlist.html",
+      "destination": "/screener",
+      "permanent": false
+    },
+    {
       "source": "/algo-trading/",
       "destination": "/algo-trading.html",
       "permanent": false

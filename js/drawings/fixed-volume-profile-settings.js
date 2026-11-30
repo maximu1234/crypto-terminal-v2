@@ -24,7 +24,7 @@ isFibLineWidthMenuOpenForAnchor
 import {
 createFvpToolDefaults,
 migrateFvpToolDefaults
-} from "./fixed-volume-profile.js?v=18386d65";
+} from "./fixed-volume-profile.js?v=427f4fff";
 
 function swatchVar(
 color

@@ -197,15 +197,6 @@ test("asset-manifest check skips bot-app and requires files to exist", () => {
   assert.match(source, /supabase-env\.js/);
 });
 
-test("watchlist widget HTML escapes the symbol", () => {
-  const source = read("js/watchlist.js");
-  assert.match(source, /function escapeHtml\(/);
-  assert.match(
-    source,
-    /screener-symbol">\$\{escapeHtml\(\s*fixedSymbol\s*\)\}/
-  );
-});
-
 test("tray, launch-agent and script-favorites IPC is gated", () => {
   const main = read("desktop/main.js");
   for (const channel of [

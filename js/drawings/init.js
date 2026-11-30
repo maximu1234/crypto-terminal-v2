@@ -23,7 +23,7 @@ recordDrawingTombstone
 import {
 EXCHANGE_CHANGED_EVENT,
 loadMarketHistory
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 
 import {
 registerDrawingsStoragePoller,
@@ -50,7 +50,7 @@ ensureDomChartCrosshair,
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack,
 fullCrosshairOptions
-} from "../chart-import.js?v=2c93614d";
+} from "../chart-import.js?v=6a22fd62";
 
 import {
 STROKE,
@@ -71,7 +71,7 @@ bindFvpDataSource,
 clearFvpLtfCache,
 isFvpType,
 fvpBodyDist
-} from "./fixed-volume-profile.js?v=18386d65";
+} from "./fixed-volume-profile.js?v=427f4fff";
 
 import {
 distToSegment
@@ -118,7 +118,7 @@ getPositionHandleScreens as resolvePositionHandleScreens
 
 import {
 createDrawPrefs
-} from "./draw-prefs.js?v=ef7750fc";
+} from "./draw-prefs.js?v=f9ba77e1";
 
 import {
 createPositionDraw
@@ -130,11 +130,11 @@ pickUi
 
 import {
 createDrawHitTester
-} from "./draw-hit.js?v=d0e98230";
+} from "./draw-hit.js?v=36ab34eb";
 
 import {
 createDrawRenderer
-} from "./draw-render.js?v=674837db";
+} from "./draw-render.js?v=47cbed28";
 
 import {
 snapPlotToCandleWick
@@ -152,7 +152,7 @@ updateChartRulerLabelEl
 
 import {
 mountTabletDrawInput
-} from "../drawings-tablet-input.js?v=8c917f87";
+} from "../drawings-tablet-input.js?v=e3b2f9d9";
 
 import {
 cloneDrawingsForUndo,
@@ -161,23 +161,23 @@ createDrawUndoStack
 
 import {
 createDrawDesktopSelection
-} from "./draw-edit-desktop.js?v=1efd3027";
+} from "./draw-edit-desktop.js?v=15e03c2f";
 
 import {
 createDrawingsPersist
-} from "./drawings-persist.js?v=6af0468b";
+} from "./drawings-persist.js?v=908fc4bb";
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=bf8d6a99";
+} from "./draw-style-bar.js?v=c9d8ea8f";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=8ede6e91";
+} from "./draw-alerts-chart.js?v=b242f05b";
 
 import {
 createDrawPlacement
-} from "./draw-placement.js?v=b6e087cc";
+} from "./draw-placement.js?v=00e6d7f3";
 
 import {
 createDrawTextEditor,
@@ -206,23 +206,23 @@ createBrushPlacement
 
 import {
 createDrawEditInteraction
-} from "./draw-edit-interaction.js?v=a2373fa1";
+} from "./draw-edit-interaction.js?v=1463d76a";
 
 import {
 createDrawChartInput
-} from "./draw-chart-input.js?v=ac3552de";
+} from "./draw-chart-input.js?v=1cd88b86";
 
 import {
 createDrawPriceScale
-} from "./draw-price-scale.js?v=6e78ac33";
+} from "./draw-price-scale.js?v=fab84d8c";
 
 import {
 createDrawRedrawLoop
-} from "./draw-redraw-loop.js?v=b9352161";
+} from "./draw-redraw-loop.js?v=cf57a804";
 
 import {
 isAlgoReducedCloudClient
-} from "../page-routes.js?v=4dc7f350";
+} from "../page-routes.js?v=e66023a9";
 
 import {
 timeFromX as timeFromXMoved,
@@ -3591,7 +3591,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=6759519a"
+"../alerts-cloud-sync.js?v=d8aafe7d"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({

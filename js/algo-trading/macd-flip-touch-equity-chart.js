@@ -5,7 +5,7 @@
  */
 import {
   createCanvasLwChart
-} from "../chart/canvas-lw-host.js?v=e22bf857";
+} from "../chart/canvas-lw-host.js?v=2abb8dd2";
 import {
   MACD_FLIP_TOUCH_EQUITY_POS_COLOR
 } from "./macd-flip-touch-equity.js?v=8b6c93df";

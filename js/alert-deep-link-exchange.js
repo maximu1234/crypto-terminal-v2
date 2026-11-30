@@ -2,7 +2,7 @@ import {
 getActiveExchangeId,
 setActiveExchangeId,
 getExchangeDefinition
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 isKnownExchangeId
@@ -10,7 +10,7 @@ isKnownExchangeId
 
 import {
 cssUrl
-} from "./asset-manifest.js?v=593a5584";
+} from "./asset-manifest.js?v=dc7b47ad";
 
 import {
 ALERT_DEEP_LINK_EXCHANGE_PARAM,

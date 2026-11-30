@@ -13,7 +13,7 @@ applyRsiSeriesColorMode,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 syncLinkedChartTimescales
-} from "./chart-import.js?v=2c93614d";
+} from "./chart-import.js?v=6a22fd62";
 
 import {
 applyLiveSeriesUpdate,
@@ -38,12 +38,12 @@ logicalIndexShift
 
 import {
 ALGO_TICKER_SCAN_HISTORY_REQUESTS
-} from "./algo-trading/ticker-scanner.js?v=bc300a6d";
+} from "./algo-trading/ticker-scanner.js?v=b22dca16";
 
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=3959e1db";
+} from "./indicators/rsi-pane.js?v=39a26b29";
 
 import {
 buildChartRsiPoints
@@ -52,21 +52,21 @@ buildChartRsiPoints
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=2d187b5c";
+} from "./market-ws.js?v=48fca60e";
 
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=4b37e75b";
+} from "./algo-trading-list.js?v=0a75dd2b";
 
 import {
 mountAlgoTickerScanUi
-} from "./algo-trading/ticker-scan-ui.js?v=e56ea30d";
+} from "./algo-trading/ticker-scan-ui.js?v=38c354cc";
 
 import {
 getTickerStrategyOverlay,
@@ -81,11 +81,11 @@ mountAlgoStrategyParamOptimizeUi
 
 import {
 mountAlgoRuntimeUi
-} from "./algo-trading/runtime-ui.js?v=698834fd";
+} from "./algo-trading/runtime-ui.js?v=b612c8d5";
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=1f6667e8";
+} from "./algo-trading/bot-strategy-ui.js?v=9de1b303";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,23 +101,23 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=63a5bc5f";
+} from "./algo-trading/bot-session-log-server-ui.js?v=38608441";
 
 import {
 syncBotStrategiesToMain
-} from "./algo-trading/bot-bridge.js?v=0c03d029";
+} from "./algo-trading/bot-bridge.js?v=8eddd983";
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=40f7f439";
+} from "./algo-trading/trade/boot.js?v=b3a972bd";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=2cd6f5b9";
+} from "./algo-trading/drawings.js?v=f730ef04";
 
 import {
 mountAlgoTradingIndicators
-} from "./algo-trading/indicators.js?v=4d1a66b1";
+} from "./algo-trading/indicators.js?v=6dec2b84";
 
 import {
 mountAlgoPatternEntryOverlay
@@ -125,11 +125,11 @@ mountAlgoPatternEntryOverlay
 
 import {
 mountRsiTouchFlipHost
-} from "./algo-trading/rsi-touch-flip-panel.js?v=6f6ad0c4";
+} from "./algo-trading/rsi-touch-flip-panel.js?v=8624e498";
 
 import {
 mountMacdFlipTouchHost
-} from "./algo-trading/macd-flip-touch-panel.js?v=723d62b7";
+} from "./algo-trading/macd-flip-touch-panel.js?v=7c196fec";
 
 import {
 loadRsiTouchFlipPrefs,
@@ -259,11 +259,15 @@ syncRsiLevelDom as syncRsiLevelDomEl,
 setRsiHud as setRsiHudEl,
 lastRsiValue as lastRsiValueFromCandles,
 layoutRsiPane
-} from "./algo-trading/page-rsi.js?v=78cfc0b7";
+} from "./algo-trading/page-rsi.js?v=037a3dd1";
 
 import {
 bindAlgoStatsPanelResize
 } from "./algo-trading/stats-panel-resize.js?v=2da2612d";
+
+import {
+mountCoinsLayoutResize
+} from "./terminal-layout-resize.js?v=81735e58";
 
 import {
 isAlgoBotLiteMode,
@@ -272,7 +276,7 @@ mountAlgoBotLiteLayout
 
 import {
 loadAlgoBotLiteHistory
-} from "./algo-trading/lite-history.js?v=9d5d93b6";
+} from "./algo-trading/lite-history.js?v=263de071";
 
 /** Глубина ботов / сканов / «Подобрать»: ~10 000. График сначала ~5000, затем догрузка. */
 const HISTORY_REQUESTS =
@@ -309,10 +313,10 @@ key
 
 import {
 bindAlgoChartPaneSettle
-} from "./algo-trading/chart-pane-settle.js?v=3ecfb41d";
+} from "./algo-trading/chart-pane-settle.js?v=61f1376b";
 import {
 loadSymbol as loadSymbolMoved
-} from "./algo-trading/chart-load-symbol.js?v=26d5ec0f";
+} from "./algo-trading/chart-load-symbol.js?v=8749d8bc";
 import {
 applyRsiData as applyRsiDataMoved,
 deepenAlgoHistoryIfNeeded as deepenAlgoHistoryIfNeededMoved,
@@ -323,7 +327,7 @@ resizeAlgoCharts as resizeAlgoChartsMoved,
 fitViewport as fitViewportMoved,
 mergeOlderAlgoCandles as mergeOlderAlgoCandlesMoved,
 applyLiveCandleTick as applyLiveCandleTickMoved
-} from "./algo-trading/chart-data.js?v=f46a3be4";
+} from "./algo-trading/chart-data.js?v=5888b559";
 import {
 rsiPaneSettingsFromFlipPrefs as rsiPaneSettingsFromFlipPrefsMoved,
 readFlipPanePatchFromDom as readFlipPanePatchFromDomMoved,
@@ -379,7 +383,7 @@ bindTpShareInputs as bindTpShareInputsMoved,
 bindSide as bindSideMoved,
 setNum as setNumMoved,
 setCheck as setCheckMoved
-} from "./algo-trading/page-controls.js?v=0ab2f5b3";
+} from "./algo-trading/page-controls.js?v=e9fc4f20";
 export async function mountAlgoTradingPage(){
 
 setActiveAnalysisBotId(
@@ -493,6 +497,7 @@ set algoResizeRaf(value){ algoResizeRaf = value; },
 get algoStatsPanelCollapsed(){ return algoStatsPanelCollapsed; },
 get appendFutureWhitespaceBars(){ return appendFutureWhitespaceBars; },
 get applyRsiData(){ return applyRsiData; },
+get applyRsiSeriesColorMode(){ return applyRsiSeriesColorMode; },
 get applyStrategyPatchToMemoryFromMemory(){ return applyStrategyPatchToMemoryFromMemory; },
 get bindAlgoNumericField(){ return bindAlgoNumericField; },
 get buildAlgoPrefsSnapshot(){ return buildAlgoPrefsSnapshot; },
@@ -749,6 +754,19 @@ rsi.chart;
 rsiSeries =
 rsi.series;
 }
+
+/** Шкалы цены и индикаторов — шрифт на 2 шага меньше дефолта (12 → 10px). */
+const ALGO_AXIS_LABEL_PX = 10;
+
+function applyAlgoAxisFonts(){
+chart?.setAxisLabelPx?.(ALGO_AXIS_LABEL_PX);
+rsiChart?.setAxisLabelPx?.(ALGO_AXIS_LABEL_PX);
+for(const id of ["rsi-chart", "volume-chart", "ao-chart", "macd-chart"]){
+document.getElementById(id)?.__canvasLwChart?.setAxisLabelPx?.(ALGO_AXIS_LABEL_PX);
+}
+}
+
+applyAlgoAxisFonts();
 
 const mem =
 createAlgoStrategyMemory();
@@ -1492,6 +1510,7 @@ id ===
 id ===
 "rsi"
 ){
+applyAlgoAxisFonts();
 fitViewport();
 scheduleResizeAlgoCharts();
 }
@@ -2633,6 +2652,17 @@ window.addEventListener(
 ()=>{
 scheduleResizeAlgoCharts();
 chartIndicators?.syncViewports?.();
+}
+);
+
+mountCoinsLayoutResize(
+{
+force:
+true,
+onLayoutChange:()=>{
+scheduleResizeAlgoCharts();
+chartIndicators?.syncViewports?.();
+}
 }
 );
 

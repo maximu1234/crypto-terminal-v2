@@ -18,7 +18,7 @@
  */
 import {
 APPEARANCE_EVENT
-} from "../appearance-theme.js?v=a12dec97";
+} from "../appearance-theme.js?v=ac275520";
 
 import {
 CANDLE_SERIES_PAINT,
@@ -31,7 +31,7 @@ mapDisplayCandlesToSeriesData,
 normalizeChartDisplayStyle,
 ohlcPriceRangeFromBars,
 seriesBarClose
-} from "./chart-display-style.js?v=2d91c3e5";
+} from "./chart-display-style.js?v=9601d375";
 
 import {
 mergeLiveBarIntoDisplay

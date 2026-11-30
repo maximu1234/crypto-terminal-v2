@@ -1,7 +1,7 @@
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 peekHistoryCache,
@@ -24,7 +24,7 @@ mountWidgetStackCrosshair,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=2c93614d";
+} from "./chart-import.js?v=6a22fd62";
 
 import {
 isIpadWebViewport
@@ -33,7 +33,7 @@ isIpadWebViewport
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=2d187b5c";
+} from "./market-ws.js?v=48fca60e";
 
 import {
 ensureOhlcRollover,
@@ -54,9 +54,255 @@ SCREENER_WIDGET_OSCILLATOR_MACD,
 createScreenerAoChart,
 createScreenerMacdChart,
 isScreenerHistogramOscillator
-} from "./screener-widget-oscillator.js?v=dff529da";
+} from "./screener-widget-oscillator.js?v=3c32ae2e";
+
+import {
+readStoredRsiPaneSettings
+} from "./indicators/rsi-pane.js?v=39a26b29";
 
 let deps = null;
+
+export function screenerGridAxisPx(
+count
+){
+
+const cells =
+Number(
+count
+);
+
+if(
+!(
+cells >
+0
+)
+){
+return 12;
+}
+
+if(
+cells <=
+1
+){
+return 12;
+}
+
+if(
+cells <=
+3
+){
+return 11;
+}
+
+if(
+cells <=
+6
+){
+return 10;
+}
+
+return 9;
+
+}
+
+function screenerAxisPx(){
+
+const count =
+Number(
+deps?.getLayout?.() ||
+deps?.activeWidgets?.length ||
+1
+);
+
+return screenerGridAxisPx(
+count
+);
+
+}
+
+let screenerAxisTimer =
+0;
+const screenerAxisBound =
+new WeakSet();
+
+function scheduleScreenerGridAxis(){
+
+if(
+screenerAxisTimer
+){
+return;
+}
+
+screenerAxisTimer =
+window.setTimeout(
+()=>{
+screenerAxisTimer =
+0;
+applyScreenerGridAxis();
+},
+80
+);
+
+}
+
+function bindScreenerAxisSync(
+chart
+){
+
+if(
+!chart ||
+screenerAxisBound.has(
+chart
+)
+){
+return;
+}
+
+screenerAxisBound.add(
+chart
+);
+
+try{
+let armed =
+false;
+chart.timeScale?.().subscribeVisibleLogicalRangeChange?.(
+()=>{
+if(
+armed
+){
+scheduleScreenerGridAxis();
+}
+}
+);
+window.setTimeout(
+()=>{
+armed =
+true;
+},
+500
+);
+}catch{
+/* ignore */
+}
+
+}
+
+export function applyScreenerGridAxis(){
+
+const widgets =
+deps?.activeWidgets ||
+[];
+const px =
+screenerAxisPx();
+const charts =
+[];
+
+for(
+const widget of
+widgets
+){
+
+for(
+const chart of [
+widget?.chart,
+widget?.rsiChart
+]
+){
+
+if(
+!chart?.setAxisLabelPx
+){
+continue;
+}
+
+chart.setAxisLabelPx(
+px
+);
+bindScreenerAxisSync(
+chart
+);
+charts.push(
+chart
+);
+
+}
+
+}
+
+let width =
+56;
+let measured =
+false;
+
+for(
+const widget of
+widgets
+){
+
+if(
+!widget?.candles?.length
+){
+continue;
+}
+
+for(
+const chart of [
+widget.chart,
+widget.rsiChart
+]
+){
+
+const need =
+Number(
+chart?.measurePriceAxis?.()
+);
+
+if(
+Number.isFinite(
+need
+) &&
+need >
+0
+){
+width =
+Math.max(
+width,
+need
+);
+measured =
+true;
+}
+
+}
+
+}
+
+if(
+!measured
+){
+return;
+}
+
+for(
+const chart of
+charts
+){
+chart.setAxisWidth?.(
+width
+);
+}
+
+for(
+const widget of
+widgets
+){
+widget?.rsiWrapEl?.style.setProperty(
+"--chart-scale-width",
+`${Math.round(width)}px`
+);
+}
+
+}
 
 export function bindScreenerWidgets(next){
 deps = next;
@@ -949,6 +1195,32 @@ chartEl,
 loadId
 } = widget;
 
+let scaleSettled =
+false;
+let resolveScaleSettled =
+()=>{};
+const scaleSettledPromise =
+new Promise(
+resolve=>{
+resolveScaleSettled =
+resolve;
+}
+);
+
+function markScaleSettled(){
+
+if(
+scaleSettled
+){
+return;
+}
+
+scaleSettled =
+true;
+resolveScaleSettled();
+
+}
+
 chartEl.classList.add("loading");
 
 try{
@@ -1097,6 +1369,8 @@ widget.syncChartSize?.();
 
 function revealWidgetCharts(){
 
+markScaleSettled();
+
 if(
 loadId !==
 deps.renderToken
@@ -1109,9 +1383,6 @@ chartEl.classList.remove(
 );
 widget.rsiWrapEl?.classList.remove(
 "screener-rsi-pending"
-);
-widget.root?.classList.remove(
-"screener-osc-settling"
 );
 
 }
@@ -1163,6 +1434,7 @@ deps.renderToken ||
 widget
 )
 ){
+markScaleSettled();
 return;
 }
 
@@ -1271,6 +1543,7 @@ widget
 
 }catch(err){
 
+markScaleSettled();
 console.error("Screener chart:", symbol, err);
 chartEl.classList.remove(
 "loading"
@@ -1301,6 +1574,8 @@ widget.root?.classList.remove(
 }
 
 }
+
+await scaleSettledPromise;
 
 }
 
@@ -1448,11 +1723,21 @@ widget.chart
 return;
 }
 
+const axisPx =
+screenerAxisPx();
+const rsiLook =
+readStoredRsiPaneSettings();
 const {
 chart,
 series
 } =
-createScreenerChart(chartEl);
+createScreenerChart(
+chartEl,
+{
+axisLabelPx:
+axisPx
+}
+);
 
 widget.chart =
 chart;
@@ -1507,6 +1792,9 @@ const macdPair =
 createScreenerMacdChart(
 rsiChartEl
 );
+macdPair.chart?.setAxisLabelPx?.(
+axisPx
+);
 
 widget.rsiChart =
 macdPair.chart;
@@ -1525,6 +1813,9 @@ const aoPair =
 createScreenerAoChart(
 rsiChartEl
 );
+aoPair.chart?.setAxisLabelPx?.(
+axisPx
+);
 
 widget.rsiChart =
 aoPair.chart;
@@ -1535,7 +1826,15 @@ aoPair.series;
 
 const rsiPair =
 createRSIChart(
-rsiChartEl
+rsiChartEl,
+{
+axisLabelPx:
+axisPx,
+colorLines:
+rsiLook.colorLines,
+lineColor:
+rsiLook.lineColor
+}
 );
 
 widget.rsiChart =

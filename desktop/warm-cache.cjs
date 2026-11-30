@@ -59,15 +59,14 @@ const MANIFEST_PRIORITY =
 "critical-shell.css",
 "common.css",
 "terminal.css",
-"terminal-layout.css",
-"watchlist.css"
+"terminal-layout.css"
 ];
 
 const CHART_KEY_RE =
 /^(chart|terminal|drawings|coins|bybit|dashboard|widget|chart-|coins-|site-css|alert-auth|cloud-sync|supabase|favorites|ticker-update|page-routes|qwerty|charts-lib|chart-import|chart-page|chart-widget|tablet-|price-alert|alert-monitor|site-boot|auth-ui|release-marker|desktop-app|suppress-native|coins-layout|coins-tablet|telegram-bot|async-timeout|auth-storage)/;
 
 const CHART_CSS_RE =
-/^(critical-shell|common|terminal|terminal-layout|watchlist|desktop-app)\.css$/;
+/^(critical-shell|common|terminal|terminal-layout|desktop-app)\.css$/;
 
 function resolveUrl(
 base,

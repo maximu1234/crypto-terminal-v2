@@ -7,7 +7,7 @@ chartScaleFont,
 CHART_SCALE_LABEL_PAD_LEFT,
 CHART_SCALE_LABEL_LINE_HEIGHT,
 scaleLabelTextColorForBackground
-} from "../chart-import.js?v=2c93614d";
+} from "../chart-import.js?v=6a22fd62";
 
 import {
 layoutScaleLabelYs,

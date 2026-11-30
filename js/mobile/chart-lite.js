@@ -7,13 +7,13 @@ import {
   applyScreenerZoom,
   SCREENER_MAX_BARS,
   SCREENER_VISIBLE_BARS
-} from "../chart-import.js?v=2c93614d";
+} from "../chart-import.js?v=6a22fd62";
 import {
   loadMarketHistory
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 import {
   subscribeKline
-} from "../market-ws.js?v=2d187b5c";
+} from "../market-ws.js?v=48fca60e";
 import {
   ensureOhlcRollover,
   ingestLiveOhlcKline,

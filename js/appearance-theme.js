@@ -25,13 +25,6 @@ fallback: "#141721"
 },
 {
 group: "Фоны",
-id: "widgetBg",
-label: "Виджет на Вотчлисте",
-css: "--appearance-widget-bg",
-fallback: "#16181f"
-},
-{
-group: "Фоны",
 id: "screenerWidgetBg",
 label: "Виджет на Скринере",
 css: "--appearance-screener-widget-bg",

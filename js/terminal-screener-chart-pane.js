@@ -4,6 +4,7 @@
 import {
 createScreenerChart,
 createRSIChart,
+applyRsiSeriesColorMode,
 applyChartPriceFormat,
 applyScreenerZoom,
 restoreScreenerViewport,
@@ -18,11 +19,11 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=2c93614d";
+} from "./chart-import.js?v=6a22fd62";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=3d3e4098";
+} from "./terminal/terminal-prefs.js?v=31b25346";
 
 import {
 calculateRSI,
@@ -31,13 +32,13 @@ alignRsiWithCandleTimes
 
 import {
 loadMarketHistory
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 subscribeKline,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=2d187b5c";
+} from "./market-ws.js?v=48fca60e";
 
 import {
 applyLiveOhlcBar,
@@ -57,7 +58,7 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=396ebcb6";
+} from "./chart-widget-host.js?v=c6530160";
 
 function buildBodyHtml(
 showRsi
@@ -1570,6 +1571,7 @@ scheduleZoomRetries(
 seq
 );
 attachKline();
+return true;
 
 }catch(
 err
@@ -1667,6 +1669,18 @@ getChartEl:()=>
 chartContainer,
 getRsiChart:()=>
 rsiChart,
+applyRsiLineColor(
+colorLines,
+lineColor
+){
+applyRsiSeriesColorMode(
+rsiSeries,
+colorLines ===
+true,
+lineColor ||
+""
+);
+},
 load,
 destroy,
 syncChartSize,

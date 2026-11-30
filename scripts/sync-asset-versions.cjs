@@ -232,7 +232,6 @@ const name of
 "index.html",
 "screener.html",
 "terminal.html",
-"watchlist.html",
 "trade.html",
 "listings.html",
 "trade-calculator.html",

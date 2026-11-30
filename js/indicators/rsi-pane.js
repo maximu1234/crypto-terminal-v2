@@ -14,7 +14,13 @@ normalizeHtfTf
 
 import {
 syncPaneViewportAfterData
-} from "./indicator-pane-viewport.js?v=1c97af36";
+} from "./indicator-pane-viewport.js?v=219514e1";
+
+import {
+openIndicatorColorPicker,
+previewColorHex,
+isValidDrawColor
+} from "./indicator-color-picker-ui.js?v=755ce025";
 
 export const RSI_PANE_ID =
 "rsi";
@@ -31,7 +37,9 @@ oversold:
 tf:
 "",
 colorLines:
-false
+false,
+lineColor:
+""
 };
 
 }
@@ -103,7 +111,15 @@ raw?.tf
 ),
 colorLines:
 raw?.colorLines ===
-true
+true,
+lineColor:
+isValidDrawColor(
+raw?.lineColor
+)
+? previewColorHex(
+raw.lineColor
+)
+: ""
 };
 
 if(
@@ -119,6 +135,37 @@ next.overbought -
 }
 
 return next;
+
+}
+
+const RSI_PANE_STORAGE_KEY =
+"chart_indicators_v1";
+
+/** Цвет и режим линии RSI, сохранённые на Терминале. */
+export function readStoredRsiPaneSettings(){
+
+try{
+
+const raw =
+localStorage.getItem(
+RSI_PANE_STORAGE_KEY
+);
+const prefs =
+raw
+? JSON.parse(
+raw
+)
+: null;
+
+return normalizeRsiPaneSettings(
+prefs?.settings_rsi
+);
+
+}catch{
+
+return defaultRsiPaneSettings();
+
+}
 
 }
 
@@ -166,6 +213,19 @@ true
 ){
 settings =
 next;
+/* Хост (Алго: бот RSI Touch Flip) сам хранит период/уровни,
+   но внешний вид линии должен пережить уход со страницы. */
+settingsStore?.write?.(
+RSI_PANE_ID,
+{
+colorLines:
+next.colorLines ===
+true,
+lineColor:
+next.lineColor ||
+""
+}
+);
 return;
 }
 
@@ -392,6 +452,12 @@ root.innerHTML =
 ${htfTfSelectHtml(
 settings.tf
 )}
+<div class="ind-rsi-color-row">
+<span>Цвет линии</span>
+<button type="button" class="ind-ribbon-settings-color" data-rsi-line-color data-color="${settings.lineColor || "#b2b5be"}" style="--line-color:${previewColorHex(settings.lineColor || "#b2b5be")}" title="Цвет линии">
+<span class="ind-ribbon-settings-color-preview"></span>
+</button>
+</div>
 <label class="chart-indicator-settings-check">
 <input type="checkbox" data-key="colorLines"${settings.colorLines ? " checked" : ""}/> Линии цветом
 </label>
@@ -475,6 +541,72 @@ el.addEventListener(
 "change",
 commit
 );
+}
+);
+
+const colorBtn =
+root.querySelector(
+"[data-rsi-line-color]"
+);
+
+colorBtn?.addEventListener(
+"click",
+event=>{
+event.preventDefault();
+event.stopPropagation();
+
+openIndicatorColorPicker(
+{
+anchorEl:
+colorBtn,
+color:
+colorBtn.dataset.color ||
+"#b2b5be",
+onChange(
+color
+){
+
+const hex =
+previewColorHex(
+color
+);
+
+settings.lineColor =
+hex;
+settings.colorLines =
+false;
+colorBtn.dataset.color =
+hex;
+colorBtn.style.setProperty(
+"--line-color",
+hex
+);
+
+const box =
+root.querySelector(
+'[data-key="colorLines"]'
+);
+
+if(
+box
+){
+box.checked =
+false;
+}
+
+persistSettings(
+{
+...settings
+}
+);
+applySettings(
+settings
+);
+
+}
+}
+);
+
 }
 );
 

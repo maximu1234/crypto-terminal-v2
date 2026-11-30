@@ -1,7 +1,7 @@
 import {
 getSupabase,
 isSupabaseConfigured
-} from "./supabase-client.js?v=1c4904d5";
+} from "./supabase-client.js?v=79a67314";
 
 import {
 SUPABASE_AUTH_STORAGE_KEY,
@@ -65,12 +65,12 @@ withTimeout
 import {
 readAlertTokenSync,
 readPersistedAuthSession
-} from "./alert-auth-cache.js?v=7d0f1599";
+} from "./alert-auth-cache.js?v=8f63cc55";
 
 import {
 createNotifyDebouncer,
 isAlertsPage
-} from "./cloud-sync-throttle.js?v=3c85c6a2";
+} from "./cloud-sync-throttle.js?v=9c6598be";
 
 import {
 isSupabaseRealtimeDisabled,
@@ -79,11 +79,11 @@ isFavoritesAutoCloudDisabled,
 isAlertsCloudDisabled,
 isAutoDevicePullDisabled,
 scaleSupabasePollMs
-} from "./supabase-usage-prefs.js?v=9926b636";
+} from "./supabase-usage-prefs.js?v=21bc3253";
 
 import {
 isAlgoBotLiteShell
-} from "./page-routes.js?v=4dc7f350";
+} from "./page-routes.js?v=e66023a9";
 
 const DRAWINGS_LOCAL_TS_KEY =
 "drawings_local_updated_at";
@@ -1806,7 +1806,7 @@ readLanRemoteConn,
 isMultichartRemoteControlHost
 } =
 await import(
-"./algo-trading/bot-remote-client.js?v=0f1acfea"
+"./algo-trading/bot-remote-client.js?v=e6cc3b57"
 );
 
 if(
@@ -2532,7 +2532,7 @@ isFavoritesAutoCloudDisabled()
 return;
 }
 
-void import("./favorites-cloud-sync.js?v=221f4061").then(
+void import("./favorites-cloud-sync.js?v=02bd2b66").then(
 m=>{
 m.applyFavoritesFromRealtimeRow(
 row
@@ -2670,7 +2670,7 @@ settingsChannel = channel;
 export async function mergeFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=221f4061");
+await import("./favorites-cloud-sync.js?v=02bd2b66");
 
 return m.reconcileLocalFavoritesWithCloud();
 
@@ -2680,7 +2680,7 @@ return m.reconcileLocalFavoritesWithCloud();
 export async function pullFavoritesIfCloudNewer(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=221f4061");
+await import("./favorites-cloud-sync.js?v=02bd2b66");
 
 await m.pullFavoritesFromCloudNow();
 return favoritesToCloudList(
@@ -2704,7 +2704,7 @@ return collectAllLocalDrawings();
 async function syncFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=221f4061");
+await import("./favorites-cloud-sync.js?v=02bd2b66");
 
 await m.reconcileLocalFavoritesWithCloud();
 
@@ -2738,7 +2738,7 @@ return;
 }
 
 const m =
-await import("./favorites-cloud-sync.js?v=221f4061");
+await import("./favorites-cloud-sync.js?v=02bd2b66");
 
 m.pushFavoritesAfterLocalEdit(
 favorites
@@ -3962,7 +3962,7 @@ const {
 warmAlertAuthCache
 } =
 await import(
-"./alert-auth-cache.js?v=7d0f1599"
+"./alert-auth-cache.js?v=8f63cc55"
 );
 
 warmAlertAuthCache(
@@ -4327,7 +4327,7 @@ try{
 const {
 clearAllTelegramChatCaches
 } =
-await import("./alerts-cloud/telegram-id.js?v=08cf6c2f");
+await import("./alerts-cloud/telegram-id.js?v=6c6ef09e");
 
 clearAllTelegramChatCaches();
 
@@ -4340,7 +4340,7 @@ clearAllTelegramChatCaches();
 }
 
 const { clearAlertAuthCache } =
-await import("./alert-auth-cache.js?v=7d0f1599");
+await import("./alert-auth-cache.js?v=8f63cc55");
 
 clearAlertAuthCache();
 
@@ -4547,7 +4547,7 @@ session?.access_token
 ){
 
 const { warmAlertAuthCache } =
-await import("./alert-auth-cache.js?v=7d0f1599");
+await import("./alert-auth-cache.js?v=8f63cc55");
 
 warmAlertAuthCache(
 {
@@ -4611,7 +4611,7 @@ return;
 try{
 
 const favoritesCloud =
-await import("./favorites-cloud-sync.js?v=221f4061");
+await import("./favorites-cloud-sync.js?v=02bd2b66");
 
 if(
 !isFavoritesAutoCloudDisabled() &&
@@ -4625,7 +4625,7 @@ if(
 !isAlertsCloudDisabled()
 ){
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=6759519a");
+await import("./alerts-cloud-sync.js?v=d8aafe7d");
 
 await alertsCloud.hydrateAlertsAfterAuth({
 force: true
@@ -4728,9 +4728,9 @@ await ensureCloudLoginResolved(
 );
 
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=6759519a");
+await import("./alerts-cloud-sync.js?v=d8aafe7d");
 const { stripAlertFlagsNotInRegistry } =
-await import("./alerts.js?v=e7b290d7");
+await import("./alerts.js?v=a5ca7cba");
 
 const stripOpts =
 isAlertsPage()
@@ -5121,7 +5121,7 @@ userEmail = "";
 stopCloudSyncHelpers();
 
 const { clearAlertAuthCache } =
-await import("./alert-auth-cache.js?v=7d0f1599");
+await import("./alert-auth-cache.js?v=8f63cc55");
 
 clearAlertAuthCache();
 

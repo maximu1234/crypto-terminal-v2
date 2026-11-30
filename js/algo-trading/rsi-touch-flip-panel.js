@@ -9,7 +9,7 @@ isActiveAnalysisBot
 } from "./active-analysis-bot.js?v=c1b8293b";
 import {
 loadMarketHistory
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 import {
 RSI_TOUCH_FLIP_SIZE_AVERAGE,
 loadRsiTouchFlipPrefs,
@@ -39,21 +39,21 @@ runRsiTouchFlip
 import {
 resolveRsiTouchFlipChartRsi,
 rsiTouchFlipChartDays
-} from "./rsi-touch-flip-mtf.js?v=7ca82d9a";
+} from "./rsi-touch-flip-mtf.js?v=063443e2";
 import {
 mountRsiTouchFlipOverlay
 } from "./rsi-touch-flip-overlay.js?v=d9cd98da";
 import {
 mountRsiTouchFlipFit,
 loadRsiTouchFlipFitRowForSymbol
-} from "./rsi-touch-flip-fit-panel.js?v=a8483a5b";
+} from "./rsi-touch-flip-fit-panel.js?v=a90e4def";
 import {
 RSI_TOUCH_FLIP_DEFAULT_TRAIN_PCT,
 rsiTouchFlipFitPrefsForHydrate
-} from "./rsi-touch-flip-walkforward.js?v=b45eb6ca";
+} from "./rsi-touch-flip-walkforward.js?v=3bf28998";
 import {
 buildRsiTouchFlipEquityModel
-} from "./rsi-touch-flip-equity.js?v=16528a13";
+} from "./rsi-touch-flip-equity.js?v=20359428";
 
 function el(
 id
@@ -468,7 +468,7 @@ if(
 ){
 equityChartMod =
 await import(
-"./rsi-touch-flip-equity-chart.js?v=457e3948"
+"./rsi-touch-flip-equity-chart.js?v=45325ade"
 );
 }
 

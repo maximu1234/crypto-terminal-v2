@@ -1,12 +1,12 @@
 import {
 replayVisibleCandles,
 isTerminalReplayActive
-} from "./terminal-replay.js?v=1b9e6de6";
+} from "./terminal-replay.js?v=5a697640";
 
 import {
 activeGridStyleDelegate,
 pickToolOnActiveCell
-} from "../terminal-multi-chart.js?v=62575ddf";
+} from "../terminal-multi-chart.js?v=1fd77e82";
 
 import {
 btcQuoteButtonLabel,
@@ -16,7 +16,7 @@ lastOhlcClose,
 quoteCandlesToBtc,
 setBtcQuoteActive,
 syncBtcQuoteLive
-} from "../chart/btc-quote.js?v=2aa65b9c";
+} from "../chart/btc-quote.js?v=27041f2c";
 
 /**
  * Closure slice. `host` is the surrounding function's bindings.
@@ -502,8 +502,21 @@ host.rsiPaneSettings
 host.applyRsiSeriesColorMode?.(
 host.rsiSeries,
 host.rsiPaneSettings.colorLines ===
-true
+true,
+host.rsiPaneSettings.lineColor ||
+""
 );
+
+try{
+window.dispatchEvent(
+new CustomEvent(
+"terminal-rsi-line-color"
+)
+);
+}catch{
+/* ignore */
+}
+
 syncRsiHudPeriod(host);
 syncRsiLevelDom(host);
 rebuildRsiFromCandles(host);
@@ -1077,7 +1090,9 @@ points;
 host.applyRsiSeriesColorMode?.(
 host.rsiSeries,
 host.rsiPaneSettings.colorLines ===
-true
+true,
+host.rsiPaneSettings.lineColor ||
+""
 );
 
 host.rsiSeries.setData(
@@ -4473,7 +4488,7 @@ if(
 ){
 host.terminalAlgoEarlyT3ListMod =
 await import(
-"../algo-trading/terminal-early-t3-list.js?v=339e262e"
+"../algo-trading/terminal-early-t3-list.js?v=228ca517"
 );
 }
 host.terminalAlgoEarlyT3ListMod.mountTerminalAlgoEarlyT3List();

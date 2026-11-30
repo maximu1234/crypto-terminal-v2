@@ -5,7 +5,7 @@
 import {
 APPEARANCE_EVENT,
 appearanceColor
-} from "../appearance-theme.js?v=a12dec97";
+} from "../appearance-theme.js?v=ac275520";
 
 export const CHART_DISPLAY_STYLE_KEY =
 "terminal_chart_display_style_v1";

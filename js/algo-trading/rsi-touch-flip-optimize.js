@@ -13,7 +13,7 @@ import {
   rsiTouchFlipMinTestTrades,
   rsiTouchFlipTestVerdict,
   rsiTouchFlipTrainTestSplit
-} from "./rsi-touch-flip-walkforward.js?v=b45eb6ca";
+} from "./rsi-touch-flip-walkforward.js?v=3bf28998";
 
 export function rsiTouchFlipIntRange(from, to) {
   const start = Math.round(Number(from));

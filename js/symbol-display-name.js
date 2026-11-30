@@ -8,15 +8,15 @@
 
 import {
 peekBybitSymbolsCache
-} from "./api.js?v=efc858e5";
+} from "./api.js?v=7b184427";
 
 import {
 fetchBybit
-} from "./bybit-fetch.js?v=10968585";
+} from "./bybit-fetch.js?v=b74a9d79";
 
 import {
 peekMarketSymbolsCache
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 EXCHANGE_CHANGED_EVENT
@@ -1399,8 +1399,32 @@ el.className =
 el.hidden =
 true;
 
-wrap.appendChild(
+const caption =
+document.createElement(
+"div"
+);
+
+caption.className =
+"chart-symbol-caption";
+caption.appendChild(
 el
+);
+
+const turnover =
+wrap.querySelector(
+"#coins-chart-turnover24"
+);
+
+if(
+turnover
+){
+caption.appendChild(
+turnover
+);
+}
+
+wrap.appendChild(
+caption
 );
 
 let seq =

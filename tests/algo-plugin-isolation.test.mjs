@@ -232,7 +232,6 @@ test("algo RSI Flip column drives the chart RSI pane and lists OB before OS", ()
   assert.doesNotMatch(terminal, /rsi-touch-flip/);
   for (const rel of [
     "js/screener.js",
-    "js/watchlist.js",
     "js/script-page-widgets.js",
     "js/terminal-screener-chart-pane.js"
   ]) {

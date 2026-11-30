@@ -5,32 +5,32 @@
  */
 import {
 createTerminalScreenerChartPane
-} from "./terminal-screener-chart-pane.js?v=1b48e42d";
+} from "./terminal-screener-chart-pane.js?v=257acb24";
 
 import {
 initWidgetDrawings
-} from "./chart-widget-host.js?v=396ebcb6";
+} from "./chart-widget-host.js?v=c6530160";
 
 import {
 mountPriceAlertUi
-} from "./price-alert-ui.js?v=f5dc1133";
+} from "./price-alert-ui.js?v=51a46e8d";
 
 import {
 createTradePlusMenuHandler
-} from "./trade-order-plus-ui.js?v=ea2ee1b9";
+} from "./trade-order-plus-ui.js?v=c102c8b3";
 
 import {
 openWidgetMarketPosition
-} from "./trade-market-entry.js?v=f2a7176d";
+} from "./trade-market-entry.js?v=56bdc361";
 
 import {
 getActiveTradeVolumeUsdt,
 switchTradeVolumeSymbol
-} from "./trade-volume-presets.js?v=b1c8ea24";
+} from "./trade-volume-presets.js?v=2dbc7a78";
 
 import {
 mountCellTradeLines
-} from "./terminal/terminal-cell-trade-lines.js?v=db4ea29a";
+} from "./terminal/terminal-cell-trade-lines.js?v=207fecfe";
 
 const STORAGE_LAYOUT =
 "terminal_chart_layout_id_v2";
@@ -223,7 +223,11 @@ if(
 count <=
 1
 ){
-return 12;
+/*
+ * Временно на два шага меньше прежних 12px.
+ * Сетку из нескольких ячеек не трогаем.
+ */
+return 10;
 }
 
 if(
@@ -571,6 +575,26 @@ tf
 
 }
 
+function paintExtraRsiColors(){
+
+const settings =
+deps?.getRsiLineLook?.() ||
+{};
+
+for(
+const pane of
+extraPanes.values()
+){
+pane.api?.applyRsiLineColor?.(
+settings.colorLines ===
+true,
+settings.lineColor ||
+""
+);
+}
+
+}
+
 function applyAxisFonts(){
 
 const px =
@@ -584,6 +608,21 @@ px
 deps?.getPrimaryRsiChart?.()?.setAxisLabelPx?.(
 px
 );
+
+for(
+const id of [
+"rsi-chart",
+"volume-chart",
+"ao-chart",
+"macd-chart"
+]
+){
+document.getElementById(
+id
+)?.__canvasLwChart?.setAxisLabelPx?.(
+px
+);
+}
 
 for(
 const pane of
@@ -1382,6 +1421,7 @@ chartEl:
 chartEl ||
 api.getChartEl(),
 series,
+chart,
 getSymbol:()=>
 pane.symbol
 }
@@ -1607,6 +1647,7 @@ if(
 return;
 }
 
+const applied =
 await pane.api.load(
 pane.symbol,
 pane.tf
@@ -1621,9 +1662,18 @@ pane
 applyAxisFonts();
 }
 
+if(
+applied
+){
+pane.disposeLines?.arm?.(
+pane.symbol
+);
+}
+
 pane.drawingTools?.onSymbolChange?.();
 pane.drawingTools?.scheduleRedraw?.();
 scheduleAxisSync();
+paintExtraRsiColors();
 
 }
 
@@ -1876,33 +1926,55 @@ return list;
 
 }
 
-const axisBound =
-new WeakSet();
-
-function bindAxisSync(
-chart
+function stableMultiAxisWidth(
+labelPx
 ){
 
-if(
-!chart ||
-axisBound.has(
-chart
+const canvas =
+stableMultiAxisWidth.canvas ||
+(
+stableMultiAxisWidth.canvas =
+document.createElement(
+"canvas"
 )
+);
+const ctx =
+canvas.getContext(
+"2d"
+);
+
+ctx.font =
+`${labelPx}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
+
+let labelW =
+0;
+
+for(
+const sample of [
+"100,000.00",
+"1,234.5678",
+"0.00001234"
+]
 ){
-return;
+labelW =
+Math.max(
+labelW,
+ctx.measureText(
+sample
+).width
+);
 }
 
-axisBound.add(
-chart
+return Math.max(
+56,
+Math.min(
+120,
+Math.ceil(
+labelW
+) +
+18
+)
 );
-
-try{
-chart.timeScale?.().subscribeVisibleLogicalRangeChange?.(
-scheduleAxisSync
-);
-}catch{
-/* ignore */
-}
 
 }
 
@@ -1910,38 +1982,38 @@ function syncAxisWidths(){
 
 const charts =
 chartList();
+const count =
+terminalLayoutCellCount();
 
-for(
-const chart of
-charts
-){
-bindAxisSync(
-chart
-);
-}
-
-let width =
-64;
-
-for(
-const chart of
-charts
-){
-const need =
-chart.measurePriceAxis?.();
-
+/*
+ * В сетке ширина шкалы одна на все ячейки и зависит только
+ * от размера шрифта. Иначе смена тикера в первой ячейке
+ * перемеряет подписи и двигает шкалу сразу у всех графиков.
+ */
 if(
-Number.isFinite(
-need
-)
+count <=
+1
 ){
-width =
-Math.max(
-width,
-need
+
+for(
+const chart of
+charts
+){
+chart.setAxisWidth?.(
+null
 );
 }
+
+return;
+
 }
+
+const width =
+stableMultiAxisWidth(
+axisPx(
+count
+)
+);
 
 for(
 const chart of
@@ -2331,8 +2403,27 @@ options
 
 deps =
 options;
+window.addEventListener(
+"terminal-rsi-line-color",
+paintExtraRsiColors
+);
 layoutId =
 readLayoutId();
+
+/*
+ * Переход со скринера или из дневника (?symbol=) открывает
+ * график на весь экран и сбрасывает сохранённую сетку.
+ */
+if(
+options.forceSingleChart &&
+layoutId !==
+"1x1"
+){
+layoutId =
+"1x1";
+saveLayoutId();
+}
+
 cells =
 readCells();
 activeSlot =
@@ -2395,8 +2486,44 @@ applyLook();
 );
 }
 
+async function collapseForReplay(){
+
+const count =
+terminalLayoutCellCount();
+
+if(
+count <=
+1
+){
+return;
+}
+
+const sym =
+symbolOfSlot(
+activeSlot
+);
+const tf =
+tfOfSlot(
+activeSlot
+);
+
+applyLayout(
+"1x1"
+);
+
+await deps?.openChartFull?.(
+{
+symbol:
+sym,
+tf
+}
+);
+
+}
+
 return {
 reloadSecondaryPanes,
+collapseForReplay,
 scheduleSecondaryReload(){
 setSlotLabel(
 0

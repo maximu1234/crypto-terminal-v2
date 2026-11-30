@@ -1,7 +1,7 @@
 /**
  * Загрузка /terminal.html — web: графики; desktop .app: + торговый слой на той же странице.
  */
-import "./appearance-theme.js?v=a12dec97";
+import "./appearance-theme.js?v=ac275520";
 
 import {
 waitForSiteCssReady
@@ -16,7 +16,7 @@ CHART_BUILD_ID,
 CHART_PAGE_ENTRY,
 TERMINAL_ENTRY,
 jsUrl
-} from "./asset-manifest.js?v=593a5584";
+} from "./asset-manifest.js?v=dc7b47ad";
 
 function isDesktopTradeMode(){
 
@@ -42,7 +42,7 @@ if(
 ){
 tradeDesktopBootPromise =
 import(
-"./trade-desktop-boot.js?v=ea143826"
+"./trade-desktop-boot.js?v=984384b8"
 );
 }
 
@@ -68,7 +68,7 @@ if(
 ){
 tradeWebBootPromise =
 import(
-"./trade-web/boot.js?v=7482b626"
+"./trade-web/boot.js?v=7dfd3ddd"
 );
 }
 

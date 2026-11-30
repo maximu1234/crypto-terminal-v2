@@ -8,15 +8,15 @@ positionDomChartCrosshair,
 hideDomChartCrosshair,
 mountChartPriceHud,
 mountWidgetStackCrosshair
-} from "./chart-import.js?v=2c93614d";
+} from "./chart-import.js?v=6a22fd62";
 
 import {
 initDrawings
-} from "./drawings.js?v=7d9e2d71";
+} from "./drawings.js?v=58ab91d1";
 
 import {
 mountPriceAlertUi
-} from "./price-alert-ui.js?v=f5dc1133";
+} from "./price-alert-ui.js?v=51a46e8d";
 
 function widgetPlotWidth(
 wrapEl,

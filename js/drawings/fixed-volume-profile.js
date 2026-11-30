@@ -2,7 +2,7 @@
 
 import {
 klineTfToMs
-} from "../kline-history-pages.js?v=c40d8e78";
+} from "../kline-history-pages.js?v=af559daa";
 
 import {
 priceFormatForValue

@@ -376,7 +376,7 @@ syncHit
 
   try{
     const { getSupabase } =
-    await import("./supabase-client.js?v=1c4904d5");
+    await import("./supabase-client.js?v=79a67314");
 
     const sb =
     await Promise.race([

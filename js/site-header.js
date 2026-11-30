@@ -7,7 +7,7 @@ ensureHeaderSettingsShell
 
 import {
 renderHeaderNav
-} from "./site-header-nav.js?v=37f95bcf";
+} from "./site-header-nav.js?v=53ad5018";
 
 export const APP_HEADER_NAV_ID =
 "app-header-nav";
@@ -277,7 +277,7 @@ window.cryptoTerminalDesktop?.isDesktop ||
 window.cryptoTerminalDesktop?.webTrading
 ){
 void import(
-"./script-terminal-status.js?v=2ea70b8c"
+"./script-terminal-status.js?v=08c6d8c9"
 ).then(
 m=>
 m.mountScriptTerminalStatus()

@@ -572,6 +572,16 @@ flex:1 1 74%;
 max-height:74%;
 }
 
+body:has(#screener-grid) .screener-widget.has-rsi .screener-chart{
+flex:1 1 77.9%;
+max-height:77.9%;
+}
+
+body:has(#screener-grid) .screener-widget.has-rsi .screener-rsi-wrap{
+flex:0 0 22.1%;
+max-height:22.1%;
+}
+
 .screener-rsi-wrap{
 position:relative;
 flex:0 0 26%;
@@ -643,7 +653,15 @@ z-index:1;
 }
 
 .screener-widget.screener-osc-settling .screener-widget-body > *,
-.screener-widget-zoom-panel.screener-osc-settling .screener-widget-zoom-body > *{
+.screener-widget-zoom-panel.screener-osc-settling .screener-widget-zoom-body > *,
+.screener-widget.screener-osc-settling > .screener-chart,
+.screener-widget.screener-osc-settling > .chart-time-scale{
+  opacity:0;
+}
+
+#script-grid .screener-widget.script-axis-pending .screener-widget-body > *,
+#script-grid .screener-widget.script-axis-pending > .screener-chart,
+#script-grid .screener-widget.script-axis-pending > .chart-time-scale{
   opacity:0;
 }
 
@@ -1081,6 +1099,7 @@ background:var(--appearance-price-hud-up, #16a34a);
 .screener-widget .screener-chart .chart-price-hud--down,
 .screener-widget-zoom-body .screener-chart .chart-price-hud--down{
 background:var(--appearance-price-hud-down, #dc2626);
+}
 
 .screener-widget .screener-chart .chart-price-hud-cd,
 .screener-widget-zoom-body .screener-chart .chart-price-hud-cd{
@@ -1091,9 +1110,22 @@ line-height:16px;
 opacity:1;
 }
 
+.screener-widget .screener-chart .chart-price-hud,
+.screener-widget .screener-chart .chart-price-hud-cd{
+font-size:var(--screener-axis-px, 12px);
+line-height:calc(var(--screener-axis-px, 12px) + 4px);
+}
+
+/* Zoom: шкалы 10px, плашка цены в тон */
+.screener-widget-zoom-body .screener-chart .chart-price-hud,
+.screener-widget-zoom-body .screener-chart .chart-price-hud-cd{
+font-size:10px;
+line-height:14px;
+}
+
 .screener-widget-zoom-body .screener-rsi-wrap{
-flex:0 0 26%;
-max-height:26%;
+flex:0 0 17.68%;
+max-height:17.68%;
 min-height:0;
 border-top:1px solid #2a2e39;
 background:var(--app-chart-bg);
@@ -1123,9 +1155,12 @@ transform:translateX(-50%);
 white-space:nowrap;
 }
 
-.screener-widget-zoom-hint{
-font-size:11px;
-color:#9ca3af;
+.screener-widget-zoom-header .screener-widget-zoom-hint{
+font-family:-apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, sans-serif;
+font-size:10px;
+font-weight:400;
+line-height:13px;
+color:#6b7280;
 white-space:nowrap;
 }
 

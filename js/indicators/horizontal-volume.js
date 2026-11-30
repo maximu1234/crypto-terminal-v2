@@ -4,7 +4,7 @@
 import {
 EXCHANGE_CHANGED_EVENT,
 loadMarketOrderbook
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 
 const POLL_MS =
 2500;

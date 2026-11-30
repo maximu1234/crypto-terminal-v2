@@ -1,41 +1,41 @@
 /**
- * Desktop-only trade layer — /terminal (график) и /watchlist (виджеты).
+ * Desktop-only trade layer — /terminal.
  */
 import {
 cssUrl
-} from "./asset-manifest.js?v=593a5584";
+} from "./asset-manifest.js?v=dc7b47ad";
 
 import {
 isWatchlistPage
-} from "./page-routes.js?v=4dc7f350";
+} from "./page-routes.js?v=e66023a9";
 
 import {
 initTradeExchangeSettings
-} from "./trade-exchange-settings.js?v=0c20e4a3";
+} from "./trade-exchange-settings.js?v=48fab81c";
 
 import {
 initTradeVolumePresets
-} from "./trade-volume-presets.js?v=b1c8ea24";
+} from "./trade-volume-presets.js?v=2dbc7a78";
 
 import {
 initTradeLeverageSettings
-} from "./trade-leverage-settings.js?v=39ca4203";
+} from "./trade-leverage-settings.js?v=04d6de4e";
 
 import {
 initTradeMarketEntry
-} from "./trade-market-entry.js?v=f2a7176d";
+} from "./trade-market-entry.js?v=56bdc361";
 
 import {
 initTradeBookPanel
-} from "./trade-book-panel.js?v=31255a04";
+} from "./trade-book-panel.js?v=be0b989e";
 
 import {
 loadTradeExchangeModules
-} from "./trade/module-router.js?v=adbd3f72";
+} from "./trade/module-router.js?v=3a0a799d";
 
 import {
 getActiveExchangeId
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 const TRADE_CSS =
 [
@@ -46,8 +46,7 @@ const TRADE_CSS =
 "trade-book-panel.css",
 "trade-pnl-share-modal.css",
 "trade-chart-overlay.css",
-"trade-order-plus-ui.css",
-"trade-widget-compact.css"
+"trade-order-plus-ui.css"
 ];
 
 export function isDesktopTradeMode(){
@@ -177,7 +176,7 @@ const {
 initExchangeTradingGate
 } =
 await import(
-"./exchange-trading-gate.js?v=9d56ba58"
+"./exchange-trading-gate.js?v=708c517a"
 );
 
 await initExchangeTradingGate();
@@ -197,7 +196,7 @@ const {
 initExchangeTradingGate
 } =
 await import(
-"./exchange-trading-gate.js?v=9d56ba58"
+"./exchange-trading-gate.js?v=708c517a"
 );
 
 await initExchangeTradingGate();
@@ -215,7 +214,7 @@ const {
 initTradePositionsLive
 } =
 await import(
-"./trade-positions-live.js?v=755f1a69"
+"./trade-positions-live.js?v=d74a84f8"
 );
 
 initTradePositionsLive();
@@ -235,7 +234,7 @@ const {
 initTradeDiaryNav
 } =
 await import(
-"./trade-diary-nav.js?v=d304920d"
+"./trade-diary-nav.js?v=ae793f6c"
 );
 
 void initTradeDiaryNav();
@@ -244,7 +243,7 @@ const {
 initTradeOpenPositions
 } =
 await import(
-"./trade-open-positions.js?v=ffac0d05"
+"./trade-open-positions.js?v=45dd3fb6"
 );
 
 initTradeOpenPositions();
@@ -274,7 +273,7 @@ const {
 initTradePositionsCache
 } =
 await import(
-"./trade-positions-cache.js?v=f23c2f9c"
+"./trade-positions-cache.js?v=544415ed"
 );
 
 initTradePositionsCache();
@@ -328,7 +327,7 @@ const {
 initTradeChartOverlay
 } =
 await import(
-"./trade-chart-overlay.js?v=055c2630"
+"./trade-chart-overlay.js?v=50be7927"
 );
 
 initTradeChartOverlay();
@@ -337,7 +336,7 @@ const {
 initTradeChartOrders
 } =
 await import(
-"./trade-chart-orders.js?v=e68caf9f"
+"./trade-chart-orders.js?v=763ac802"
 );
 
 initTradeChartOrders();
@@ -346,7 +345,7 @@ const {
 initTradeChartExecutionMarkers
 } =
 await import(
-"./trade-chart-execution-markers.js?v=3b90b398"
+"./trade-chart-execution-markers.js?v=30d2bd76"
 );
 
 initTradeChartExecutionMarkers();

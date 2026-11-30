@@ -608,7 +608,8 @@ container.style.position = "relative";
 
 const engine = new CandleBenchChart(container, {
 opaque: false,
-scaleMenu: false
+scaleMenu: false,
+axisLabelPx: chartOpts.axisLabelPx
 });
 engine.axisMin = chartOpts.axisWidth || engine.axisW;
 engine.axisW = engine.axisMin;
@@ -1418,20 +1419,32 @@ if(!Number.isFinite(tag.y)){
 continue;
 }
 
-ctx.font = "12px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif";
+const labelPx =
+Math.max(
+8,
+Math.min(12, Number(engine.axisLabelPx) || 12)
+);
+ctx.font =
+typeof engine.axisLabelFont === "function"
+? engine.axisLabelFont()
+: `${labelPx}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
 ctx.textBaseline = "middle";
 ctx.textAlign = "left";
 const w =
 Math.max(0, layout.cssW - layout.plotRight);
 const h =
-16;
+Math.max(12, labelPx + 4);
 const y =
 tag.y - h / 2;
+const pad =
+labelPx <= 10
+? 6
+: 10;
 
 ctx.fillStyle = tag.color;
 ctx.fillRect(layout.plotRight, y, w, h);
 ctx.fillStyle = scaleLabelTextColorForBackground(tag.color);
-ctx.fillText(String(tag.text), layout.plotRight + 10, tag.y);
+ctx.fillText(String(tag.text), layout.plotRight + pad, tag.y);
 
 }
 

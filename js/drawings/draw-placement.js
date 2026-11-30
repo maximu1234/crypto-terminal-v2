@@ -5,7 +5,7 @@
 import {
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack
-} from "../chart-import.js?v=2c93614d";
+} from "../chart-import.js?v=6a22fd62";
 
 import {
 ensureFibLevelsVisible,
@@ -58,7 +58,7 @@ normalizePattern12TpLevels
 import {
 isFvpType,
 copyFvpStyleToShape
-} from "./fixed-volume-profile.js?v=18386d65";
+} from "./fixed-volume-profile.js?v=427f4fff";
 
 import {
 constrainPointerToAxis,

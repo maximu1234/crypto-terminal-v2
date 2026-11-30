@@ -14,7 +14,6 @@ test("appearance defaults stay the current interface colors", () => {
 
   assert.equal(theme.appBg, "#16181f");
   assert.equal(theme.chartBg, "#141721");
-  assert.equal(theme.widgetBg, "#16181f");
   assert.equal(theme.screenerWidgetBg, "#141721");
   assert.equal(theme.widgetHeaderBg, "#13181e");
   assert.equal(theme.terminalPanelBg, "#0f0f0f");
@@ -35,7 +34,7 @@ test("appearance defaults stay the current interface colors", () => {
   assert.equal(theme.changeDown, "#ef4444");
   assert.equal(theme.toolActive, "#363a45");
   assert.equal(theme.lineColor, "#5b9cf6");
-  assert.equal(APPEARANCE_FIELDS.length, 23);
+  assert.equal(APPEARANCE_FIELDS.length, 22);
 });
 
 test("appearance hex keeps only #rrggbb", () => {

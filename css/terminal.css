@@ -1612,7 +1612,8 @@ body.terminal-replay-pick #ao-wrap .chart-dom-crosshair-vert{
   position:relative;
 }
 
-#charts-stack-panes.chart-switch-loading::after{
+#charts-stack-panes.chart-switch-loading::after,
+.coins-chart-slot.chart-switch-loading::after{
   content:"";
   position:absolute;
   inset:0;
@@ -1632,13 +1633,23 @@ body.terminal-replay-pick #ao-wrap .chart-dom-crosshair-vert{
   touch-action:pan-x pan-y;
 }
 
-body.terminal-page:not(.algo-trading-page) .chart-symbol-fullname{
+body.terminal-page:not(.algo-trading-page) .chart-symbol-caption{
   position:absolute;
   top:8px;
   left:10px;
   z-index:20;
-  max-width:min(72%,420px);
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  max-width:min(88%,520px);
+  pointer-events:none;
+  user-select:none;
+}
+
+body.terminal-page:not(.algo-trading-page) .chart-symbol-fullname{
+  position:static;
   margin:0;
+  max-width:none;
   font:500 12px/1.35 system-ui,-apple-system,sans-serif;
   color:#d1d4dc;
   letter-spacing:0.01em;
@@ -1647,6 +1658,14 @@ body.terminal-page:not(.algo-trading-page) .chart-symbol-fullname{
   text-overflow:ellipsis;
   pointer-events:none;
   user-select:none;
+}
+
+body.terminal-page:not(.algo-trading-page) .chart-symbol-caption .coins-chart-turnover24{
+  position:static;
+  left:auto;
+  bottom:auto;
+  color:rgba(209,212,220,0.48);
+  text-shadow:none;
 }
 
 body.terminal-page:not(.algo-trading-page) .chart-symbol-fullname[hidden]{

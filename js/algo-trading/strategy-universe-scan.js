@@ -4,7 +4,7 @@
  */
 import {
 loadMarketHistory
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 
 import {
 analyzeAlgoPatterns
@@ -24,17 +24,17 @@ pickStrategyStats,
 ALGO_TICKER_SCAN_HISTORY_REQUESTS,
 ALGO_TICKER_SCAN_CONCURRENCY,
 ALGO_TICKER_SCAN_DELAY_MS
-} from "./ticker-scanner.js?v=bc300a6d";
+} from "./ticker-scanner.js?v=b22dca16";
 
 import {
 createEmptyAlgoGlobalAgg,
 addAlgoTradeStatsToAgg
-} from "./ticker-scan-all-stats.js?v=df1d43b0";
+} from "./ticker-scan-all-stats.js?v=404781f8";
 
 import {
 resolveAlgoScanUniverseItems,
 normalizeAlgoScanUniverse
-} from "./scan-universe.js?v=5612b393";
+} from "./scan-universe.js?v=316c716d";
 
 /**
  * @typedef {"st1"|"st2"|"st3"} AlgoScanStrategyId

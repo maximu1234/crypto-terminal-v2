@@ -13,7 +13,7 @@ appearanceTheme,
 normalizeAppearanceHex,
 resetAppearanceTheme,
 setAppearanceColor
-} from "./appearance-theme.js?v=a12dec97";
+} from "./appearance-theme.js?v=ac275520";
 
 let portal = null;
 let outsideListener = null;

@@ -6,7 +6,7 @@
 import {
 APPEARANCE_EVENT,
 appearanceColor
-} from "../appearance-theme.js?v=a12dec97";
+} from "../appearance-theme.js?v=ac275520";
 export const CANDLE_COLOR_MODE_KEY =
 "chart_candle_color_mode_v1";
 

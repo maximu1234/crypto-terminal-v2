@@ -759,6 +759,30 @@ sym
 }
 );
 
+if(
+symEl
+){
+const symbolObserver =
+new MutationObserver(
+()=>{
+void ctl.refresh(
+symEl.textContent
+);
+}
+);
+symbolObserver.observe(
+symEl,
+{
+childList:
+true,
+characterData:
+true,
+subtree:
+true
+}
+);
+}
+
 return ctl;
 
 }

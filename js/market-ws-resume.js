@@ -5,7 +5,7 @@
  */
 import {
 forceReconnectPublicSocket
-} from "./ws.js?v=9777c7d0";
+} from "./ws.js?v=0bcf7091";
 
 import {
 resetBingxWs
@@ -14,7 +14,7 @@ resetBingxWs
 import {
 getActiveExchangeId,
 loadMarketHistory
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 lastOhlcBar,

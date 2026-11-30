@@ -46,7 +46,7 @@ export function klineHistoryPageEnds(endMs, tf, requests, limit = 1000){
 
 /**
  * Параллельные страницы — только длинная история (алго 10×1000).
- * Скринер / зум-окно / Вотчлист грузят 2 страницы: там sequential надёжнее
+ * Скринер и зум-окно грузят 2 страницы: там sequential надёжнее
  * (не раздувать пачку HTTP вместе с сеткой виджетов).
  */
 export const KLINE_PARALLEL_MIN_PAGES =

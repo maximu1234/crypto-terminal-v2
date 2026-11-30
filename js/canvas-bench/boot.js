@@ -1,16 +1,16 @@
 /**
  * Проба CPU: свой холст свечей, без Lightweight Charts.
- * Терминал / Скринер / Вотчлист этой страницей не подменяются.
+ * Терминал и Скринер этой страницей не подменяются.
  * Данные — тот же публичный Bybit, что у графика (desktop IPC или прямой REST/WS).
  */
 
 import {
 loadBybitHistory
-} from "../api.js?v=efc858e5";
+} from "../api.js?v=7b184427";
 
 import {
 subscribeKline
-} from "../ws.js?v=9777c7d0";
+} from "../ws.js?v=0bcf7091";
 
 import {
 CandleBenchChart

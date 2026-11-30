@@ -4,11 +4,11 @@
  */
 import {
 listCachedPositionsForSymbol
-} from "../trade-positions-cache.js?v=f23c2f9c";
+} from "../trade-positions-cache.js?v=544415ed";
 
 import {
 listCachedOpenOrders
-} from "../trade-chart-orders.js?v=e68caf9f";
+} from "../trade-chart-orders.js?v=763ac802";
 
 import {
 formatTradePnl,
@@ -32,9 +32,21 @@ side ||
 
 }
 
+function normSymbol(
+symbol
+){
+
+return String(
+symbol ||
+""
+).trim().toUpperCase();
+
+}
+
 export function mountCellTradeLines({
 chartEl,
 series,
+chart,
 getSymbol
 }){
 
@@ -66,8 +78,16 @@ const ctx =
 canvas.getContext(
 "2d"
 );
+const viewChart =
+chart ||
+series?.chart ||
+null;
 let raf =
 0;
+let shownSymbol =
+"";
+let pendingSymbol =
+"";
 
 function money(
 value
@@ -406,7 +426,7 @@ h
 );
 
 const sym =
-getSymbol?.();
+shownSymbol;
 
 if(
 !sym ||
@@ -515,6 +535,32 @@ sym
 
 }
 
+function arm(
+symbol
+){
+
+pendingSymbol =
+normSymbol(
+symbol
+);
+
+}
+
+function onAfterDraw(){
+
+if(
+pendingSymbol
+){
+shownSymbol =
+pendingSymbol;
+pendingSymbol =
+"";
+}
+
+paint();
+
+}
+
 function schedule(){
 
 if(
@@ -544,15 +590,15 @@ schedule
 );
 
 try{
-series.chart?.subscribeAfterDraw?.(
-paint
+viewChart?.subscribeAfterDraw?.(
+onAfterDraw
 );
 }catch{
 /* ignore */
 }
 
 try{
-series.chart?.timeScale?.()?.subscribeVisibleLogicalRangeChange?.(
+viewChart?.timeScale?.()?.subscribeVisibleLogicalRangeChange?.(
 schedule
 );
 }catch{
@@ -560,7 +606,7 @@ schedule
 }
 
 try{
-series.chart?.priceScale?.(
+viewChart?.priceScale?.(
 "right"
 )?.subscribeVisibleLogicalRangeChange?.(
 schedule
@@ -595,7 +641,7 @@ schedule
 
 schedule();
 
-return ()=>{
+function dispose(){
 
 if(
 raf
@@ -619,8 +665,8 @@ schedule
 );
 resizeObserver.disconnect();
 try{
-series.chart?.unsubscribeAfterDraw?.(
-paint
+viewChart?.unsubscribeAfterDraw?.(
+onAfterDraw
 );
 }catch{
 /* ignore */
@@ -640,6 +686,11 @@ schedule
 canvas.remove();
 badges.remove();
 
-};
+}
+
+dispose.arm =
+arm;
+
+return dispose;
 
 }

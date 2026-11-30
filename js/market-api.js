@@ -14,11 +14,11 @@ formatExchangeDisplayLabel
 
 import {
 bybitPublicAdapter
-} from "./exchanges/bybit/public.js?v=04249efd";
+} from "./exchanges/bybit/public.js?v=3ec4232f";
 
 import {
 bingxPublicAdapter
-} from "./exchanges/bingx/public.js?v=d5e1816a";
+} from "./exchanges/bingx/public.js?v=abf3cb72";
 
 import {
 moexPublicAdapter
@@ -26,7 +26,7 @@ moexPublicAdapter
 
 import {
 peekBybitSymbolsCache
-} from "./api.js?v=efc858e5";
+} from "./api.js?v=7b184427";
 
 const ADAPTERS =
 {

@@ -7,11 +7,11 @@ isTerminalPage
 
 import {
 consumeTerminalGridCoin
-} from "../terminal-multi-chart.js?v=62575ddf";
+} from "../terminal-multi-chart.js?v=1fd77e82";
 
 import {
 isTerminalReplayActive
-} from "./terminal-replay.js?v=1b9e6de6";
+} from "./terminal-replay.js?v=5a697640";
 
 import {
 normalizeMinVolume,
@@ -22,18 +22,18 @@ import {
 isActiveRealtimeMarketDataset,
 isExchangeTradingEnabled,
 peekMarketQuote
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 
 import {
 connectKlineStream,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "../market-ws.js?v=2d187b5c";
+} from "../market-ws.js?v=48fca60e";
 
 import {
 connectTickerStream,
 fetchTickersInto
-} from "../tickers.js?v=cc078df9";
+} from "../tickers.js?v=783adc86";
 
 import {
 createTickerUiBatcher
@@ -41,7 +41,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=1480760b";
+} from "../alert-monitor.js?v=9f0d38b9";
 
 import {
 getFavoriteGroup,
@@ -104,7 +104,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=ffac0d05"
+"../trade-open-positions.js?v=45dd3fb6"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;

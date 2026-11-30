@@ -4,12 +4,12 @@ isBtcQuoteActive,
 lastOhlcClose,
 setBtcQuoteActive,
 syncBtcQuoteLive
-} from "../chart/btc-quote.js?v=2aa65b9c";
+} from "../chart/btc-quote.js?v=27041f2c";
 
 import {
 stopTerminalReplay,
 isTerminalReplayActive
-} from "./terminal-replay.js?v=1b9e6de6";
+} from "./terminal-replay.js?v=5a697640";
 
 import {
 bumpVisibleRangeRestoreGeneration,
@@ -201,7 +201,7 @@ if(
 host.isTradePage
 ){
 void import(
-"../trade-volume-presets.js?v=b1c8ea24"
+"../trade-volume-presets.js?v=2dbc7a78"
 ).then(
 ({
 switchTradeVolumeSymbol
@@ -325,7 +325,7 @@ host.currentDataset
 )
 ){
 
-void import("../bybit-network-ui.js?v=81e45a4d").then(m=>{
+void import("../bybit-network-ui.js?v=8fc8c1a7").then(m=>{
 m.showBybitNetworkIssue(
 new Error(
 `История свечей ${host.getActiveExchangeDefinition().name} пуста`

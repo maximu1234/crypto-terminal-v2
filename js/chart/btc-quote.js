@@ -4,10 +4,10 @@
  */
 import {
   getActiveExchangeId
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 import {
   subscribeKline
-} from "../market-ws.js?v=2d187b5c";
+} from "../market-ws.js?v=48fca60e";
 
 let active = false;
 let cacheKey = "";

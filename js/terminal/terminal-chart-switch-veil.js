@@ -9,23 +9,38 @@ getChartWrapEl,
 getSymbolLoadSeq
 ){
 
-function stopChartSwitchVeil(){
+let veiledEl =
+null;
 
-const chartWrapEl =
-getChartWrapEl();
+function clearVeil(
+el
+){
 
 if(
-!chartWrapEl
+!el
 ){
 return;
 }
 
-chartWrapEl.classList.remove(
+el.classList.remove(
 "chart-switch-loading"
 );
-chartWrapEl.style.removeProperty(
+el.style.removeProperty(
 "--chart-switch-veil-opacity"
 );
+
+}
+
+function stopChartSwitchVeil(){
+
+clearVeil(
+veiledEl
+);
+clearVeil(
+getChartWrapEl()
+);
+veiledEl =
+null;
 
 }
 
@@ -41,6 +56,9 @@ return;
 }
 
 stopChartSwitchVeil();
+
+veiledEl =
+chartWrapEl;
 
 chartWrapEl.classList.add(
 "chart-switch-loading"

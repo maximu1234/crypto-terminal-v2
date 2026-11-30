@@ -3,10 +3,10 @@
  */
 import {
   mountMobileReadOnlyChart
-} from "./chart-lite.js?v=8da95dea";
+} from "./chart-lite.js?v=39c1f44a";
 import {
   mountMobileTerminalCoins
-} from "./terminal-coins.js?v=625e4c05";
+} from "./terminal-coins.js?v=2e4742b5";
 import {
   initMobileTradeLite,
   listCachedPositions,
@@ -15,14 +15,14 @@ import {
   cancelOpenOrder,
   openMarket,
   closeMarket
-} from "./trade-lite.js?v=9dbb05b5";
+} from "./trade-lite.js?v=dc2071a7";
 import {
   initMobileAlertsLite,
   listMobileAlerts,
   createMobilePriceAlert,
   removeMobileAlert,
   formatMobileAlertLine
-} from "./alerts-lite.js?v=c658ebc9";
+} from "./alerts-lite.js?v=7332d6d2";
 
 const STORAGE_SYMBOL = "mc-mobile-terminal-symbol-v1";
 const STORAGE_TF = "mc-mobile-terminal-tf-v1";

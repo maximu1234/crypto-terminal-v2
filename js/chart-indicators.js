@@ -254,16 +254,16 @@ createIndicatorSettingsDialog
 await Promise.all(
 [
 import(
-"./indicators/rsi-pane.js?v=3959e1db"
+"./indicators/rsi-pane.js?v=39a26b29"
 ),
 import(
 "./indicators/volume-pane.js?v=373ca7d3"
 ),
 import(
-"./indicators/ao-pane.js?v=79291c33"
+"./indicators/ao-pane.js?v=b3d54403"
 ),
 import(
-"./indicators/macd-pane.js?v=8e2f61b3"
+"./indicators/macd-pane.js?v=e3bf14b8"
 ),
 import(
 "./indicators/moving-average.js?v=20ab4a92"
@@ -286,7 +286,7 @@ createPattern12IndicatorOverride
 "./indicators/pattern-12.js?v=4570161f"
 ),
 import(
-"./indicators/horizontal-volume.js?v=40221236"
+"./indicators/horizontal-volume.js?v=3de959bd"
 ),
 import(
 "./indicators/volume-bubbles.js?v=e86f5f25"

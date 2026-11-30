@@ -2,8 +2,8 @@
  * @module page-routes
  * Единое определение «на какой странице мы» — pathname без query/hash.
  *
- * Имена страниц: Скринер / Терминал / Вотчлист.
- * /screener.html — Скринер, /terminal.html — Терминал, /watchlist.html — Вотчлист.
+ * Имена страниц: Скринер / Терминал.
+ * /screener.html — Скринер, /terminal.html — Терминал.
  * Legacy: /index → Скринер, /coins и /trade → Терминал.
  */
 
@@ -297,7 +297,7 @@ return pathMatches(
 
 }
 
-/** Страницы с canvas рисования (терминал, вотчлист, скринер). */
+/** Страницы с canvas рисования (терминал, скринер). */
 export function isDrawingsUiPage(){
 
 return (

@@ -6,11 +6,11 @@ loadMarketSymbols,
 buildMarketLists,
 loadMarketTickers,
 getActiveExchangeId
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 
 import {
 fetchBybit
-} from "../bybit-fetch.js?v=10968585";
+} from "../bybit-fetch.js?v=b74a9d79";
 
 export const ALGO_SCAN_UNIVERSE_ALL =
 "all";

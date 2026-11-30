@@ -5,10 +5,10 @@
  */
 import {
   ALGO_TICKER_SCAN_HISTORY_REQUESTS
-} from "./ticker-scanner.js?v=bc300a6d";
+} from "./ticker-scanner.js?v=b22dca16";
 import {
   rsiTouchFlipTfPeriodSec
-} from "./rsi-touch-flip-mtf.js?v=7ca82d9a";
+} from "./rsi-touch-flip-mtf.js?v=063443e2";
 
 export const RSI_TOUCH_FLIP_HISTORY_PAGE_BARS = 1000;
 

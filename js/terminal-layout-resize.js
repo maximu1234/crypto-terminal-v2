@@ -255,12 +255,24 @@ DESKTOP_MQ
 
 export function mountCoinsLayoutResize(
 {
-onLayoutChange = ()=>{}
+onLayoutChange = ()=>{},
+force = false
 } = {}
 ){
 
+const desktop =
+typeof window !==
+"undefined" &&
+window.matchMedia(
+DESKTOP_MQ
+).matches;
+
 if(
+!desktop ||
+(
+!force &&
 !isDesktopCoinsLayout()
+)
 ){
 return ()=>{};
 }

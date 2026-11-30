@@ -1069,6 +1069,7 @@ grid-template-rows:1fr 1fr 1fr;
 }
 
 body.terminal-page .coins-chart-slot{
+position:relative;
 display:flex;
 flex-direction:column;
 min-height:0;
@@ -1089,6 +1090,31 @@ background:var(--coins-panel-bg, #0f0f0f);
 body.terminal-page.coins-multi-chart-on .coins-chart-slot-bar{
 display:flex;
 gap:6px;
+position:absolute;
+top:0;
+left:0;
+right:0;
+z-index:8;
+background:transparent;
+border-bottom-color:transparent;
+pointer-events:none;
+}
+
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-bar :is(button, select){
+pointer-events:auto;
+}
+
+body.terminal-page.coins-multi-chart-on .coins-chart-slot:hover .coins-chart-slot-bar{
+background:var(--coins-panel-bg, #0f0f0f);
+border-bottom-color:#1f2937;
+}
+
+body.terminal-page.coins-multi-chart-on .chart-symbol-caption{
+display:none;
+}
+
+body.terminal-page.coins-multi-chart-on .chart-indicator-legend{
+display:none;
 }
 
 body.terminal-page .coins-chart-slot.is-active{
@@ -1373,6 +1399,7 @@ top:0;
 height:12px;
 margin-top:-6px;
 cursor:row-resize;
+z-index:8;
 }
 
 body.terminal-page .coins-layout-resize--v::after{

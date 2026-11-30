@@ -21,7 +21,7 @@ rollMacd
 import {
 APPEARANCE_EVENT,
 appearanceColor
-} from "../appearance-theme.js?v=a12dec97";
+} from "../appearance-theme.js?v=ac275520";
 
 const liveOscPanes =
 new Set();

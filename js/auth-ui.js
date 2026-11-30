@@ -13,25 +13,25 @@ completeAuthFromCallbackUrl,
 hasAuthCallbackInUrl,
 exportAuthSessionTransferString,
 importAuthSessionTransferString
-} from "./cloud-sync.js?v=e2e84565";
+} from "./cloud-sync.js?v=368561cb";
 
 import {
 isSupabaseConfigured
-} from "./supabase-client.js?v=1c4904d5";
+} from "./supabase-client.js?v=79a67314";
 
 import {
 readAlertTokenSync
-} from "./alert-auth-cache.js?v=7d0f1599";
+} from "./alert-auth-cache.js?v=8f63cc55";
 
 import {
 isAlertsPage
-} from "./cloud-sync-throttle.js?v=3c85c6a2";
+} from "./cloud-sync-throttle.js?v=9c6598be";
 
 import {
 initAppSettingsWindow,
 refreshAppSettingsAdminNav,
 openAppSettingsWindow
-} from "./app-settings-window.js?v=1c7baa15";
+} from "./app-settings-window.js?v=5ed84c38";
 
 import {
 ensureHeaderSettingsShell
@@ -324,8 +324,6 @@ path.endsWith("/terminal") ||
 path.endsWith("/coins") ||
 path.includes("trade.html") ||
 path.endsWith("/trade") ||
-path.includes("watchlist.html") ||
-path.endsWith("/watchlist") ||
 path.includes("listings.html") ||
 path.endsWith("/listings") ||
 path.includes("trade-calculator.html") ||
@@ -905,7 +903,7 @@ if(
 isAlgoBotShell()
 ){
 void import(
-"./algo-trading/bot-session-log-server-ui.js?v=63a5bc5f"
+"./algo-trading/bot-session-log-server-ui.js?v=38608441"
 ).then(
 mod=>{
 mod.mountSessionLogServerSettings(
@@ -1766,7 +1764,7 @@ const {
 getTelegramChatId
 } =
 await import(
-"./alerts-cloud/telegram-id.js?v=08cf6c2f"
+"./alerts-cloud/telegram-id.js?v=6c6ef09e"
 );
 const chatId =
 await getTelegramChatId();

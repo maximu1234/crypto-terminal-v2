@@ -14,12 +14,12 @@ isAlgoOptimizeUniverseJobRunning,
 getAlgoOptimizeUniverseJobStrategy,
 readAlgoOptimizeUniverseJob,
 resumeAlgoOptimizeUniverseJob
-} from "./optimize-universe-background.js?v=49350541";
+} from "./optimize-universe-background.js?v=45c64370";
 
 import {
 normalizeAlgoScanTf,
 ALGO_TICKER_SCAN_TF
-} from "./ticker-scanner.js?v=bc300a6d";
+} from "./ticker-scanner.js?v=b22dca16";
 
 import {
 normalizeAlgoStatsMode

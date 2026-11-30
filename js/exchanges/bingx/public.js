@@ -24,7 +24,7 @@ klineHistoryPageEnds,
 KLINE_PAGE_CONCURRENCY,
 mapWithConcurrency,
 shouldFetchKlinePagesInParallel
-} from "../../kline-history-pages.js?v=c40d8e78";
+} from "../../kline-history-pages.js?v=af559daa";
 
 import {
 clampHistoryPageLimit,

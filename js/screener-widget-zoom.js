@@ -19,7 +19,7 @@ applyTabletRsiChartOptions,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=2c93614d";
+} from "./chart-import.js?v=6a22fd62";
 
 import {
 isIpadWebViewport
@@ -27,7 +27,7 @@ isIpadWebViewport
 
 import {
 loadMarketHistory
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 calculateRSI,
@@ -35,9 +35,13 @@ alignRsiWithCandleTimes
 } from "./indicators.js?v=85e28ecc";
 
 import {
+readStoredRsiPaneSettings
+} from "./indicators/rsi-pane.js?v=39a26b29";
+
+import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=2d187b5c";
+} from "./market-ws.js?v=48fca60e";
 
 import {
 ensureOhlcRollover,
@@ -61,11 +65,14 @@ createScreenerMacdChart,
 isScreenerHistogramOscillator,
 setScreenerAoData,
 setScreenerMacdData
-} from "./screener-widget-oscillator.js?v=dff529da";
+} from "./screener-widget-oscillator.js?v=3c32ae2e";
 
 import {
 shouldIgnoreTypingHotkey
 } from "./qwerty-key-input.js?v=7ac067d9";
+
+/** Шкалы Zoom-окна — на 2 шага меньше дефолта (12 → 10px). */
+const ZOOM_AXIS_LABEL_PX = 10;
 
 let zoomPatternOverlayApi =
 null;
@@ -1174,7 +1181,7 @@ const {
 mountWidgetTabletChart
 } =
 await import(
-"./tablet-widget-chart.js?v=7e47bdf4"
+"./tablet-widget-chart.js?v=232ffb71"
 );
 
 if(
@@ -2116,7 +2123,11 @@ chart,
 series
 } =
 createScreenerChart(
-chartEl
+chartEl,
+{
+axisLabelPx:
+ZOOM_AXIS_LABEL_PX
+}
 );
 
 const macdPair =
@@ -2131,17 +2142,30 @@ showAo
 rsiChartEl
 )
 : null;
+const rsiLook =
+readStoredRsiPaneSettings();
 const rsiPair =
 showMacd ||
 showAo
 ? null
 : createRSIChart(
-rsiChartEl
+rsiChartEl,
+{
+colorLines:
+rsiLook.colorLines,
+lineColor:
+rsiLook.lineColor,
+axisLabelPx:
+ZOOM_AXIS_LABEL_PX
+}
 );
 const oscChart =
 aoPair?.chart ||
 macdPair?.chart ||
 rsiPair.chart;
+oscChart.setAxisLabelPx?.(
+ZOOM_AXIS_LABEL_PX
+);
 const oscPrimarySeries =
 aoPair?.series ||
 macdPair?.macdSeries ||

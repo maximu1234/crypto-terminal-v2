@@ -19,7 +19,7 @@ alwaysApply: false
 | | Сайт (Vercel) | Desktop (.app) |
 |---|---|---|
 | Стенка email+пароль | да (`middleware.js`) | нет |
-| Терминал / Вотчлист / Дневник Bybit | Railway `/trade/*` (`js/trade-web/*`, `alert-worker/lib/trade/*`) | IPC + ключи на диске |
+| Терминал / Дневник Bybit | Railway `/trade/*` (`js/trade-web/*`, `alert-worker/lib/trade/*`) | IPC + ключи на диске |
 | Скрипт / Алго страница | да, тоггл в Системных, по умолчанию выкл. | то же |
 | Live-бот Алго | нет (нужен процесс `.app`) | да |
 | BingX торговля | **нет** (не добавлять, пока пользователь не попросит) | да |

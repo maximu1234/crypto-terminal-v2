@@ -6,15 +6,15 @@ import {
 getScriptScanNextRunAt,
 isScriptScanBackgroundRunning,
 SCRIPT_SCAN_BG_EVENT
-} from "./script-scan-background.js?v=59d663dd";
+} from "./script-scan-background.js?v=5d8ddf29";
 
 import {
 loadScriptPageState
-} from "./script-page-storage.js?v=70c9b9b0";
+} from "./script-page-storage.js?v=26098d8f";
 
 import {
 isTerminalPage
-} from "./page-routes.js?v=4dc7f350";
+} from "./page-routes.js?v=e66023a9";
 
 import {
 FEATURE_NAV_PREF_EVENT,

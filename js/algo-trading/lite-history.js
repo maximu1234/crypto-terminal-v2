@@ -8,10 +8,10 @@
 import {
   loadMarketHistory,
   getActiveExchangeId
-} from "../market-api.js?v=6df7e397";
+} from "../market-api.js?v=e0ff532c";
 import {
   klineGapFillEnds
-} from "../kline-history-pages.js?v=c40d8e78";
+} from "../kline-history-pages.js?v=af559daa";
 
 const PAGE_BARS = 1000;
 const PAGE_ATTEMPTS = 3;

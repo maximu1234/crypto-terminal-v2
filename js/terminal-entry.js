@@ -3,11 +3,11 @@
  * Canonical entry for `/terminal.html` (Терминал).
  *
  * Implementation lives in `terminal.js`.
- * Watchlist widgets live in `watchlist.js` on `/watchlist.html`.
+ * Entry for the Terminal page.
  */
 import {
 jsUrl
-} from "./asset-manifest.js?v=593a5584";
+} from "./asset-manifest.js?v=dc7b47ad";
 
 await import(
 jsUrl(

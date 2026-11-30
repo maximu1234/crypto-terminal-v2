@@ -22,7 +22,7 @@ lwPriceScaleModeId
 import {
 candleSeriesPaint,
 registerCandleSeries
-} from "./candle-color-prefs.js?v=7a67da75";
+} from "./candle-color-prefs.js?v=19bd9305";
 
 import {
 liveBarPeriodSec
@@ -38,7 +38,7 @@ attachChartWheelDeadband
 
 import {
 createCanvasLwChart
-} from "./canvas-lw-host.js?v=e22bf857";
+} from "./canvas-lw-host.js?v=2abb8dd2";
 
 /* time-axis: stable ticks + crisp labels (timefix4) */
 
@@ -277,7 +277,10 @@ return made;
 
 }
 
-export function createScreenerChart(container){
+export function createScreenerChart(
+container,
+options = {}
+){
 
 const made =
 createCanvasLwChart(
@@ -285,6 +288,7 @@ container,
 {
 priceScaleMode: "logarithmic",
 axisWidth: effectiveChartPriceScaleWidth(),
+axisLabelPx: options.axisLabelPx,
 timeScaleVisible: true,
 rightOffsetBars: 4,
 rightMarginRatio: 0.15,
@@ -413,10 +417,11 @@ const RSI_LINE_COLOR_ABOVE =
 const RSI_LINE_COLOR_BELOW =
 "#ef4444";
 
-/** Baseline RSI: выше 50 — зелёный, ниже — красный; иначе одна нейтральная линия. */
+/** Выше 50 — зелёный, ниже — красный. Свой цвет важнее, пока не включены «Линии цветом». */
 export function applyRsiSeriesColorMode(
 series,
-colorLines
+colorLines,
+lineColor
 ){
 
 if(
@@ -425,14 +430,33 @@ if(
 return;
 }
 
+const custom =
+!colorLines &&
+/^#[0-9a-fA-F]{6}$/.test(
+String(
+lineColor ||
+""
+)
+)
+? String(
+lineColor
+)
+: "";
+
 const above =
 colorLines
 ? RSI_LINE_COLOR_ABOVE
-: RSI_LINE_COLOR_NEUTRAL;
+: (
+custom ||
+RSI_LINE_COLOR_NEUTRAL
+);
 const below =
 colorLines
 ? RSI_LINE_COLOR_BELOW
-: RSI_LINE_COLOR_NEUTRAL;
+: (
+custom ||
+RSI_LINE_COLOR_NEUTRAL
+);
 
 try{
 
@@ -473,7 +497,10 @@ false
 
 }
 
-export function createRSIChart(container){
+export function createRSIChart(
+container,
+options = {}
+){
 
 const chart =
 createCanvasLwChart(
@@ -482,6 +509,7 @@ container,
 pane: true,
 priceScaleMode: "regular",
 axisWidth: effectiveChartPriceScaleWidth(),
+axisLabelPx: options.axisLabelPx,
 timeScaleVisible: false,
 rightOffsetBars: 24
 }
@@ -556,7 +584,10 @@ minMove:0.01
 
 applyRsiSeriesColorMode(
 series,
-false
+options.colorLines ===
+true,
+options.lineColor ||
+""
 );
 
 applyRsiFixedPriceScale(
@@ -1729,7 +1760,7 @@ lineEl.classList.remove(
 export {
 linkChartsCrosshair,
 mountWidgetStackCrosshair
-} from "./chart-crosshair-link.js?v=9df368ca";
+} from "./chart-crosshair-link.js?v=ec2cb942";
 
 
 

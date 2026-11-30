@@ -2,6 +2,10 @@
  * Страница Скрипт — сетка виджетов (как Скринер), по одному на сетап сканера.
  */
 import {
+screenerGridAxisPx
+} from "./screener-widgets.js?v=bbf6f0e4";
+
+import {
 createScreenerChart,
 createRSIChart,
 applyChartPriceFormat,
@@ -13,13 +17,13 @@ linkPairedChartTimeScales,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=2c93614d";
+} from "./chart-import.js?v=6a22fd62";
 
 import {
 loadMarketHistory,
 getActiveExchangeId,
 getExchangeDefinition
-} from "./market-api.js?v=6df7e397";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 calculateRSI,
@@ -29,7 +33,7 @@ alignRsiWithCandleTimes
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=2d187b5c";
+} from "./market-ws.js?v=48fca60e";
 
 import {
 ensureOhlcRollover,
@@ -46,7 +50,7 @@ subscribeOhlcSecondTick
 
 import {
 fetchTickersInto
-} from "./tickers.js?v=cc078df9";
+} from "./tickers.js?v=783adc86";
 
 import {
 isScreenerWidgetCurrent as isWidgetCurrentGuard
@@ -61,7 +65,7 @@ getWidgetFlagHtml,
 wireWidgetFlagUi,
 updateWidgetFlagUi,
 bindWidgetFlagGlobalListeners
-} from "./widget-favorite-flag.js?v=13ad11f4";
+} from "./widget-favorite-flag.js?v=0a0d81db";
 
 const SCRIPT_MAX_CONCURRENT_CHART_LOADS =
 4;
@@ -87,7 +91,7 @@ if(
 ){
 scriptZoomModulePromise =
 import(
-"./screener-widget-zoom.js?v=fb0d433f"
+"./screener-widget-zoom.js?v=8b5d8607"
 ).then(
 mod=>{
 refreshZoomFavoriteUi =
@@ -108,7 +112,7 @@ return scriptZoomModulePromise;
 import {
 PATTERN_SCAN_TF_LABELS,
 PATTERN_SCAN_SIDE_LABELS
-} from "./pattern-12-scanner.js?v=4ba8570b";
+} from "./pattern-12-scanner.js?v=de3f89f6";
 
 let patternOverlayApi =
 null;
@@ -878,6 +882,112 @@ return layout;
 
 }
 
+function scriptAxisPx(){
+
+return screenerGridAxisPx(
+layout
+);
+
+}
+
+function applyScriptGridAxis(){
+
+const px =
+scriptAxisPx();
+
+if(
+gridEl
+){
+gridEl.style.setProperty(
+"--screener-axis-px",
+`${px}px`
+);
+}
+
+let maxW =
+56;
+let measured =
+false;
+
+for(
+const widget of activeWidgets
+){
+
+widget.chart?.setAxisLabelPx?.(
+px
+);
+widget.rsiChart?.setAxisLabelPx?.(
+px
+);
+widget.chart?.flushLayout?.();
+
+if(
+!widget.candles?.length
+){
+continue;
+}
+
+const width =
+Number(
+widget.chart?.measurePriceAxis?.()
+);
+
+if(
+width >
+0
+){
+measured =
+true;
+maxW =
+Math.max(
+maxW,
+width
+);
+}
+
+}
+
+if(
+!measured
+){
+return;
+}
+
+const locked =
+Math.max(
+56,
+Math.ceil(
+maxW
+)
+);
+
+for(
+const widget of activeWidgets
+){
+
+widget.chart?.setAxisWidth?.(
+locked
+);
+widget.rsiChart?.setAxisWidth?.(
+locked
+);
+
+if(
+widget.rsiWrapEl
+){
+widget.rsiWrapEl.style.setProperty(
+"--chart-scale-width",
+`${locked}px`
+);
+}
+
+widget.chart?.flushLayout?.();
+widget.rsiChart?.flushLayout?.();
+
+}
+
+}
+
 function totalPages(
 rowCount
 ){
@@ -1029,6 +1139,16 @@ h <
 return 0;
 }
 
+const axisPx =
+scriptAxisPx();
+
+chart.setAxisLabelPx?.(
+axisPx
+);
+widget.rsiChart?.setAxisLabelPx?.(
+axisPx
+);
+
 chart.applyOptions({
 width:
 w,
@@ -1107,6 +1227,137 @@ widget.patternOverlayRedraw?.();
 
 }
 
+/*
+ * Первый кадр нельзя показывать, пока клетка сетки ещё не
+ * получила свой размер: иначе шкала рисуется крупной и
+ * через долю секунды перерисовывается.
+ */
+async function settleWidgetChartPaint(
+widget,
+renderTokenRef,
+activeWidgetsRef
+){
+
+let prevW =
+-1;
+let prevH =
+-1;
+let stable =
+0;
+
+for(
+let i =
+0;
+i <
+8 &&
+stable <
+2;
+i++
+){
+
+await new Promise(
+resolve=>
+requestAnimationFrame(
+resolve
+)
+);
+
+if(
+!isWidgetCurrent(
+widget,
+renderTokenRef,
+activeWidgetsRef
+)
+){
+return;
+}
+
+const w =
+widget.chartEl?.clientWidth ||
+0;
+const h =
+widget.chartEl?.clientHeight ||
+0;
+
+if(
+w >
+2 &&
+h >
+2 &&
+w ===
+prevW &&
+h ===
+prevH
+){
+stable++;
+}else{
+stable =
+0;
+}
+
+prevW =
+w;
+prevH =
+h;
+
+}
+
+if(
+!isWidgetCurrent(
+widget,
+renderTokenRef,
+activeWidgetsRef
+)
+){
+return;
+}
+
+try{
+widget.syncChartSize?.();
+}catch{
+/* chart disposed */
+}
+
+widget.chart?.setAxisLabelPx?.(
+scriptAxisPx()
+);
+widget.rsiChart?.setAxisLabelPx?.(
+scriptAxisPx()
+);
+widget.chart?.flushLayout?.();
+widget.rsiChart?.flushLayout?.();
+
+await new Promise(
+resolve=>
+requestAnimationFrame(
+()=>
+requestAnimationFrame(
+resolve
+)
+)
+);
+
+if(
+!isWidgetCurrent(
+widget,
+renderTokenRef,
+activeWidgetsRef
+)
+){
+return;
+}
+
+try{
+widget.syncChartSize?.();
+}catch{
+/* chart disposed */
+}
+
+widget.chart?.flushLayout?.();
+widget.rsiChart?.flushLayout?.();
+
+}
+
 function createWidget(
 row,
 loadId,
@@ -1140,8 +1391,8 @@ document.createElement(
 
 root.className =
 showRsi
-? "screener-widget has-rsi script-widget"
-: "screener-widget script-widget";
+? "screener-widget has-rsi script-widget screener-osc-settling script-axis-pending"
+: "screener-widget script-widget screener-osc-settling script-axis-pending";
 root.dataset.symbol =
 row.symbol;
 root.dataset.tf =
@@ -1224,7 +1475,11 @@ chart,
 series
 } =
 createScreenerChart(
-chartEl
+chartEl,
+{
+axisLabelPx:
+scriptAxisPx()
+}
 );
 
 const widget =
@@ -1278,7 +1533,11 @@ root.querySelector(
 );
 const rsiPair =
 createRSIChart(
-rsiChartEl
+rsiChartEl,
+{
+axisLabelPx:
+scriptAxisPx()
+}
 );
 
 widget.rsiWrapEl =
@@ -1559,46 +1818,10 @@ renderTokenRef,
 activeWidgetsRef
 );
 
-const runZoom =
-()=>{
-
-if(
-!isWidgetCurrent(
+await settleWidgetChartPaint(
 widget,
 renderTokenRef,
 activeWidgetsRef
-)
-){
-return;
-}
-
-try{
-widget.syncChartSize?.();
-}catch{
-/* chart disposed */
-}
-
-};
-
-runZoom();
-requestAnimationFrame(
-runZoom
-);
-setTimeout(
-runZoom,
-50
-);
-setTimeout(
-runZoom,
-200
-);
-setTimeout(
-runZoom,
-500
-);
-setTimeout(
-runZoom,
-1200
 );
 
 void mountWidgetPattern(
@@ -1812,6 +2035,10 @@ gridEl
 ){
 gridEl.className =
 gridClass();
+gridEl.style.setProperty(
+"--screener-axis-px",
+`${scriptAxisPx()}px`
+);
 }
 
 renderPagination(
@@ -1903,16 +2130,48 @@ SCRIPT_MAX_CONCURRENT_CHART_LOADS
 void Promise.all(
 chartLoads
 ).then(
-()=>{
+async()=>{
+
 if(
-loadId ===
+loadId !==
 renderToken
 ){
+return;
+}
+
+applyScriptGridAxis();
+
+await new Promise(
+resolve=>
+requestAnimationFrame(
+()=>
+requestAnimationFrame(
+resolve
+)
+)
+);
+
+if(
+loadId !==
+renderToken
+){
+return;
+}
+
+for(
+const widget of activeWidgets
+){
+widget.root?.classList.remove(
+"script-axis-pending",
+"screener-osc-settling"
+);
+}
+
 setStatus(
 "",
 false
 );
-}
+
 }
 );
 

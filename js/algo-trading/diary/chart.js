@@ -17,11 +17,11 @@ withChartLocalTime
 import {
 candleSeriesPaint,
 registerCandleSeries
-} from "../../chart/candle-color-prefs.js?v=7a67da75";
+} from "../../chart/candle-color-prefs.js?v=19bd9305";
 
 import {
 createCanvasLwChart
-} from "../../chart/canvas-lw-host.js?v=e22bf857";
+} from "../../chart/canvas-lw-host.js?v=2abb8dd2";
 
 import {
 candleAlignSec,
@@ -30,7 +30,7 @@ markerForExecutionSide
 
 import {
 diaryFetchKlineBatch
-} from "./chart-klines.js?v=e3538c02";
+} from "./chart-klines.js?v=0a5a8f3f";
 
 export const DIARY_CHART_TFS =
 Object.freeze([

@@ -7,7 +7,7 @@ computeChartFutureMarginBars,
 computeCoinsChartViewportPlan,
 equalizeLinkedPanePriceScales,
 syncLinkedChartTimescales
-} from "../chart-import.js?v=2c93614d";
+} from "../chart-import.js?v=6a22fd62";
 
 import {
 terminalVisibleBars,
@@ -16,7 +16,7 @@ TERMINAL_VISIBLE_BARS
 
 import {
 quoteCandlesToBtc
-} from "../chart/btc-quote.js?v=2aa65b9c";
+} from "../chart/btc-quote.js?v=27041f2c";
 
 import {
 isChartLayoutReady,
@@ -25,7 +25,7 @@ isChromeOverlayActive
 
 import {
 isCoinsPaneHeightDrag
-} from "../terminal-layout-resize.js?v=69678e76";
+} from "../terminal-layout-resize.js?v=81735e58";
 
 import {
 CHART_REDRAW_REASON

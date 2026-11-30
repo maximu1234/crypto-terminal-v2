@@ -1,6 +1,6 @@
 import {
 WEB_HEADER_NAV_ITEMS
-} from "./site-header-nav-web.js?v=914dbeab";
+} from "./site-header-nav-web.js?v=b0350cb9";
 
 const DESKTOP_EXTRA_ITEMS =
 [

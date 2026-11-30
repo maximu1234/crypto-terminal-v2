@@ -12,7 +12,6 @@
 |-----|----------|----------|
 | `/`, `/screener.html` | Скринер | `screener.js` (`index.html` редиректит сюда) |
 | `/terminal.html` | Терминал | `terminal-page-boot.js` → `terminal-entry.js` → `terminal.js` |
-| `/watchlist.html` | Вотчлист | `watchlist.js` |
 | `/script.html` | Скрипт (pattern scan) | `script-page-boot.js` → `script-page.js` (тоггл в Системных) |
 | `/algo-trading.html` | АлгоТрейдинг | `algo-trading-page-boot.js` / `algo-trading.js` (тоггл; live-бот только `.app`) |
 | `/diary/index.html` | Дневник | `trade-diary-page.js` → `js/trade/{bybit\|bingx}/diary/*` |
@@ -21,7 +20,7 @@
 
 `/coins` и `/trade` на сайте открывают Терминал (`vercel.json`). Файла `coins.html` нет.
 
-`terminal.js` — реализация страницы Терминал. Виджеты Вотчлиста — `watchlist.js`.
+`terminal.js` — реализация страницы Терминал.
 
 `js/asset-manifest.js` + `scripts/sync-asset-versions.cjs` — версии `?v=`.
 

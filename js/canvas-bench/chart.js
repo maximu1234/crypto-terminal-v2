@@ -39,7 +39,7 @@ priceScaleDragAnchorY
 import {
 APPEARANCE_EVENT,
 appearanceColor
-} from "../appearance-theme.js?v=a12dec97";
+} from "../appearance-theme.js?v=ac275520";
 
 const liveCandleCharts =
 new Set();
@@ -217,6 +217,26 @@ this.panPx = 0;
 this.axisW = options.axisWidth || 64;
 this.axisMin = this.axisW;
 this.axisLabelPx = 12;
+const labelPx =
+Math.round(
+Number(
+options.axisLabelPx
+)
+);
+if(
+Number.isFinite(
+labelPx
+)
+){
+this.axisLabelPx =
+Math.max(
+8,
+Math.min(
+12,
+labelPx
+)
+);
+}
 this.timeH = 0;
 this.rightOffsetBars = 12;
 this.rightMarginRatio = 0;
@@ -819,6 +839,16 @@ Math.ceil(labelW) + 18
 }
 
 setAxisWidth(px){
+
+if(
+px ==
+null
+){
+this.axisWidthLock = 0;
+this.axisMin = 56;
+this.scheduleRebuild();
+return;
+}
 
 const next =
 Math.max(

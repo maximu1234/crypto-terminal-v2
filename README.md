@@ -1,6 +1,6 @@
 # Multichart
 
-Мультичарт для криптовалют: скринер, терминал, вотчлист, алерты, дневник и торговля Bybit. Тот же UI на сайте (Vercel) и в Multichart.app. Живой алгобот и торговля BingX — в приложении.
+Мультичарт для криптовалют: скринер, терминал, алерты, дневник и торговля Bybit. Тот же UI на сайте (Vercel) и в Multichart.app. Живой алгобот и торговля BingX — в приложении.
 
 Текущая подпись: веб `v0.233`, desktop `1.2.17` (`js/release-marker.js`). Карта модулей: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -10,7 +10,6 @@
 |----------|-----|------|
 | Скринер | `/`, `/screener.html` | `js/screener.js` |
 | Терминал | `/terminal.html` | `js/terminal-page-boot.js` → `js/terminal.js` |
-| Вотчлист | `/watchlist.html` | `js/watchlist.js` |
 | Дневник | `/diary/` | `js/trade-diary-page.js` |
 | Алерты | `/alerts/` | `js/alerts-page.js` |
 | Скрипт | `/script.html` | `js/script-page.js`, тоггл в Системных |
@@ -53,7 +52,7 @@ Desktop: [docs/DESKTOP_APP.md](docs/DESKTOP_APP.md). Торговля: [docs/TRA
 ## Структура
 
 ```
-index.html, screener.html, terminal.html, watchlist.html
+index.html, screener.html, terminal.html
 algo-trading.html, script.html, listings.html, trade-calculator.html
 diary/, alerts/, system/
 api/                   — Vercel: bybit, bingx, moex, twelvedata, site-gate

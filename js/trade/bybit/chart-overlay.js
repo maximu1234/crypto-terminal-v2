@@ -17,12 +17,12 @@ clearDismissedStops
 
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=6df7e397";
+} from "../../market-api.js?v=e0ff532c";
 
 import {
 seriesPriceToUsdt,
 usdtPriceToSeries
-} from "../../chart/btc-quote.js?v=2aa65b9c";
+} from "../../chart/btc-quote.js?v=27041f2c";
 
 import {
 getTradeConfig
