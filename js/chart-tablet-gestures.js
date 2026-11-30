@@ -5,7 +5,7 @@
  */
 import {
 isPriceScalePlusChromeTarget
-} from "./tablet-gesture-policy.js?v=54c860db";
+} from "./tablet-gesture-policy.js?v=190cd48a";
 
 const HOLD_MS =
 500;

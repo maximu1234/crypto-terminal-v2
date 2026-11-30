@@ -4,7 +4,7 @@
  */
 import {
   mountMobileReadOnlyChart
-} from "./chart-lite.js?v=39c1f44a";
+} from "./chart-lite.js?v=2154d189";
 import {
   loadMarketSymbols,
   peekMarketSymbolsCache

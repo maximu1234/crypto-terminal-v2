@@ -4,11 +4,11 @@
  */
 import {
 listCachedPositionsForSymbol
-} from "../trade-positions-cache.js?v=544415ed";
+} from "../trade-positions-cache.js?v=8336183b";
 
 import {
 listCachedOpenOrders
-} from "../trade-chart-orders.js?v=763ac802";
+} from "../trade-chart-orders.js?v=e4aa9c9a";
 
 import {
 formatTradePnl,

@@ -7,7 +7,7 @@ computeChartFutureMarginBars,
 computeCoinsChartViewportPlan,
 equalizeLinkedPanePriceScales,
 syncLinkedChartTimescales
-} from "../chart-import.js?v=6a22fd62";
+} from "../chart-import.js?v=08555770";
 
 import {
 terminalVisibleBars,

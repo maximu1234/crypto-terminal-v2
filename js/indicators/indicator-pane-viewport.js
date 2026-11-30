@@ -5,7 +5,7 @@
  */
 import {
 syncLinkedChartTimescales
-} from "../chart-import.js?v=6a22fd62";
+} from "../chart-import.js?v=08555770";
 
 /**
  * After enabling a pane: copy main → pane only.

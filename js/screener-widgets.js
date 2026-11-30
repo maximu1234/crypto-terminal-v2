@@ -24,7 +24,7 @@ mountWidgetStackCrosshair,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=6a22fd62";
+} from "./chart-import.js?v=08555770";
 
 import {
 isIpadWebViewport
@@ -54,11 +54,11 @@ SCREENER_WIDGET_OSCILLATOR_MACD,
 createScreenerAoChart,
 createScreenerMacdChart,
 isScreenerHistogramOscillator
-} from "./screener-widget-oscillator.js?v=3c32ae2e";
+} from "./screener-widget-oscillator.js?v=9a64fb3d";
 
 import {
 readStoredRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=39a26b29";
+} from "./indicators/rsi-pane.js?v=278b0e90";
 
 let deps = null;
 

@@ -13,7 +13,7 @@ applyRsiSeriesColorMode,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 syncLinkedChartTimescales
-} from "./chart-import.js?v=6a22fd62";
+} from "./chart-import.js?v=08555770";
 
 import {
 applyLiveSeriesUpdate,
@@ -43,7 +43,7 @@ ALGO_TICKER_SCAN_HISTORY_REQUESTS
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=39a26b29";
+} from "./indicators/rsi-pane.js?v=278b0e90";
 
 import {
 buildChartRsiPoints
@@ -62,7 +62,7 @@ bindLiveCandleCatchup
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=0a75dd2b";
+} from "./algo-trading-list.js?v=e5f8294d";
 
 import {
 mountAlgoTickerScanUi
@@ -85,7 +85,7 @@ mountAlgoRuntimeUi
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=9de1b303";
+} from "./algo-trading/bot-strategy-ui.js?v=b2e92030";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,7 +101,7 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=38608441";
+} from "./algo-trading/bot-session-log-server-ui.js?v=d42f9197";
 
 import {
 syncBotStrategiesToMain
@@ -109,15 +109,15 @@ syncBotStrategiesToMain
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=b3a972bd";
+} from "./algo-trading/trade/boot.js?v=37af84f6";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=f730ef04";
+} from "./algo-trading/drawings.js?v=a7155f21";
 
 import {
 mountAlgoTradingIndicators
-} from "./algo-trading/indicators.js?v=6dec2b84";
+} from "./algo-trading/indicators.js?v=92a324b1";
 
 import {
 mountAlgoPatternEntryOverlay
@@ -259,7 +259,7 @@ syncRsiLevelDom as syncRsiLevelDomEl,
 setRsiHud as setRsiHudEl,
 lastRsiValue as lastRsiValueFromCandles,
 layoutRsiPane
-} from "./algo-trading/page-rsi.js?v=037a3dd1";
+} from "./algo-trading/page-rsi.js?v=568b4bb3";
 
 import {
 bindAlgoStatsPanelResize

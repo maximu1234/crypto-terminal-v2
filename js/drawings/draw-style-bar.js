@@ -9,7 +9,7 @@ parseDrawColor
 
 import {
 isCoarseTouchViewport
-} from "../chart-import.js?v=6a22fd62";
+} from "../chart-import.js?v=08555770";
 
 import {
 STROKE,
@@ -59,13 +59,13 @@ calcPositionVolumeUsd
 
 import {
 applyPositionVolumeFromDrawing
-} from "../trade-volume-presets.js?v=2dbc7a78";
+} from "../trade-volume-presets.js?v=a1a1bc05";
 
 import {
 stashDrawingStopsFromDrawing,
 clearDrawingStopsPending,
 hasDrawingStopsPending
-} from "../trade-auto-stops.js?v=c4985c88";
+} from "../trade-auto-stops.js?v=5fcd0966";
 
 import {
 touchShapeRevision

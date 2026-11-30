@@ -15,7 +15,7 @@ import {
 } from "./nav.js?v=4b83ad99";
 import {
   mountMobileScreenerPage
-} from "./screener-page.js?v=f65dc81b";
+} from "./screener-page.js?v=9ee2ebef";
 
 async function boot() {
   if (redirectNonPhoneFromMobile("/screener.html")) {

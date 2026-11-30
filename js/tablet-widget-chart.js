@@ -10,11 +10,11 @@ applyTabletMainChartScroll,
 mountChartRangeFreeze,
 tabletProbeCrosshairOptions,
 normalCrosshairOptions
-} from "./chart-import.js?v=6a22fd62";
+} from "./chart-import.js?v=08555770";
 
 import {
 createTabletGesturePolicy
-} from "./tablet-gesture-policy.js?v=54c860db";
+} from "./tablet-gesture-policy.js?v=190cd48a";
 
 const noop =
 ()=>{};
@@ -143,7 +143,7 @@ const {
 mountTabletChartGestures
 } =
 await import(
-"./chart-tablet-gestures.js?v=179d0eb5"
+"./chart-tablet-gestures.js?v=bc188cd5"
 );
 
 let probeActive =

@@ -19,11 +19,11 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=6a22fd62";
+} from "./chart-import.js?v=08555770";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=31b25346";
+} from "./terminal/terminal-prefs.js?v=e7878a88";
 
 import {
 calculateRSI,
@@ -58,7 +58,7 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=c6530160";
+} from "./chart-widget-host.js?v=8d6ff4e8";
 
 function buildBodyHtml(
 showRsi

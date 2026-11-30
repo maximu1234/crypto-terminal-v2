@@ -764,10 +764,36 @@ stopDragListeners.up
 );
 document.removeEventListener(
 "pointercancel",
-stopDragListeners.up
+stopDragListeners.cancel
 );
 stopDragListeners =
 null;
+
+}
+
+function abortStopDrag(){
+
+if(
+!dragStop
+){
+return;
+}
+
+const kind =
+dragStop.kind;
+
+dragStop =
+null;
+detachStopDragListeners();
+badgeLayoutCache?.elementsByKind?.get(
+kind
+)?.classList.remove(
+"is-dragging",
+"is-invalid"
+);
+invalidateBadgeLayoutCache();
+scheduleDraw();
+refreshEntryHoverFromPointer();
 
 }
 
@@ -793,10 +819,27 @@ void commitStopDrag();
 
 };
 
+/* Браузер отобрал палец (скролл/жест): не ставим стоп на полпути. */
+const cancel =
+e=>{
+
+if(
+!dragStop ||
+e.pointerId !==
+dragStop.pointerId
+){
+return;
+}
+
+abortStopDrag();
+
+};
+
 stopDragListeners =
 {
 move,
-up
+up,
+cancel
 };
 document.addEventListener(
 "pointermove",
@@ -808,7 +851,7 @@ up
 );
 document.addEventListener(
 "pointercancel",
-up
+cancel
 );
 
 }
@@ -858,6 +901,22 @@ true;
 invalidateBadgeLayoutCache();
 draw();
 attachStopDragListeners();
+
+/* Плашка под пальцем пересоздаётся в draw(), кнопка СЛ/ТП скрыта —
+   на iPad событие уходит в удалённый узел и перенос «отлипает».
+   Держим палец на корне оверлея, который живёт всё время переноса. */
+try{
+if(
+e.pointerType !==
+"mouse"
+){
+root?.setPointerCapture?.(
+e.pointerId
+);
+}
+}catch{
+/* ignore */
+}
 badgeLayoutCache?.elementsByKind?.get(
 kind
 )?.classList.add(

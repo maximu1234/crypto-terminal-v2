@@ -3,15 +3,15 @@
  */
 import {
 createTradeChartOverlay
-} from "./trade-chart-overlay.js?v=50be7927";
+} from "./trade-chart-overlay.js?v=a456d3be";
 
 import {
 createTradeChartOrders
-} from "./trade-chart-orders.js?v=763ac802";
+} from "./trade-chart-orders.js?v=e4aa9c9a";
 
 import {
 createTradePlusMenuHandler
-} from "./trade-order-plus-ui.js?v=c102c8b3";
+} from "./trade-order-plus-ui.js?v=0665b01c";
 
 import {
 TRADE_VOLUME_SLOT_COUNT,
@@ -20,7 +20,7 @@ focusActiveVolumePresetInput,
 getVolumeStateForSymbol,
 saveVolumeStateForSymbol,
 getActiveTradeVolumeUsdt
-} from "./trade-volume-presets.js?v=2dbc7a78";
+} from "./trade-volume-presets.js?v=a1a1bc05";
 
 import {
 marketMap
@@ -28,11 +28,11 @@ marketMap
 
 import {
 getLoadedTradeExchangeModules
-} from "./trade/module-router.js?v=3a0a799d";
+} from "./trade/module-router.js?v=22fa16fc";
 
 import {
 mountTradeLeverageControl
-} from "./trade-leverage-settings.js?v=04d6de4e";
+} from "./trade-leverage-settings.js?v=9ef4eee3";
 
 function normalizeSymbol(
 symbol

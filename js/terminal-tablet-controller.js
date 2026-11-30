@@ -15,11 +15,11 @@ normalCrosshairOptions,
 positionTabletProbeCrosshair,
 tabletProbeCrosshairOptions,
 TABLET_USE_CUSTOM_TOUCH_PAN
-} from "./chart-import.js?v=6a22fd62";
+} from "./chart-import.js?v=08555770";
 
 import {
 createTabletGesturePolicy
-} from "./tablet-gesture-policy.js?v=54c860db";
+} from "./tablet-gesture-policy.js?v=190cd48a";
 
 /** @deprecated legacy sandbox flag — удаляем из localStorage */
 const LEGACY_COINS_TABLET_V2_KEY =
@@ -395,7 +395,7 @@ const {
 mountTabletChartGestures
 } =
 await import(
-"./chart-tablet-gestures.js?v=179d0eb5"
+"./chart-tablet-gestures.js?v=bc188cd5"
 );
 
 const tabletGestureCtrl =

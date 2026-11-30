@@ -14,7 +14,7 @@ normalizeHtfTf
 
 import {
 syncPaneViewportAfterData
-} from "./indicator-pane-viewport.js?v=219514e1";
+} from "./indicator-pane-viewport.js?v=c142097f";
 
 import {
 openIndicatorColorPicker,

@@ -43,7 +43,7 @@ SCREENER_WIDGET_OSCILLATOR_MACD,
 SCREENER_WIDGET_OSCILLATOR_RSI,
 getScreenerWidgetOscillator,
 setScreenerWidgetOscillator
-} from "./screener-widget-oscillator.js?v=3c32ae2e";
+} from "./screener-widget-oscillator.js?v=9a64fb3d";
 
 import {
 CANDLE_COLOR_CLASSIC,

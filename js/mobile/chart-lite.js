@@ -7,7 +7,7 @@ import {
   applyScreenerZoom,
   SCREENER_MAX_BARS,
   SCREENER_VISIBLE_BARS
-} from "../chart-import.js?v=6a22fd62";
+} from "../chart-import.js?v=08555770";
 import {
   loadMarketHistory
 } from "../market-api.js?v=e0ff532c";
