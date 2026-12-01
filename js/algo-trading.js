@@ -13,7 +13,7 @@ applyRsiSeriesColorMode,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 syncLinkedChartTimescales
-} from "./chart-import.js?v=08555770";
+} from "./chart-import.js?v=ef519598";
 
 import {
 applyLiveSeriesUpdate,
@@ -43,7 +43,7 @@ ALGO_TICKER_SCAN_HISTORY_REQUESTS
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=278b0e90";
+} from "./indicators/rsi-pane.js?v=71f9767a";
 
 import {
 buildChartRsiPoints
@@ -62,7 +62,7 @@ bindLiveCandleCatchup
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=b7f51cff";
+} from "./algo-trading-list.js?v=350d1647";
 
 import {
 mountAlgoTickerScanUi
@@ -85,7 +85,7 @@ mountAlgoRuntimeUi
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=25038589";
+} from "./algo-trading/bot-strategy-ui.js?v=8152cf8b";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,7 +101,7 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=fb1dbef1";
+} from "./algo-trading/bot-session-log-server-ui.js?v=8d0eb12e";
 
 import {
 syncBotStrategiesToMain
@@ -109,15 +109,15 @@ syncBotStrategiesToMain
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=d2fadf92";
+} from "./algo-trading/trade/boot.js?v=e6a20de1";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=1e19feb1";
+} from "./algo-trading/drawings.js?v=bd7eb576";
 
 import {
 mountAlgoTradingIndicators
-} from "./algo-trading/indicators.js?v=92a324b1";
+} from "./algo-trading/indicators.js?v=81311a66";
 
 import {
 mountAlgoPatternEntryOverlay
@@ -125,11 +125,11 @@ mountAlgoPatternEntryOverlay
 
 import {
 mountRsiTouchFlipHost
-} from "./algo-trading/rsi-touch-flip-panel.js?v=8624e498";
+} from "./algo-trading/rsi-touch-flip-panel.js?v=21c40354";
 
 import {
 mountMacdFlipTouchHost
-} from "./algo-trading/macd-flip-touch-panel.js?v=7c196fec";
+} from "./algo-trading/macd-flip-touch-panel.js?v=699d3934";
 
 import {
 loadRsiTouchFlipPrefs,
@@ -259,7 +259,7 @@ syncRsiLevelDom as syncRsiLevelDomEl,
 setRsiHud as setRsiHudEl,
 lastRsiValue as lastRsiValueFromCandles,
 layoutRsiPane
-} from "./algo-trading/page-rsi.js?v=568b4bb3";
+} from "./algo-trading/page-rsi.js?v=dd1db881";
 
 import {
 bindAlgoStatsPanelResize
@@ -759,6 +759,8 @@ rsi.series;
 const ALGO_AXIS_LABEL_PX = 10;
 
 function applyAlgoAxisFonts(){
+/* Плашка текущей цены (HUD) — тот же размер, что и подписи шкалы. */
+document.body.style.setProperty("--chart-axis-px", `${ALGO_AXIS_LABEL_PX}px`);
 chart?.setAxisLabelPx?.(ALGO_AXIS_LABEL_PX);
 rsiChart?.setAxisLabelPx?.(ALGO_AXIS_LABEL_PX);
 for(const id of ["rsi-chart", "volume-chart", "ao-chart", "macd-chart"]){

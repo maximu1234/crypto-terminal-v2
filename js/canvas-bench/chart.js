@@ -77,6 +77,12 @@ const AXIS_LABEL_FONT =
 "12px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif";
 const AXIS_LABEL_PAD =
 10;
+/* Минимальный шрифт подписей шкалы при подгонке под узкую панель. */
+const AXIS_FIT_MIN_PX =
+6;
+/* Запас справа, чтобы цифры не упирались в край панели. */
+const AXIS_FIT_RIGHT_PAD =
+3;
 
 function priceDigits(price){
 
@@ -217,6 +223,8 @@ this.panPx = 0;
 this.axisW = options.axisWidth || 64;
 this.axisMin = this.axisW;
 this.axisLabelPx = 12;
+this.axisFitText = false;
+this.axisFitPx = 0;
 const labelPx =
 Math.round(
 Number(
@@ -753,9 +761,73 @@ this.panPx
 
 }
 
-axisLabelFont(){
+axisLabelFont(px = this.axisLabelPx){
 
-return `${this.axisLabelPx}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
+return `${px}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
+
+}
+
+/** Сетка из нескольких ячеек: длинные цены уменьшают шрифт, а не обрезаются. */
+setAxisFitText(on){
+
+const next = Boolean(on);
+
+if(next === this.axisFitText){
+return;
+}
+
+this.axisFitText = next;
+this.axisFitPx = 0;
+this.scheduleRebuild?.();
+
+}
+
+/** Размер шрифта, при котором самый широкий текст влезает в availW. */
+fitAxisPx(texts, availW){
+
+const base = this.axisLabelPx;
+
+if(!this.axisFitText || !(availW > 0)){
+return base;
+}
+
+const mctx =
+this._axisMeasureCtx ||
+(this._axisMeasureCtx = document.createElement("canvas").getContext("2d"));
+
+if(!mctx){
+return base;
+}
+
+let px = base;
+
+while(px > AXIS_FIT_MIN_PX){
+
+mctx.font = this.axisLabelFont(px);
+let widest = 0;
+
+for(const text of texts){
+widest = Math.max(widest, mctx.measureText(String(text)).width);
+}
+
+if(widest <= availW){
+break;
+}
+
+px -= 0.5;
+
+}
+
+return Math.max(AXIS_FIT_MIN_PX, px);
+
+}
+
+/** Фактический размер шрифта шкалы после подгонки под ширину. */
+getEffectiveAxisLabelPx(){
+
+return this.axisFitText && this.axisFitPx > 0
+? this.axisFitPx
+: this.axisLabelPx;
 
 }
 
@@ -852,7 +924,7 @@ return;
 
 const next =
 Math.max(
-56,
+40,
 Math.min(
 120,
 Math.round(
@@ -1114,7 +1186,38 @@ ctx.strokeStyle =
 this.showGrid || this.opaque
 ? GRID
 : "rgba(0,0,0,0)";
-ctx.font = this.axisLabelFont();
+
+let tickPx = this.axisLabelPx;
+
+if(this.axisFitText){
+
+const fitTexts =
+labels.map(label=>label.text);
+const lastCandle =
+this.candles[this.candles.length - 1];
+
+if(lastCandle && this.lastValueVisible){
+fitTexts.push(
+(this.formatAxisPrice || formatPrice)(lastCandle.close)
+);
+}
+
+tickPx =
+this.fitAxisPx(
+fitTexts,
+Math.max(0, cssW - plotRight) -
+AXIS_LABEL_PAD -
+AXIS_FIT_RIGHT_PAD
+);
+
+if(tickPx !== this.axisFitPx){
+this.axisFitPx = tickPx;
+window.dispatchEvent(new CustomEvent("chart-axis-fit"));
+}
+
+}
+
+ctx.font = this.axisLabelFont(tickPx);
 ctx.fillStyle = axisInk();
 ctx.textAlign = this.alignAxisLabelsLeft ? "left" : "right";
 ctx.beginPath();
@@ -1810,7 +1913,8 @@ candle.close >= candle.open
 : appearanceColor("priceHudDown");
 const text =
 (this.formatAxisPrice || formatPrice)(candle.close);
-ctx.font = this.axisLabelFont();
+ctx.font =
+this.axisLabelFont(this.getEffectiveAxisLabelPx());
 ctx.textBaseline = "middle";
 ctx.textAlign = "left";
 const tagH =

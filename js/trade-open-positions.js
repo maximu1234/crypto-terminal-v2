@@ -3,7 +3,7 @@
  */
 import {
 syncTradePositionsCache
-} from "./trade-positions-cache.js?v=589efed9";
+} from "./trade-positions-cache.js?v=91aca705";
 
 import {
 isExchangeTradingEnabled
@@ -163,7 +163,7 @@ new CustomEvent(
 );
 
 void import(
-"./terminal/terminal-table.js?v=09fa1a7c"
+"./terminal/terminal-table.js?v=cdadd378"
 ).then(
 ({
 renderList

@@ -468,7 +468,7 @@ if(
 ){
 equityChartMod =
 await import(
-"./macd-flip-touch-equity-chart.js?v=e7cafe47"
+"./macd-flip-touch-equity-chart.js?v=c9878db2"
 );
 }
 

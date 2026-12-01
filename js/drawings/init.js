@@ -50,7 +50,7 @@ ensureDomChartCrosshair,
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack,
 fullCrosshairOptions
-} from "../chart-import.js?v=08555770";
+} from "../chart-import.js?v=ef519598";
 
 import {
 STROKE,
@@ -152,7 +152,7 @@ updateChartRulerLabelEl
 
 import {
 mountTabletDrawInput
-} from "../drawings-tablet-input.js?v=b180f2c1";
+} from "../drawings-tablet-input.js?v=ce92cc57";
 
 import {
 cloneDrawingsForUndo,
@@ -161,23 +161,23 @@ createDrawUndoStack
 
 import {
 createDrawDesktopSelection
-} from "./draw-edit-desktop.js?v=75ffdc15";
+} from "./draw-edit-desktop.js?v=860e8644";
 
 import {
 createDrawingsPersist
-} from "./drawings-persist.js?v=908fc4bb";
+} from "./drawings-persist.js?v=29cb8c55";
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=45528aee";
+} from "./draw-style-bar.js?v=748eab8c";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=135f0c0d";
+} from "./draw-alerts-chart.js?v=a655e061";
 
 import {
 createDrawPlacement
-} from "./draw-placement.js?v=99b8ace4";
+} from "./draw-placement.js?v=9b3c750a";
 
 import {
 createDrawTextEditor,
@@ -206,15 +206,15 @@ createBrushPlacement
 
 import {
 createDrawEditInteraction
-} from "./draw-edit-interaction.js?v=9d898d4b";
+} from "./draw-edit-interaction.js?v=70e5541b";
 
 import {
 createDrawChartInput
-} from "./draw-chart-input.js?v=a2c01fce";
+} from "./draw-chart-input.js?v=1668e704";
 
 import {
 createDrawPriceScale
-} from "./draw-price-scale.js?v=827479f4";
+} from "./draw-price-scale.js?v=bd3d35d9";
 
 import {
 createDrawRedrawLoop
@@ -323,7 +323,7 @@ startCoordRetryBurst as startCoordRetryBurstMoved,
 applyRemoteDrawingsToChart as applyRemoteDrawingsToChartMoved,
 syncDrawingsFromStorageNow as syncDrawingsFromStorageNowMoved,
 defaultHrayAnchorTime as defaultHrayAnchorTimeMoved
-} from "./draw-session.js?v=62988438";
+} from "./draw-session.js?v=355b92f5";
 let drawingsOwnerSeq =
 0;
 
@@ -1879,6 +1879,7 @@ scheduleRedraw,
 matchAlert(
 alert
 ){
+
 
 const src =
 String(
@@ -3591,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=79ff1760"
+"../alerts-cloud-sync.js?v=0be03098"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({
@@ -4431,6 +4432,7 @@ onPriceAlertsChanged
 
 }
 
+canvas.__plaqueEl?.remove();
 canvas.remove();
 
 chartRulerLabelEl?.remove();

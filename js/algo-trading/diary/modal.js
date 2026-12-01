@@ -18,7 +18,7 @@ import {
 import {
   closeTradeDetail,
   openTradeDetail
-} from "./detail-ui.js?v=ee0977ee";
+} from "./detail-ui.js?v=bdfc0baa";
 
 import {
   mountTradeDiaryPeriodPicker

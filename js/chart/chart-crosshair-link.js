@@ -14,12 +14,12 @@ positionDomChartCrosshair,
 positionDomChartCrosshairHorz,
 positionTabletProbeHorizInStack,
 hideTabletProbeHorizInStack
-} from "./chart-dom-crosshair.js?v=724fa04d";
+} from "./chart-dom-crosshair.js?v=e5fff2c2";
 
 import {
 chartPlotMetrics,
 isClientOnChartPriceScale
-} from "./chart-factory.js?v=59ec5169";
+} from "./chart-factory.js?v=845997db";
 
 export function linkChartsCrosshair({
 mainChart,

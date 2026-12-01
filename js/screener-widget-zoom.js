@@ -19,7 +19,7 @@ applyTabletRsiChartOptions,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=08555770";
+} from "./chart-import.js?v=ef519598";
 
 import {
 isIpadWebViewport
@@ -36,7 +36,7 @@ alignRsiWithCandleTimes
 
 import {
 readStoredRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=278b0e90";
+} from "./indicators/rsi-pane.js?v=71f9767a";
 
 import {
 subscribeKline,
@@ -65,7 +65,7 @@ createScreenerMacdChart,
 isScreenerHistogramOscillator,
 setScreenerAoData,
 setScreenerMacdData
-} from "./screener-widget-oscillator.js?v=9a64fb3d";
+} from "./screener-widget-oscillator.js?v=e4e47d51";
 
 import {
 shouldIgnoreTypingHotkey
@@ -1181,7 +1181,7 @@ const {
 mountWidgetTabletChart
 } =
 await import(
-"./tablet-widget-chart.js?v=b14de07c"
+"./tablet-widget-chart.js?v=15496cc0"
 );
 
 if(

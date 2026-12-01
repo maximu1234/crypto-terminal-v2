@@ -4,7 +4,7 @@
  */
 import {
 isCoarseTouchViewport
-} from "../chart-import.js?v=08555770";
+} from "../chart-import.js?v=ef519598";
 
 import {
 uid
@@ -49,7 +49,7 @@ touchShapeRevision
 
 import {
 stripAlertFromShape
-} from "./drawings-persist.js?v=908fc4bb";
+} from "./drawings-persist.js?v=29cb8c55";
 
 import {
 moveBrushHandle,

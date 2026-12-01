@@ -211,11 +211,7 @@ inset:0;
 z-index:15000;
 display:block;
 padding:0;
-/*
- * Лёгкое затемнение: 0.45 гасило тонкие свечи на log-шкале, пока
- * толстые линии EMA/AO оставались видны — казалось, что график пропал.
- */
-background:rgba(0,0,0,0.18);
+background:transparent;
 box-sizing:border-box;
 pointer-events:auto;
 }

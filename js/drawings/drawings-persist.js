@@ -125,9 +125,67 @@ ownerId = null
 } =
 deps;
 
+/** Убрать метку `snap` (старая подгонка якорей под ТФ) и вернуть исходные время/цену. */
+function restoreSnappedPoint(
+point
+){
+
+const meta =
+point?.snap;
+
+if(
+!meta ||
+typeof meta !==
+"object"
+){
+return;
+}
+
+if(
+Number.isFinite(
+meta.t
+) &&
+Number.isFinite(
+meta.orig
+)
+){
+point.time =
+meta.t;
+point.price =
+meta.orig;
+}
+
+delete point.snap;
+
+}
+
 function normalizeShape(
 shape
 ){
+
+for(
+const key of [
+"p1",
+"p2",
+"p3"
+]
+){
+restoreSnappedPoint(
+shape[
+key
+]
+);
+}
+
+if(
+Array.isArray(
+shape.points
+)
+){
+shape.points.forEach(
+restoreSnappedPoint
+);
+}
 
 if(
 !isElliottType(

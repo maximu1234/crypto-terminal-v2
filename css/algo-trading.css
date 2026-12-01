@@ -1315,7 +1315,7 @@ display:none;
 body.algo-trading-page .algo-bot-settings-modal-backdrop{
 position:absolute;
 inset:0;
-background:rgba(15,23,42,0.55);
+background:transparent;
 }
 
 body.algo-trading-page .algo-bot-settings-modal-card{
@@ -2505,7 +2505,7 @@ display:none;
 body.algo-trading-page .algo-universe-modal-backdrop{
 position:absolute;
 inset:0;
-background:rgba(15,23,42,0.55);
+background:transparent;
 }
 
 body.algo-trading-page .algo-universe-modal-card{
@@ -2626,7 +2626,7 @@ display:none;
 body.algo-trading-page .algo-optimize-modal-backdrop{
 position:absolute;
 inset:0;
-background:rgba(15,23,42,0.55);
+background:transparent;
 }
 
 body.algo-trading-page .algo-optimize-modal-card{
@@ -3592,7 +3592,7 @@ z-index: 12000;
 display: flex;
 align-items: center;
 justify-content: center;
-background: rgba(15, 23, 42, 0.45);
+background: transparent;
 }
 body.algo-trading-page .algo-remote-session-logs-modal.hidden{
 display: none;

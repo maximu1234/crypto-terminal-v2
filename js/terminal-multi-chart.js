@@ -5,32 +5,32 @@
  */
 import {
 createTerminalScreenerChartPane
-} from "./terminal-screener-chart-pane.js?v=236e369f";
+} from "./terminal-screener-chart-pane.js?v=488f10d7";
 
 import {
 initWidgetDrawings
-} from "./chart-widget-host.js?v=227209fc";
+} from "./chart-widget-host.js?v=f7defdb9";
 
 import {
 mountPriceAlertUi
-} from "./price-alert-ui.js?v=3441b682";
+} from "./price-alert-ui.js?v=2fd031e2";
 
 import {
 createTradePlusMenuHandler
-} from "./trade-order-plus-ui.js?v=552891bc";
+} from "./trade-order-plus-ui.js?v=6801e95d";
 
 import {
 openWidgetMarketPosition
-} from "./trade-market-entry.js?v=9a851431";
+} from "./trade-market-entry.js?v=440679bb";
 
 import {
 getActiveTradeVolumeUsdt,
 switchTradeVolumeSymbol
-} from "./trade-volume-presets.js?v=3c53346a";
+} from "./trade-volume-presets.js?v=94db3e2c";
 
 import {
 mountCellTradeLines
-} from "./terminal/terminal-cell-trade-lines.js?v=f2c71cbf";
+} from "./terminal/terminal-cell-trade-lines.js?v=791eb90f";
 
 const STORAGE_LAYOUT =
 "terminal_chart_layout_id_v2";
@@ -595,11 +595,123 @@ settings.lineColor ||
 
 }
 
+const INDICATOR_PANE_IDS =
+[
+"rsi",
+"volume",
+"ao",
+"macd"
+];
+
+/** Включены ли RSI / Volume / AO / MACD в меню индикаторов Терминала (глобально). */
+function readIndicatorPaneState(){
+
+const out =
+{};
+let prefs =
+null;
+
+for(
+const id of INDICATOR_PANE_IDS
+){
+
+let on =
+deps?.getIndicatorEnabled?.(
+id
+);
+
+if(
+typeof on !==
+"boolean"
+){
+
+if(
+!prefs
+){
+try{
+prefs =
+JSON.parse(
+localStorage.getItem(
+"chart_indicators_v1"
+) ||
+"{}"
+) ||
+{};
+}catch{
+prefs =
+{};
+}
+}
+
+on =
+prefs[
+id
+] !==
+undefined
+? !!prefs[
+id
+]
+: id ===
+"rsi";
+
+}
+
+out[
+id
+] =
+on;
+
+}
+
+return out;
+
+}
+
+/**
+ * Меню индикаторов действует на все ячейки сетки:
+ * выключенная панель исчезает полностью, включённая появляется везде.
+ */
+function syncIndicatorPanes(){
+
+const state =
+readIndicatorPaneState();
+const panes =
+INDICATOR_PANE_IDS.filter(
+id=>
+id !==
+"volume" &&
+state[
+id
+]
+).length;
+
+document.body.dataset.lowerPanes =
+String(
+panes
+);
+
+for(
+const pane of
+extraPanes.values()
+){
+pane.api?.setIndicatorPanes?.(
+state
+);
+}
+
+}
+
 function applyAxisFonts(){
 
 const px =
 axisPx(
 terminalLayoutCellCount()
+);
+
+/* Плашка текущей цены (HUD) — тот же размер, что и подписи шкалы. */
+document.body.style.setProperty(
+"--chart-axis-px",
+`${px}px`
 );
 
 deps?.getPrimaryChart?.()?.setAxisLabelPx?.(
@@ -634,6 +746,16 @@ px
 pane.api?.getRsiChart?.()?.setAxisLabelPx?.(
 px
 );
+
+for(
+const lowerChart of
+pane.api?.getLowerPaneCharts?.() ||
+[]
+){
+lowerChart.setAxisLabelPx?.(
+px
+);
+}
 }
 
 const count =
@@ -1509,7 +1631,13 @@ createTerminalScreenerChartPane(
 mountEl:
 body,
 showRsi:
-true
+true,
+lowerPanes:
+true,
+onLowerChartCreated:()=>{
+applyAxisFonts();
+scheduleAxisSync();
+}
 }
 );
 
@@ -1559,6 +1687,7 @@ extraPanes.set(
 slot,
 pane
 );
+syncIndicatorPanes();
 setSlotLabel(
 slot
 );
@@ -1679,6 +1808,10 @@ paintExtraRsiColors();
 
 let primaryTimeHome =
 null;
+let primaryAoHome =
+null;
+let primaryMacdHome =
+null;
 
 function rememberHome(
 el,
@@ -1756,6 +1889,14 @@ const rsiWrap =
 document.getElementById(
 "rsi-wrap"
 );
+const aoWrap =
+document.getElementById(
+"ao-wrap"
+);
+const macdWrap =
+document.getElementById(
+"macd-wrap"
+);
 const timeScale =
 document.getElementById(
 "chart-time-scale"
@@ -1783,6 +1924,16 @@ rememberHome(
 rsiWrap,
 primaryRsiHome
 );
+primaryAoHome =
+rememberHome(
+aoWrap,
+primaryAoHome
+);
+primaryMacdHome =
+rememberHome(
+macdWrap,
+primaryMacdHome
+);
 primaryTimeHome =
 rememberHome(
 timeScale,
@@ -1794,6 +1945,15 @@ count >
 1 &&
 slot0
 ){
+/* Порядок как в одиночном режиме: AO, MACD, RSI, шкала времени. */
+parkInSlot(
+aoWrap,
+slot0
+);
+parkInSlot(
+macdWrap,
+slot0
+);
 parkInSlot(
 rsiWrap,
 slot0
@@ -1802,13 +1962,7 @@ parkInSlot(
 timeScale,
 slot0
 );
-deps?.setRsiPaneActive?.(
-true
-);
-return;
-}
-
-if(
+}else if(
 count <=
 1
 ){
@@ -1820,8 +1974,17 @@ restoreHome(
 rsiWrap,
 primaryRsiHome
 );
+restoreHome(
+macdWrap,
+primaryMacdHome
+);
+restoreHome(
+aoWrap,
+primaryAoHome
+);
 }
 
+/* RSI выключен в меню — панель скрыта и в сетке, не только линия. */
 const showRsi =
 !rsiWrap.classList.contains(
 "indicator-pane-hidden"
@@ -1926,6 +2089,54 @@ return list;
 
 }
 
+/** Панели AO/MACD: главной ячейки (в сетке) и доп. ячеек — только режим сетки. */
+function gridPaneCharts(){
+
+const list =
+[];
+
+for(
+const id of [
+"ao-chart",
+"macd-chart"
+]
+){
+
+const chart =
+document.getElementById(
+id
+)?.__canvasLwChart;
+
+if(
+chart
+){
+list.push(
+chart
+);
+}
+
+}
+
+for(
+const pane of
+extraPanes.values()
+){
+list.push(
+...(
+pane.api?.getLowerPaneCharts?.() ||
+[]
+)
+);
+}
+
+return list;
+
+}
+
+/** Ширина шкалы цены в сетке из нескольких ячеек (1 = без изменения). */
+const GRID_AXIS_WIDTH_SCALE =
+0.81;
+
 function stableMultiAxisWidth(
 labelPx
 ){
@@ -1997,10 +2208,16 @@ count <=
 
 for(
 const chart of
-charts
+[
+...charts,
+...gridPaneCharts()
+]
 ){
 chart.setAxisWidth?.(
 null
+);
+chart.setAxisFitText?.(
+false
 );
 }
 
@@ -2008,19 +2225,30 @@ return;
 
 }
 
+/* Ценовая шкала в сетке на ~19% у́же (0.9 × 0.9); откат — GRID_AXIS_WIDTH_SCALE. */
 const width =
+Math.round(
 stableMultiAxisWidth(
 axisPx(
 count
 )
+) *
+GRID_AXIS_WIDTH_SCALE
 );
 
 for(
 const chart of
-charts
+[
+...charts,
+...gridPaneCharts()
+]
 ){
 chart.setAxisWidth?.(
 width
+);
+/* Длинные цены уменьшают шрифт шкалы, а не обрезаются справа. */
+chart.setAxisFitText?.(
+true
 );
 }
 
@@ -2407,6 +2635,11 @@ window.addEventListener(
 "terminal-rsi-line-color",
 paintExtraRsiColors
 );
+/* Меню индикаторов (RSI / Volume / AO / MACD) — глобально для всей сетки. */
+window.addEventListener(
+"terminal-indicator-toggle",
+syncIndicatorPanes
+);
 layoutId =
 readLayoutId();
 
@@ -2468,6 +2701,7 @@ applyLook();
 );
 
 pickerUi?.syncIcon?.();
+syncIndicatorPanes();
 setActive(
 0
 );

@@ -38,7 +38,7 @@ attachChartWheelDeadband
 
 import {
 createCanvasLwChart
-} from "./canvas-lw-host.js?v=2abb8dd2";
+} from "./canvas-lw-host.js?v=a1184479";
 
 /* time-axis: stable ticks + crisp labels (timefix4) */
 
@@ -54,7 +54,7 @@ hideDomChartCrosshairVert,
 positionDomChartCrosshairHorz,
 positionTabletProbeHorizInStack,
 hideTabletProbeHorizInStack
-} from "./chart-dom-crosshair.js?v=724fa04d";
+} from "./chart-dom-crosshair.js?v=e5fff2c2";
 
 const chartHostElements =
 new WeakMap();
@@ -1760,7 +1760,7 @@ lineEl.classList.remove(
 export {
 linkChartsCrosshair,
 mountWidgetStackCrosshair
-} from "./chart-crosshair-link.js?v=ec2cb942";
+} from "./chart-crosshair-link.js?v=b73f7d35";
 
 
 
@@ -1971,6 +1971,16 @@ hud.style.left = "auto";
 hud.style.width = `${gutter}px`;
 hud.style.top = `${y}px`;
 
+/* Сетка: шрифт плашки = шрифт шкалы после подгонки под ширину. */
+if(chart.isAxisFitText?.()){
+hud.style.setProperty(
+"--chart-axis-px",
+`${chart.getEffectiveAxisLabelPx?.() || 12}px`
+);
+}else{
+hud.style.removeProperty("--chart-axis-px");
+}
+
 }catch{
 hud.classList.add("hidden");
 }
@@ -2013,6 +2023,11 @@ ro.observe(
 wrapEl
 );
 
+window.addEventListener(
+"chart-axis-fit",
+scheduleUpdate
+);
+
 chart.timeScale().subscribeVisibleLogicalRangeChange(
 scheduleUpdate
 );
@@ -2045,6 +2060,10 @@ hudRaf
 );
 }
 
+window.removeEventListener(
+"chart-axis-fit",
+scheduleUpdate
+);
 ro.disconnect();
 hud?.remove();
 

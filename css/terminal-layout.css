@@ -806,10 +806,24 @@ body.terminal-page .coins-tf-desktop.hidden{
 display:none !important;
 }
 
-body.terminal-page.coins-multi-chart-on #volume-wrap,
-body.terminal-page.coins-multi-chart-on #ao-wrap,
-body.terminal-page.coins-multi-chart-on #macd-wrap{
+body.terminal-page.coins-multi-chart-on #volume-wrap{
 display:none !important;
+}
+
+/*
+ * Нижние панели индикаторов в сетке: RSI / AO / MACD одинаково во всех ячейках.
+ * Несколько панелей делят место: высота каждой = --coins-rsi-h × коэффициент.
+ */
+body.terminal-page.coins-multi-chart-on{
+--coins-lower-k:1;
+}
+
+body.terminal-page.coins-multi-chart-on[data-lower-panes="2"]{
+--coins-lower-k:0.62;
+}
+
+body.terminal-page.coins-multi-chart-on[data-lower-panes="3"]{
+--coins-lower-k:0.48;
 }
 
 body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #chart-wrap{
@@ -818,15 +832,23 @@ max-height:none;
 min-height:0;
 }
 
-body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #rsi-wrap{
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #rsi-wrap,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #ao-wrap,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #macd-wrap{
 display:flex !important;
-flex:0 0 var(--coins-rsi-h, 72px);
-height:var(--coins-rsi-h, 72px);
+flex:0 0 calc(var(--coins-rsi-h, 72px) * var(--coins-lower-k, 1));
+height:calc(var(--coins-rsi-h, 72px) * var(--coins-lower-k, 1));
 max-height:none;
-min-height:40px;
+min-height:30px;
 position:relative;
 overflow:visible;
 z-index:4;
+}
+
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #rsi-wrap.indicator-pane-hidden,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #ao-wrap.indicator-pane-hidden,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #macd-wrap.indicator-pane-hidden{
+display:none !important;
 }
 
 body.terminal-page.coins-multi-chart-on .chart-time-scale,
@@ -857,12 +879,13 @@ flex:1 1 auto;
 max-height:none;
 }
 
-body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-wrap{
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-wrap,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-lower-wrap{
 position:relative;
-flex:0 0 var(--coins-rsi-h, 72px);
-height:var(--coins-rsi-h, 72px);
+flex:0 0 calc(var(--coins-rsi-h, 72px) * var(--coins-lower-k, 1));
+height:calc(var(--coins-rsi-h, 72px) * var(--coins-lower-k, 1));
 max-height:none;
-min-height:40px;
+min-height:30px;
 min-width:0;
 border-top:1px solid #2a2e39;
 background:var(--app-chart-bg);
@@ -993,10 +1016,16 @@ transparent 9px
 );
 }
 
-body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-chart{
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-chart,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-lower-chart{
 position:absolute;
 inset:0;
 z-index:1;
+}
+
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-wrap.indicator-pane-hidden,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-lower-wrap.indicator-pane-hidden{
+display:none !important;
 }
 
 body.terminal-page.coins-drawings-ui-off #draw-toolbar,

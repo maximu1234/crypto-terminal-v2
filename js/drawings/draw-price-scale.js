@@ -7,7 +7,7 @@ chartScaleFont,
 CHART_SCALE_LABEL_PAD_LEFT,
 CHART_SCALE_LABEL_LINE_HEIGHT,
 scaleLabelTextColorForBackground
-} from "../chart-import.js?v=08555770";
+} from "../chart-import.js?v=ef519598";
 
 import {
 layoutScaleLabelYs,
@@ -149,11 +149,59 @@ y - th / 2;
 const textX =
 left + CHART_SCALE_LABEL_PAD_LEFT;
 
+/* Размер — как у подписей шкалы движка (на Терминале/Алго они мельче 12px). */
+let axisPx =
+Number(
+chart.getAxisLabelPx?.()
+);
+const scaleFont =
+Number.isFinite(
+axisPx
+) &&
+axisPx >
+0
+? chartScaleFont().replace(
+/\d+(?:\.\d+)?px/,
+`${axisPx}px`
+)
+: chartScaleFont();
+
 ctx.save();
 ctx.font =
-`normal ${chartScaleFont()}`;
+`normal ${scaleFont}`;
 ctx.textAlign = "left";
 ctx.textBaseline = "middle";
+
+/* Сетка: длинная цена на плашке уменьшает шрифт, а не обрезается. */
+if(
+chart.isAxisFitText?.() &&
+Number.isFinite(axisPx) &&
+axisPx > 0
+){
+
+axisPx =
+Math.min(
+axisPx,
+Number(chart.getEffectiveAxisLabelPx?.()) || axisPx
+);
+
+while(axisPx > 6){
+
+ctx.font =
+`normal ${chartScaleFont().replace(/\d+(?:\.\d+)?px/, `${axisPx}px`)}`;
+
+if(
+ctx.measureText(text).width <=
+scaleW - CHART_SCALE_LABEL_PAD_LEFT - 3
+){
+break;
+}
+
+axisPx -= 0.5;
+
+}
+
+}
 
 const bg =
 color || "rgba(30, 41, 59, 0.95)";
@@ -236,8 +284,102 @@ height
 
 }
 
-function drawPriceScaleLabels(ctx){
+/**
+ * Плашки цены рисуются на своём canvas поверх графика (z-index:2 в terminal.css).
+ * Холст рисунков лежит под #chart, и подписи шкалы движка перекрывали плашки.
+ */
+function plaqueContext(drawCtx){
 
+const host =
+drawCtx?.canvas;
+
+if(
+!host ||
+!wrapEl
+){
+return drawCtx;
+}
+
+let el =
+host.__plaqueEl;
+
+if(
+!el ||
+!el.isConnected
+){
+el =
+document.createElement(
+"canvas"
+);
+el.className =
+"drawings-scale-plaques";
+el.style.pointerEvents =
+"none";
+wrapEl.appendChild(
+el
+);
+host.__plaqueEl =
+el;
+}
+
+if(
+el.width !==
+host.width
+){
+el.width =
+host.width;
+}
+
+if(
+el.height !==
+host.height
+){
+el.height =
+host.height;
+}
+
+el.style.width =
+host.style.width;
+el.style.height =
+host.style.height;
+
+const ctx =
+el.getContext(
+"2d"
+);
+const dpr =
+window.devicePixelRatio ||
+1;
+
+ctx.setTransform(
+1,
+0,
+0,
+1,
+0,
+0
+);
+ctx.clearRect(
+0,
+0,
+el.width,
+el.height
+);
+ctx.scale(
+dpr,
+dpr
+);
+
+return ctx;
+
+}
+
+function drawPriceScaleLabels(drawCtx){
+
+const ctx =
+plaqueContext(
+drawCtx
+);
 const entries = [];
 const hideDrawings =
 getDrawingsHidden();

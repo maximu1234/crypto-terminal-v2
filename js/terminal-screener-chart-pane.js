@@ -19,11 +19,11 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=08555770";
+} from "./chart-import.js?v=ef519598";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=90adc227";
+} from "./terminal/terminal-prefs.js?v=46e500d7";
 
 import {
 calculateRSI,
@@ -58,7 +58,11 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=227209fc";
+} from "./chart-widget-host.js?v=f7defdb9";
+
+import {
+createCellLowerPanes
+} from "./terminal-cell-lower-panes.js?v=4e394ac6";
 
 function buildBodyHtml(
 showRsi
@@ -95,6 +99,10 @@ historyRequests =
 viewportMode =
 "screener",
 linkedCrosshairVertEl =
+null,
+lowerPanes =
+false,
+onLowerChartCreated =
 null
 }){
 
@@ -164,6 +172,9 @@ let symbol =
 let tf =
 "15";
 let disposeCrosshair =
+null;
+/** AO / MACD / Volume ячейки (только Терминал, lowerPanes: true). */
+let lower =
 null;
 
 function layoutRsi(){
@@ -576,6 +587,13 @@ bindRsiChartOptions();
 syncRsiPaneSize();
 ensureCrosshair();
 
+if(
+lowerPanes &&
+candles.length
+){
+updateRsiData();
+}
+
 return true;
 
 }
@@ -625,6 +643,21 @@ scheduleRsiLayoutRetries();
 }catch{
 /* chart disposed */
 }
+
+}
+
+function hasPaneIndicators(){
+
+return !!rsiSeries ||
+lower?.hasActive?.() === true;
+
+}
+
+/** RSI + AO/MACD/Volume ячейки одним проходом. */
+function refreshPaneIndicators(){
+
+updateRsiData();
+lower?.refresh?.();
 
 }
 
@@ -742,6 +775,7 @@ series =
 pair.series;
 
 ensureRsiChart();
+lower?.syncAll?.();
 
 if(
 !showRsi
@@ -986,6 +1020,33 @@ mountEl.querySelector(
 ".screener-rsi-hud-value"
 );
 
+if(
+lowerPanes &&
+showRsi
+){
+
+lower =
+createCellLowerPanes({
+mountEl,
+getMainChart:()=>
+chart,
+getCandles:()=>
+candles,
+padRows:rows=>
+buildRsiDisplayPoints(
+rows
+),
+isAlive:()=>
+alive,
+onChartCreated:lowerChart=>{
+onLowerChartCreated?.(
+lowerChart
+);
+}
+});
+
+}
+
 let rsiResizeObserver =
 null;
 
@@ -1148,9 +1209,9 @@ if(
 scaled ||
 rolled
 ) &&
-rsiSeries
+hasPaneIndicators()
 ){
-updateRsiData();
+refreshPaneIndicators();
 }
 
 }
@@ -1294,7 +1355,7 @@ candles.slice(
 series.setData(
 buildDisplayCandles()
 );
-updateRsiData();
+refreshPaneIndicators();
 
 }else if(
 kind ===
@@ -1318,9 +1379,9 @@ buildDisplayCandles
 
 if(
 isNewBar &&
-rsiSeries
+hasPaneIndicators()
 ){
-updateRsiData();
+refreshPaneIndicators();
 }
 
 }
@@ -1397,9 +1458,9 @@ candles.length -
 buildDisplayCandles
 );
 if(
-rsiSeries
+hasPaneIndicators()
 ){
-updateRsiData();
+refreshPaneIndicators();
 }
 }
 }
@@ -1434,9 +1495,9 @@ info?.appended,
 info?.prevLen
 );
 if(
-rsiSeries
+hasPaneIndicators()
 ){
-updateRsiData();
+refreshPaneIndicators();
 }
 }
 });
@@ -1557,7 +1618,7 @@ return;
 series.setData(
 buildDisplayCandles()
 );
-updateRsiData();
+refreshPaneIndicators();
 
 applyChartPriceFormat(
 series,
@@ -1622,6 +1683,9 @@ disposeCrosshair?.();
 disposeCrosshair =
 null;
 resizeObserver.disconnect();
+lower?.destroy?.();
+lower =
+null;
 rsiResizeObserver?.disconnect?.();
 rsiResizeObserver =
 null;
@@ -1669,6 +1733,49 @@ getChartEl:()=>
 chartContainer,
 getRsiChart:()=>
 rsiChart,
+getLowerPaneCharts:()=>
+lower?.getCharts?.() ||
+[],
+/** Глобальные индикаторы Терминала: RSI, AO, MACD — панели, Volume — гистограмма. */
+setIndicatorPanes(
+next
+){
+
+if(
+!lowerPanes ||
+!alive
+){
+return;
+}
+
+rsiWrapEl?.classList.toggle(
+"indicator-pane-hidden",
+next?.rsi ===
+false
+);
+
+lower?.setState?.(
+next
+);
+
+requestAnimationFrame(
+()=>{
+
+if(
+!alive
+){
+return;
+}
+
+syncChartSize();
+ensureRsiChart();
+syncRsiPaneSize();
+refreshPaneIndicators();
+
+}
+);
+
+},
 applyRsiLineColor(
 colorLines,
 lineColor

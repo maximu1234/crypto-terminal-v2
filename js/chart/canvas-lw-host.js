@@ -1441,6 +1441,13 @@ labelPx <= 10
 ? 6
 : 10;
 
+if(engine.axisFitText && typeof engine.fitAxisPx === "function"){
+ctx.font =
+engine.axisLabelFont(
+engine.fitAxisPx([String(tag.text)], w - pad - 3)
+);
+}
+
 ctx.fillStyle = tag.color;
 ctx.fillRect(layout.plotRight, y, w, h);
 ctx.fillStyle = scaleLabelTextColorForBackground(tag.color);
@@ -3321,6 +3328,18 @@ engine.scheduleRebuild();
 },
 setAxisLabelPx(px){
 engine.setAxisLabelPx?.(px);
+},
+setAxisFitText(on){
+engine.setAxisFitText?.(on);
+},
+isAxisFitText(){
+return Boolean(engine.axisFitText);
+},
+getEffectiveAxisLabelPx(){
+return engine.getEffectiveAxisLabelPx?.() ?? engine.axisLabelPx;
+},
+getAxisLabelPx(){
+return engine.axisLabelPx;
 },
 measurePriceAxis(){
 return engine.measurePriceAxis?.() || engine.axisW || 64;

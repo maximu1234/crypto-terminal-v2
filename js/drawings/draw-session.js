@@ -349,14 +349,39 @@ return null;
 
 const ts =
 host.coordChart.timeScale();
+const candles = candleSeries(host);
+
+/* Время внутри свечи старшего ТФ — колонка этой свечи (как в TradingView). */
+if(
+candles.length &&
+t >= candles[0].time &&
+t <= candles[candles.length - 1].time
+){
+
+const barOpen =
+host.containingBarOpenTime(
+candles,
+t
+);
+const snapped =
+barOpen == null
+? null
+: ts.timeToCoordinate(barOpen);
+
+if(
+snapped != null
+){
+return snapped;
+}
+
+}
+
 const direct =
 ts.timeToCoordinate(t);
 
 if(direct != null){
 return direct;
 }
-
-const candles = candleSeries(host);
 
 if(!candles.length){
 return null;

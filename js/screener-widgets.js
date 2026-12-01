@@ -24,7 +24,7 @@ mountWidgetStackCrosshair,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=08555770";
+} from "./chart-import.js?v=ef519598";
 
 import {
 isIpadWebViewport
@@ -54,13 +54,17 @@ SCREENER_WIDGET_OSCILLATOR_MACD,
 createScreenerAoChart,
 createScreenerMacdChart,
 isScreenerHistogramOscillator
-} from "./screener-widget-oscillator.js?v=9a64fb3d";
+} from "./screener-widget-oscillator.js?v=e4e47d51";
 
 import {
 readStoredRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=278b0e90";
+} from "./indicators/rsi-pane.js?v=71f9767a";
 
 let deps = null;
+
+/** Ширина ценовой шкалы виджетов Скринера (1 = без изменения). */
+const SCREENER_AXIS_WIDTH_SCALE =
+0.9;
 
 export function screenerGridAxisPx(
 count
@@ -282,6 +286,16 @@ if(
 ){
 return;
 }
+
+/* Пробуем: ценовая шкала виджетов на 10% у́же (откат — убрать множитель). */
+width =
+Math.max(
+40,
+Math.round(
+width *
+SCREENER_AXIS_WIDTH_SCALE
+)
+);
 
 for(
 const chart of
