@@ -37,6 +37,37 @@ export function mountMobileTradeLayer(host, api) {
   let orders = [];
   let drag = null;
   let press = null;
+  let aimPrice = null;
+  let aimPinned = false;
+
+  function formatAim(price) {
+    const digits = price >= 1000 ? 2 : price >= 1 ? 4 : 6;
+    return price.toLocaleString("en-US", { maximumFractionDigits: digits });
+  }
+
+  function showAim(price, pinned) {
+    aimPrice = price;
+    if (pinned) {
+      aimPinned = true;
+    }
+    paint();
+  }
+
+  function clearPreview() {
+    if (aimPinned || aimPrice == null) {
+      return;
+    }
+    aimPrice = null;
+    paint();
+  }
+
+  function clearAim() {
+    aimPrice = null;
+    aimPinned = false;
+    if (svg.isConnected) {
+      paint();
+    }
+  }
 
   function yOf(price) {
     const y = api.series?.priceToCoordinate?.(price);
@@ -99,6 +130,41 @@ export function mountMobileTradeLayer(host, api) {
         node.setAttribute("stroke-dasharray", "4 4");
       }
       svg.append(node);
+    }
+
+    if (aimPrice > 0) {
+      const y = yOf(aimPrice);
+      if (y != null) {
+        const guide = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        guide.setAttribute("x1", "0");
+        guide.setAttribute("x2", String(width));
+        guide.setAttribute("y1", String(y));
+        guide.setAttribute("y2", String(y));
+        guide.setAttribute("stroke", "#e7e9ee");
+        guide.setAttribute("stroke-width", "1.4");
+        guide.setAttribute("stroke-dasharray", "0.8 3.6");
+        guide.setAttribute("stroke-linecap", "round");
+        const label = formatAim(aimPrice);
+        const above = y > 18;
+        const textW = Math.max(36, label.length * 6.2);
+        const pill = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        pill.setAttribute("x", "6");
+        pill.setAttribute("y", above ? String(y - 16) : String(y + 3));
+        pill.setAttribute("width", String(textW + 10));
+        pill.setAttribute("height", "14");
+        pill.setAttribute("rx", "3");
+        pill.setAttribute("fill", "rgba(14,16,22,0.9)");
+        pill.setAttribute("stroke", "rgba(231,233,238,0.45)");
+        pill.setAttribute("stroke-width", "0.6");
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", "11");
+        text.setAttribute("y", above ? String(y - 6) : String(y + 13));
+        text.setAttribute("fill", "#e7e9ee");
+        text.setAttribute("font-size", "10");
+        text.setAttribute("font-family", "system-ui, sans-serif");
+        text.textContent = label;
+        svg.append(guide, pill, text);
+      }
     }
 
     if (drag?.badge?.isConnected) {
@@ -249,6 +315,9 @@ export function mountMobileTradeLayer(host, api) {
     if (price == null) {
       return;
     }
+    if (!aimPinned) {
+      showAim(price, false);
+    }
     press = {
       x: event.clientX,
       y: event.clientY,
@@ -259,6 +328,7 @@ export function mountMobileTradeLayer(host, api) {
         if (!held) {
           return;
         }
+        showAim(held.price, true);
         api.onLongPress?.(held.price);
       }, HOLD_MS)
     };
@@ -273,6 +343,7 @@ export function mountMobileTradeLayer(host, api) {
     if (Math.hypot(dx, dy) > HOLD_SLOP) {
       clearTimeout(press.timer);
       press = null;
+      clearPreview();
     }
   }
 
@@ -286,6 +357,7 @@ export function mountMobileTradeLayer(host, api) {
     }
     clearTimeout(press.timer);
     press = null;
+    clearPreview();
   }
 
   badges.addEventListener("pointerdown", onPointerDown);
@@ -323,6 +395,7 @@ export function mountMobileTradeLayer(host, api) {
       paint();
     },
     paint,
+    clearAim,
     destroy() {
       rangeUnsub?.();
       badges.removeEventListener("pointerdown", onPointerDown);

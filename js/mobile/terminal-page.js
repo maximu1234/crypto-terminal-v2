@@ -18,11 +18,11 @@ import {
   placePending,
   moveStop,
   moveOrder
-} from "./trade-lite.js?v=ba7a098a";
+} from "./trade-lite.js?v=a8d37e23";
 import {
   initMobileAlertsLite,
   createMobilePriceAlert
-} from "./alerts-lite.js?v=ef1ecf1d";
+} from "./alerts-lite.js?v=36fe0104";
 import {
   mountMobileRsiPane
 } from "./terminal/rsi-pane.js?v=254be18b";
@@ -30,7 +30,7 @@ import {
   mountMobileTradeLayer,
   pendingKinds,
   stopKindAllowed
-} from "./terminal/trade-layer.js?v=8ad0358f";
+} from "./terminal/trade-layer.js?v=8c6d4f93";
 
 const STORAGE_SYMBOL = "mc-mobile-terminal-symbol-v1";
 const STORAGE_TF = "mc-mobile-terminal-tf-v1";
@@ -208,6 +208,9 @@ export async function mountMobileTerminalPage(root) {
 
   function showSheet(name, open) {
     root.querySelector(`#mterm-sheet-${name}`)?.classList.toggle("hidden", !open);
+    if (name === "place" && !open) {
+      tradeLayer?.clearAim();
+    }
   }
 
   async function reloadOrders() {
@@ -378,7 +381,7 @@ export async function mountMobileTerminalPage(root) {
     }
     const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const { initDrawings } = await import("../drawings.js?v=713cad38");
+      const { initDrawings } = await import("../drawings.js?v=bc0b23b0");
       drawApi = initDrawings({
         chart: chartMount.chart,
         series: chartMount.series,
