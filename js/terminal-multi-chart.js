@@ -5,32 +5,32 @@
  */
 import {
 createTerminalScreenerChartPane
-} from "./terminal-screener-chart-pane.js?v=aac3856b";
+} from "./terminal-screener-chart-pane.js?v=0ff83209";
 
 import {
 initWidgetDrawings
-} from "./chart-widget-host.js?v=4ee6fdb2";
+} from "./chart-widget-host.js?v=eed49fcf";
 
 import {
 mountPriceAlertUi
-} from "./price-alert-ui.js?v=192fa396";
+} from "./price-alert-ui.js?v=577dd704";
 
 import {
 createTradePlusMenuHandler
-} from "./trade-order-plus-ui.js?v=f2680dd0";
+} from "./trade-order-plus-ui.js?v=9eb39efb";
 
 import {
 openWidgetMarketPosition
-} from "./trade-market-entry.js?v=43f7d2b3";
+} from "./trade-market-entry.js?v=f7832ef6";
 
 import {
 getActiveTradeVolumeUsdt,
 switchTradeVolumeSymbol
-} from "./trade-volume-presets.js?v=9a716cb9";
+} from "./trade-volume-presets.js?v=a0577696";
 
 import {
 mountCellTradeLines
-} from "./terminal/terminal-cell-trade-lines.js?v=8857c55c";
+} from "./terminal/terminal-cell-trade-lines.js?v=1aae2df6";
 
 const STORAGE_LAYOUT =
 "terminal_chart_layout_id_v2";

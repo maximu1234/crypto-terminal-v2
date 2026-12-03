@@ -3,7 +3,7 @@
  */
 import {
 jsUrl
-} from "../asset-manifest.js?v=fe933f5a";
+} from "../asset-manifest.js?v=1e15bf66";
 
 import {
 loadMarketOrderbook
@@ -28,12 +28,12 @@ applyPositionOverlays,
 applySlTpHighlights,
 resolvePositionOverlays,
 resolveSlTpPrices
-} from "./position-overlay.js?v=e5ac04fa";
+} from "./position-overlay.js?v=f15a7541";
 
 import {
 applyAlertUnderlines,
 resolveAlertPrices
-} from "./alert-overlay.js?v=23869aa6";
+} from "./alert-overlay.js?v=25c3add6";
 
 import {
 applyTriggerUnderlines,

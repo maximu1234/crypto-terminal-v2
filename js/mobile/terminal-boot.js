@@ -12,10 +12,10 @@ import {
 } from "./viewport.js?v=09b0598a";
 import {
   mountMobileNav
-} from "./nav.js?v=dbd54c30";
+} from "./nav.js?v=c024e0ab";
 import {
   mountMobileTerminalPage
-} from "./terminal-page.js?v=4af52ede";
+} from "./terminal-page.js?v=978d8f77";
 
 async function boot() {
   if (redirectNonPhoneFromMobile("/terminal.html")) {

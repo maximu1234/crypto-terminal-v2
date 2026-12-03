@@ -23,7 +23,7 @@ linkChartsCrosshair
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=3a0b7b9d";
+} from "./terminal/terminal-prefs.js?v=fd0ed1fa";
 
 import {
 calculateRSI,
@@ -58,7 +58,7 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=4ee6fdb2";
+} from "./chart-widget-host.js?v=eed49fcf";
 
 import {
 createCellLowerPanes

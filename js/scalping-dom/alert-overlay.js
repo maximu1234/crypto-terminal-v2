@@ -5,7 +5,7 @@
 import {
 alertPriceForDisplay,
 getActiveAlerts
-} from "../alerts.js?v=cfedcfe0";
+} from "../alerts.js?v=685507b7";
 
 function normalizeSymbol(
 raw
