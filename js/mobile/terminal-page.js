@@ -18,11 +18,11 @@ import {
   placePending,
   moveStop,
   moveOrder
-} from "./trade-lite.js?v=4e7e1503";
+} from "./trade-lite.js?v=0fc162f8";
 import {
   initMobileAlertsLite,
   createMobilePriceAlert
-} from "./alerts-lite.js?v=65d97e27";
+} from "./alerts-lite.js?v=8af1c9e6";
 import {
   mountMobileRsiPane
 } from "./terminal/rsi-pane.js?v=254be18b";
@@ -481,7 +481,7 @@ export async function mountMobileTerminalPage(root) {
     }
     const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const { initDrawings } = await import("../drawings.js?v=6be36a8d");
+      const { initDrawings } = await import("../drawings.js?v=6e3fc2d3");
       drawApi = initDrawings({
         chart: chartMount.chart,
         series: chartMount.series,
@@ -573,6 +573,24 @@ export async function mountMobileTerminalPage(root) {
       /* ignore */
     }
   });
+
+  function onDrawingVolume(event) {
+    const eventSymbol = String(event?.detail?.symbol || "").replace(/\.P$/i, "").trim().toUpperCase();
+    if (eventSymbol && eventSymbol !== symbol) {
+      return;
+    }
+    const volume = Math.round(Number(event?.detail?.volumeUsdt) * 100) / 100;
+    if (!(volume > 0) || !usdtInput) {
+      return;
+    }
+    usdtInput.value = String(volume);
+    try {
+      localStorage.setItem(STORAGE_USDT, String(volume));
+    } catch {
+      /* ignore */
+    }
+  }
+  window.addEventListener("trade-apply-position-volume", onDrawingVolume);
 
   root.addEventListener("click", async (event) => {
     const open = event.target.closest?.("[data-open]")?.getAttribute("data-open");
@@ -667,6 +685,7 @@ export async function mountMobileTerminalPage(root) {
 
   const stop = () => {
     clearInterval(poll);
+    window.removeEventListener("trade-apply-position-volume", onDrawingVolume);
     coinsUnmount?.();
     tradeLayer?.destroy();
     try {

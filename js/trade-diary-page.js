@@ -9,7 +9,7 @@ import {
 import {
   getLoadedTradeExchangeModules,
   loadTradeExchangeModules
-} from "./trade/module-router.js?v=2d71c3b5";
+} from "./trade/module-router.js?v=7e0d86e0";
 
 import {
   installWebTradingShell

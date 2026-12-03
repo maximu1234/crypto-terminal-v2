@@ -10,17 +10,17 @@ EXCHANGE_CHANGED_EVENT
 
 import {
 clearTradePositionsCache
-} from "./trade-positions-cache.js?v=f3ca7ab5";
+} from "./trade-positions-cache.js?v=8321d739";
 
 import {
 stopTradeStreamBridge,
 startTradeStreamBridge
-} from "./trade-stream-bridge.js?v=38fcea05";
+} from "./trade-stream-bridge.js?v=c9da7813";
 
 import {
 loadTradeExchangeModules,
 resetTradeExchangeModules
-} from "./trade/module-router.js?v=2d71c3b5";
+} from "./trade/module-router.js?v=7e0d86e0";
 
 const BODY_CLASS =
 "exchange-trading-inactive";
