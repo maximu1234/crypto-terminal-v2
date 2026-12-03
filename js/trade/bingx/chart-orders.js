@@ -29,10 +29,9 @@ symbol
 ){
 
 const sym =
-String(
-symbol ||
-""
-).trim().toUpperCase();
+normalizeOverlaySymbol(
+symbol
+);
 
 if(
 !sym
@@ -42,10 +41,9 @@ return [];
 
 return publishedOpenOrders.filter(
 row=>
-String(
-row?.symbol ||
-""
-).toUpperCase() ===
+normalizeOverlaySymbol(
+row?.symbol
+) ===
 sym
 );
 
@@ -61,6 +59,12 @@ list
 )
 ? list.slice()
 : [];
+
+window.dispatchEvent(
+new CustomEvent(
+"trade-cached-orders"
+)
+);
 
 }
 
@@ -1857,6 +1861,11 @@ signal
 function applyStreamOrders(
 allOrders
 ){
+
+publishOpenOrders(
+allOrders ||
+[]
+);
 
 if(
 chartSwitchFrozen

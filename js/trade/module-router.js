@@ -29,8 +29,8 @@ export async function loadTradeExchangeModules(exchangeId) {
 
   const generation = ++loadGeneration;
   const pending = (id === "bingx"
-    ? import("./bingx/bundle.js?v=93c2fe42")
-    : import("./bybit/bundle.js?v=79648713")
+    ? import("./bingx/bundle.js?v=edc9799a")
+    : import("./bybit/bundle.js?v=a17ba77d")
   ).then((mod) => {
     if (generation !== loadGeneration) {
       return modules;

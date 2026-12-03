@@ -2192,6 +2192,18 @@ engine.layout.plotW < 2 ||
 return;
 }
 
+if(
+!logicalRangeFitsSeries(
+pinnedRange,
+engine.candles.length,
+engine.rightOffsetBars
+)
+){
+pinnedRange = null;
+pinWaitingForLayout = false;
+return;
+}
+
 applyLogicalRange(engine, pinnedRange);
 pinWaitingForLayout = false;
 
@@ -2475,6 +2487,23 @@ return;
 }
 
 if(!Number.isFinite(range?.from) || !Number.isFinite(range?.to)){
+return;
+}
+
+/*
+ * Чужое индексное окно (другая ячейка, догон истории, панель)
+ * длиннее этой серии уезжает в пустоту: шкала и рисунки
+ * остаются, свечи пропадают. Пока ряд не загружен — окно
+ * можно отложить, его проверит следующий вызов.
+ */
+if(
+engine.candles.length > 1 &&
+!logicalRangeFitsSeries(
+range,
+engine.candles.length,
+engine.rightOffsetBars
+)
+){
 return;
 }
 

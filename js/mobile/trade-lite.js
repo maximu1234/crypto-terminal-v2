@@ -9,12 +9,12 @@ import {
 } from "../market-api.js?v=e0ff532c";
 import {
   loadTradeExchangeModules
-} from "../trade/module-router.js?v=68c1108e";
+} from "../trade/module-router.js?v=d8b138cb";
 import {
   getAllCachedPositions,
   syncTradePositionsCache,
   initTradePositionsCache
-} from "../trade-positions-cache.js?v=91aca705";
+} from "../trade-positions-cache.js?v=372c65f5";
 
 function tradingApi() {
   return window.cryptoTerminalDesktop?.trading || null;
@@ -34,7 +34,7 @@ export async function initMobileTradeLite() {
   document.body.classList.add("trade-page");
   try {
     const { initExchangeTradingGate } = await import(
-      "../exchange-trading-gate.js?v=9bae0846"
+      "../exchange-trading-gate.js?v=834b7ef9"
     );
     await initExchangeTradingGate();
   } catch (err) {
@@ -42,7 +42,7 @@ export async function initMobileTradeLite() {
   }
   try {
     const { initTradePositionsLive } = await import(
-      "../trade-positions-live.js?v=a47f5831"
+      "../trade-positions-live.js?v=a22c3632"
     );
     initTradePositionsLive();
   } catch {
@@ -99,7 +99,7 @@ export async function cancelOpenOrder(order) {
 
 export async function openMarket(symbol, side, volumeUsdt, stops = {}) {
   const { openWidgetMarketPosition } = await import(
-    "../trade-market-entry.js?v=440679bb"
+    "../trade-market-entry.js?v=a436d95b"
   );
   const slUsd = Number(stops.slUsd);
   const tpUsd = Number(stops.tpUsd);
@@ -109,6 +109,55 @@ export async function openMarket(symbol, side, volumeUsdt, stops = {}) {
     volumeUsdt: Number(volumeUsdt),
     autoSlUsd: Number.isFinite(slUsd) && slUsd > 0 ? slUsd : 0,
     autoTpUsd: Number.isFinite(tpUsd) && tpUsd > 0 ? tpUsd : 0
+  });
+}
+
+export async function placePending(symbol, kind, price, volumeUsdt, markPrice) {
+  const api = tradingApi();
+  if (!api?.placeOrder) {
+    throw new Error("placeOrder unavailable");
+  }
+  const mark = Number(markPrice);
+  return api.placeOrder({
+    symbol: String(symbol || "").replace(/\.P$/i, "").toUpperCase(),
+    kind,
+    price: Number(price),
+    volumeUsdt: Number(volumeUsdt),
+    markPrice: Number.isFinite(mark) && mark > 0 ? mark : Number(price)
+  });
+}
+
+export async function moveStop(symbol, kind, price, position) {
+  const api = tradingApi();
+  if (!api?.setPositionStop) {
+    throw new Error("setPositionStop unavailable");
+  }
+  const sym = String(symbol || "").replace(/\.P$/i, "").toUpperCase();
+  return api.setPositionStop(sym, kind, Number(price), {
+    side: position?.side,
+    positionSide: position?.positionSide,
+    position
+  });
+}
+
+export async function moveOrder(order, price) {
+  const api = tradingApi();
+  if (!api?.amendOrder) {
+    throw new Error("amendOrder unavailable");
+  }
+  const symbol = String(order?.symbol || "").replace(/\.P$/i, "").toUpperCase();
+  const qty = order?.qty || order?.leavesQty || order?.quantity;
+  const trigger = Number(order?.triggerPrice);
+  const orderKind =
+    order?.orderKind ||
+    (Number.isFinite(trigger) && trigger > 0 ? "stop" : "limit");
+  return api.amendOrder({
+    symbol,
+    orderId: order?.orderId || order?.id,
+    price: Number(price),
+    orderKind,
+    qty,
+    quantity: qty
   });
 }
 

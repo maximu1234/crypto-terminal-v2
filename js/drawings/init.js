@@ -50,7 +50,7 @@ ensureDomChartCrosshair,
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack,
 fullCrosshairOptions
-} from "../chart-import.js?v=ef519598";
+} from "../chart-import.js?v=07a54463";
 
 import {
 STROKE,
@@ -152,7 +152,7 @@ updateChartRulerLabelEl
 
 import {
 mountTabletDrawInput
-} from "../drawings-tablet-input.js?v=ce92cc57";
+} from "../drawings-tablet-input.js?v=c4c45413";
 
 import {
 cloneDrawingsForUndo,
@@ -161,7 +161,7 @@ createDrawUndoStack
 
 import {
 createDrawDesktopSelection
-} from "./draw-edit-desktop.js?v=860e8644";
+} from "./draw-edit-desktop.js?v=a5f92de0";
 
 import {
 createDrawingsPersist
@@ -169,15 +169,15 @@ createDrawingsPersist
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=748eab8c";
+} from "./draw-style-bar.js?v=a64bba97";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=a655e061";
+} from "./draw-alerts-chart.js?v=e03f37be";
 
 import {
 createDrawPlacement
-} from "./draw-placement.js?v=9b3c750a";
+} from "./draw-placement.js?v=25702acb";
 
 import {
 createDrawTextEditor,
@@ -206,15 +206,15 @@ createBrushPlacement
 
 import {
 createDrawEditInteraction
-} from "./draw-edit-interaction.js?v=70e5541b";
+} from "./draw-edit-interaction.js?v=10c964d0";
 
 import {
 createDrawChartInput
-} from "./draw-chart-input.js?v=1668e704";
+} from "./draw-chart-input.js?v=d906ef4e";
 
 import {
 createDrawPriceScale
-} from "./draw-price-scale.js?v=bd3d35d9";
+} from "./draw-price-scale.js?v=4438b5cd";
 
 import {
 createDrawRedrawLoop
@@ -3592,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=0be03098"
+"../alerts-cloud-sync.js?v=8f5f33aa"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({

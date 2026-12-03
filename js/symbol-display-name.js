@@ -1423,6 +1423,24 @@ turnover
 );
 }
 
+/*
+ * Легенда индикатора стоит в том же углу, что и подпись.
+ * Фиксированный top срабатывал только когда имя видно,
+ * и на монете без имени легенда ложилась на объём.
+ */
+const legend =
+wrap.querySelector(
+".chart-indicator-legend"
+);
+
+if(
+legend
+){
+caption.appendChild(
+legend
+);
+}
+
 wrap.appendChild(
 caption
 );

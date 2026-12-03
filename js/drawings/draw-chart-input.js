@@ -5,7 +5,7 @@
 import {
 isCoarseTouchViewport,
 isTabletChartViewport
-} from "../chart-import.js?v=ef519598";
+} from "../chart-import.js?v=07a54463";
 
 import {
 isFineChartPointerType

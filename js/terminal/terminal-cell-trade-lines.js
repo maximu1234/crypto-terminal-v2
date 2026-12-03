@@ -4,11 +4,11 @@
  */
 import {
 listCachedPositionsForSymbol
-} from "../trade-positions-cache.js?v=91aca705";
+} from "../trade-positions-cache.js?v=372c65f5";
 
 import {
 listCachedOpenOrders
-} from "../trade-chart-orders.js?v=17370dec";
+} from "../trade-chart-orders.js?v=647d8b77";
 
 import {
 formatTradePnl,
@@ -47,7 +47,8 @@ export function mountCellTradeLines({
 chartEl,
 series,
 chart,
-getSymbol
+getSymbol,
+getMarkPrice
 }){
 
 if(
@@ -88,6 +89,10 @@ let shownSymbol =
 "";
 let pendingSymbol =
 "";
+let drag =
+null;
+const badgePos =
+new WeakMap();
 
 function money(
 value
@@ -185,9 +190,226 @@ return window.cryptoTerminalDesktop?.trading;
 
 }
 
+function escapeHtml(
+value
+){
+
+return String(
+value ??
+""
+).replace(
+/&/g,
+"&amp;"
+).replace(
+/</g,
+"&lt;"
+).replace(
+/>/g,
+"&gt;"
+).replace(
+/"/g,
+"&quot;"
+);
+
+}
+
+function orderLabel(
+order
+){
+
+const base =
+String(
+order?.label ||
+""
+).trim();
+
+if(
+!base
+){
+return "";
+}
+
+return order?.reduceOnly
+? `${base} (RO)`
+: base;
+
+}
+
+function stopPriceOf(
+pos,
+kind
+){
+
+if(
+drag?.kind ===
+kind &&
+drag.pos ===
+pos &&
+drag.previewPrice >
+0
+){
+return drag.previewPrice;
+}
+
+return Number(
+kind ===
+"sl"
+? pos?.stopLoss
+: pos?.takeProfit
+);
+
+}
+
+function orderPriceOf(
+order
+){
+
+if(
+drag?.orderId &&
+drag.orderId ===
+order?.orderId &&
+drag.previewPrice >
+0
+){
+return drag.previewPrice;
+}
+
+return Number(
+order?.price
+);
+
+}
+
+function clientYToPrice(
+clientY
+){
+
+const rect =
+chartEl.getBoundingClientRect();
+const price =
+series.coordinateToPrice?.(
+clientY -
+rect.top
+);
+
+if(
+!Number.isFinite(
+price
+) ||
+price <=
+0
+){
+return null;
+}
+
+return price;
+
+}
+
+function validateStopPrice(
+kind,
+side,
+stopPrice,
+markPrice
+){
+
+const price =
+Number(
+stopPrice
+);
+const mark =
+Number(
+markPrice
+);
+
+if(
+!Number.isFinite(
+price
+) ||
+price <=
+0 ||
+!Number.isFinite(
+mark
+) ||
+mark <=
+0
+){
+return null;
+}
+
+const isLong =
+isBuySide(
+side
+);
+
+if(
+kind ===
+"tp"
+){
+
+if(
+isLong &&
+price <=
+mark
+){
+return "Триггерный тейк-профит должен быть выше текущей цены";
+}
+
+if(
+!isLong &&
+price >=
+mark
+){
+return "Триггерный тейк-профит должен быть ниже текущей цены";
+}
+
+return null;
+
+}
+
+if(
+isLong &&
+price >=
+mark
+){
+return "Триггерный стоп-лосс должен быть ниже текущей цены";
+}
+
+if(
+!isLong &&
+price <=
+mark
+){
+return "Триггерный стоп-лосс должен быть выше текущей цены";
+}
+
+return null;
+
+}
+
 function renderBadges(
 symbol
 ){
+
+if(
+drag?.badge?.isConnected
+){
+const y =
+series.priceToCoordinate(
+drag.previewPrice
+);
+
+if(
+Number.isFinite(
+y
+)
+){
+drag.badge.style.top =
+`${y}px`;
+}
+
+return;
+}
 
 badges.replaceChildren();
 
@@ -293,11 +515,14 @@ tag
 ] of
 stops
 ){
+const livePrice =
+stopPriceOf(
+pos,
+kind
+);
 const y =
 series.priceToCoordinate(
-Number(
-price
-)
+livePrice
 );
 
 if(
@@ -305,9 +530,7 @@ if(
 y
 ) ||
 !(
-Number(
-price
-) >
+livePrice >
 0
 )
 ){
@@ -320,12 +543,18 @@ document.createElement(
 );
 badge.className =
 `trade-pos-badge ${className}`;
+badge.dataset.kind =
+kind;
+badgePos.set(
+badge,
+pos
+);
 badge.style.left =
 "8px";
 badge.style.top =
 `${y}px`;
 badge.innerHTML =
-`<span class="seg seg-tag">${tag}</span><span class="seg seg-amt">${pnlText(stopPnl(pos?.side, entry, price, pos?.size))}</span><button type="button" class="seg seg-close" title="Убрать" aria-label="Убрать ${tag}">×</button>`;
+`<span class="seg seg-tag">${tag}</span><span class="seg seg-amt">${pnlText(stopPnl(pos?.side, entry, livePrice, pos?.size))}</span><button type="button" class="seg seg-close" title="Убрать" aria-label="Убрать ${tag}">×</button>`;
 badge.querySelector(
 "button"
 )?.addEventListener(
@@ -352,6 +581,95 @@ badge
 );
 }
 
+}
+
+for(
+const order of
+listCachedOpenOrders(
+symbol
+)
+){
+const price =
+orderPriceOf(
+order
+);
+const y =
+series.priceToCoordinate(
+price
+);
+
+if(
+!Number.isFinite(
+y
+) ||
+!(
+price >
+0
+)
+){
+continue;
+}
+
+const long =
+order?.badgeSide ===
+"long" ||
+isBuySide(
+order?.side
+);
+const badge =
+document.createElement(
+"div"
+);
+badge.className =
+`trade-order-badge ${long ? "trade-order-badge--long" : "trade-order-badge--short"}`;
+badge.dataset.orderId =
+String(
+order?.orderId ||
+""
+);
+badge.style.left =
+"8px";
+badge.style.top =
+`${y}px`;
+badge.innerHTML =
+`<span class="seg seg-vol">${money(order?.volumeUsdt)}</span><span class="seg seg-type">${escapeHtml(orderLabel(order))}</span><button type="button" class="seg seg-close" data-action="cancel-order" title="Отменить ордер" aria-label="Отменить ордер">×</button>`;
+badge.querySelector(
+"button"
+)?.addEventListener(
+"click",
+e=>{
+e.stopPropagation();
+void tradingApi()?.cancelOrder?.(
+order.symbol ||
+symbol,
+order.orderId
+).then(
+result=>{
+
+if(
+result?.ok ===
+false
+){
+window.alert(
+result.message ||
+"Не удалось отменить ордер"
+);
+return;
+}
+
+window.dispatchEvent(
+new CustomEvent(
+"trade-book-refresh"
+)
+);
+
+}
+);
+}
+);
+badges.appendChild(
+badge
+);
 }
 
 }
@@ -443,7 +761,8 @@ ctx.lineWidth =
 const line =
 (
 price,
-color
+color,
+dash
 )=>{
 
 const y =
@@ -467,6 +786,10 @@ return;
 
 ctx.strokeStyle =
 color;
+ctx.setLineDash(
+dash ||
+[]
+);
 ctx.beginPath();
 ctx.moveTo(
 0,
@@ -483,6 +806,9 @@ y
 0.5
 );
 ctx.stroke();
+ctx.setLineDash(
+[]
+);
 
 };
 
@@ -505,11 +831,17 @@ buy
 : "rgba(239,83,80,0.95)"
 );
 line(
-pos?.stopLoss,
+stopPriceOf(
+pos,
+"sl"
+),
 "rgba(239,83,80,0.55)"
 );
 line(
-pos?.takeProfit,
+stopPriceOf(
+pos,
+"tp"
+),
 "rgba(38,166,154,0.55)"
 );
 
@@ -522,15 +854,414 @@ sym
 )
 ){
 
+const long =
+order?.badgeSide ===
+"long" ||
+isBuySide(
+order?.side
+);
+
 line(
-order?.price,
-"rgba(250,204,21,0.85)"
+orderPriceOf(
+order
+),
+long
+? "#22c55e"
+: "#ef4444",
+order?.orderKind ===
+"stop"
+? [
+4,
+4
+]
+: null
 );
 
 }
 
 renderBadges(
 sym
+);
+
+}
+
+function stopDragListeners(){
+
+document.removeEventListener(
+"pointermove",
+onDragMove
+);
+document.removeEventListener(
+"pointerup",
+onDragUp
+);
+document.removeEventListener(
+"pointercancel",
+onDragUp
+);
+
+}
+
+function onDragMove(
+e
+){
+
+if(
+!drag ||
+e.pointerId !==
+drag.pointerId
+){
+return;
+}
+
+const price =
+clientYToPrice(
+e.clientY
+);
+
+if(
+price ==
+null
+){
+return;
+}
+
+drag.previewPrice =
+price;
+drag.moved =
+true;
+
+if(
+drag.kind
+){
+const err =
+validateStopPrice(
+drag.kind,
+drag.pos?.side,
+price,
+Number(
+getMarkPrice?.()
+) ||
+0
+);
+drag.badge?.classList.toggle(
+"is-invalid",
+!!err
+);
+}
+
+schedule();
+
+}
+
+async function onDragUp(
+e
+){
+
+if(
+!drag ||
+e.pointerId !==
+drag.pointerId
+){
+return;
+}
+
+const saved =
+drag;
+drag =
+null;
+stopDragListeners();
+saved.badge?.classList.remove(
+"is-dragging",
+"is-invalid"
+);
+
+if(
+!saved.moved
+){
+schedule();
+return;
+}
+
+const api =
+tradingApi();
+
+if(
+saved.order
+){
+saved.order.price =
+saved.previewPrice;
+schedule();
+const result =
+await api?.amendOrder?.(
+{
+symbol:
+saved.order.symbol ||
+shownSymbol,
+orderId:
+saved.order.orderId,
+price:
+saved.previewPrice,
+orderKind:
+saved.order.orderKind,
+qty:
+saved.order.qty,
+quantity:
+saved.order.qty
+}
+);
+
+if(
+result?.ok ===
+false
+){
+saved.order.price =
+saved.startPrice;
+schedule();
+window.alert(
+result.message ||
+"Не удалось изменить цену"
+);
+}
+
+window.dispatchEvent(
+new CustomEvent(
+"trade-book-refresh"
+)
+);
+return;
+}
+
+const err =
+validateStopPrice(
+saved.kind,
+saved.pos?.side,
+saved.previewPrice,
+Number(
+getMarkPrice?.()
+) ||
+0
+);
+
+if(
+err
+){
+window.alert(
+err
+);
+schedule();
+return;
+}
+
+if(
+saved.kind ===
+"sl"
+){
+saved.pos.stopLoss =
+saved.previewPrice;
+}else{
+saved.pos.takeProfit =
+saved.previewPrice;
+}
+
+schedule();
+
+const result =
+await api?.setPositionStop?.(
+saved.pos?.symbol ||
+shownSymbol,
+saved.kind,
+saved.previewPrice,
+{
+side:
+saved.pos?.side,
+positionSide:
+saved.pos?.positionSide,
+position:
+saved.pos
+}
+);
+
+if(
+result?.ok ===
+false
+){
+
+if(
+saved.kind ===
+"sl"
+){
+saved.pos.stopLoss =
+saved.startPrice;
+}else{
+saved.pos.takeProfit =
+saved.startPrice;
+}
+
+window.alert(
+result.message ||
+"Не удалось обновить"
+);
+schedule();
+}
+
+}
+
+function onBadgePointerDown(
+e
+){
+
+if(
+e.button !==
+0 ||
+drag
+){
+return;
+}
+
+const stopBadge =
+e.target?.closest?.(
+".trade-pos-badge--sl, .trade-pos-badge--tp"
+);
+const orderBadge =
+stopBadge
+? null
+: e.target?.closest?.(
+".trade-order-badge"
+);
+
+if(
+!stopBadge &&
+!orderBadge
+){
+return;
+}
+
+if(
+e.target.closest(
+"button"
+)
+){
+e.stopPropagation();
+return;
+}
+
+e.preventDefault();
+e.stopPropagation();
+
+const price =
+clientYToPrice(
+e.clientY
+);
+
+if(
+stopBadge
+){
+const pos =
+badgePos.get(
+stopBadge
+);
+const kind =
+stopBadge.dataset.kind;
+
+if(
+!pos ||
+(
+kind !==
+"sl" &&
+kind !==
+"tp"
+)
+){
+return;
+}
+
+const startPrice =
+stopPriceOf(
+pos,
+kind
+);
+
+drag =
+{
+kind,
+pos,
+pointerId:
+e.pointerId,
+startPrice,
+previewPrice:
+price ||
+startPrice,
+moved:
+false,
+badge:
+stopBadge
+};
+}else{
+const order =
+listCachedOpenOrders(
+shownSymbol
+).find(
+row=>
+String(
+row?.orderId ||
+""
+) ===
+orderBadge.dataset.orderId
+);
+
+if(
+!order
+){
+return;
+}
+
+const startPrice =
+orderPriceOf(
+order
+);
+
+drag =
+{
+order,
+orderId:
+order.orderId,
+pointerId:
+e.pointerId,
+startPrice,
+previewPrice:
+price ||
+startPrice,
+moved:
+false,
+badge:
+orderBadge
+};
+}
+
+drag.badge.classList.add(
+"is-dragging"
+);
+
+try{
+drag.badge.setPointerCapture(
+e.pointerId
+);
+}catch{
+/* ignore */
+}
+
+document.addEventListener(
+"pointermove",
+onDragMove
+);
+document.addEventListener(
+"pointerup",
+onDragUp
+);
+document.addEventListener(
+"pointercancel",
+onDragUp
 );
 
 }
@@ -587,6 +1318,14 @@ schedule
 window.addEventListener(
 "trade-book-refresh",
 schedule
+);
+window.addEventListener(
+"trade-cached-orders",
+schedule
+);
+badges.addEventListener(
+"pointerdown",
+onBadgePointerDown
 );
 
 try{
@@ -663,6 +1402,17 @@ window.removeEventListener(
 "trade-book-refresh",
 schedule
 );
+window.removeEventListener(
+"trade-cached-orders",
+schedule
+);
+badges.removeEventListener(
+"pointerdown",
+onBadgePointerDown
+);
+stopDragListeners();
+drag =
+null;
 resizeObserver.disconnect();
 try{
 viewChart?.unsubscribeAfterDraw?.(

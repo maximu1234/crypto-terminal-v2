@@ -19,11 +19,11 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=ef519598";
+} from "./chart-import.js?v=07a54463";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=46e500d7";
+} from "./terminal/terminal-prefs.js?v=29494315";
 
 import {
 calculateRSI,
@@ -58,11 +58,11 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=f7defdb9";
+} from "./chart-widget-host.js?v=7cc8dbc5";
 
 import {
 createCellLowerPanes
-} from "./terminal-cell-lower-panes.js?v=4e394ac6";
+} from "./terminal-cell-lower-panes.js?v=a90885fe";
 
 function buildBodyHtml(
 showRsi
@@ -796,6 +796,15 @@ markUserZoom,
 passive:
 true
 }
+);
+/*
+ * Сцена гасит mousedown через preventDefault на pointerdown.
+ * Без этого флага любой последующий resize ставит вид по умолчанию:
+ * клик по пустой ячейке возвращает свечи и сбрасывает зум.
+ */
+chartContainer.addEventListener(
+"pointerdown",
+markUserZoom
 );
 chartContainer.addEventListener(
 "mousedown",

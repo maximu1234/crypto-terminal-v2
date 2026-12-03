@@ -15,7 +15,7 @@ import {
 } from "./nav.js?v=4b83ad99";
 import {
   mountMobileTerminalPage
-} from "./terminal-page.js?v=e89cd485";
+} from "./terminal-page.js?v=810c0448";
 
 async function boot() {
   if (redirectNonPhoneFromMobile("/terminal.html")) {

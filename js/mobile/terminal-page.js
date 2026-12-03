@@ -1,9 +1,9 @@
 /**
- * Mobile Terminal — coins, chart, trade, positions, orders, alerts.
+ * Phone terminal shell. Desktop and iPad stay on /terminal.html.
  */
 import {
   mountMobileReadOnlyChart
-} from "./chart-lite.js?v=5293545f";
+} from "./chart-lite.js?v=84e17cf5";
 import {
   mountMobileTerminalCoins
 } from "./terminal-coins.js?v=2e4742b5";
@@ -14,27 +14,28 @@ import {
   fetchOpenOrders,
   cancelOpenOrder,
   openMarket,
-  closeMarket
-} from "./trade-lite.js?v=1905ebab";
+  closeMarket,
+  placePending,
+  moveStop,
+  moveOrder
+} from "./trade-lite.js?v=88eb3856";
 import {
   initMobileAlertsLite,
-  listMobileAlerts,
-  createMobilePriceAlert,
-  removeMobileAlert,
-  formatMobileAlertLine
-} from "./alerts-lite.js?v=e29c70e7";
+  createMobilePriceAlert
+} from "./alerts-lite.js?v=504e5796";
+import {
+  mountMobileRsiPane
+} from "./terminal/rsi-pane.js?v=254be18b";
+import {
+  mountMobileTradeLayer,
+  pendingKinds,
+  stopKindAllowed
+} from "./terminal/trade-layer.js?v=ad30ed6c";
 
 const STORAGE_SYMBOL = "mc-mobile-terminal-symbol-v1";
 const STORAGE_TF = "mc-mobile-terminal-tf-v1";
+const STORAGE_USDT = "mc-mobile-terminal-usdt-v1";
 const DEFAULT_SYMBOL = "BTCUSDT";
-const TABS = [
-  { id: "chart", label: "График" },
-  { id: "coins", label: "Монеты" },
-  { id: "positions", label: "Позиции" },
-  { id: "trade", label: "Сделка" },
-  { id: "orders", label: "Ордера" },
-  { id: "alerts", label: "Алерты" }
-];
 
 const TF_OPTIONS = [
   { id: "1", label: "1m" },
@@ -46,16 +47,36 @@ const TF_OPTIONS = [
   { id: "W", label: "W" }
 ];
 
+const DRAW_TOOLS = [
+  { id: "trendline", label: "Линия" },
+  { id: "channel", label: "Канал" },
+  { id: "fib", label: "Фибо" },
+  { id: "long", label: "Long" },
+  { id: "short", label: "Short" }
+];
+
+function normalizeSymbol(raw) {
+  return String(raw || "").replace(/\.P$/i, "").trim().toUpperCase();
+}
+
 function normalizeTf(value) {
   const id = String(value || "");
-  return TF_OPTIONS.some((o) => o.id === id) ? id : "60";
+  return TF_OPTIONS.some((row) => row.id === id) ? id : "60";
 }
 
 function tfLabel(id) {
-  return TF_OPTIONS.find((o) => o.id === id)?.label || id;
+  return TF_OPTIONS.find((row) => row.id === id)?.label || id;
 }
 
-function loadActiveTf() {
+function loadSymbol() {
+  try {
+    return normalizeSymbol(localStorage.getItem(STORAGE_SYMBOL)) || DEFAULT_SYMBOL;
+  } catch {
+    return DEFAULT_SYMBOL;
+  }
+}
+
+function loadTf() {
   try {
     return normalizeTf(localStorage.getItem(STORAGE_TF));
   } catch {
@@ -63,506 +84,464 @@ function loadActiveTf() {
   }
 }
 
-function saveActiveTf(tf) {
+function loadUsdt() {
   try {
-    localStorage.setItem(STORAGE_TF, normalizeTf(tf));
+    const n = Number(localStorage.getItem(STORAGE_USDT));
+    return Number.isFinite(n) && n > 0 ? n : 50;
   } catch {
-    /* ignore */
+    return 50;
   }
 }
 
-function normalizeSymbol(raw) {
-  return String(raw || "")
-    .replace(/\.P$/i, "")
-    .trim()
-    .toUpperCase();
-}
-
-function loadActiveSymbol() {
-  try {
-    const saved = normalizeSymbol(localStorage.getItem(STORAGE_SYMBOL));
-    if (saved) {
-      return saved;
-    }
-  } catch {
-    /* ignore */
-  }
-  return DEFAULT_SYMBOL;
-}
-
-function saveActiveSymbol(sym) {
-  try {
-    localStorage.setItem(STORAGE_SYMBOL, sym);
-  } catch {
-    /* ignore */
-  }
-}
-
-function fmtPnl(value) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) {
-    return "—";
-  }
-  const sign = n > 0 ? "+" : "";
-  return `${sign}${n.toFixed(2)}`;
-}
-
-function pnlClass(value) {
-  const n = Number(value);
-  if (!Number.isFinite(n) || n === 0) {
-    return "";
-  }
-  return n > 0 ? "mobile-pnl-up" : "mobile-pnl-down";
-}
-
-/**
- * @param {HTMLElement} root
- */
 export async function mountMobileTerminalPage(root) {
-  let activeSymbol = loadActiveSymbol();
-  let activeTf = loadActiveTf();
-  let activeTab = "chart";
-  /** @type {Awaited<ReturnType<typeof mountMobileReadOnlyChart>>|null} */
+  let symbol = loadSymbol();
+  let tf = loadTf();
   let chartMount = null;
-  let tradeReady = false;
-  /** @type {null | (() => void)} */
+  let tradeLayer = null;
+  let drawApi = null;
+  let activeTool = "";
+  let sheetPrice = 0;
   let coinsUnmount = null;
-  let coinsReady = false;
 
   root.innerHTML = `
-    <div class="mobile-terminal-tabs" role="tablist"></div>
-    <section class="mobile-card mobile-terminal-panel" data-panel="chart">
-      <div class="mobile-terminal-chart-toolbar">
-        <h2 class="mobile-card-title mobile-terminal-chart-title"><span data-active-sym></span></h2>
-        <div class="mobile-terminal-tf-wrap">
-          <button type="button" class="mobile-terminal-tf-btn" id="mobile-terminal-tf-btn"
-            aria-haspopup="listbox" aria-expanded="false" aria-label="Таймфрейм">
-            <span id="mobile-terminal-tf-label">${tfLabel(activeTf)}</span>
-            <span class="mobile-terminal-tf-caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="mobile-terminal-tf-menu hidden" id="mobile-terminal-tf-menu" role="listbox" aria-label="Таймфрейм"></div>
-        </div>
+    <div class="mterm">
+      <div class="mterm-bar">
+        <button type="button" class="mterm-symbol" data-open="coins"></button>
+        <button type="button" class="mterm-tf" data-open="tf">${tfLabel(tf)}</button>
+        <button type="button" class="mterm-rsi" data-act="rsi" aria-pressed="false">RSI</button>
       </div>
-      <div class="mobile-chart-host" id="mobile-terminal-chart"></div>
-    </section>
-    <section class="mobile-card mobile-terminal-panel" data-panel="coins" hidden>
-      <div id="mobile-coins-root" class="mobile-coins-root"></div>
-    </section>
-    <section class="mobile-card mobile-terminal-panel" data-panel="positions" hidden>
-      <h2 class="mobile-card-title">Позиции</h2>
-      <div id="mobile-positions-list" class="mobile-empty">Загрузка…</div>
-      <button type="button" class="mobile-btn is-ghost" data-act="refresh-pos" style="margin-top:8px;width:100%">Обновить</button>
-    </section>
-    <section class="mobile-card mobile-terminal-panel" data-panel="trade" hidden>
-      <h2 class="mobile-card-title">Сделка · <span data-active-sym></span></h2>
-      <div class="mobile-trade-fields">
-        <label>Объём USDT
-          <input class="mobile-input" id="mobile-trade-usdt" type="number" inputmode="decimal" min="1" step="1" value="50"/>
+      <div class="mterm-stage">
+        <div class="mterm-price" id="mterm-price"></div>
+        <div class="mterm-rsi-pane" id="mterm-rsi" hidden></div>
+      </div>
+      <div class="mterm-tools" id="mterm-tools"></div>
+      <div class="mterm-dock">
+        <label class="mterm-vol">USDT
+          <input id="mterm-usdt" type="number" inputmode="decimal" min="1" step="1" value="${loadUsdt()}"/>
         </label>
-        <div class="mobile-row mobile-trade-stops">
-          <label>SL USDT
-            <input class="mobile-input" id="mobile-trade-sl" type="number" inputmode="decimal" min="0" step="0.1" value="" placeholder="напр. 1"/>
-          </label>
-          <label>TP USDT
-            <input class="mobile-input" id="mobile-trade-tp" type="number" inputmode="decimal" min="0" step="0.1" value="" placeholder="напр. 3"/>
-          </label>
-        </div>
-        <p class="mobile-muted mobile-trade-stops-hint">Стоп и тейк — в долларах PnL, как авто-СЛ/ТП на десктопе. Пусто = без стопа.</p>
+        <button type="button" class="mterm-buy" data-act="long">Long</button>
+        <button type="button" class="mterm-sell" data-act="short">Short</button>
+        <button type="button" class="mterm-close" data-act="close">Закрыть</button>
+        <button type="button" class="mterm-list" data-open="orders">Ордера</button>
       </div>
-      <div class="mobile-row">
-        <button type="button" class="mobile-btn is-long" data-act="long">Long</button>
-        <button type="button" class="mobile-btn is-short" data-act="short">Short</button>
+      <div class="mterm-sheet hidden" id="mterm-sheet-coins">
+        <div class="mterm-sheet-head"><span>Монеты</span><button type="button" data-close="coins">Закрыть</button></div>
+        <div id="mterm-coins" class="mterm-sheet-body"></div>
       </div>
-      <div class="mobile-row" style="margin-top:8px">
-        <button type="button" class="mobile-btn is-ghost" data-act="close">Закрыть позицию</button>
+      <div class="mterm-sheet hidden" id="mterm-sheet-orders">
+        <div class="mterm-sheet-head"><span>Ордера</span><button type="button" data-close="orders">Закрыть</button></div>
+        <div id="mterm-orders" class="mterm-sheet-body"></div>
       </div>
-      <p class="mobile-muted" id="mobile-trade-status" style="margin-top:8px"></p>
-    </section>
-    <section class="mobile-card mobile-terminal-panel" data-panel="orders" hidden>
-      <h2 class="mobile-card-title">Отложенные ордера · <span data-active-sym></span></h2>
-      <div id="mobile-orders-list" class="mobile-empty">Загрузка…</div>
-      <button type="button" class="mobile-btn is-ghost" data-act="refresh-orders" style="margin-top:8px;width:100%">Обновить</button>
-    </section>
-    <section class="mobile-card mobile-terminal-panel" data-panel="alerts" hidden>
-      <h2 class="mobile-card-title">Алерты</h2>
-      <div class="mobile-trade-fields">
-        <label>Цена
-          <input class="mobile-input" id="mobile-alert-price" type="number" inputmode="decimal" step="any"/>
-        </label>
+      <div class="mterm-sheet hidden" id="mterm-sheet-place">
+        <div class="mterm-sheet-head"><span id="mterm-place-title">Заявка</span><button type="button" data-close="place">Закрыть</button></div>
+        <div id="mterm-place" class="mterm-sheet-body"></div>
       </div>
-      <button type="button" class="mobile-btn" data-act="create-alert" style="width:100%">Создать алерт на <span data-active-sym></span></button>
-      <div id="mobile-alerts-list" class="mobile-empty" style="margin-top:10px">—</div>
-    </section>
+      <div class="mterm-tf-menu hidden" id="mterm-tf-menu"></div>
+    </div>
   `;
 
-  const tabsEl = root.querySelector(".mobile-terminal-tabs");
-  const tfBtn = root.querySelector("#mobile-terminal-tf-btn");
-  const tfMenu = root.querySelector("#mobile-terminal-tf-menu");
-  const tfLabelEl = root.querySelector("#mobile-terminal-tf-label");
+  const priceHost = root.querySelector("#mterm-price");
+  const rsiHost = root.querySelector("#mterm-rsi");
+  const toolsEl = root.querySelector("#mterm-tools");
+  const symbolBtn = root.querySelector(".mterm-symbol");
+  const usdtInput = root.querySelector("#mterm-usdt");
+  const rsi = mountMobileRsiPane(rsiHost, () => chartMount?.getCandles?.() || []);
 
-  for (const tab of TABS) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "mobile-terminal-tab";
-    btn.dataset.tab = tab.id;
-    btn.textContent = tab.label;
-    if (tab.id === activeTab) {
-      btn.classList.add("is-active");
-    }
-    tabsEl.append(btn);
+  for (const tool of DRAW_TOOLS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mterm-tool";
+    button.dataset.tool = tool.id;
+    button.textContent = tool.label;
+    toolsEl.append(button);
   }
 
-  function closeTfMenu() {
-    tfMenu?.classList.add("hidden");
-    tfBtn?.setAttribute("aria-expanded", "false");
+  const tfMenu = root.querySelector("#mterm-tf-menu");
+  for (const row of TF_OPTIONS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.tf = row.id;
+    button.textContent = row.label;
+    tfMenu.append(button);
   }
 
-  function fillTfMenu() {
-    if (!tfMenu) {
-      return;
-    }
-    tfMenu.replaceChildren();
-    for (const opt of TF_OPTIONS) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "mobile-terminal-tf-item";
-      btn.setAttribute("role", "option");
-      if (opt.id === activeTf) {
-        btn.classList.add("is-active");
-      }
-      btn.textContent = opt.label;
-      btn.addEventListener("click", () => {
-        activeTf = normalizeTf(opt.id);
-        saveActiveTf(activeTf);
-        if (tfLabelEl) {
-          tfLabelEl.textContent = tfLabel(activeTf);
-        }
-        closeTfMenu();
-        fillTfMenu();
-        if (activeTab === "chart") {
-          void remountChart();
-        }
-      });
-      tfMenu.append(btn);
-    }
+  function volumeUsdt() {
+    const n = Number(usdtInput?.value);
+    return Number.isFinite(n) && n > 0 ? n : 0;
   }
 
-  function syncSymLabels() {
-    root.querySelectorAll("[data-active-sym]").forEach((el) => {
-      el.textContent = activeSymbol;
-    });
+  function markPrice() {
+    return chartMount?.lastClose?.() || 0;
   }
 
-  function setTab(id) {
-    activeTab = id;
-    closeTfMenu();
-    tabsEl.querySelectorAll(".mobile-terminal-tab").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.tab === id);
-    });
-    root.querySelectorAll(".mobile-terminal-panel").forEach((panel) => {
-      panel.hidden = panel.getAttribute("data-panel") !== id;
-    });
-    if (id === "chart") {
-      remountChart();
-    }
-    if (id === "positions") {
-      renderPositions();
-    }
-    if (id === "orders") {
-      renderOrders();
-    }
-    if (id === "alerts") {
-      renderAlerts();
-    }
-    if (id === "coins") {
-      void ensureCoins();
-    }
+  function showSheet(name, open) {
+    root.querySelector(`#mterm-sheet-${name}`)?.classList.toggle("hidden", !open);
   }
 
-  async function ensureCoins() {
-    if (coinsUnmount) {
-      return;
-    }
-    const host = root.querySelector("#mobile-coins-root");
-    if (!host || coinsReady) {
-      return;
-    }
-    coinsReady = true;
+  async function reloadOrders() {
+    const positions = listCachedPositions();
+    let orders = [];
     try {
-      coinsUnmount = await mountMobileTerminalCoins(host, {
-        getActiveSymbol: () => activeSymbol,
-        onPickSymbol: (sym) => {
-          const next = normalizeSymbol(sym);
-          if (!next) {
-            return;
-          }
-          activeSymbol = next;
-          saveActiveSymbol(next);
-          syncSymLabels();
-          setTab("chart");
-        }
-      });
+      orders = await fetchOpenOrders(symbol);
+    } catch {
+      orders = [];
+    }
+    tradeLayer?.setData(positions, orders);
+    return orders;
+  }
+
+  async function renderOrdersSheet() {
+    const box = root.querySelector("#mterm-orders");
+    if (!box) {
+      return;
+    }
+    box.textContent = "Загрузка…";
+    let orders = [];
+    try {
+      orders = await fetchOpenOrders(symbol);
     } catch (err) {
-      coinsReady = false;
-      console.warn("[mobile terminal] coins", err);
+      box.textContent = err?.message || "Нет связи с биржей";
+      return;
+    }
+    tradeLayer?.setData(listCachedPositions(), orders);
+    if (!orders.length) {
+      box.textContent = "Нет отложенных ордеров";
+      return;
+    }
+    box.replaceChildren();
+    for (const order of orders) {
+      const row = document.createElement("div");
+      row.className = "mterm-order-row";
+      const price = order.triggerPrice || order.price || "—";
+      row.innerHTML = `<span>${order.side || ""} · ${order.orderType || order.type || ""} · ${price}</span>`;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Отмена";
+      button.addEventListener("click", async () => {
+        try {
+          await cancelOpenOrder(order);
+          await renderOrdersSheet();
+        } catch (err) {
+          window.alert(err?.message || "Не удалось отменить");
+        }
+      });
+      row.append(button);
+      box.append(row);
     }
   }
 
-  async function remountChart() {
-    const host = root.querySelector("#mobile-terminal-chart");
-    if (!host) {
+  function openPlaceSheet(price) {
+    sheetPrice = price;
+    const title = root.querySelector("#mterm-place-title");
+    if (title) {
+      title.textContent = price.toLocaleString("en-US", { maximumFractionDigits: 8 });
+    }
+    const box = root.querySelector("#mterm-place");
+    box.replaceChildren();
+    for (const kind of pendingKinds(price, markPrice())) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "mterm-place-kind";
+      button.textContent = kind.label;
+      button.addEventListener("click", () => {
+        void submitPending(kind.id);
+      });
+      box.append(button);
+    }
+    const position = listCachedPositions().find((row) => {
+      return normalizeSymbol(row?.symbol) === symbol;
+    });
+    if (position) {
+      for (const kind of [
+        { id: "sl", label: "Стоп-лосс" },
+        { id: "tp", label: "Тейк-профит" }
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mterm-place-kind";
+        button.textContent = kind.label;
+        button.addEventListener("click", () => {
+          void submitStop(position, kind.id);
+        });
+        box.append(button);
+      }
+    }
+    const alertBtn = document.createElement("button");
+    alertBtn.type = "button";
+    alertBtn.className = "mterm-place-kind";
+    alertBtn.textContent = "Алерт";
+    alertBtn.addEventListener("click", () => {
+      void submitAlert();
+    });
+    box.append(alertBtn);
+    showSheet("place", true);
+  }
+
+  async function submitPending(kind) {
+    const volume = volumeUsdt();
+    if (!(volume > 0)) {
+      window.alert("Укажите объём USDT");
       return;
     }
     try {
-      chartMount?.destroy?.();
+      const result = await placePending(symbol, kind, sheetPrice, volume, markPrice());
+      if (result?.ok === false) {
+        window.alert(result.message || "Биржа отклонила заявку");
+        return;
+      }
+      showSheet("place", false);
+      await reloadOrders();
+    } catch (err) {
+      window.alert(err?.message || "Не удалось выставить заявку");
+    }
+  }
+
+  async function submitStop(position, kind) {
+    const mark = Number(position?.markPrice) || markPrice();
+    const side = position?.side || position?.positionSide;
+    const problem = stopKindAllowed(kind, side, sheetPrice, mark);
+    if (problem) {
+      window.alert(problem);
+      return;
+    }
+    try {
+      const result = await moveStop(symbol, kind, sheetPrice, position);
+      if (result?.ok === false) {
+        window.alert(result.message || "Биржа отклонила стоп");
+        return;
+      }
+      showSheet("place", false);
+      await refreshPositions();
+      await reloadOrders();
+    } catch (err) {
+      window.alert(err?.message || "Не удалось поставить стоп");
+    }
+  }
+
+  async function submitAlert() {
+    const result = await createMobilePriceAlert(symbol, sheetPrice, tf);
+    if (!result?.ok) {
+      const reason = result?.reason === "telegram"
+        ? "Подключите Telegram в настройках на сайте"
+        : "Не удалось создать алерт";
+      window.alert(reason);
+      return;
+    }
+    showSheet("place", false);
+  }
+
+  async function mountChart() {
+    tradeLayer?.destroy();
+    tradeLayer = null;
+    try {
+      drawApi?.destroy?.();
     } catch {
       /* ignore */
     }
-    chartMount = await mountMobileReadOnlyChart(host, activeSymbol, activeTf);
-  }
-
-  function renderPositions() {
-    const box = root.querySelector("#mobile-positions-list");
-    if (!box) {
+    drawApi = null;
+    chartMount?.destroy?.();
+    chartMount = await mountMobileReadOnlyChart(priceHost, symbol, tf);
+    if (!chartMount) {
       return;
     }
-    const rows = listCachedPositions().filter((p) => {
-      const size = Math.abs(Number(p?.size ?? p?.qty ?? p?.positionAmt) || 0);
-      return size > 0;
-    });
-    if (!rows.length) {
-      box.className = "mobile-empty";
-      box.textContent = tradeReady
-        ? "Нет открытых позиций"
-        : "Торговля не подключена (ключи Bybit в Настройках на сайте)";
-      return;
-    }
-    box.className = "";
-    box.replaceChildren();
-    for (const p of rows) {
-      const sym = normalizeSymbol(p.symbol);
-      const side = String(p.side || p.positionSide || "");
-      const pnl = p.unrealisedPnl ?? p.unrealizedPnl ?? p.pnl;
-      const row = document.createElement("div");
-      row.className = "mobile-pos-row";
-      row.innerHTML = `
-        <div class="mobile-pos-row-top">
-          <span>${sym} · ${side}</span>
-          <span class="${pnlClass(pnl)}">${fmtPnl(pnl)}</span>
-        </div>
-        <div class="mobile-muted">size ${p.size ?? p.qty ?? "—"} · entry ${p.avgPrice ?? p.entryPrice ?? "—"}</div>
-      `;
-      row.addEventListener("click", () => {
-        activeSymbol = sym;
-        saveActiveSymbol(sym);
-        syncSymLabels();
-        setTab("trade");
-      });
-      box.append(row);
-    }
-  }
-
-  async function renderOrders() {
-    const box = root.querySelector("#mobile-orders-list");
-    if (!box) {
-      return;
-    }
-    box.className = "mobile-empty";
-    box.textContent = "Загрузка…";
+    const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const orders = await fetchOpenOrders(activeSymbol);
-      if (!orders.length) {
-        box.textContent = "Нет отложенных ордеров";
-        return;
-      }
-      box.className = "";
-      box.replaceChildren();
-      for (const o of orders) {
-        const row = document.createElement("div");
-        row.className = "mobile-order-row";
-        const px = o.price ?? o.triggerPrice ?? "—";
-        row.innerHTML = `
-          <div class="mobile-order-row-top">
-            <span>${normalizeSymbol(o.symbol || activeSymbol)} · ${o.side || ""}</span>
-            <button type="button" class="mobile-btn is-ghost" data-cancel>Отмена</button>
-          </div>
-          <div class="mobile-muted">${o.orderType || o.type || "order"} · ${px}</div>
-        `;
-        row.querySelector("[data-cancel]")?.addEventListener("click", async (e) => {
-          e.stopPropagation();
-          try {
-            await cancelOpenOrder(o);
-            await renderOrders();
-          } catch (err) {
-            window.alert(err?.message || "Не удалось отменить");
-          }
-        });
-        box.append(row);
-      }
-    } catch (err) {
-      box.textContent = err?.message || "Ошибка загрузки ордеров";
-    }
-  }
-
-  function renderAlerts() {
-    const box = root.querySelector("#mobile-alerts-list");
-    if (!box) {
-      return;
-    }
-    const alerts = listMobileAlerts();
-    if (!alerts.length) {
-      box.className = "mobile-empty";
-      box.textContent = "Нет активных алертов";
-      return;
-    }
-    box.className = "";
-    box.replaceChildren();
-    for (const a of alerts) {
-      const line = formatMobileAlertLine(a);
-      const row = document.createElement("div");
-      row.className = "mobile-alert-row";
-      row.innerHTML = `
-        <div class="mobile-alert-row-top">
-          <span>${line.sym} · ${line.tf}</span>
-          <button type="button" class="mobile-btn is-ghost" data-rm>Удалить</button>
-        </div>
-        <div class="mobile-muted">${line.price}</div>
-      `;
-      row.querySelector("[data-rm]")?.addEventListener("click", () => {
-        removeMobileAlert(a);
-        renderAlerts();
+      const { initDrawings } = await import("../drawings.js?v=be12226d");
+      drawApi = initDrawings({
+        chart: chartMount.chart,
+        series: chartMount.series,
+        wrapEl: chartEl,
+        getSymbol: () => symbol,
+        getTf: () => tf,
+        getCandles: () => chartMount?.getCandles?.() || [],
+        bindToolbar: false,
+        mountStyleBar: false,
+        storageKeySuffix: "phone",
+        drawPriceAlerts: true,
+        alertSource: "mobile"
       });
-      box.append(row);
+    } catch (err) {
+      console.warn("[mobile drawings]", err);
     }
+    tradeLayer = mountMobileTradeLayer(chartEl, {
+      chart: chartMount.chart,
+      series: chartMount.series,
+      symbol: () => symbol,
+      drawToolActive: () => !!activeTool,
+      onLongPress: openPlaceSheet,
+      onClose: async (sym) => {
+        try {
+          await closeMarket(sym || symbol);
+          await refreshPositions();
+          await reloadOrders();
+        } catch (err) {
+          window.alert(err?.message || "Не удалось закрыть позицию");
+        }
+      },
+      onCancel: async (order) => {
+        try {
+          await cancelOpenOrder(order);
+          await reloadOrders();
+        } catch (err) {
+          window.alert(err?.message || "Не удалось отменить");
+        }
+      },
+      onMoveStop: async (position, kind, price) => {
+        const mark = numMark(position) || markPrice();
+        const side = position?.side || position?.positionSide;
+        const problem = stopKindAllowed(kind, side, price, mark);
+        if (problem) {
+          window.alert(problem);
+          return;
+        }
+        const result = await moveStop(symbol, kind, price, position);
+        if (result?.ok === false) {
+          throw new Error(result.message || "Биржа отклонила стоп");
+        }
+        await refreshPositions();
+        await reloadOrders();
+      },
+      onMoveOrder: async (order, price) => {
+        const result = await moveOrder(order, price);
+        if (result?.ok === false) {
+          throw new Error(result.message || "Биржа отклонила перенос");
+        }
+        await reloadOrders();
+      }
+    });
+    activeTool = "";
+    toolsEl.querySelectorAll(".mterm-tool").forEach((node) => {
+      node.classList.remove("is-on");
+    });
+    rsi.paint();
+    await reloadOrders();
   }
 
-  tabsEl.addEventListener("click", (e) => {
-    const btn = e.target?.closest?.("[data-tab]");
-    if (!btn) {
-      return;
+  function numMark(position) {
+    const n = Number(position?.markPrice);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+
+  symbolBtn.textContent = symbol;
+  usdtInput?.addEventListener("change", () => {
+    try {
+      localStorage.setItem(STORAGE_USDT, String(volumeUsdt() || 50));
+    } catch {
+      /* ignore */
     }
-    setTab(btn.dataset.tab);
   });
 
-  fillTfMenu();
-  tfBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = tfMenu?.classList.contains("hidden");
-    closeTfMenu();
-    if (open) {
-      tfMenu?.classList.remove("hidden");
-      tfBtn.setAttribute("aria-expanded", "true");
-    }
-  });
-  document.addEventListener("click", () => closeTfMenu());
+  root.addEventListener("click", async (event) => {
+    const open = event.target.closest?.("[data-open]")?.getAttribute("data-open");
+    const close = event.target.closest?.("[data-close]")?.getAttribute("data-close");
+    const act = event.target.closest?.("[data-act]")?.getAttribute("data-act");
+    const tool = event.target.closest?.("[data-tool]")?.getAttribute("data-tool");
+    const nextTf = event.target.closest?.("[data-tf]")?.getAttribute("data-tf");
 
-  root.addEventListener("click", async (e) => {
-    const act = e.target?.closest?.("[data-act]")?.getAttribute("data-act");
-    if (!act) {
-      return;
+    if (open === "coins") {
+      showSheet("coins", true);
     }
-    const status = root.querySelector("#mobile-trade-status");
+    if (open === "orders") {
+      showSheet("orders", true);
+      await renderOrdersSheet();
+    }
+    if (open === "tf") {
+      tfMenu.classList.toggle("hidden");
+    }
+    if (close) {
+      showSheet(close, false);
+    }
+    if (nextTf) {
+      tf = normalizeTf(nextTf);
+      try {
+        localStorage.setItem(STORAGE_TF, tf);
+      } catch {
+        /* ignore */
+      }
+      root.querySelector(".mterm-tf").textContent = tfLabel(tf);
+      tfMenu.classList.add("hidden");
+      await mountChart();
+    }
+    if (tool) {
+      const button = event.target.closest("[data-tool]");
+      const next = activeTool === tool ? "" : tool;
+      activeTool = next;
+      try {
+        drawApi?.setTool?.(next || null);
+      } catch (err) {
+        console.warn("[mobile tool]", err);
+      }
+      toolsEl.querySelectorAll(".mterm-tool").forEach((node) => {
+        node.classList.toggle("is-on", node === button && !!next);
+      });
+    }
+    if (act === "rsi") {
+      const on = !rsi.isVisible();
+      rsi.setVisible(on);
+      event.target.closest("[data-act]")?.setAttribute("aria-pressed", on ? "true" : "false");
+    }
     if (act === "long" || act === "short") {
-      const usdt = Number(root.querySelector("#mobile-trade-usdt")?.value);
-      const slUsd = Number(root.querySelector("#mobile-trade-sl")?.value);
-      const tpUsd = Number(root.querySelector("#mobile-trade-tp")?.value);
-      if (!Number.isFinite(usdt) || usdt <= 0) {
+      const volume = volumeUsdt();
+      if (!(volume > 0)) {
         window.alert("Укажите объём USDT");
         return;
       }
       try {
-        if (status) {
-          status.textContent = "Отправка…";
-        }
-        await openMarket(activeSymbol, act === "long" ? "Buy" : "Sell", usdt, {
-          slUsd: Number.isFinite(slUsd) && slUsd > 0 ? slUsd : 0,
-          tpUsd: Number.isFinite(tpUsd) && tpUsd > 0 ? tpUsd : 0
-        });
-        if (status) {
-          const bits = [];
-          if (Number.isFinite(slUsd) && slUsd > 0) {
-            bits.push(`SL $${slUsd}`);
-          }
-          if (Number.isFinite(tpUsd) && tpUsd > 0) {
-            bits.push(`TP $${tpUsd}`);
-          }
-          status.textContent = bits.length
-            ? `Ордер отправлен · ${bits.join(" · ")}`
-            : "Ордер отправлен";
-        }
+        await openMarket(symbol, act === "long" ? "Buy" : "Sell", volume, {});
         await refreshPositions();
-        renderPositions();
+        await reloadOrders();
       } catch (err) {
-        if (status) {
-          status.textContent = err?.message || "Ошибка";
-        }
-        window.alert(err?.message || "Не удалось открыть");
+        window.alert(err?.message || "Не удалось открыть сделку");
       }
-      return;
     }
     if (act === "close") {
       try {
-        await closeMarket(activeSymbol);
-        if (status) {
-          status.textContent = "Закрытие отправлено";
-        }
+        await closeMarket(symbol);
         await refreshPositions();
-        renderPositions();
+        await reloadOrders();
       } catch (err) {
-        window.alert(err?.message || "Не удалось закрыть");
+        window.alert(err?.message || "Не удалось закрыть позицию");
       }
-      return;
-    }
-    if (act === "refresh-pos") {
-      await refreshPositions();
-      renderPositions();
-      return;
-    }
-    if (act === "refresh-orders") {
-      await renderOrders();
-      return;
-    }
-    if (act === "create-alert") {
-      const price = Number(root.querySelector("#mobile-alert-price")?.value);
-      if (!Number.isFinite(price) || price <= 0) {
-        window.alert("Укажите цену алерта");
-        return;
-      }
-      const res = await createMobilePriceAlert(activeSymbol, price, "60");
-      if (!res.ok) {
-        const msg =
-          res.reason === "login"
-            ? "Нужен вход в облако"
-            : res.reason === "telegram"
-              ? "Привяжите Telegram в настройках алертов"
-              : "Не удалось создать алерт";
-        window.alert(msg);
-        return;
-      }
-      renderAlerts();
     }
   });
 
-  syncSymLabels();
-  try {
-    const boot = await initMobileTradeLite();
-    tradeReady = !!boot?.ok;
-  } catch (err) {
-    console.warn("[mobile terminal] trade", err);
-  }
-  try {
-    await initMobileAlertsLite();
-  } catch (err) {
-    console.warn("[mobile terminal] alerts", err);
+  await initMobileAlertsLite();
+  const trade = await initMobileTradeLite();
+  if (!trade?.ok) {
+    console.warn("[mobile trade]", trade?.reason || "off");
   }
 
-  setTab("chart");
-  const refreshPosUi = () => {
-    if (activeTab === "positions") {
-      renderPositions();
+  coinsUnmount = await mountMobileTerminalCoins(root.querySelector("#mterm-coins"), {
+    getActiveSymbol: () => symbol,
+    onPickSymbol: async (next) => {
+      symbol = normalizeSymbol(next);
+      try {
+        localStorage.setItem(STORAGE_SYMBOL, symbol);
+      } catch {
+        /* ignore */
+      }
+      symbolBtn.textContent = symbol;
+      showSheet("coins", false);
+      await mountChart();
     }
+  });
+
+  await mountChart();
+  const poll = setInterval(() => {
+    rsi.paint();
+    void reloadOrders();
+  }, 4000);
+
+  const stop = () => {
+    clearInterval(poll);
+    coinsUnmount?.();
+    tradeLayer?.destroy();
+    try {
+      drawApi?.destroy?.();
+    } catch {
+      /* ignore */
+    }
+    chartMount?.destroy?.();
   };
-  /* Cache / stream emit these; trade-positions-updated was never dispatched. */
-  window.addEventListener("trade-stream-positions", refreshPosUi);
-  window.addEventListener("trade-open-positions-changed", refreshPosUi);
+  window.addEventListener("pagehide", stop, { once: true });
 }

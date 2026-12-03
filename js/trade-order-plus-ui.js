@@ -3,27 +3,27 @@
  */
 import {
 getActiveTradeVolumeUsdt
-} from "./trade-volume-presets.js?v=94db3e2c";
+} from "./trade-volume-presets.js?v=4ea328b2";
 
 import {
 formatPrice
-} from "./chart-import.js?v=ef519598";
+} from "./chart-import.js?v=07a54463";
 
 import {
 createPriceAlert
-} from "./alerts.js?v=f837d6cd";
+} from "./alerts.js?v=606d70c6";
 
 import {
 isCloudLoggedInEffective
-} from "./cloud-sync.js?v=81153553";
+} from "./cloud-sync.js?v=7a39b990";
 
 import {
 getTelegramChatId
-} from "./alerts-cloud-sync.js?v=0be03098";
+} from "./alerts-cloud-sync.js?v=8f5f33aa";
 
 import {
 getActiveTradeConfig
-} from "./trade/module-router.js?v=68c1108e";
+} from "./trade/module-router.js?v=d8b138cb";
 
 import {
 computePlusMenuPosition
@@ -55,15 +55,32 @@ const host =
 window.__tradeChartHost;
 const data =
 host?.series?.data?.();
-const last =
-data?.[
-data.length -
-1
-];
 
+if(
+!Array.isArray(
+data
+)
+){
+return 0;
+}
+
+for(
+let i =
+data.length -
+1;
+i >=
+0;
+i--
+){
+
+const bar =
+data[
+i
+];
 const close =
 Number(
-last?.close
+bar?.close ??
+bar?.value
 );
 
 if(
@@ -74,6 +91,8 @@ close >
 0
 ){
 return close;
+}
+
 }
 
 return 0;
@@ -445,6 +464,13 @@ menuEl
 );
 menuOpen =
 true;
+
+menuEl.addEventListener(
+"pointerdown",
+e=>{
+e.stopPropagation();
+}
+);
 
 requestAnimationFrame(
 ()=>{

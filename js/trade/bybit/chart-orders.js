@@ -29,10 +29,9 @@ symbol
 ){
 
 const sym =
-String(
-symbol ||
-""
-).trim().toUpperCase();
+normalizeOverlaySymbol(
+symbol
+);
 
 if(
 !sym
@@ -42,10 +41,9 @@ return [];
 
 return publishedOpenOrders.filter(
 row=>
-String(
-row?.symbol ||
-""
-).toUpperCase() ===
+normalizeOverlaySymbol(
+row?.symbol
+) ===
 sym
 );
 
@@ -61,6 +59,12 @@ list
 )
 ? list.slice()
 : [];
+
+window.dispatchEvent(
+new CustomEvent(
+"trade-cached-orders"
+)
+);
 
 }
 
@@ -186,23 +190,47 @@ host
 
 const data =
 host?.series?.data?.();
-const last =
-data?.[
+
+if(
+!Array.isArray(
+data
+)
+){
+return 0;
+}
+
+for(
+let i =
 data.length -
-1
+1;
+i >=
+0;
+i--
+){
+
+const bar =
+data[
+i
 ];
 const close =
 Number(
-last?.close
+bar?.close ??
+bar?.value
 );
 
-return Number.isFinite(
+if(
+Number.isFinite(
 close
 ) &&
 close >
 0
-? close
-: 0;
+){
+return close;
+}
+
+}
+
+return 0;
 
 }
 
@@ -1857,6 +1885,11 @@ signal
 function applyStreamOrders(
 allOrders
 ){
+
+publishOpenOrders(
+allOrders ||
+[]
+);
 
 if(
 chartSwitchFrozen

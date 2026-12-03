@@ -7,7 +7,7 @@ import {
   applyScreenerZoom,
   SCREENER_MAX_BARS,
   SCREENER_VISIBLE_BARS
-} from "../chart-import.js?v=ef519598";
+} from "../chart-import.js?v=07a54463";
 import {
   loadMarketHistory
 } from "../market-api.js?v=e0ff532c";
@@ -341,6 +341,14 @@ export async function mountMobileReadOnlyChart(hostEl, symbol, tf = "60") {
     tf: resolution,
     chart,
     series,
+    getCandles() {
+      return candles.slice();
+    },
+    lastClose() {
+      const last = candles[candles.length - 1];
+      const close = Number(last?.close);
+      return Number.isFinite(close) ? close : 0;
+    },
     destroy() {
       destroyed = true;
       clearInterval(rollTimer);

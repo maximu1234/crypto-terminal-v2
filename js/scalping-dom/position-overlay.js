@@ -5,7 +5,7 @@
  */
 import {
 listCachedPositionsForSymbol
-} from "../trade-positions-cache.js?v=91aca705";
+} from "../trade-positions-cache.js?v=372c65f5";
 
 function normalizeSymbol(
 raw

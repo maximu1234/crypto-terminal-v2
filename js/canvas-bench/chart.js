@@ -176,6 +176,67 @@ height
 
 }
 
+/** Хотя бы одна колонка ряда пересекает плот (не время guide). */
+function candleColumnsHitPlot(chart){
+
+const layout =
+chart.layout;
+const count =
+chart.candles.length;
+
+if(
+!layout ||
+count <
+1 ||
+!(
+chart.barSpacing >
+0
+)
+){
+return true;
+}
+
+const last =
+count -
+1;
+const x0 =
+candleX(
+0,
+last,
+layout.plotRight,
+chart.rightGap,
+chart.barSpacing,
+chart.panPx
+);
+const x1 =
+candleX(
+last,
+last,
+layout.plotRight,
+chart.rightGap,
+chart.barSpacing,
+chart.panPx
+);
+const left =
+Math.min(
+x0,
+x1
+);
+const right =
+Math.max(
+x0,
+x1
+);
+
+return (
+right >=
+layout.plotLeft &&
+left <=
+layout.plotRight
+);
+
+}
+
 export class CandleBenchChart {
 
 constructor(stage, options = {}){
@@ -606,6 +667,75 @@ this.rightGap,
 this.barSpacing,
 this.panPx
 );
+
+/*
+ * Окно правее последней свечи. Запас visibleIndexSpan
+ * всё ещё захватывает её для шкалы, но колонка уже за
+ * левым краем: подписи есть, свечей нет. clampPan
+ * пользователя туда не пускает — так уезжает чужой pan.
+ */
+if(
+this.candlesVisible &&
+this.candles.length > 1 &&
+this.barSpacing > 0 &&
+!candleColumnsHitPlot(this)
+){
+
+const nextPan =
+clampPan(
+0,
+this.candles.length,
+this.layout.plotLeft,
+this.layout.plotRight,
+this.rightGap,
+this.barSpacing
+);
+
+if(nextPan !== this.panPx){
+this.panPx = nextPan;
+}
+
+if(!candleColumnsHitPlot(this)){
+const fit =
+Math.max(
+0.5,
+this.layout.plotW /
+(
+Math.min(
+this.candles.length,
+40
+) +
+this.rightOffsetBars +
+1
+)
+);
+this.barSpacing =
+Math.min(
+500,
+fit
+);
+this.panPx =
+clampPan(
+0,
+this.candles.length,
+this.layout.plotLeft,
+this.layout.plotRight,
+this.rightGap,
+this.barSpacing
+);
+}
+
+span =
+visibleIndexSpan(
+this.candles.length,
+this.layout.plotLeft,
+this.layout.plotRight,
+this.rightGap,
+this.barSpacing,
+this.panPx
+);
+
+}
 
 if(this.manualScale){
 this.scale = this.manualScale;
@@ -2057,6 +2187,19 @@ stage.addEventListener(
 event=>{
 
 if(event.button !== 0 || event.defaultPrevented){
+return;
+}
+
+/*
+ * Кнопки поверх холста (меню «+» в ячейке) не должны начинать перетаскивание:
+ * preventDefault на pointerdown гасит следующий click.
+ */
+if(
+event.target instanceof Element &&
+event.target.closest(
+"button, input, select, textarea, a, .trade-order-plus-menu, .trade-pos-badge, .trade-order-badge"
+)
+){
 return;
 }
 

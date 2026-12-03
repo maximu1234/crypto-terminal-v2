@@ -173,7 +173,7 @@ try{
 const {
 ensureCloudLoginResolved
 } =
-await import("./cloud-sync.js?v=81153553");
+await import("./cloud-sync.js?v=7a39b990");
 
 const ctx =
 await ensureCloudLoginResolved(

@@ -556,3 +556,220 @@ body.mobile-shell:has(.mobile-terminal-main) .mobile-topbar {
     margin-bottom: max(2px, env(safe-area-inset-bottom, 0px));
   }
 }
+
+.mterm{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  gap:4px;
+}
+.mterm-bar,
+.mterm-dock,
+.mterm-tools{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:0 0 auto;
+}
+.mterm-tools{
+  overflow-x:auto;
+}
+.mterm-symbol,
+.mterm-tf,
+.mterm-rsi,
+.mterm-tool,
+.mterm-list,
+.mterm-close,
+.mterm-sheet-head button{
+  appearance:none;
+  border:1px solid #2a3548;
+  background:#16181f;
+  color:#d1d5db;
+  border-radius:8px;
+  min-height:32px;
+  padding:4px 8px;
+  font:600 12px system-ui,sans-serif;
+}
+.mterm-symbol{
+  flex:1 1 auto;
+  min-width:0;
+  text-align:left;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.mterm-tool.is-on,
+.mterm-rsi[aria-pressed="true"]{
+  color:#3de0ff;
+  border-color:#3de0ff;
+}
+.mterm-stage{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.mterm-price{
+  flex:1 1 auto;
+  min-height:120px;
+  position:relative;
+}
+.mterm .mobile-chart-canvas-host{
+  position:relative;
+}
+.mterm-rsi-pane{
+  flex:0 0 88px;
+  height:88px;
+  border-radius:8px;
+  overflow:hidden;
+  background:#10141c;
+}
+.mterm-rsi-canvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.mterm-vol{
+  display:flex;
+  flex-direction:column;
+  color:#8a96a8;
+  font:600 10px system-ui,sans-serif;
+  gap:2px;
+}
+.mterm-vol input{
+  width:72px;
+  min-height:32px;
+  border-radius:8px;
+  border:1px solid #2a3548;
+  background:#0e1014;
+  color:#fff;
+  padding:4px 6px;
+  font:600 13px system-ui,sans-serif;
+}
+.mterm-buy,
+.mterm-sell{
+  flex:1 1 auto;
+  min-height:36px;
+  border:none;
+  border-radius:8px;
+  color:#fff;
+  font:700 13px system-ui,sans-serif;
+}
+.mterm-buy{ background:#16a34a; }
+.mterm-sell{ background:#dc2626; }
+.mterm-dock{
+  padding-bottom:calc(4px + env(safe-area-inset-bottom, 0px));
+}
+.mterm-trade-lines{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:6;
+}
+.mterm-trade-badges{
+  position:absolute;
+  inset:0;
+  z-index:40;
+  pointer-events:none;
+}
+.mterm-badge{
+  position:absolute;
+  left:8px;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-height:28px;
+  padding:2px 6px 2px 8px;
+  border-radius:6px;
+  color:#fff;
+  font:700 11px system-ui,sans-serif;
+  pointer-events:auto;
+  touch-action:none;
+}
+.mterm-badge.is-long{ background:rgba(22,163,74,.92); }
+.mterm-badge.is-short{ background:rgba(220,38,38,.92); }
+.mterm-badge-x{
+  border:none;
+  background:transparent;
+  color:#fff;
+  font:700 16px system-ui,sans-serif;
+  min-width:22px;
+  min-height:22px;
+}
+.mterm-sheet{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  top:36px;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  background:#12151c;
+  border-radius:12px 12px 0 0;
+  border:1px solid #2a3548;
+}
+.mterm-sheet.hidden{ display:none; }
+.mterm-sheet-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 10px;
+  color:#e5e7eb;
+  font:700 13px system-ui,sans-serif;
+}
+.mterm-sheet-body{
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+  padding:8px 10px 16px;
+}
+.mterm-order-row,
+.mterm-place-kind{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  margin-bottom:8px;
+  color:#e5e7eb;
+  font:600 13px system-ui,sans-serif;
+}
+.mterm-place-kind,
+.mterm-order-row button{
+  appearance:none;
+  border:1px solid #2a3548;
+  background:#1b2230;
+  color:#e5e7eb;
+  border-radius:8px;
+  min-height:40px;
+  padding:8px 10px;
+}
+.mterm-tf-menu{
+  position:absolute;
+  top:36px;
+  right:8px;
+  z-index:60;
+  display:flex;
+  flex-direction:column;
+  background:#16181f;
+  border:1px solid #2a3548;
+  border-radius:8px;
+  overflow:hidden;
+}
+.mterm-tf-menu.hidden{ display:none; }
+.mterm-tf-menu button{
+  appearance:none;
+  border:none;
+  background:transparent;
+  color:#e5e7eb;
+  min-height:36px;
+  padding:6px 16px;
+  text-align:left;
+}

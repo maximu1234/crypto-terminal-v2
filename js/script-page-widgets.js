@@ -3,7 +3,7 @@
  */
 import {
 screenerGridAxisPx
-} from "./screener-widgets.js?v=2e9baa9d";
+} from "./screener-widgets.js?v=f6cf842b";
 
 import {
 createScreenerChart,
@@ -17,7 +17,7 @@ linkPairedChartTimeScales,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=ef519598";
+} from "./chart-import.js?v=07a54463";
 
 import {
 loadMarketHistory,
@@ -65,7 +65,7 @@ getWidgetFlagHtml,
 wireWidgetFlagUi,
 updateWidgetFlagUi,
 bindWidgetFlagGlobalListeners
-} from "./widget-favorite-flag.js?v=387bc3a8";
+} from "./widget-favorite-flag.js?v=e5906e79";
 
 const SCRIPT_MAX_CONCURRENT_CHART_LOADS =
 4;
@@ -91,7 +91,7 @@ if(
 ){
 scriptZoomModulePromise =
 import(
-"./screener-widget-zoom.js?v=cbe6b8eb"
+"./screener-widget-zoom.js?v=b9075e4e"
 ).then(
 mod=>{
 refreshZoomFavoriteUi =

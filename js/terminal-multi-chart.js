@@ -5,32 +5,32 @@
  */
 import {
 createTerminalScreenerChartPane
-} from "./terminal-screener-chart-pane.js?v=488f10d7";
+} from "./terminal-screener-chart-pane.js?v=98f568de";
 
 import {
 initWidgetDrawings
-} from "./chart-widget-host.js?v=f7defdb9";
+} from "./chart-widget-host.js?v=7cc8dbc5";
 
 import {
 mountPriceAlertUi
-} from "./price-alert-ui.js?v=2fd031e2";
+} from "./price-alert-ui.js?v=22a0d35e";
 
 import {
 createTradePlusMenuHandler
-} from "./trade-order-plus-ui.js?v=6801e95d";
+} from "./trade-order-plus-ui.js?v=94e4cfaa";
 
 import {
 openWidgetMarketPosition
-} from "./trade-market-entry.js?v=440679bb";
+} from "./trade-market-entry.js?v=a436d95b";
 
 import {
 getActiveTradeVolumeUsdt,
 switchTradeVolumeSymbol
-} from "./trade-volume-presets.js?v=94db3e2c";
+} from "./trade-volume-presets.js?v=4ea328b2";
 
 import {
 mountCellTradeLines
-} from "./terminal/terminal-cell-trade-lines.js?v=791eb90f";
+} from "./terminal/terminal-cell-trade-lines.js?v=08f58113";
 
 const STORAGE_LAYOUT =
 "terminal_chart_layout_id_v2";
@@ -494,7 +494,8 @@ return `
 <span class="coins-chart-slot-trade">
 <button type="button" class="coins-cell-buy" data-side="Buy" title="Купить по рынку" aria-label="Купить по рынку">↑</button>
 <button type="button" class="coins-cell-sell" data-side="Sell" title="Продать по рынку" aria-label="Продать по рынку">↓</button>
-</span>`;
+</span>
+<button type="button" class="coins-chart-slot-expand" title="На весь экран" aria-label="Открыть ячейку на весь экран">↗</button>`;
 
 }
 
@@ -952,6 +953,62 @@ btn
 
 }
 
+async function focusSlotFull(
+slot
+){
+
+if(
+terminalLayoutCellCount() <=
+1
+){
+return;
+}
+
+const sym =
+symbolOfSlot(
+slot
+);
+const tf =
+tfOfSlot(
+slot
+);
+
+/*
+ * Верхняя левая ячейка — это основной график. Остальные монеты
+ * сетки остаются: прежняя основная встаёт на место выбранной.
+ */
+if(
+slot >
+0
+){
+const row =
+ensureCell(
+slot
+);
+row.symbol =
+symbolOfSlot(
+0
+);
+row.tf =
+tfOfSlot(
+0
+);
+saveCells();
+}
+
+applyLayout(
+"1x1"
+);
+await deps?.openChartFull?.(
+{
+symbol:
+sym,
+tf
+}
+);
+
+}
+
 function bindSlotChrome(
 slotEl,
 slot,
@@ -1012,6 +1069,19 @@ slotEl.querySelector(
 e=>{
 onTf(
 e.target.value
+);
+}
+);
+
+slotEl.querySelector(
+".coins-chart-slot-expand"
+)?.addEventListener(
+"click",
+e=>{
+e.stopPropagation();
+e.preventDefault();
+void focusSlotFull(
+slot
 );
 }
 );
@@ -1545,7 +1615,23 @@ api.getChartEl(),
 series,
 chart,
 getSymbol:()=>
-pane.symbol
+pane.symbol,
+getMarkPrice:()=>{
+
+const rows =
+api.getCandles();
+const last =
+rows[
+rows.length -
+1
+];
+
+return Number(
+last?.close
+) ||
+0;
+
+}
 }
 );
 

@@ -4,15 +4,15 @@
 import {
 wireTradeVolumeDefaultsSettings,
 TRADE_VOLUME_SLOT_COUNT
-} from "./trade-volume-presets.js?v=94db3e2c";
+} from "./trade-volume-presets.js?v=4ea328b2";
 
 import {
 wireAutoStopSettings
-} from "./trade-auto-stops.js?v=a8e6486d";
+} from "./trade-auto-stops.js?v=3c6abb50";
 
 import {
 loadTradeExchangeModules
-} from "./trade/module-router.js?v=68c1108e";
+} from "./trade/module-router.js?v=d8b138cb";
 
 import {
 getActiveExchangeId

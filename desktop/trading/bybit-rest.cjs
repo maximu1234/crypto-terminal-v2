@@ -3996,6 +3996,183 @@ return rules;
 
 }
 
+/*
+ * Bybit проверяет triggerDirection по MarkPrice.
+ * Пустой клиентский mark нельзя подменять ценой триггера:
+ * сравнение «триггер > сам триггер» всегда ложно, и стоп
+ * уходит как Falling.
+ */
+function referenceStopMark(
+value,
+triggerPrice
+){
+
+const mark =
+Number(
+value
+);
+const trigger =
+Number(
+triggerPrice
+);
+
+if(
+!Number.isFinite(
+mark
+) ||
+!(
+mark >
+0
+) ||
+mark ===
+trigger
+){
+return null;
+}
+
+return mark;
+
+}
+
+async function readBybitMarkPrice(
+symbol
+){
+
+try{
+
+const ticker =
+await getTickerPrices(
+symbol
+);
+const mark =
+Number(
+ticker?.mark
+);
+
+if(
+Number.isFinite(
+mark
+) &&
+mark >
+0
+){
+return mark;
+}
+
+}catch{
+
+/* тикер необязателен: ниже есть запасной mark */
+
+}
+
+return null;
+
+}
+
+async function resolveStopTrigger(
+symbol,
+price,
+clientMark,
+tickSize
+){
+
+const exchangeMark =
+await readBybitMarkPrice(
+symbol
+);
+const client =
+referenceStopMark(
+clientMark,
+price
+);
+const mark =
+exchangeMark !=
+null
+? exchangeMark
+: client;
+
+if(
+mark ==
+null
+){
+return {
+ok:
+false,
+message:
+"Не удалось определить направление стопа"
+};
+}
+
+const priceStr =
+formatPriceToTick(
+price,
+tickSize,
+mark
+);
+const trigger =
+Number(
+priceStr
+);
+
+if(
+!Number.isFinite(
+trigger
+) ||
+!(
+trigger >
+0
+)
+){
+return {
+ok:
+false,
+message:
+"Invalid price"
+};
+}
+
+const tick =
+Number(
+tickSize
+);
+const slop =
+Number.isFinite(
+tick
+) &&
+tick >
+0
+? tick /
+2
+: 0;
+
+if(
+Math.abs(
+trigger -
+mark
+) <=
+slop
+){
+return {
+ok:
+false,
+message:
+"Цена стопа совпадает с марк-ценой"
+};
+}
+
+return {
+ok:
+true,
+priceStr,
+triggerDirection:
+trigger >
+mark
+? 1
+: 2
+};
+
+}
+
 async function placeTradeOrder(
 payload
 ){
@@ -4089,7 +4266,41 @@ message:
 };
 }
 
-const priceStr =
+const stopKind =
+kind ===
+"buy-stop" ||
+kind ===
+"sell-stop";
+let priceStr;
+let triggerDirection;
+
+if(
+stopKind
+){
+
+const resolved =
+await resolveStopTrigger(
+sym,
+price,
+markPrice,
+rules?.tickSize
+);
+
+if(
+resolved.ok ===
+false
+){
+return resolved;
+}
+
+priceStr =
+resolved.priceStr;
+triggerDirection =
+resolved.triggerDirection;
+
+}else{
+
+priceStr =
 formatPriceToTick(
 price,
 rules?.tickSize,
@@ -4097,21 +4308,7 @@ markPrice ||
 price
 );
 
-const refMark =
-Number.isFinite(
-markPrice
-) &&
-markPrice >
-0
-? markPrice
-: price;
-const aboveMark =
-price >
-refMark;
-const triggerDirection =
-aboveMark
-? 1
-: 2;
+}
 
 const body =
 {
@@ -4381,21 +4578,32 @@ if(
 orderKind ===
 "stop"
 ){
-const refMark =
-Number.isFinite(
-markPrice
-) &&
-markPrice >
-0
-? markPrice
-: price;
+
+const resolved =
+await resolveStopTrigger(
+sym,
+price,
+markPrice,
+rules?.tickSize
+);
+
+if(
+resolved.ok ===
+false
+){
+return {
+ok:
+false,
+message:
+resolved.message
+};
+}
+
 body.triggerPrice =
-priceStr;
+resolved.priceStr;
 body.triggerDirection =
-price >
-refMark
-? 1
-: 2;
+resolved.triggerDirection;
+
 }else{
 body.price =
 priceStr;
@@ -5921,6 +6129,10 @@ row.lastPrice
 last:
 Number(
 row.lastPrice
+),
+mark:
+Number(
+row.markPrice
 )
 };
 

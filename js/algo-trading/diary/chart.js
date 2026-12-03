@@ -21,7 +21,7 @@ registerCandleSeries
 
 import {
 createCanvasLwChart
-} from "../../chart/canvas-lw-host.js?v=a1184479";
+} from "../../chart/canvas-lw-host.js?v=ee907aef";
 
 import {
 candleAlignSec,

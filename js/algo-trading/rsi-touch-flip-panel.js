@@ -468,7 +468,7 @@ if(
 ){
 equityChartMod =
 await import(
-"./rsi-touch-flip-equity-chart.js?v=c4c253bb"
+"./rsi-touch-flip-equity-chart.js?v=e96bf638"
 );
 }
 

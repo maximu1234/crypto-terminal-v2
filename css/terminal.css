@@ -1639,8 +1639,9 @@ body.terminal-page:not(.algo-trading-page) .chart-symbol-caption{
   left:10px;
   z-index:20;
   display:flex;
-  align-items:baseline;
-  gap:8px;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
   max-width:min(88%,520px);
   pointer-events:none;
   user-select:none;
@@ -1649,7 +1650,8 @@ body.terminal-page:not(.algo-trading-page) .chart-symbol-caption{
 body.terminal-page:not(.algo-trading-page) .chart-symbol-fullname{
   position:static;
   margin:0;
-  max-width:none;
+  max-width:100%;
+  min-width:0;
   font:500 12px/1.35 system-ui,-apple-system,sans-serif;
   color:#d1d4dc;
   letter-spacing:0.01em;
@@ -1672,9 +1674,12 @@ body.terminal-page:not(.algo-trading-page) .chart-symbol-fullname[hidden]{
   display:none !important;
 }
 
-body.terminal-page:not(.algo-trading-page) #chart-wrap:has(.chart-symbol-fullname:not([hidden])) .chart-indicator-legend{
-  top:26px;
-  z-index:35;
+body.terminal-page:not(.algo-trading-page) .chart-symbol-caption .chart-indicator-legend{
+  position:static;
+  top:auto;
+  left:auto;
+  z-index:auto;
+  max-width:100%;
 }
 
 .coins-chart-turnover24{
