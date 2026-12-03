@@ -730,6 +730,47 @@ body.mobile-shell:has(.mobile-terminal-main) .mobile-topbar {
   overflow:auto;
   padding:8px 10px 16px;
 }
+.mterm-sheet-section{
+  margin:12px 0 6px;
+  color:#9ca3af;
+  font:700 11px system-ui,sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.mterm-sheet-empty{
+  margin:0 0 8px;
+  color:#6b7280;
+  font:600 13px system-ui,sans-serif;
+}
+.mterm-pos-row{
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+  margin-bottom:8px;
+}
+.mterm-pos-main{
+  flex:1 1 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 8px;
+  min-width:0;
+  text-align:left;
+}
+.mterm-pos-sym{
+  color:#f8fafc;
+  font:700 14px system-ui,sans-serif;
+}
+.mterm-pos-side,
+.mterm-pos-meta,
+.mterm-pos-pnl{
+  font:600 12px system-ui,sans-serif;
+}
+.mterm-pos-meta{ color:#9ca3af; }
+.mterm-pos-side.is-long,
+.mterm-pos-pnl.is-up{ color:#4ade80; }
+.mterm-pos-side.is-short,
+.mterm-pos-pnl.is-down{ color:#f87171; }
 .mterm-order-row,
 .mterm-place-kind{
   display:flex;
@@ -742,7 +783,8 @@ body.mobile-shell:has(.mobile-terminal-main) .mobile-topbar {
   font:600 13px system-ui,sans-serif;
 }
 .mterm-place-kind,
-.mterm-order-row button{
+.mterm-order-row button,
+.mterm-pos-row button{
   appearance:none;
   border:1px solid #2a3548;
   background:#1b2230;

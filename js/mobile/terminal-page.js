@@ -18,11 +18,11 @@ import {
   placePending,
   moveStop,
   moveOrder
-} from "./trade-lite.js?v=a8d37e23";
+} from "./trade-lite.js?v=9f97b9e4";
 import {
   initMobileAlertsLite,
   createMobilePriceAlert
-} from "./alerts-lite.js?v=36fe0104";
+} from "./alerts-lite.js?v=fd231735";
 import {
   mountMobileRsiPane
 } from "./terminal/rsi-pane.js?v=254be18b";
@@ -154,14 +154,14 @@ export async function mountMobileTerminalPage(root) {
         <button type="button" class="mterm-buy" data-act="long">Long</button>
         <button type="button" class="mterm-sell" data-act="short">Short</button>
         <button type="button" class="mterm-close" data-act="close">Закрыть</button>
-        <button type="button" class="mterm-list" data-open="orders">Ордера</button>
+        <button type="button" class="mterm-list" data-open="orders">Позиции</button>
       </div>
       <div class="mterm-sheet hidden" id="mterm-sheet-coins">
         <div class="mterm-sheet-head"><span>Монеты</span><button type="button" data-close="coins">Закрыть</button></div>
         <div id="mterm-coins" class="mterm-sheet-body"></div>
       </div>
       <div class="mterm-sheet hidden" id="mterm-sheet-orders">
-        <div class="mterm-sheet-head"><span>Ордера</span><button type="button" data-close="orders">Закрыть</button></div>
+        <div class="mterm-sheet-head"><span>Позиции</span><button type="button" data-close="orders">Закрыть</button></div>
         <div id="mterm-orders" class="mterm-sheet-body"></div>
       </div>
       <div class="mterm-sheet hidden" id="mterm-sheet-place">
@@ -225,30 +225,117 @@ export async function mountMobileTerminalPage(root) {
     return orders;
   }
 
+  function formatPx(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n <= 0) {
+      return "—";
+    }
+    const digits = n >= 1000 ? 2 : n >= 1 ? 4 : 6;
+    return n.toLocaleString("en-US", { maximumFractionDigits: digits });
+  }
+
+  function openPositions() {
+    return listCachedPositions().filter((row) => {
+      const size = Number(row?.size);
+      return Number.isFinite(size) && size > 0 && String(row?.side || "").trim();
+    });
+  }
+
+  function sheetNote(text) {
+    const note = document.createElement("p");
+    note.className = "mterm-sheet-empty";
+    note.textContent = text;
+    return note;
+  }
+
+  function sheetHeading(text) {
+    const heading = document.createElement("div");
+    heading.className = "mterm-sheet-section";
+    heading.textContent = text;
+    return heading;
+  }
+
   async function renderOrdersSheet() {
     const box = root.querySelector("#mterm-orders");
     if (!box) {
       return;
     }
     box.textContent = "Загрузка…";
+    try {
+      await refreshPositions();
+    } catch {
+      /* show the last cache */
+    }
     let orders = [];
+    let ordersError = "";
     try {
       orders = await fetchOpenOrders(symbol);
     } catch (err) {
-      box.textContent = err?.message || "Нет связи с биржей";
-      return;
+      ordersError = err?.message || "Нет связи с биржей";
     }
-    tradeLayer?.setData(listCachedPositions(), orders);
-    if (!orders.length) {
-      box.textContent = "Нет отложенных ордеров";
-      return;
-    }
+    const positions = openPositions();
+    tradeLayer?.setData(positions, orders);
     box.replaceChildren();
+    box.append(sheetHeading("Открытые"));
+    if (!positions.length) {
+      box.append(sheetNote("Нет открытых позиций"));
+    }
+    for (const row of positions) {
+      const sym = normalizeSymbol(row.symbol);
+      const long = row.side === "Buy" || /long/i.test(String(row.side || ""));
+      const pnl = Number(row.pnl);
+      const line = document.createElement("div");
+      line.className = "mterm-pos-row";
+      const main = document.createElement("button");
+      main.type = "button";
+      main.className = "mterm-pos-main";
+      const name = document.createElement("span");
+      name.className = "mterm-pos-sym";
+      name.textContent = sym;
+      const side = document.createElement("span");
+      side.className = `mterm-pos-side ${long ? "is-long" : "is-short"}`;
+      side.textContent = long ? "Long" : "Short";
+      const meta = document.createElement("span");
+      meta.className = "mterm-pos-meta";
+      meta.textContent = `вход ${formatPx(row.avgPrice ?? row.entryPrice)}`;
+      main.append(name, side, meta);
+      if (Number.isFinite(pnl)) {
+        const pnlEl = document.createElement("span");
+        pnlEl.className = `mterm-pos-pnl ${pnl >= 0 ? "is-up" : "is-down"}`;
+        const sign = pnl > 0 ? "+" : "";
+        pnlEl.textContent = `${sign}${pnl.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+        main.append(pnlEl);
+      }
+      main.addEventListener("click", () => {
+        void selectSymbol(sym);
+      });
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.textContent = "Закрыть";
+      closeBtn.addEventListener("click", async () => {
+        try {
+          await closeMarket(sym);
+          await refreshPositions();
+          await renderOrdersSheet();
+        } catch (err) {
+          window.alert(err?.message || "Не удалось закрыть позицию");
+        }
+      });
+      line.append(main, closeBtn);
+      box.append(line);
+    }
+    box.append(sheetHeading(`Отложенные · ${symbol}`));
+    if (ordersError) {
+      box.append(sheetNote(ordersError));
+    } else if (!orders.length) {
+      box.append(sheetNote("Нет отложенных ордеров"));
+    }
     for (const order of orders) {
       const row = document.createElement("div");
       row.className = "mterm-order-row";
+      const label = document.createElement("span");
       const price = order.triggerPrice || order.price || "—";
-      row.innerHTML = `<span>${order.side || ""} · ${order.orderType || order.type || ""} · ${price}</span>`;
+      label.textContent = `${order.side || ""} · ${order.orderType || order.type || ""} · ${price}`;
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = "Отмена";
@@ -260,9 +347,22 @@ export async function mountMobileTerminalPage(root) {
           window.alert(err?.message || "Не удалось отменить");
         }
       });
-      row.append(button);
+      row.append(label, button);
       box.append(row);
     }
+  }
+
+  async function selectSymbol(next) {
+    symbol = normalizeSymbol(next);
+    try {
+      localStorage.setItem(STORAGE_SYMBOL, symbol);
+    } catch {
+      /* ignore */
+    }
+    symbolBtn.textContent = symbol;
+    showSheet("orders", false);
+    showSheet("coins", false);
+    await mountChart();
   }
 
   function openPlaceSheet(price) {
@@ -381,7 +481,7 @@ export async function mountMobileTerminalPage(root) {
     }
     const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const { initDrawings } = await import("../drawings.js?v=bc0b23b0");
+      const { initDrawings } = await import("../drawings.js?v=0ee9c12a");
       drawApi = initDrawings({
         chart: chartMount.chart,
         series: chartMount.series,
@@ -556,17 +656,7 @@ export async function mountMobileTerminalPage(root) {
 
   coinsUnmount = await mountMobileTerminalCoins(root.querySelector("#mterm-coins"), {
     getActiveSymbol: () => symbol,
-    onPickSymbol: async (next) => {
-      symbol = normalizeSymbol(next);
-      try {
-        localStorage.setItem(STORAGE_SYMBOL, symbol);
-      } catch {
-        /* ignore */
-      }
-      symbolBtn.textContent = symbol;
-      showSheet("coins", false);
-      await mountChart();
-    }
+    onPickSymbol: (next) => selectSymbol(next)
   });
 
   await mountChart();

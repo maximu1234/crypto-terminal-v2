@@ -7,7 +7,7 @@ fetchLanBotStatus,
 sendLanBotCommand,
 normalizeLanBotStrategyId,
 pushAuthSessionToRemoteBot
-} from "./bot-remote-client.js?v=5170870d";
+} from "./bot-remote-client.js?v=319a84cb";
 import {
 formatBotStrategySettingsRows,
 loadBotStrategiesPrefs
