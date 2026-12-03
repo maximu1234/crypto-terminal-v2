@@ -1,28 +1,28 @@
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=0e267d99";
+} from "./auth-ui.js?v=a824e650";
 
 import {
 ensureCloudLoginResolved,
 getEffectiveCloudUserEmail
-} from "./cloud-sync.js?v=41ec8246";
+} from "./cloud-sync.js?v=296c6435";
 
 import {
 isSystemAdminUser,
 getSystemAdminEmails,
 isLoggedInEffective
-} from "./system-admin-access.js?v=e096f7f3";
+} from "./system-admin-access.js?v=507f6a83";
 
 import {
 bindSupabaseUsagePrefsForm
-} from "./system-admin-supabase-prefs.js?v=086e59d6";
+} from "./system-admin-supabase-prefs.js?v=b5b44dec";
 
 import {
 bindAlertsGarbagePurge
-} from "./system-admin-alerts-purge.js?v=3dcf95b4";
+} from "./system-admin-alerts-purge.js?v=0c812476";
 import {
 bindWorkerReloadMsSettings
-} from "./system-admin-worker-reload-ms.js?v=fde7554b";
+} from "./system-admin-worker-reload-ms.js?v=00a5b443";
 
 const rootEl =
 document.getElementById("system-admin-root");

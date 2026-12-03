@@ -16,7 +16,7 @@ CHART_BUILD_ID,
 CHART_PAGE_ENTRY,
 TERMINAL_ENTRY,
 jsUrl
-} from "./asset-manifest.js?v=adb09f74";
+} from "./asset-manifest.js?v=1e98afa3";
 
 function isDesktopTradeMode(){
 
@@ -42,7 +42,7 @@ if(
 ){
 tradeDesktopBootPromise =
 import(
-"./trade-desktop-boot.js?v=ee0ca5d3"
+"./trade-desktop-boot.js?v=3cc04508"
 );
 }
 
@@ -68,7 +68,7 @@ if(
 ){
 tradeWebBootPromise =
 import(
-"./trade-web/boot.js?v=1d854685"
+"./trade-web/boot.js?v=004036c1"
 );
 }
 
@@ -354,9 +354,27 @@ dismissAppBootSplash();
 }
 
 await initTradeLayerBeforeChart();
+if(
+isDesktopTradeMode()
+){
+const keys =
+await import(
+"./terminal-dom/keys.js?v=540d9355"
+);
+keys.installTerminalDomKeyGuard();
+}
 await loadLightweightCharts();
 await loadChartEntryWithRetry();
 await initTradeLayerAfterChart();
+if(
+isDesktopTradeMode()
+){
+const dom =
+await import(
+"./terminal-dom/mount.js?v=3362363a"
+);
+dom.mountTerminalDom();
+}
 
 try{
 sessionStorage.removeItem(

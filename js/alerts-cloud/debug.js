@@ -2,7 +2,7 @@ import {
 getSupabase,
 isSupabaseConfigured,
 SUPABASE_AUTH_STORAGE_KEY
-} from "../supabase-client.js?v=79a67314";
+} from "../supabase-client.js?v=b450c426";
 
 import {
 waitForCloudAuth,
@@ -10,7 +10,7 @@ isCloudLoggedIn,
 isCloudLoggedInEffective,
 onCloudSyncChange,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=41ec8246";
+} from "../cloud-sync.js?v=296c6435";
 
 import {
 getCachedAlertAuth,
@@ -19,7 +19,7 @@ clearAlertAuthCache,
 resolveAlertAuthFast,
 readAlertTokenSync,
 readPersistedAuthSession
-} from "../alert-auth-cache.js?v=8f63cc55";
+} from "../alert-auth-cache.js?v=5e90d574";
 
 import {
 normalizeAlertWorkerBaseUrl
@@ -29,7 +29,7 @@ import {
 createPullCoalescer,
 isAlertsPage,
 isDrawingsUiPage
-} from "../cloud-sync-throttle.js?v=9c6598be";
+} from "../cloud-sync-throttle.js?v=84ac968b";
 
 
 const IS_YANDEX =

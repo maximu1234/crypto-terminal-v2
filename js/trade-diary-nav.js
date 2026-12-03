@@ -1,6 +1,6 @@
 import {
 isDesktopTradeDiaryContext
-} from "./trade-diary-access.js?v=05212c6e";
+} from "./trade-diary-access.js?v=669e118c";
 
 function isDiaryPage(){
 

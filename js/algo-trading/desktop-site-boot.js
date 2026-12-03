@@ -9,7 +9,7 @@ shouldRunAlgoBackgroundJobs
 
 import {
 isAlgoBotLiteShell
-} from "../page-routes.js?v=e66023a9";
+} from "../page-routes.js?v=1eaaaf64";
 
 import {
 ALGO_ANALYSIS_BOT_PATTERN_12,
@@ -65,7 +65,7 @@ void stopPatternOptimizeJob();
 }
 
 void import(
-"./bot-alert-bridge.js?v=416cca2c"
+"./bot-alert-bridge.js?v=b2f2c36a"
 ).then(
 m=>
 m.mountAlgoBotAlertBridge?.()
@@ -98,7 +98,7 @@ err
 }
 ),
 import(
-"./bot-alert-bridge.js?v=416cca2c"
+"./bot-alert-bridge.js?v=b2f2c36a"
 ).then(
 m=>
 m.unmountAlgoBotAlertBridge?.()
@@ -117,7 +117,7 @@ if(
 ){
 tasks.push(
 import(
-"./bot-bridge.js?v=8eddd983"
+"./bot-bridge.js?v=6dfb0675"
 ).then(
 m=>
 m.stopAlgoBotIfRunning?.()

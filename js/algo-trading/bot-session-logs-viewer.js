@@ -7,14 +7,14 @@ fetchLanBotStatus,
 sendLanBotCommand,
 normalizeLanBotStrategyId,
 pushAuthSessionToRemoteBot
-} from "./bot-remote-client.js?v=4c4edac5";
+} from "./bot-remote-client.js?v=d8523a8d";
 import {
 formatBotStrategySettingsRows,
 loadBotStrategiesPrefs
 } from "./bot-strategy-prefs.js?v=ff8205fd";
 import {
 syncAllTickerFlagsRootToMain
-} from "./bot-bridge.js?v=8eddd983";
+} from "./bot-bridge.js?v=6dfb0675";
 import {
 ALGO_TICKER_FLAGS_KEY
 } from "./ticker-flags.js?v=72da874e";

@@ -4,12 +4,12 @@
  */
 import {
   isDesktopTradeDiaryContext
-} from "./trade-diary-access.js?v=05212c6e";
+} from "./trade-diary-access.js?v=669e118c";
 
 import {
   getLoadedTradeExchangeModules,
   loadTradeExchangeModules
-} from "./trade/module-router.js?v=4070c057";
+} from "./trade/module-router.js?v=c8007d8f";
 
 import {
   installWebTradingShell

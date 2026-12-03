@@ -1,0 +1,943 @@
+/**
+ * Лестница стакана: один canvas, без элемента на каждую цену.
+ * Геометрия и жесты повторяют DomLadder из ScalpMax.
+ */
+import {
+  compactUsd,
+  floorUnits,
+  formatUnits,
+  groupPrice,
+  unitsToNumber
+} from "./price-math.js?v=40d387cb";
+import {
+  clickKind,
+  ladderEdges,
+  protectionRole,
+  strongerMark
+} from "./order-rules.js?v=fdee6824";
+
+const SCALES = [1, 2, 5, 10, 25];
+const ORDER_GUTTER = 46;
+const RIGHT_PAD = 56;
+const BG = "#0C0F14";
+const WHITE = "#FFFFFF";
+const MUTED = "#8B93A1";
+const ASK_BG = "#703028";
+const BID_BG = "#164232";
+const ASK_HOT = "#5E0B00";
+const BID_HOT = "#002F1E";
+const GOLD = "#A57908";
+const SELL_ORDER = "#C43138";
+const BUY_ORDER = "#1E7A38";
+const SL_BADGE = "#FC6161";
+const TP_BADGE = "#167D0A";
+const ORDER_BADGE = "#2A3142";
+const POS_GAIN = "#167D0A";
+const POS_LOSS = "#C41414";
+const HOT = "#FD9214";
+const HOT2 = "#FFD27A";
+const SPLIT = "#9AA3B5";
+const BID = "#14C784";
+const ASK = "#F6465D";
+const LEVEL = "#E0B43A";
+const PCT_BG = "#C6A15A";
+const PCT_FG = "#1C160C";
+const HOVER = "rgba(186, 182, 174, 0.59)";
+
+export function createDomLadder(canvas, hooks) {
+  const ctx = canvas.getContext("2d");
+  const state = {
+    session: null,
+    scaleIndex: 0,
+    scaleTouched: false,
+    follow: true,
+    center: 0,
+    volSens: 1,
+    candlePanelW: -1,
+    bookW: -1,
+    reportedBook: -1,
+    colW: 32,
+    colWheel: 0,
+    hoverRow: -1,
+    hoverX: -1,
+    stopArmed: false,
+    protectArmed: false,
+    autoScale: true,
+    fullScaleUsd: 10000,
+    big1: 0,
+    big2: 0,
+    bookInUsd: true,
+    compact: !!hooks.compact,
+    minimizeVolume: true,
+    volumeDigits: 2,
+    rowFont: 10,
+    clusterMinutes: 5,
+    orderUsdt: 100,
+    shownScaleUsd: 0,
+    rows: 1,
+    rowH: 12,
+    bookX: 0,
+    priceX: 0,
+    priceW: 48,
+    top: 0,
+    step: 1,
+    width: 1,
+    height: 1,
+    drag: null,
+    press: null,
+    splitHover: false
+  };
+
+  const bidMap = new Map();
+  const askMap = new Map();
+  const cols = [];
+  const ordersAt = new Map();
+
+  function scaleFactor() {
+    return SCALES[clamp(state.scaleIndex, 0, SCALES.length - 1)];
+  }
+
+  function attach(session) {
+    state.session = session;
+    state.scaleTouched = false;
+    state.follow = true;
+    state.center = 0;
+  }
+
+  function recenter() {
+    state.follow = true;
+    state.center = 0;
+    draw();
+  }
+
+  function setScaleFactor(factor) {
+    const index = SCALES.indexOf(factor);
+    if (index < 0) return;
+    state.scaleTouched = true;
+    state.scaleIndex = index;
+    draw();
+  }
+
+  function captureLook() {
+    return {
+      scale: scaleFactor(),
+      scaleSet: state.scaleTouched,
+      clusterMinutes: state.clusterMinutes,
+      ladderWidth: state.bookW,
+      candlePanel: state.candlePanelW,
+      candleColumn: state.colW,
+      volumeSens: state.volSens,
+      autoScale: state.autoScale,
+      fullScaleUsd: state.fullScaleUsd,
+      big1: state.big1,
+      big2: state.big2,
+      bookInUsd: state.bookInUsd,
+      minimizeVolume: state.minimizeVolume,
+      volumeDigits: state.volumeDigits,
+      rowFont: state.rowFont
+    };
+  }
+
+  function applyLook(look) {
+    if (!look) return;
+    state.autoScale = look.autoScale !== false;
+    if (look.fullScaleUsd > 0) state.fullScaleUsd = look.fullScaleUsd;
+    state.big1 = Math.max(0, Number(look.big1) || 0);
+    state.big2 = Math.max(0, Number(look.big2) || 0);
+    state.bookInUsd = look.bookInUsd !== false;
+    state.minimizeVolume = look.minimizeVolume !== false;
+    state.volumeDigits = clamp(look.volumeDigits ?? 2, 0, 8);
+    state.rowFont = clamp(look.rowFont || 10, 8, 20);
+    if (look.ladderWidth >= 80) state.bookW = look.ladderWidth;
+    if (look.candlePanel >= 16) state.candlePanelW = look.candlePanel;
+    if (look.candleColumn >= 16) state.colW = look.candleColumn;
+    if (look.volumeSens > 0) state.volSens = clamp(look.volumeSens, 0.25, 8);
+    if (look.clusterMinutes > 0) state.clusterMinutes = look.clusterMinutes;
+    if (look.scaleSet) setScaleFactor(look.scale);
+    else draw();
+  }
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
+    const nextW = Math.round(width * dpr);
+    const nextH = Math.round(height * dpr);
+    if (canvas.width !== nextW || canvas.height !== nextH) {
+      canvas.width = nextW;
+      canvas.height = nextH;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    state.width = width;
+    state.height = height;
+  }
+
+  function draw() {
+    resize();
+    const width = state.width;
+    const height = state.height;
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, width, height);
+    const frame = state.session?.frame;
+    if (!frame?.bookReady || !frame.bids?.length || !frame.asks?.length) {
+      paint("загрузка стакана", 12, MUTED, false, 12, height / 2);
+      return;
+    }
+
+    state.step = frame.tickUnits * scaleFactor();
+    if (!(state.step > 0)) state.step = frame.tickUnits || 1;
+    const font = clamp(state.rowFont, 8, 20);
+    state.rowH = font + 2;
+    state.rows = Math.max(1, Math.floor(height / state.rowH));
+    if (!state.scaleTouched) pickScale(frame);
+
+    const edges = ladderEdges(frame.bestBid, frame.bestAsk, state.step);
+    const mid = edges.same ? edges.bidLevel : Math.floor((edges.bidLevel + edges.askLevel) / 2);
+    if (!state.center) state.center = mid;
+    else if (state.follow && state.rows > 0 && state.step > 0) {
+      const topNow = state.center + Math.floor(state.rows / 2) * state.step;
+      const midRow = (topNow - mid) / state.step;
+      const band = state.rows * 0.2;
+      if (midRow < band || midRow > state.rows - band) state.center = mid;
+    }
+    state.center = floorUnits(state.center, state.step);
+    state.top = state.center + Math.floor(state.rows / 2) * state.step;
+
+    const sample = groupPrice(formatUnits(state.top, frame.priceDecimals));
+    state.priceW = measure(sample, font, true) + 12;
+    layoutColumns(width);
+    fillBook(frame.bids, bidMap);
+    fillBook(frame.asks, askMap);
+    const columns = fillCandleColumns(frame);
+    fillOrders(frame);
+
+    let maxBar = 0;
+    for (let i = 0; i < state.rows; i++) {
+      const price = floorUnits(state.top - i * state.step, state.step);
+      if (price === edges.askLevel || price === edges.bidRow) continue;
+      const qty = rowQty(price, edges, bidMap, askMap);
+      const usd = qty * unitsToNumber(price || frame.lastUnits);
+      if (usd > maxBar) maxBar = usd;
+    }
+    const fillUsd = !state.autoScale && state.fullScaleUsd > 0
+      ? state.fullScaleUsd
+      : maxBar <= 0
+        ? 1
+        : maxBar / Math.max(0.25, state.volSens);
+    state.shownScaleUsd = fillUsd;
+
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, state.bookX, height);
+    ctx.strokeStyle = SPLIT;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(state.bookX + 0.5, 0);
+    ctx.lineTo(state.bookX + 0.5, height);
+    ctx.stroke();
+
+    const hasPos = frame.positionQty !== 0 && frame.averageUnits > 0 && frame.lastUnits > 0;
+    const pnl = hasPos
+      ? (unitsToNumber(frame.lastUnits) - unitsToNumber(frame.averageUnits)) * frame.positionQty
+      : 0;
+    const entry = hasPos ? floorUnits(frame.averageUnits, state.step) : 0;
+    const lastLevel = hasPos ? floorUnits(frame.lastUnits, state.step) : 0;
+    const posLo = Math.min(entry, lastLevel);
+    const posHi = Math.max(entry, lastLevel);
+    const hoverPrice = state.hoverRow >= 0 && state.hoverRow < state.rows
+      ? floorUnits(state.top - state.hoverRow * state.step, state.step)
+      : null;
+    const lane = Math.max(16, state.priceX - state.bookX - 2);
+
+    for (let i = 0; i < state.rows; i++) {
+      paintRow(i, frame, edges, font, hasPos, pnl, posLo, posHi, hoverPrice, lane, fillUsd, columns);
+    }
+    paintHover(frame, edges, font, hasPos, hoverPrice);
+    paintEntry(frame, hasPos, pnl);
+  }
+
+  function paintRow(i, frame, edges, font, hasPos, pnl, posLo, posHi, hoverPrice, lane, fillUsd, columns) {
+    const price = floorUnits(state.top - i * state.step, state.step);
+    const y = i * state.rowH;
+    const bestAsk = price === edges.askLevel;
+    const bestBid = price === edges.bidRow;
+    const isAsk = price >= edges.askLevel && !(edges.same && bestBid);
+    const isBid = price <= edges.bidRow && !(edges.same && bestAsk);
+    let bidQty = bidMap.get(price) || 0;
+    let askQty = askMap.get(price) || 0;
+    if (edges.same && bestAsk) bidQty = 0;
+    else if (edges.same && bestBid) bidQty += bidMap.get(edges.askLevel) || 0;
+    const qty = isAsk ? askQty : isBid ? bidQty : 0;
+    const usd = qty * unitsToNumber(price || frame.lastUnits);
+    const ratio = fillUsd <= 0 ? 0 : Math.min(1, usd / fillUsd);
+    const spreadRow = bestAsk || bestBid;
+    const lit = usd > 0;
+    const working = ordersAt.get(price) || null;
+    const hasOrder = !!working && working.kind !== "None";
+    const bookRight = state.width - RIGHT_PAD;
+    const bodyWidth = Math.max(0, bookRight - state.bookX);
+    const longOrder = working?.kind === "TakeProfit" || (working && working.kind !== "StopLoss" && working.buy && !working.sell);
+    const inPos = hasPos && price >= posLo && price <= posHi;
+
+    if (hasOrder) {
+      ctx.fillStyle = longOrder ? BUY_ORDER : SELL_ORDER;
+      ctx.fillRect(state.bookX, y, state.width - state.bookX, state.rowH);
+    } else if (lit && isAsk) {
+      ctx.fillStyle = bestAsk ? ASK_HOT : ASK_BG;
+      ctx.fillRect(state.bookX, y, bodyWidth, state.rowH);
+    } else if (lit && isBid) {
+      ctx.fillStyle = bestBid ? BID_HOT : BID_BG;
+      ctx.fillRect(state.bookX, y, bodyWidth, state.rowH);
+    }
+
+    if (!hasOrder && !spreadRow && lit && ratio > 0) {
+      const barWidth = Math.min(lane, Math.max(2, lane * ratio));
+      ctx.fillStyle = GOLD;
+      ctx.fillRect(state.bookX, y, barWidth, state.rowH);
+    }
+    if (!hasOrder && inPos) {
+      ctx.fillStyle = pnl >= 0 ? POS_GAIN : POS_LOSS;
+      ctx.fillRect(state.priceX, y, Math.max(0, bookRight - state.priceX), state.rowH);
+    }
+    if (!hasOrder && hoverPrice != null && price === hoverPrice) {
+      ctx.fillStyle = HOVER;
+      ctx.fillRect(state.bookX, y, Math.max(0, state.priceX - state.bookX), state.rowH);
+    }
+
+    const { fit, colW, colOrigin } = columns;
+    for (let c = 0; c < fit; c++) {
+      const cell = cols[c]?.get(price);
+      if (!cell || cell.buy + cell.sell <= 0) continue;
+      const x = colOrigin + c * colW;
+      const total = (cell.buy + cell.sell) * unitsToNumber(price);
+      const hot2 = state.big2 > 0 && total >= state.big2;
+      const threshold = cols[c].big;
+      const hot1 = hot2 || (state.big1 > 0 ? total >= state.big1 : total >= threshold && Number.isFinite(threshold));
+      if (hot1) {
+        ctx.strokeStyle = hot2 ? HOT2 : HOT;
+        ctx.lineWidth = hot2 ? 1.5 : 1;
+        ctx.strokeRect(x + 0.5, y + 0.5, colW - 1, state.rowH - 1);
+      }
+      const label = compactUsd(total);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, colW, state.rowH);
+      ctx.clip();
+      paint(label, colW < 32 ? 8 : font, WHITE, false, x + 3, y + state.rowH / 2);
+      ctx.restore();
+    }
+
+    if (lit) {
+      const qtyLabel = bookAmount(usd, qty, spreadRow);
+      paint(qtyLabel, font, WHITE, false, state.bookX + 4, y + state.rowH / 2);
+    }
+    if (hasOrder) drawBadge(working.kind, font, y);
+
+    const round = Math.round(price / state.step) % 10 === 0;
+    const shown = groupPrice(formatUnits(price, frame.priceDecimals));
+    const strong = (lit && (round || spreadRow)) || hasOrder || inPos;
+    const priceWidth = measure(shown, font, strong);
+    paint(shown, font, lit || hasOrder || inPos ? WHITE : MUTED, strong, bookRight - 4 - priceWidth, y + state.rowH / 2);
+    if (hasOrder) {
+      const tag = `$ ${compactUsd(working.usd)}`;
+      const tagW = measure(tag, font, true);
+      paint(tag, font, WHITE, true, state.width - 4 - tagW, y + state.rowH / 2);
+    }
+
+    const levels = state.session?.levels || [];
+    for (const level of levels) {
+      if (floorUnits(level, state.step) !== price) continue;
+      ctx.strokeStyle = LEVEL;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(state.bookX, y + state.rowH / 2);
+      ctx.lineTo(state.width, y + state.rowH / 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  function paintHover(frame, edges, font, hasPos, hoverPrice) {
+    if (hoverPrice == null || state.hoverX < state.bookX) return;
+    let badgeRight = state.bookX - 3;
+    const onRow = ordersAt.get(hoverPrice);
+    if (onRow && onRow.kind !== "None") badgeRight = state.bookX - ORDER_GUTTER - 2;
+    const yCenter = state.hoverRow * state.rowH + state.rowH / 2;
+    drawPill(distanceText(hoverPrice, edges), PCT_BG, PCT_FG, badgeRight, yCenter, font);
+
+    let tag = null;
+    if (state.protectArmed) tag = protectionLabel(protectionRole(hoverPrice, edges.bidRow, edges.askLevel, frame.positionQty));
+    else if (state.stopArmed) tag = "Stop";
+    if (tag && labelAllowed(tag, hoverPrice, edges, frame)) {
+      const width = measure(tag, font, true);
+      const x = clamp(state.hoverX + 10, state.bookX + 4, Math.max(state.bookX + 4, state.priceX - width - 4));
+      paint(tag, font, WHITE, true, x, state.hoverRow * state.rowH + state.rowH / 2);
+    }
+
+    const pnlAt = hasPos ? (unitsToNumber(hoverPrice) - unitsToNumber(frame.averageUnits)) * frame.positionQty : 0;
+    const pnlText = `${pnlAt < 0 ? "-" : ""}$${compactUsd(Math.abs(pnlAt))}`;
+    ctx.fillStyle = PCT_BG;
+    ctx.fillRect(state.priceX, state.hoverRow * state.rowH, Math.max(0, state.width - RIGHT_PAD - state.priceX), state.rowH);
+    const pnlW = measure(pnlText, font, true);
+    paint(pnlText, font, PCT_FG, true, state.priceX + Math.max(0, state.width - RIGHT_PAD - state.priceX) - 4 - pnlW, state.hoverRow * state.rowH + state.rowH / 2);
+  }
+
+  function labelAllowed(tag, price, edges, frame) {
+    if (tag === "Stop") return price >= edges.askLevel || price <= edges.bidLevel;
+    return protectionRole(price, edges.bidRow, edges.askLevel, frame.positionQty) != null;
+  }
+
+  function paintEntry(frame, hasPos, pnl) {
+    if (!hasPos) return;
+    const y = ((state.top - frame.averageUnits) / state.step) * state.rowH + state.rowH / 2;
+    if (y < -state.rowH || y > state.height + state.rowH) return;
+    ctx.strokeStyle = pnl >= 0 ? BID : ASK;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(state.bookX, y);
+    ctx.lineTo(state.priceX, y);
+    ctx.stroke();
+    const sign = pnl > 0 ? "+" : "";
+    drawPill(`${sign}${compactUsd(pnl)}$`, pnl >= 0 ? BID : ASK, WHITE, state.priceX - 2, y, state.rowFont);
+  }
+
+  function layoutColumns(width) {
+    const minCol = 16;
+    if (state.compact) {
+      const maxPanel = Math.max(minCol, width - state.priceW - RIGHT_PAD - 48);
+      if (state.candlePanelW < 0) state.candlePanelW = Math.min(32 * 6, maxPanel);
+      state.candlePanelW = clamp(state.candlePanelW, Math.min(minCol, maxPanel), maxPanel);
+    } else {
+      const minBook = Math.max(96 + RIGHT_PAD, state.priceW + RIGHT_PAD + 36);
+      const maxBook = Math.max(minBook, width - minCol);
+      if (state.bookW < 0) state.bookW = 164 + RIGHT_PAD;
+      state.bookW = clamp(state.bookW, Math.min(minBook, maxBook), maxBook);
+      state.candlePanelW = Math.max(minCol, width - state.bookW);
+      if (Math.abs(state.reportedBook - state.bookW) > 0.5) {
+        state.reportedBook = state.bookW;
+        const book = state.bookW;
+        queueMicrotask(() => hooks.onBookWidth?.(book));
+      }
+    }
+    state.bookX = state.candlePanelW;
+    state.priceX = width - RIGHT_PAD - state.priceW;
+    if (state.priceX < state.bookX + 8) state.priceX = state.bookX + 8;
+  }
+
+  function fillBook(levels, map) {
+    map.clear();
+    for (const level of levels) {
+      const price = floorUnits(level.units, state.step);
+      map.set(price, (map.get(price) || 0) + level.qty);
+    }
+  }
+
+  function fillCandleColumns(frame) {
+    const colRight = Math.max(16, state.bookX - ORDER_GUTTER);
+    const maxFit = Math.max(1, Math.floor(colRight / 16));
+    let colW = clamp(state.colW, 16, Math.max(16, colRight));
+    let fit = Math.max(1, Math.floor((colRight + 0.01) / colW));
+    fit = Math.min(fit, maxFit);
+    colW = Math.min(colW, colRight / fit);
+    const colOrigin = Math.max(0, colRight - fit * colW);
+    while (cols.length < fit) cols.push(new Map());
+    for (let i = 0; i < fit; i++) {
+      cols[i].clear();
+      cols[i].big = Infinity;
+    }
+    const minute = Math.floor(Date.now() / 1000 / 60);
+    const span = Math.max(1, state.clusterMinutes);
+    const current = minute - (minute % span);
+    let oldest = current - (fit - 1) * span;
+    const earliest = minute - 1440;
+    if (oldest < earliest) oldest = earliest;
+    for (let stamp = oldest; stamp <= minute; stamp++) {
+      const cells = frame.clusters?.tryGet(stamp);
+      if (!cells) continue;
+      const bucket = stamp - (stamp % span);
+      const age = (current - bucket) / span;
+      if (age < 0 || age >= fit) continue;
+      const map = cols[fit - 1 - age];
+      for (const [units, vol] of cells) {
+        const level = floorUnits(units, state.step);
+        const cell = map.get(level) || { buy: 0, sell: 0 };
+        cell.buy += vol.buy;
+        cell.sell += vol.sell;
+        map.set(level, cell);
+      }
+    }
+    for (let c = 0; c < fit; c++) cols[c].big = percentile(cols[c]);
+    return { fit, colW, colOrigin };
+  }
+
+  function percentile(map) {
+    const values = [];
+    for (const [price, side] of map) {
+      const notional = (side.buy + side.sell) * unitsToNumber(price);
+      if (notional > 0) values.push(notional);
+    }
+    if (values.length < 4) return Infinity;
+    values.sort((a, b) => a - b);
+    return values[Math.min(values.length - 1, Math.floor(values.length * 0.9))];
+  }
+
+  function fillOrders(frame) {
+    ordersAt.clear();
+    const dragging = state.drag?.moved ? new Set(state.drag.ids) : null;
+    for (const order of frame.orders || []) {
+      if (dragging?.has(order.id)) continue;
+      addOrder(order);
+    }
+    if (state.drag?.moved && state.drag.row >= 0 && state.drag.row < state.rows && state.drag.mark) {
+      const price = floorUnits(state.top - state.drag.row * state.step, state.step);
+      ordersAt.set(price, state.drag.mark);
+    }
+  }
+
+  function addOrder(order) {
+    const price = floorUnits(order.units, state.step);
+    const prev = ordersAt.get(price) || { usd: 0, buy: false, sell: false, kind: "None" };
+    const kind = strongerMark(prev.kind, order.role || "Limit");
+    ordersAt.set(price, {
+      usd: prev.usd + order.qty * unitsToNumber(order.units),
+      buy: prev.buy || order.side === "Buy",
+      sell: prev.sell || order.side === "Sell",
+      kind
+    });
+  }
+
+  function rowQty(price, edges, bids, asks) {
+    const bestAsk = price === edges.askLevel;
+    const bestBid = price === edges.bidRow;
+    const isAsk = price >= edges.askLevel && !(edges.same && bestBid);
+    const isBid = price <= edges.bidRow && !(edges.same && bestAsk);
+    let bidQty = bids.get(price) || 0;
+    let askQty = asks.get(price) || 0;
+    if (edges.same && bestAsk) bidQty = 0;
+    else if (edges.same && bestBid) bidQty += bids.get(edges.askLevel) || 0;
+    return isAsk ? askQty : isBid ? bidQty : 0;
+  }
+
+  function bookAmount(usd, qty, spreadRow) {
+    const value = state.bookInUsd ? usd : qty;
+    const text = state.minimizeVolume ? compactUsd(value) : fullAmount(value);
+    return state.bookInUsd && spreadRow && state.minimizeVolume ? `${text}$` : text;
+  }
+
+  function fullAmount(value) {
+    const digits = clamp(state.volumeDigits, 0, 8);
+    return new Intl.NumberFormat("ru-RU", {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    }).format(value);
+  }
+
+  function distanceText(price, edges) {
+    let dist = 0;
+    let basis = 0;
+    if (edges.askLevel > 0 && price >= edges.askLevel) {
+      dist = price - edges.askLevel;
+      basis = edges.askLevel;
+    } else if (edges.bidLevel > 0 && price <= edges.bidLevel) {
+      dist = edges.bidLevel - price;
+      basis = edges.bidLevel;
+    }
+    const pct = basis <= 0 ? 0 : (dist / basis) * 100;
+    return `${pct.toFixed(2)}%`;
+  }
+
+  function drawBadge(kind, font, y) {
+    const letters = kind === "StopLoss" ? "SL" : kind === "TakeProfit" ? "TP" : kind === "Stop" ? "S" : "L";
+    const label = `× ${letters}`;
+    const width = measure(label, font, true) + 8;
+    const left = state.bookX - 2 - width;
+    ctx.fillStyle = kind === "StopLoss" ? SL_BADGE : kind === "TakeProfit" ? TP_BADGE : ORDER_BADGE;
+    ctx.fillRect(left, y + 1, width, Math.max(1, state.rowH - 2));
+    paint(label, font, WHITE, true, left + 4, y + state.rowH / 2);
+  }
+
+  function drawPill(value, background, foreground, right, yCenter, font) {
+    const size = clamp(font, 8, 20);
+    const width = measure(value, size, true) + 10;
+    const height = Math.max(state.rowH, size + 2);
+    const left = Math.max(1, right - width);
+    ctx.fillStyle = background;
+    ctx.fillRect(left, yCenter - height / 2, Math.max(8, right - left), height);
+    paint(value, size, foreground, true, left + 4, yCenter);
+  }
+
+  function paint(value, size, color, bold, x, y) {
+    ctx.font = `${bold ? 700 : 500} ${size}px Menlo, Consolas, monospace`;
+    ctx.fillStyle = color;
+    ctx.textBaseline = "middle";
+    ctx.fillText(value, x, y);
+  }
+
+  function measure(value, size, bold) {
+    ctx.font = `${bold ? 700 : 500} ${size}px Menlo, Consolas, monospace`;
+    return ctx.measureText(value).width;
+  }
+
+  function pickScale(frame) {
+    if (!(frame.lastUnits > 0) || !(frame.tickUnits > 0)) return;
+    const rows = Math.max(24, state.rows);
+    const last = unitsToNumber(frame.lastUnits);
+    const tick = unitsToNumber(frame.tickUnits);
+    const target = Math.min(last * 0.003 / rows, tick * 8);
+    let best = 0;
+    let bestDiff = Infinity;
+    for (let i = 0; i < SCALES.length; i++) {
+      const diff = Math.abs(tick * SCALES[i] - target);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        best = i;
+      }
+    }
+    state.scaleIndex = best;
+  }
+
+  function priceAt(y) {
+    const index = clamp(Math.floor(y / Math.max(1, state.rowH)), 0, Math.max(0, state.rows - 1));
+    return floorUnits(state.top - index * state.step, state.step);
+  }
+
+  function rowAt(y) {
+    if (!(state.rowH > 0)) return -1;
+    const index = Math.floor(y / state.rowH);
+    return index < 0 || index >= state.rows ? -1 : index;
+  }
+
+  function idsAt(level, match) {
+    const ids = [];
+    for (const order of state.session?.frame?.orders || []) {
+      if (floorUnits(order.units, state.step) === level && match(order)) ids.push(order.id);
+    }
+    return ids;
+  }
+
+  function onBadge(point) {
+    return state.bookX > 0 && point.x >= state.bookX - ORDER_GUTTER && point.x < state.bookX && orderAt(point) !== 0;
+  }
+
+  function orderAt(point) {
+    if (!(state.step > 0)) return 0;
+    const level = priceAt(point.y);
+    const row = ordersAt.get(level);
+    return row && row.kind !== "None" ? level : 0;
+  }
+
+  function post(command) {
+    hooks.onCommand?.(command);
+  }
+
+  function placeAt(point, side) {
+    const frame = state.session?.frame;
+    if (!frame?.bookReady) return;
+    const level = priceAt(point.y);
+    if (state.protectArmed) {
+      placeProtection(frame, level);
+      return;
+    }
+    const same = idsAt(level, (order) => order.side === side && (order.role === "Limit" || order.role === "Stop"));
+    if (same.length) {
+      post({ type: "cancel", ids: same });
+      return;
+    }
+    const edges = ladderEdges(frame.bestBid, frame.bestAsk, state.step);
+    const kind = clickKind(side, level, edges.bidLevel, edges.askLevel, state.stopArmed);
+    post({
+      type: kind,
+      side,
+      units: level
+    });
+  }
+
+  function placeProtection(frame, level) {
+    if (!frame.positionQty) return;
+    const edges = ladderEdges(frame.bestBid, frame.bestAsk, state.step);
+    const role = protectionRole(level, edges.bidRow, edges.askLevel, frame.positionQty);
+    if (!role) return;
+    const existing = idsAt(level, (order) => order.role === role);
+    if (existing.length) {
+      post({ type: "cancel", ids: existing });
+      return;
+    }
+    post({ type: role === "StopLoss" ? "stop-loss" : "take-profit", units: level });
+  }
+
+  function onPointerDown(event) {
+    const point = pointOf(event);
+    state.press = point;
+    if (event.button === 0 && onBadge(point)) {
+      const level = orderAt(point);
+      const mark = ordersAt.get(level);
+      state.drag = {
+        ids: idsAt(level, (order) => (order.role || "Limit") === mark.kind),
+        from: level,
+        row: rowAt(point.y),
+        moved: false,
+        mark
+      };
+      canvas.setPointerCapture?.(event.pointerId);
+      return;
+    }
+    if (event.button !== 0 && onBadge(point)) {
+      const level = orderAt(point);
+      const mark = ordersAt.get(level);
+      const ids = idsAt(level, (order) => (order.role || "Limit") === mark?.kind);
+      if (ids.length) post({ type: "cancel", ids });
+      return;
+    }
+    if (event.button === 2) {
+      if (point.x >= state.bookX && point.x < state.width - RIGHT_PAD) placeAt(point, "Sell");
+      return;
+    }
+    if (Math.abs(point.x - state.bookX) <= 12 && state.bookX > 0) {
+      state.drag = { split: true };
+      canvas.setPointerCapture?.(event.pointerId);
+      return;
+    }
+    if (event.detail >= 2) {
+      recenter();
+      return;
+    }
+    const onPrice = point.x >= state.priceX && point.x < state.width - RIGHT_PAD;
+    if (onPrice) {
+      state.drag = { scroll: true, y: point.y };
+      canvas.setPointerCapture?.(event.pointerId);
+      return;
+    }
+    if (point.x >= state.bookX && point.x < state.width - RIGHT_PAD) placeAt(point, "Buy");
+  }
+
+  function onPointerMove(event) {
+    const point = pointOf(event);
+    const split = state.bookX > 0 && Math.abs(point.x - state.bookX) <= 12;
+    if (split !== state.splitHover) state.splitHover = split;
+    canvas.style.cursor = split || state.drag?.split
+      ? "ew-resize"
+      : state.drag?.ids || onBadge(point)
+        ? "ns-resize"
+        : "default";
+    const row = rowAt(point.y);
+    if (row !== state.hoverRow || ((state.stopArmed || state.protectArmed) && Math.abs(point.x - state.hoverX) > 0.5)) {
+      state.hoverRow = row;
+      state.hoverX = point.x;
+      draw();
+    } else {
+      state.hoverX = point.x;
+    }
+    if (state.drag?.ids) {
+      if (Math.abs(point.y - state.press.y) > 3) state.drag.moved = true;
+      const next = rowAt(point.y);
+      if (next !== state.drag.row) {
+        state.drag.row = next;
+        draw();
+      }
+      return;
+    }
+    if (state.drag?.split) {
+      if (state.compact) state.candlePanelW = point.x;
+      else state.bookW = state.width - point.x;
+      draw();
+      return;
+    }
+    if (!state.drag?.scroll || event.buttons !== 1) return;
+    if (Math.abs(point.y - state.press.y) <= 3) return;
+    const deltaRows = Math.round((point.y - state.press.y) / Math.max(1, state.rowH));
+    if (!deltaRows) return;
+    state.follow = false;
+    state.center += deltaRows * state.step;
+    state.press = point;
+    draw();
+  }
+
+  function onPointerUp(event) {
+    const point = pointOf(event);
+    if (state.drag?.ids) {
+      const inside = point.y >= 0 && point.y <= state.height;
+      if (inside && state.drag.moved && state.drag.ids.length) {
+        const to = priceAt(point.y);
+        if (to !== state.drag.from) post({ type: "move", ids: state.drag.ids, units: to });
+      } else if (inside && !state.drag.moved && state.drag.ids.length) {
+        post({ type: "cancel", ids: state.drag.ids });
+      }
+    }
+    state.drag = null;
+    if (point.x < 0 || point.y < 0 || point.x > state.width || point.y > state.height) leave();
+    else draw();
+  }
+
+  function leave() {
+    if (state.drag?.split || state.drag?.scroll || state.drag?.ids) return;
+    state.hoverRow = -1;
+    state.hoverX = -1;
+    state.splitHover = false;
+    canvas.style.cursor = "default";
+    state.follow = true;
+    draw();
+  }
+
+  function onWheel(event) {
+    event.preventDefault();
+    const point = pointOf(event);
+    const delta = wheelUnits(event);
+    if (Math.abs(delta) < 0.01) return;
+    const dir = delta > 0 ? 1 : -1;
+    const volumeRight = Math.max(16, state.bookX - ORDER_GUTTER);
+    if (point.x < volumeRight && !event.shiftKey && !event.ctrlKey) {
+      state.colWheel += delta;
+      if (Math.abs(state.colWheel) >= 0.35 && volumeRight > 16) {
+        const wider = state.colWheel > 0;
+        state.colWheel = 0;
+        const fit = Math.max(1, Math.floor(volumeRight / Math.max(16, state.colW)));
+        const maxFit = Math.max(1, Math.floor(volumeRight / 16));
+        const next = clamp(wider ? fit - 1 : fit + 1, 1, maxFit);
+        const jump = (volumeRight / next - volumeRight / fit) / 3;
+        state.colW = clamp(state.colW + jump, 16, volumeRight);
+      }
+      draw();
+      return;
+    }
+    state.hoverRow = rowAt(point.y);
+    if (event.shiftKey) {
+      state.scaleTouched = true;
+      state.scaleIndex = clamp(state.scaleIndex - dir, 0, SCALES.length - 1);
+    } else if (event.ctrlKey) {
+      state.volSens = clamp(state.volSens * (dir > 0 ? 0.8 : 1.25), 0.25, 8);
+    } else if (state.step > 0) {
+      let rows = Math.round(delta * 4);
+      if (!rows) rows = dir;
+      rows = clamp(rows, -24, 24);
+      state.follow = false;
+      state.center += rows * state.step;
+    }
+    draw();
+  }
+
+  function pointOf(event) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  }
+
+  canvas.addEventListener("pointerdown", onPointerDown);
+  canvas.addEventListener("pointermove", onPointerMove);
+  canvas.addEventListener("pointerup", onPointerUp);
+  canvas.addEventListener("pointercancel", () => {
+    state.drag = null;
+    draw();
+  });
+  canvas.addEventListener("pointerleave", leave);
+  canvas.addEventListener("wheel", onWheel, { passive: false });
+  canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+  canvas.addEventListener("dblclick", (event) => event.preventDefault());
+
+  return {
+    attach,
+    draw,
+    recenter,
+    setScaleFactor,
+    captureLook,
+    applyLook,
+    setStopArmed(armed) {
+      if (state.stopArmed === armed) return;
+      state.stopArmed = armed;
+      draw();
+    },
+    setProtectArmed(armed) {
+      if (state.protectArmed === armed) return;
+      state.protectArmed = armed;
+      draw();
+    },
+    get following() {
+      return state.follow;
+    },
+    get scaleText() {
+      return `x${scaleFactor()}`;
+    },
+    get scaleFactor() {
+      return scaleFactor();
+    },
+    get clusterMinutes() {
+      return state.clusterMinutes;
+    },
+    set clusterMinutes(value) {
+      state.clusterMinutes = value;
+      draw();
+    },
+    get orderUsdt() {
+      return state.orderUsdt;
+    },
+    set orderUsdt(value) {
+      state.orderUsdt = value;
+    },
+    get autoScale() {
+      return state.autoScale;
+    },
+    set autoScale(value) {
+      state.autoScale = value;
+    },
+    get fullScaleUsd() {
+      return state.fullScaleUsd;
+    },
+    set fullScaleUsd(value) {
+      state.fullScaleUsd = value;
+    },
+    get big1() {
+      return state.big1;
+    },
+    set big1(value) {
+      state.big1 = value;
+    },
+    get big2() {
+      return state.big2;
+    },
+    set big2(value) {
+      state.big2 = value;
+    },
+    get bookInUsd() {
+      return state.bookInUsd;
+    },
+    set bookInUsd(value) {
+      state.bookInUsd = value;
+    },
+    get minimizeVolume() {
+      return state.minimizeVolume;
+    },
+    set minimizeVolume(value) {
+      state.minimizeVolume = value;
+    },
+    get volumeDigits() {
+      return state.volumeDigits;
+    },
+    set volumeDigits(value) {
+      state.volumeDigits = clamp(value, 0, 8);
+    },
+    get rowFont() {
+      return state.rowFont;
+    },
+    set rowFont(value) {
+      state.rowFont = clamp(value, 8, 20);
+    },
+    get shownScaleUsd() {
+      return state.shownScaleUsd;
+    }
+  };
+}
+
+function protectionLabel(role) {
+  if (role === "StopLoss") return "SL";
+  if (role === "TakeProfit") return "TP";
+  return null;
+}
+
+function wheelUnits(event) {
+  const raw = -event.deltaY;
+  if (event.deltaMode === 1) return raw;
+  if (event.deltaMode === 2) return raw * 10;
+  return raw / 100;
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}

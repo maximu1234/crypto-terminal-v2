@@ -240,6 +240,7 @@ const name of
 "system/index.html",
 "diary/index.html",
 "script.html",
+"books.html",
 "algo-trading.html",
 "m-screener.html",
 "m-terminal.html"

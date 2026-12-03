@@ -23,7 +23,7 @@ releaseAlgoBotLock,
 clearAlgoBotLock,
 fetchAlgoBotLock,
 ensureAlgoBotLockHeld
-} from "./bot-cloud-lock.js?v=911e460c";
+} from "./bot-cloud-lock.js?v=013f3dbc";
 import {
 freezeBotTickerBookSnapshot,
 hydrateBotTickerBookFromMain,

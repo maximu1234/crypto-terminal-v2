@@ -11,7 +11,7 @@ loadLightweightCharts
 
 import {
 jsImport
-} from "./asset-manifest.js?v=adb09f74";
+} from "./asset-manifest.js?v=1e98afa3";
 
 import {
 isScriptNavEnabled

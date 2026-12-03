@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru" class="books-page">
+<head>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="dns-prefetch" href="https://api.bybit.com"/>
+<link rel="dns-prefetch" href="https://stream.bybit.com"/>
+
+<title>Стаканы — Multichart</title>
+
+<link rel="icon" href="/icons/brand-logo.png" type="image/png">
+
+<link rel="stylesheet" href="/css/critical-shell.css?v=7573345e">
+<script src="/js/site-css-ready.js?v=b5c14dd2"></script>
+<link rel="stylesheet" href="/css/common.css?v=db11a742">
+<link rel="stylesheet" href="/css/chrome-motion.css?v=8789ce73">
+<link rel="stylesheet" href="/css/screener.css?v=a361b823">
+<link rel="stylesheet" href="/css/terminal-dom.css?v=0dd39b25">
+<link rel="stylesheet" href="/css/books-page.css?v=29f73b09">
+
+<link rel="preload" href="/vendor/lightweight-charts.standalone.production.js" as="script">
+<link rel="modulepreload" href="/js/charts-lib-boot.js?v=04885614" crossorigin>
+
+</head>
+
+<body class="books-page">
+
+<div id="books-app">
+
+<header id="header" class="app-page-header">
+
+<a href="/screener.html" id="logo" aria-label="Multichart"><img src="/icons/brand-logo.png" alt="" width="32" height="32" class="site-logo-img" decoding="async"></a>
+
+<nav class="menu app-header-nav" id="app-header-nav">
+<a href="/screener.html">Скринер</a>
+<a href="/terminal.html">Терминал</a>
+<a href="/books.html" class="active">Стаканы</a>
+<a href="/alerts/">Алерты</a>
+<a href="/listings.html">Листинги</a>
+<a href="/trade-calculator.html">Калькулятор</a>
+<a href="/statistics.html">Статистика</a>
+<div class="header-settings-wrap" id="header-settings-wrap">
+<button type="button" class="header-settings-btn" id="header-settings-btn" title="Вход и синхронизация" aria-label="Настройки" aria-expanded="false" aria-haspopup="true">
+<svg class="header-settings-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.75"/><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
+<div class="header-settings-dropdown hidden" id="header-settings-dropdown" role="menu">
+<p class="header-settings-section-title">Аккаунт</p>
+<div id="cloud-settings-mount"></div>
+</div>
+</div>
+</nav>
+
+<div id="header-controls">
+<button type="button" id="books-add" class="books-add" title="Добавить стакан">+</button>
+</div>
+
+</header>
+
+<div id="books-stage">
+<div id="books-grid"></div>
+<p id="books-empty" class="books-empty" hidden>Нет стаканов</p>
+<p id="books-gate" class="books-gate" hidden></p>
+</div>
+
+</div>
+
+<script type="module" src="/js/books-page-boot.js?v=da98d424"></script>
+
+</body>
+</html>

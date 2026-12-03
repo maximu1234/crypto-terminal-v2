@@ -5,7 +5,7 @@
 import {
 isAlertsPage,
 isDrawingsUiPage
-} from "./page-routes.js?v=e66023a9";
+} from "./page-routes.js?v=1eaaaf64";
 
 export {
 isAlertsPage,
@@ -16,7 +16,7 @@ isScreenerPage,
 isListingsPage,
 isTradeCalculatorPage,
 isSystemAdminPage
-} from "./page-routes.js?v=e66023a9";
+} from "./page-routes.js?v=1eaaaf64";
 
 const IS_YANDEX =
 typeof navigator !==

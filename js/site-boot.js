@@ -2,42 +2,42 @@ import "./appearance-theme.js?v=ac275520";
 
 import {
 initAlertMonitor
-} from "./alert-monitor.js?v=b94ae6b4";
+} from "./alert-monitor.js?v=ceed10e6";
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=0e267d99";
+} from "./auth-ui.js?v=a824e650";
 
 import {
 isAlertsPage
-} from "./cloud-sync-throttle.js?v=9c6598be";
+} from "./cloud-sync-throttle.js?v=84ac968b";
 
 import {
 isAlgoReducedCloudClient,
 isAlgoBotLiteShell,
 isAlgoTradingPage,
 isScriptPage
-} from "./page-routes.js?v=e66023a9";
+} from "./page-routes.js?v=1eaaaf64";
 
 import {
 initAlertsCloudSync,
 scheduleRegistryCloudSync
-} from "./alerts-cloud-sync.js?v=9771711d";
+} from "./alerts-cloud-sync.js?v=aab32ff7";
 
 import {
 stripAlertFlagsNotInRegistry
-} from "./alerts.js?v=67eb026e";
+} from "./alerts.js?v=6527811e";
 
 import {
 isCloudLoggedIn,
 isCloudLoggedInEffective,
 isCloudSyncEnabled,
 onCloudSyncChange
-} from "./cloud-sync.js?v=41ec8246";
+} from "./cloud-sync.js?v=296c6435";
 
 import {
 isSupabaseConfigured
-} from "./supabase-client.js?v=79a67314";
+} from "./supabase-client.js?v=b450c426";
 
 import {
 initExchangeContext
@@ -67,12 +67,12 @@ initFocusBlurAfterPick
 
 import {
 initDesktopAppUi
-} from "./desktop-app-ui.js?v=b6c1dd06";
+} from "./desktop-app-ui.js?v=7dc0f468";
 
 import {
 initSiteHeader,
 enforceSiteHeaderAfterBoot
-} from "./site-header.js?v=cbf74be6";
+} from "./site-header.js?v=f36993d7";
 
 import {
 FEATURE_NAV_PREF_EVENT,
@@ -204,7 +204,7 @@ return;
 }
 
 void import(
-"./algo-trading/desktop-site-boot.js?v=7f1e06de"
+"./algo-trading/desktop-site-boot.js?v=da77112d"
 ).then(
 m=>
 m.bootAlgoDesktopBackgroundJobs?.()
@@ -228,7 +228,7 @@ return Promise.resolve();
 }
 
 return import(
-"./algo-trading/desktop-site-boot.js?v=7f1e06de"
+"./algo-trading/desktop-site-boot.js?v=da77112d"
 ).then(
 m=>
 m.stopAlgoDesktopBackgroundJobs?.()
@@ -566,7 +566,7 @@ isAlgoReducedCloudClient();
 if(
 !algoCloudLite
 ){
-import("./favorites-cloud-sync.js?v=07e6b5f5").then(
+import("./favorites-cloud-sync.js?v=9f903f24").then(
 ({ initFavoritesCloudSync })=>{
 initFavoritesCloudSync();
 }

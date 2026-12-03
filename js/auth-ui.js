@@ -13,25 +13,25 @@ completeAuthFromCallbackUrl,
 hasAuthCallbackInUrl,
 exportAuthSessionTransferString,
 importAuthSessionTransferString
-} from "./cloud-sync.js?v=41ec8246";
+} from "./cloud-sync.js?v=296c6435";
 
 import {
 isSupabaseConfigured
-} from "./supabase-client.js?v=79a67314";
+} from "./supabase-client.js?v=b450c426";
 
 import {
 readAlertTokenSync
-} from "./alert-auth-cache.js?v=8f63cc55";
+} from "./alert-auth-cache.js?v=5e90d574";
 
 import {
 isAlertsPage
-} from "./cloud-sync-throttle.js?v=9c6598be";
+} from "./cloud-sync-throttle.js?v=84ac968b";
 
 import {
 initAppSettingsWindow,
 refreshAppSettingsAdminNav,
 openAppSettingsWindow
-} from "./app-settings-window.js?v=f775b893";
+} from "./app-settings-window.js?v=a1df32f7";
 
 import {
 ensureHeaderSettingsShell
@@ -903,7 +903,7 @@ if(
 isAlgoBotShell()
 ){
 void import(
-"./algo-trading/bot-session-log-server-ui.js?v=126a84bd"
+"./algo-trading/bot-session-log-server-ui.js?v=4af38789"
 ).then(
 mod=>{
 mod.mountSessionLogServerSettings(
@@ -1764,7 +1764,7 @@ const {
 getTelegramChatId
 } =
 await import(
-"./alerts-cloud/telegram-id.js?v=9e06142b"
+"./alerts-cloud/telegram-id.js?v=5ebd66a1"
 );
 const chatId =
 await getTelegramChatId();

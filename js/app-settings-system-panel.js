@@ -54,7 +54,7 @@ setCandleColorMode
 
 import {
 renderHeaderNav
-} from "./site-header-nav.js?v=53ad5018";
+} from "./site-header-nav.js?v=92df70e8";
 
 const APP_HEADER_NAV_ID =
 "app-header-nav";

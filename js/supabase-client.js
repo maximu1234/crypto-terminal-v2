@@ -7,7 +7,7 @@ noteAuthRefreshHttpStatus
 
 import {
 isAlgoBotLiteShell
-} from "./page-routes.js?v=e66023a9";
+} from "./page-routes.js?v=1eaaaf64";
 
 export {
 SUPABASE_AUTH_STORAGE_KEY

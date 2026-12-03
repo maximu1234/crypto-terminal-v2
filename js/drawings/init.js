@@ -169,11 +169,11 @@ createDrawingsPersist
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=848d7fcd";
+} from "./draw-style-bar.js?v=5353e5ae";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=4c930841";
+} from "./draw-alerts-chart.js?v=6ba7c637";
 
 import {
 createDrawPlacement
@@ -222,7 +222,7 @@ createDrawRedrawLoop
 
 import {
 isAlgoReducedCloudClient
-} from "../page-routes.js?v=e66023a9";
+} from "../page-routes.js?v=1eaaaf64";
 
 import {
 timeFromX as timeFromXMoved,
@@ -3592,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=9771711d"
+"../alerts-cloud-sync.js?v=aab32ff7"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({

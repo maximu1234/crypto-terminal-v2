@@ -1,0 +1,169 @@
+html.books-page,
+body.books-page{
+height:100%;
+margin:0;
+background:#080a0e;
+color:#e6e8ec;
+}
+
+body.books-page #books-app{
+height:100%;
+min-height:0;
+display:flex;
+flex-direction:column;
+}
+
+body.books-page #header-controls{
+display:flex;
+align-items:center;
+margin-left:auto;
+padding-right:8px;
+}
+
+body.books-page .books-add{
+width:28px;
+height:24px;
+border:0;
+border-radius:4px;
+background:#1a2030;
+color:#e6e8ec;
+font-size:18px;
+line-height:24px;
+cursor:pointer;
+}
+
+body.books-page .books-add:hover{
+background:#243044;
+}
+
+body.books-page .books-add:disabled{
+opacity:.4;
+cursor:default;
+}
+
+body.books-page #books-grid{
+flex:1 1 auto;
+min-height:0;
+display:grid;
+background:#080a0e;
+}
+
+body.books-page .books-book,
+body.books-page .books-chart{
+min-width:0;
+min-height:0;
+background:#0c0f14;
+overflow:hidden;
+}
+
+body.books-page .books-book{
+display:flex;
+}
+
+body.books-page .books-book .terminal-dom-root{
+flex:1 1 auto;
+min-width:0;
+min-height:0;
+}
+
+body.books-page .books-chart{
+display:flex;
+flex-direction:column;
+}
+
+body.books-page .books-chart-bar{
+flex:0 0 auto;
+height:28px;
+display:flex;
+align-items:center;
+gap:6px;
+padding:0 6px;
+background:#10141c;
+}
+
+body.books-page .books-symbol{
+width:108px;
+height:22px;
+border:1px solid #3a445c;
+border-radius:4px;
+background:#161b26;
+color:#f2f4f8;
+font-family:Menlo,Consolas,monospace;
+font-size:12px;
+font-weight:600;
+padding:0 6px;
+}
+
+body.books-page .books-tfs{
+display:flex;
+align-items:center;
+gap:2px;
+margin-left:auto;
+}
+
+body.books-page .books-tf{
+height:20px;
+padding:0 5px;
+border:0;
+border-radius:3px;
+background:transparent;
+color:#8b93a1;
+font-family:Menlo,Consolas,monospace;
+font-size:11px;
+cursor:pointer;
+}
+
+body.books-page .books-tf:hover,
+body.books-page .books-tf.is-current{
+background:#243044;
+color:#f4f6fa;
+}
+
+body.books-page .books-chart-mount{
+flex:1 1 auto;
+min-height:0;
+display:flex;
+flex-direction:column;
+}
+
+body.books-page .books-vsplit{
+background:#151a22;
+cursor:ew-resize;
+min-width:0;
+}
+
+body.books-page .books-hsplit{
+background:#151a22;
+cursor:ns-resize;
+min-height:0;
+}
+
+body.books-page .books-gate[hidden],
+body.books-page .books-empty[hidden]{
+display:none;
+}
+
+body.books-page .books-gate,
+body.books-page .books-empty{
+margin:0;
+padding:24px;
+color:#8b93a1;
+font-family:system-ui,sans-serif;
+font-size:14px;
+}
+
+body.books-page .books-empty{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+pointer-events:none;
+}
+
+body.books-page #books-stage{
+position:relative;
+flex:1 1 auto;
+min-height:0;
+display:flex;
+}

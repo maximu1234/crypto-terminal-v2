@@ -4,7 +4,7 @@ headerSettingsShellHtml
 
 import {
 DESKTOP_HEADER_NAV_ITEMS
-} from "./site-header-nav-desktop.js?v=8efbb195";
+} from "./site-header-nav-desktop.js?v=1d79c79b";
 
 import {
 isScriptNavEnabled,

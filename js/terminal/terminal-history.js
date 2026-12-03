@@ -201,7 +201,7 @@ if(
 host.isTradePage
 ){
 void import(
-"../trade-volume-presets.js?v=357ded89"
+"../trade-volume-presets.js?v=9e5dc896"
 ).then(
 ({
 switchTradeVolumeSymbol
