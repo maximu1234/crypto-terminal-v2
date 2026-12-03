@@ -232,11 +232,17 @@ export function mountMobileTradeLayer(host, api) {
     paint();
   }
 
+  const HOLD_MS = 700;
+  const HOLD_SLOP = 14;
+
   function onHostDown(event) {
-    if (event.target.closest?.(".mterm-badge, button, a, input")) {
+    if (event.target.closest?.(".mterm-badge, button, a, input, textarea, .draw-style-float, .draw-popover")) {
       return;
     }
     if (api.drawToolActive?.()) {
+      return;
+    }
+    if (api.drawingAt?.(event.clientX, event.clientY)) {
       return;
     }
     const price = priceAt(event.clientY);
@@ -244,12 +250,17 @@ export function mountMobileTradeLayer(host, api) {
       return;
     }
     press = {
+      x: event.clientX,
       y: event.clientY,
       price,
       timer: setTimeout(() => {
+        const held = press;
         press = null;
-        api.onLongPress?.(price);
-      }, 480)
+        if (!held) {
+          return;
+        }
+        api.onLongPress?.(held.price);
+      }, HOLD_MS)
     };
   }
 
@@ -257,10 +268,16 @@ export function mountMobileTradeLayer(host, api) {
     if (!press) {
       return;
     }
-    if (Math.abs(event.clientY - press.y) > 10) {
+    const dx = event.clientX - press.x;
+    const dy = event.clientY - press.y;
+    if (Math.hypot(dx, dy) > HOLD_SLOP) {
       clearTimeout(press.timer);
       press = null;
     }
+  }
+
+  function onContextMenu(event) {
+    event.preventDefault();
   }
 
   function onHostUp() {
@@ -279,6 +296,8 @@ export function mountMobileTradeLayer(host, api) {
   host.addEventListener("pointermove", onHostMove, true);
   host.addEventListener("pointerup", onHostUp, true);
   host.addEventListener("pointercancel", onHostUp, true);
+  host.addEventListener("contextmenu", onContextMenu);
+  host.addEventListener("selectstart", onContextMenu);
 
   let rangeUnsub = null;
   try {
@@ -311,6 +330,8 @@ export function mountMobileTradeLayer(host, api) {
       host.removeEventListener("pointermove", onHostMove, true);
       host.removeEventListener("pointerup", onHostUp, true);
       host.removeEventListener("pointercancel", onHostUp, true);
+      host.removeEventListener("contextmenu", onContextMenu);
+      host.removeEventListener("selectstart", onContextMenu);
       svg.remove();
       badges.remove();
     }

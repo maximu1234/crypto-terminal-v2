@@ -17,7 +17,7 @@ normalizeSymbol
 
 import {
 fetchTradesForSymbol
-} from "../../trade-markers-sandbox/trade-fetch.js?v=1ba257bd";
+} from "../../trade-markers-sandbox/trade-fetch.js?v=f2584076";
 
 import {
 clearDiaryTradeDeepLinkParams

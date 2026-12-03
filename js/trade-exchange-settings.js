@@ -18,7 +18,7 @@ getExchangeSecretForSave
 
 import {
 getLoadedTradeExchangeModules
-} from "./trade/module-router.js?v=d8b138cb";
+} from "./trade/module-router.js?v=209cb0cd";
 
 import {
 maskTradeDisplay

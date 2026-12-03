@@ -19,7 +19,7 @@ sideToneClass
 import {
 closeTradeDetail,
 openTradeDetail
-} from "../../../trade-diary-detail.js?v=a1dd16dd";
+} from "../../../trade-diary-detail.js?v=7e490bbe";
 
 import {
 mountTradeDiaryPeriodPicker
@@ -72,7 +72,7 @@ import {
 getLoadedTradeExchangeModules,
 loadTradeExchangeModules,
 resetTradeExchangeModules
-} from "../../module-router.js?v=d8b138cb";
+} from "../../module-router.js?v=209cb0cd";
 
 import {
 escapeHtml,

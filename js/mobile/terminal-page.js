@@ -18,11 +18,11 @@ import {
   placePending,
   moveStop,
   moveOrder
-} from "./trade-lite.js?v=88eb3856";
+} from "./trade-lite.js?v=ba7a098a";
 import {
   initMobileAlertsLite,
   createMobilePriceAlert
-} from "./alerts-lite.js?v=504e5796";
+} from "./alerts-lite.js?v=ef1ecf1d";
 import {
   mountMobileRsiPane
 } from "./terminal/rsi-pane.js?v=254be18b";
@@ -30,7 +30,7 @@ import {
   mountMobileTradeLayer,
   pendingKinds,
   stopKindAllowed
-} from "./terminal/trade-layer.js?v=ad30ed6c";
+} from "./terminal/trade-layer.js?v=8ad0358f";
 
 const STORAGE_SYMBOL = "mc-mobile-terminal-symbol-v1";
 const STORAGE_TF = "mc-mobile-terminal-tf-v1";
@@ -113,6 +113,38 @@ export async function mountMobileTerminalPage(root) {
       <div class="mterm-stage">
         <div class="mterm-price" id="mterm-price"></div>
         <div class="mterm-rsi-pane" id="mterm-rsi" hidden></div>
+      </div>
+      <div class="mterm-style" id="mterm-style">
+        <div id="draw-style-bar" class="draw-style-float hidden">
+          <button type="button" class="float-color-btn draw-color-btn" id="draw-color-btn" title="Цвет">
+            <span class="color-stripe draw-color-stripe" id="draw-color-stripe"></span>
+          </button>
+          <button type="button" class="float-width-btn draw-width-btn" id="draw-width-btn" title="Толщина">
+            <span class="width-line-preview draw-width-preview" id="draw-width-preview"></span>
+            <span class="draw-width-label" id="draw-width-label">1px</span>
+          </button>
+          <form class="draw-position-risk hidden" id="draw-position-risk-wrap" action="#">
+            <span class="draw-position-risk-label">Стоп $</span>
+            <input type="number" class="draw-position-risk-input" id="draw-position-risk-usd" min="0" step="any" inputmode="decimal" enterkeyhint="done" autocomplete="off"/>
+          </form>
+          <button type="button" class="float-settings draw-settings-btn" id="draw-settings-btn" title="Настройки">Настройки</button>
+          <button type="button" class="float-delete draw-delete-one-btn" id="draw-delete-one" title="Удалить">Удалить</button>
+        </div>
+        <div id="draw-color-popover" class="draw-popover draw-color-popover hidden"></div>
+        <div id="draw-width-popover" class="draw-popover draw-width-popover hidden">
+          <button type="button" class="width-option active" data-width="1">1px</button>
+          <button type="button" class="width-option" data-width="2">2px</button>
+          <button type="button" class="width-option" data-width="3">3px</button>
+          <button type="button" class="width-option" data-width="4">4px</button>
+        </div>
+        <div id="draw-text-size-popover" class="draw-popover draw-text-size-popover hidden"></div>
+        <div id="draw-settings-popover" class="draw-popover draw-settings-popover hidden"></div>
+        <div id="draw-template-menu" class="draw-popover draw-template-menu hidden"></div>
+        <button type="button" class="draw-style-drag" id="style-bar-drag" hidden></button>
+        <button type="button" class="draw-template-btn" id="draw-template-btn" hidden></button>
+        <button type="button" class="draw-text-size-btn" id="draw-text-size-btn" hidden></button>
+        <span class="draw-text-size-label" id="draw-text-size-label" hidden></span>
+        <button type="button" class="draw-lock-btn" id="draw-lock-btn" hidden></button>
       </div>
       <div class="mterm-tools" id="mterm-tools"></div>
       <div class="mterm-dock">
@@ -346,7 +378,7 @@ export async function mountMobileTerminalPage(root) {
     }
     const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const { initDrawings } = await import("../drawings.js?v=be12226d");
+      const { initDrawings } = await import("../drawings.js?v=713cad38");
       drawApi = initDrawings({
         chart: chartMount.chart,
         series: chartMount.series,
@@ -354,8 +386,9 @@ export async function mountMobileTerminalPage(root) {
         getSymbol: () => symbol,
         getTf: () => tf,
         getCandles: () => chartMount?.getCandles?.() || [],
+        uiRoot: root.querySelector(".mterm"),
         bindToolbar: false,
-        mountStyleBar: false,
+        mountStyleBar: true,
         storageKeySuffix: "phone",
         drawPriceAlerts: true,
         alertSource: "mobile"
@@ -368,6 +401,13 @@ export async function mountMobileTerminalPage(root) {
       series: chartMount.series,
       symbol: () => symbol,
       drawToolActive: () => !!activeTool,
+      drawingAt: (x, y) => {
+        try {
+          return !!drawApi?.hitTestAtClient?.(x, y);
+        } catch {
+          return false;
+        }
+      },
       onLongPress: openPlaceSheet,
       onClose: async (sym) => {
         try {

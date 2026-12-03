@@ -35,7 +35,7 @@ getTradeConfig
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=f12ab593";
+} from "./chart-execution-markers.js?v=e8e09061";
 
 const REFRESH_MS =
 1500;
