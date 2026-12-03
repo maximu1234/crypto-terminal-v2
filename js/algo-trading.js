@@ -62,7 +62,7 @@ bindLiveCandleCatchup
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=219f3ee3";
+} from "./algo-trading-list.js?v=189f1f6b";
 
 import {
 mountAlgoTickerScanUi
@@ -85,7 +85,7 @@ mountAlgoRuntimeUi
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=69ea2d0b";
+} from "./algo-trading/bot-strategy-ui.js?v=d3e0837d";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,7 +101,7 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=124b9945";
+} from "./algo-trading/bot-session-log-server-ui.js?v=126a84bd";
 
 import {
 syncBotStrategiesToMain
@@ -109,11 +109,11 @@ syncBotStrategiesToMain
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=6c704847";
+} from "./algo-trading/trade/boot.js?v=8f75a6da";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=9ae25367";
+} from "./algo-trading/drawings.js?v=27d3ef70";
 
 import {
 mountAlgoTradingIndicators

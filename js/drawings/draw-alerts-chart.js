@@ -8,7 +8,7 @@ ALERT_LINE_DASH,
 alertPriceForDisplay,
 getActiveAlerts,
 isOscillatorAlert
-} from "../alerts.js?v=832c1bea";
+} from "../alerts.js?v=67eb026e";
 
 import {
 isChartLayoutReady
