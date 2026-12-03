@@ -12,11 +12,11 @@ mountWidgetStackCrosshair
 
 import {
 initDrawings
-} from "./drawings.js?v=6e3fc2d3";
+} from "./drawings.js?v=5a301620";
 
 import {
 mountPriceAlertUi
-} from "./price-alert-ui.js?v=e2d44248";
+} from "./price-alert-ui.js?v=192fa396";
 
 function widgetPlotWidth(
 wrapEl,

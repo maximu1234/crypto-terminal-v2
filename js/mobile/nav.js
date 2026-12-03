@@ -2,6 +2,10 @@
  * Top page tabs for phone pages only — not wired into desktop header.
  * Mounts into `.mobile-topbar` next to the logo (replaces the single H1 title).
  */
+import {
+  mountMobileAccountButton
+} from "./account.js?v=6cda43cc";
+
 export function mountMobileNav(active) {
   document.getElementById("mobile-bottom-nav")?.remove();
   document.body.classList.add("mobile-shell");
@@ -38,4 +42,5 @@ export function mountMobileNav(active) {
   }
 
   topbar.append(nav);
+  mountMobileAccountButton();
 }

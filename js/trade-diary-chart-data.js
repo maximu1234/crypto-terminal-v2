@@ -9,7 +9,7 @@ getExchangeDefinition
 import {
 getLoadedTradeExchangeModules,
 loadTradeExchangeModules
-} from "./trade/module-router.js?v=7e0d86e0";
+} from "./trade/module-router.js?v=5069ac4d";
 
 export const DIARY_CHART_TFS =
 Object.freeze([

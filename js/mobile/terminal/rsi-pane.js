@@ -31,7 +31,7 @@ function wilderRsi(closes, period) {
   return out;
 }
 
-export function mountMobileRsiPane(host, getCandles) {
+export function mountMobileRsiPane(host, getCandles, timeToX) {
   const canvas = document.createElement("canvas");
   canvas.className = "mterm-rsi-canvas";
   host.replaceChildren(canvas);
@@ -55,7 +55,19 @@ export function mountMobileRsiPane(host, getCandles) {
     ctx.fillRect(0, 0, width, height);
 
     const candles = getCandles?.() || [];
-    const closes = candles.map((bar) => Number(bar?.close)).filter((n) => Number.isFinite(n) && n > 0);
+    let end = candles.length;
+    while (end > 0) {
+      const close = Number(candles[end - 1]?.close);
+      if (Number.isFinite(close) && close > 0) {
+        break;
+      }
+      end -= 1;
+    }
+    const closes = [];
+    for (let i = 0; i < end; i += 1) {
+      const close = Number(candles[i]?.close);
+      closes.push(Number.isFinite(close) && close > 0 ? close : closes[closes.length - 1] || close || 0);
+    }
     const values = wilderRsi(closes, 14);
     const pad = 4;
     const plotH = height - pad * 2;
@@ -72,22 +84,31 @@ export function mountMobileRsiPane(host, getCandles) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    const finite = values.map((v, i) => (v == null ? null : i)).filter((i) => i != null);
-    if (finite.length > 1) {
-      ctx.strokeStyle = "#a78bfa";
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      finite.forEach((index, n) => {
-        const x = (index / (values.length - 1)) * width;
-        const y = yOf(values[index]);
-        if (n === 0) {
-          ctx.moveTo(x, y);
-        } else {
-          ctx.lineTo(x, y);
-        }
-      });
+    ctx.strokeStyle = "#a78bfa";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    let started = false;
+    let last = null;
+    for (let i = 0; i < end; i += 1) {
+      const value = values[i];
+      if (value == null) {
+        continue;
+      }
+      const x = timeToX?.(candles[i]?.time);
+      if (!Number.isFinite(x)) {
+        continue;
+      }
+      const y = yOf(value);
+      if (!started) {
+        ctx.moveTo(x, y);
+        started = true;
+      } else {
+        ctx.lineTo(x, y);
+      }
+      last = value;
+    }
+    if (started) {
       ctx.stroke();
-      const last = values[finite[finite.length - 1]];
       ctx.fillStyle = "#c4b5fd";
       ctx.font = "11px system-ui, sans-serif";
       ctx.fillText(`RSI 14  ${last.toFixed(1)}`, 6, 14);

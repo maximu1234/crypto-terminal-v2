@@ -411,7 +411,7 @@ const {
 exportAuthSessionTransferString
 } =
 await import(
-"../cloud-sync.js?v=159565cd"
+"../cloud-sync.js?v=2dfbef54"
 );
 transfer =
 await exportAuthSessionTransferString();

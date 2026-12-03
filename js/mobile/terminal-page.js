@@ -18,14 +18,17 @@ import {
   placePending,
   moveStop,
   moveOrder
-} from "./trade-lite.js?v=0fc162f8";
+} from "./trade-lite.js?v=c8c603d1";
 import {
   initMobileAlertsLite,
   createMobilePriceAlert
-} from "./alerts-lite.js?v=8af1c9e6";
+} from "./alerts-lite.js?v=f981967c";
+import {
+  openMobileAccount
+} from "./account.js?v=6cda43cc";
 import {
   mountMobileRsiPane
-} from "./terminal/rsi-pane.js?v=254be18b";
+} from "./terminal/rsi-pane.js?v=21a8d860";
 import {
   mountMobileTradeLayer,
   pendingKinds,
@@ -97,6 +100,7 @@ export async function mountMobileTerminalPage(root) {
   let symbol = loadSymbol();
   let tf = loadTf();
   let chartMount = null;
+  let rsiRangeUnsub = null;
   let tradeLayer = null;
   let drawApi = null;
   let activeTool = "";
@@ -177,7 +181,14 @@ export async function mountMobileTerminalPage(root) {
   const toolsEl = root.querySelector("#mterm-tools");
   const symbolBtn = root.querySelector(".mterm-symbol");
   const usdtInput = root.querySelector("#mterm-usdt");
-  const rsi = mountMobileRsiPane(rsiHost, () => chartMount?.getCandles?.() || []);
+  const rsi = mountMobileRsiPane(
+    rsiHost,
+    () => chartMount?.getCandles?.() || [],
+    (time) => {
+      const x = chartMount?.chart?.timeScale?.()?.timeToCoordinate?.(time);
+      return Number.isFinite(x) ? x : null;
+    }
+  );
 
   for (const tool of DRAW_TOOLS) {
     const button = document.createElement("button");
@@ -456,16 +467,40 @@ export async function mountMobileTerminalPage(root) {
   async function submitAlert() {
     const result = await createMobilePriceAlert(symbol, sheetPrice, tf);
     if (!result?.ok) {
-      const reason = result?.reason === "telegram"
-        ? "Подключите Telegram в настройках на сайте"
-        : "Не удалось создать алерт";
-      window.alert(reason);
+      if (result?.reason === "login") {
+        showSheet("place", false);
+        await openMobileAccount("Алерт сохранится в аккаунт. Войдите по ссылке из письма, затем создайте его ещё раз.");
+        return;
+      }
+      window.alert(result?.reason === "telegram"
+        ? "В аккаунте не подключён Telegram. Подключите его на сайте и создайте алерт ещё раз."
+        : "Не удалось создать алерт");
       return;
     }
     showSheet("place", false);
   }
 
+  function bindRsiToChart() {
+    rsiRangeUnsub?.();
+    rsiRangeUnsub = null;
+    const chart = chartMount?.chart;
+    if (!chart?.subscribeAfterDraw) {
+      rsi.paint();
+      return;
+    }
+    const onDraw = () => {
+      if (rsi.isVisible()) {
+        rsi.paint();
+      }
+    };
+    chart.subscribeAfterDraw(onDraw);
+    rsiRangeUnsub = () => chart.unsubscribeAfterDraw?.(onDraw);
+    rsi.paint();
+  }
+
   async function mountChart() {
+    rsiRangeUnsub?.();
+    rsiRangeUnsub = null;
     tradeLayer?.destroy();
     tradeLayer = null;
     try {
@@ -481,7 +516,7 @@ export async function mountMobileTerminalPage(root) {
     }
     const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const { initDrawings } = await import("../drawings.js?v=6e3fc2d3");
+      const { initDrawings } = await import("../drawings.js?v=5a301620");
       drawApi = initDrawings({
         chart: chartMount.chart,
         series: chartMount.series,
@@ -556,7 +591,7 @@ export async function mountMobileTerminalPage(root) {
     toolsEl.querySelectorAll(".mterm-tool").forEach((node) => {
       node.classList.remove("is-on");
     });
-    rsi.paint();
+    bindRsiToChart();
     await reloadOrders();
   }
 
@@ -685,6 +720,7 @@ export async function mountMobileTerminalPage(root) {
 
   const stop = () => {
     clearInterval(poll);
+    rsiRangeUnsub?.();
     window.removeEventListener("trade-apply-position-volume", onDrawingVolume);
     coinsUnmount?.();
     tradeLayer?.destroy();

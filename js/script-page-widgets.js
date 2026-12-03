@@ -65,7 +65,7 @@ getWidgetFlagHtml,
 wireWidgetFlagUi,
 updateWidgetFlagUi,
 bindWidgetFlagGlobalListeners
-} from "./widget-favorite-flag.js?v=31b534c3";
+} from "./widget-favorite-flag.js?v=79ceed4f";
 
 const SCRIPT_MAX_CONCURRENT_CHART_LOADS =
 4;
