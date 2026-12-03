@@ -2,7 +2,7 @@ import {
 getAllCoinsMarketIds,
 getActiveCoinsMarkets,
 getActiveExchangeId
-} from "../market-api.js?v=a65f5c56";
+} from "../market-api.js?v=e0ff532c";
 
 import {
 EXCHANGE_IDS
@@ -20,7 +20,7 @@ import {
 getCurrentSymbols,
 getFirstVisibleSymbol,
 getExtraCoinMarkets
-} from "./terminal-table.js?v=11668953";
+} from "./terminal-table.js?v=92bc032f";
 
 import {
 parseAlertDeepLinkExchange

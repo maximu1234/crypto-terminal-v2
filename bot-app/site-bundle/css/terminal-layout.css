@@ -3,8 +3,8 @@
 body.terminal-page{
 display:block;
 overflow:hidden;
---coins-panel-bg:#0f0f0f;
---coins-block-separator:3.5px solid #2e2e30;
+--coins-panel-bg:var(--appearance-terminal-panel, #0f0f0f);
+--coins-block-separator:3.5px solid var(--appearance-terminal-separator, #2e2e30);
 }
 
 /* Десктоп: график | список (без phone-ветки; desktop — default) */
@@ -299,7 +299,7 @@ color:#f0f3fa;
 }
 
 body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-btn.active{
-background:#363a45;
+background:var(--appearance-tool-active, #363a45);
 color:#fff;
 }
 
@@ -602,11 +602,155 @@ body.terminal-page .script-terminal-status.is-active{
 color:#e5e7eb;
 }
 
-body.terminal-page #header-controls .coins-layout-picker-wrap{
+body.terminal-page #header-controls{
+margin-left:auto;
+}
+
+body.terminal-page #header-controls .coins-layout-picker-wrap,
+body.terminal-page #topbar.coins-topbar .coins-layout-picker-wrap{
 display:inline-flex;
 align-items:center;
-gap:6px;
+position:relative;
 flex-shrink:0;
+margin-right:0;
+}
+
+body.terminal-page #header .coins-layout-menu{
+right:0;
+left:auto;
+}
+
+body.terminal-page .coins-layout-picker-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:28px;
+height:24px;
+padding:0;
+border:1px solid transparent;
+border-radius:4px;
+background:transparent;
+color:#d1d5db;
+cursor:pointer;
+}
+
+body.terminal-page .coins-layout-picker-btn:hover,
+body.terminal-page .coins-layout-picker-btn[aria-expanded="true"]{
+border-color:#4b5563;
+background:#262626;
+color:#f9fafb;
+}
+
+body.terminal-page .coins-layout-menu{
+position:absolute;
+top:calc(100% + 6px);
+left:0;
+z-index:80;
+width:196px;
+padding:10px 12px 12px;
+border:1px solid #2a2a2a;
+border-radius:10px;
+background:#161616;
+box-shadow:0 12px 32px rgba(0,0,0,0.45);
+}
+
+body.terminal-page .coins-layout-menu[hidden]{
+display:none;
+}
+
+body.terminal-page .coins-layout-menu-label{
+margin:0 0 8px;
+color:#9ca3af;
+font-size:11px;
+letter-spacing:0.04em;
+text-transform:uppercase;
+}
+
+body.terminal-page .coins-layout-menu-label + .coins-layout-look,
+body.terminal-page .coins-layout-matrix + .coins-layout-menu-label{
+margin-top:12px;
+}
+
+body.terminal-page .coins-layout-matrix{
+display:grid;
+grid-template-columns:repeat(3, 22px);
+grid-template-rows:repeat(3, 22px);
+gap:6px;
+}
+
+body.terminal-page .coins-layout-matrix-cell{
+width:22px;
+height:22px;
+padding:0;
+border:1px solid #3a3a3a;
+border-radius:3px;
+background:#101010;
+cursor:pointer;
+}
+
+body.terminal-page .coins-layout-matrix-cell.is-lit{
+border-color:#d1d5db;
+background:#e5e7eb;
+}
+
+body.terminal-page .coins-layout-look{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+}
+
+body.terminal-page .coins-layout-look-btn{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px;
+padding:6px;
+border:1px solid #2f2f2f;
+border-radius:8px;
+background:#101010;
+color:#d1d5db;
+font-size:11px;
+cursor:pointer;
+}
+
+body.terminal-page .coins-layout-look-btn.is-active{
+border-color:#e5e7eb;
+color:#f9fafb;
+}
+
+body.terminal-page .coins-layout-look-preview{
+display:block;
+width:100%;
+height:36px;
+border-radius:4px;
+background:
+linear-gradient(#3a3a3a, #3a3a3a) 0 10px / 100% 1px no-repeat,
+linear-gradient(#3a3a3a, #3a3a3a) 0 18px / 100% 1px no-repeat,
+linear-gradient(#3a3a3a, #3a3a3a) 0 26px / 100% 1px no-repeat,
+#0c0c0c;
+}
+
+body.terminal-page .coins-layout-look-preview--clean{
+background:#0c0c0c;
+}
+
+body.terminal-page .coins-layout-look-preview--standard::after,
+body.terminal-page .coins-layout-look-preview--clean::after{
+content:"";
+display:block;
+height:100%;
+background:
+linear-gradient(transparent 16px, #ef5350 17px, #ef5350 18px, transparent 19px) 8px 0 / 28px 100% no-repeat,
+linear-gradient(#26a69a, #26a69a) 18px 8px / 4px 16px no-repeat,
+linear-gradient(#ef5350, #ef5350) 28px 14px / 4px 12px no-repeat,
+linear-gradient(#26a69a, #26a69a) 38px 6px / 4px 14px no-repeat;
+}
+
+body.terminal-page .coins-layout-look-preview--clean::after{
+background:
+linear-gradient(#26a69a, #26a69a) 18px 8px / 4px 16px no-repeat,
+linear-gradient(#ef5350, #ef5350) 28px 14px / 4px 12px no-repeat,
+linear-gradient(#26a69a, #26a69a) 38px 6px / 4px 14px no-repeat;
 }
 
 body.terminal-page .coin.coin-index-link{
@@ -632,6 +776,24 @@ border-color:#4b5563;
 background:#262626;
 }
 
+body.terminal-page .coins-layout-icon{
+display:grid;
+width:16px;
+height:14px;
+gap:1px;
+}
+
+body.terminal-page .coins-layout-icon i{
+display:block;
+background:#9ca3af;
+border-radius:1px;
+}
+
+body.terminal-page .coins-layout-picker-item.is-active .coins-layout-icon i,
+body.terminal-page .coins-layout-picker-item:hover .coins-layout-icon i{
+background:#e5e7eb;
+}
+
 body.terminal-page .coins-layout-picker-item img{
 display:block;
 width:18px;
@@ -644,25 +806,56 @@ body.terminal-page .coins-tf-desktop.hidden{
 display:none !important;
 }
 
-body.terminal-page.coins-multi-chart-on #volume-wrap,
-body.terminal-page.coins-multi-chart-on #ao-wrap,
-body.terminal-page.coins-multi-chart-on #macd-wrap{
+body.terminal-page.coins-multi-chart-on #volume-wrap{
 display:none !important;
 }
 
+/*
+ * Нижние панели индикаторов в сетке: RSI / AO / MACD одинаково во всех ячейках.
+ * Несколько панелей делят место: высота каждой = --coins-rsi-h × коэффициент.
+ */
+body.terminal-page.coins-multi-chart-on{
+--coins-lower-k:1;
+}
+
+body.terminal-page.coins-multi-chart-on[data-lower-panes="2"]{
+--coins-lower-k:0.62;
+}
+
+body.terminal-page.coins-multi-chart-on[data-lower-panes="3"]{
+--coins-lower-k:0.48;
+}
+
 body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #chart-wrap{
-flex:1 1 74%;
-max-height:74%;
+flex:1 1 auto;
+max-height:none;
 min-height:0;
 }
 
-body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #rsi-wrap{
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #rsi-wrap,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #ao-wrap,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #macd-wrap{
 display:flex !important;
-flex:0 0 26%;
-max-height:26%;
-min-height:72px;
+flex:0 0 calc(var(--coins-rsi-h, 72px) * var(--coins-lower-k, 1));
+height:calc(var(--coins-rsi-h, 72px) * var(--coins-lower-k, 1));
+max-height:none;
+min-height:30px;
 position:relative;
-overflow:hidden;
+overflow:visible;
+z-index:4;
+}
+
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #rsi-wrap.indicator-pane-hidden,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #ao-wrap.indicator-pane-hidden,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot--0 #macd-wrap.indicator-pane-hidden{
+display:none !important;
+}
+
+body.terminal-page.coins-multi-chart-on .chart-time-scale,
+body.terminal-page.coins-multi-chart-on #chart-time-scale{
+flex:0 0 var(--coins-time-h, 20px);
+height:var(--coins-time-h, 20px);
+min-height:0;
 }
 
 body.terminal-page.coins-multi-chart-on .coins-chart-slot-body.has-rsi,
@@ -674,17 +867,25 @@ min-height:0;
 
 body.terminal-page.coins-multi-chart-on .coins-chart-slot-body.has-rsi .screener-chart,
 body.script-page .coins-chart-slot-body.has-rsi .screener-chart{
+position:relative;
 flex:1 1 74%;
 max-height:74%;
 min-height:0;
 }
 
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body:has(> .chart-time-scale) > .screener-chart,
+body.script-page .coins-chart-slot-body:has(> .chart-time-scale) > .screener-chart{
+flex:1 1 auto;
+max-height:none;
+}
+
 body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-wrap,
-body.script-page .coins-chart-slot-body .screener-rsi-wrap{
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-lower-wrap{
 position:relative;
-flex:0 0 26%;
-max-height:26%;
-min-height:72px;
+flex:0 0 calc(var(--coins-rsi-h, 72px) * var(--coins-lower-k, 1));
+height:calc(var(--coins-rsi-h, 72px) * var(--coins-lower-k, 1));
+max-height:none;
+min-height:30px;
 min-width:0;
 border-top:1px solid #2a2e39;
 background:var(--app-chart-bg);
@@ -694,10 +895,17 @@ isolation:isolate;
 }
 
 body.script-page .coins-chart-slot-body .screener-rsi-wrap{
+position:relative;
 flex:0 0 var(--coins-rsi-h, clamp(102px,17.6dvh,160px));
-max-height:none;
 height:var(--coins-rsi-h, clamp(102px,17.6dvh,160px));
+max-height:none;
 min-height:102px;
+min-width:0;
+border-top:1px solid #2a2e39;
+background:var(--app-chart-bg);
+box-sizing:border-box;
+overflow:hidden;
+isolation:isolate;
 }
 
 body.script-page .coins-chart-slot-body.has-rsi .screener-chart{
@@ -705,18 +913,54 @@ flex:1 1 auto;
 max-height:none;
 }
 
+body.terminal-page.coins-multi-chart-on #rsi-hud,
+body.terminal-page.coins-multi-chart-on .screener-rsi-hud,
+body.terminal-page.coins-multi-chart-on .coins-chart-turnover24,
+body.terminal-page.coins-multi-chart-on .screener-volume{
+font-size:11px;
+line-height:14px;
+}
+
+body.terminal-page[data-grid-count="4"] #rsi-hud,
+body.terminal-page[data-grid-count="4"] .screener-rsi-hud,
+body.terminal-page[data-grid-count="4"] .coins-chart-turnover24,
+body.terminal-page[data-grid-count="4"] .screener-volume,
+body.terminal-page[data-grid-count="5"] #rsi-hud,
+body.terminal-page[data-grid-count="5"] .screener-rsi-hud,
+body.terminal-page[data-grid-count="5"] .coins-chart-turnover24,
+body.terminal-page[data-grid-count="5"] .screener-volume,
+body.terminal-page[data-grid-count="6"] #rsi-hud,
+body.terminal-page[data-grid-count="6"] .screener-rsi-hud,
+body.terminal-page[data-grid-count="6"] .coins-chart-turnover24,
+body.terminal-page[data-grid-count="6"] .screener-volume{
+font-size:10px;
+line-height:13px;
+}
+
+body.terminal-page[data-grid-count="9"] #rsi-hud,
+body.terminal-page[data-grid-count="9"] .screener-rsi-hud,
+body.terminal-page[data-grid-count="9"] .coins-chart-turnover24,
+body.terminal-page[data-grid-count="9"] .screener-volume{
+font-size:9px;
+line-height:12px;
+}
+
 body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-hud,
 body.script-page .coins-chart-slot-body .screener-rsi-hud{
 position:absolute;
 left:10px;
-top:6px;
+top:4px;
 z-index:2;
-font-size:12px;
-line-height:16px;
 letter-spacing:0.01em;
 pointer-events:none;
 user-select:none;
 font-variant-numeric:tabular-nums;
+}
+
+body.script-page .coins-chart-slot-body .screener-rsi-hud{
+top:6px;
+font-size:12px;
+line-height:16px;
 }
 
 body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-band,
@@ -772,14 +1016,19 @@ transparent 9px
 );
 }
 
-body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-chart{
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-chart,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-lower-chart{
 position:absolute;
 inset:0;
 z-index:1;
 }
 
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-rsi-wrap.indicator-pane-hidden,
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-body .screener-lower-wrap.indicator-pane-hidden{
+display:none !important;
+}
+
 body.terminal-page.coins-drawings-ui-off #draw-toolbar,
-body.terminal-page.coins-multi-chart-on #chart-indicators-wrap,
 body.terminal-page.coins-drawings-ui-off #chart-indicators-wrap{
 display:none !important;
 }
@@ -804,23 +1053,8 @@ grid-template-rows:minmax(0, 1fr);
 }
 
 body.terminal-page .coins-multi-chart-grid--3{
-grid-template-columns:1fr 1fr;
-grid-template-rows:1fr 1fr;
-grid-template-areas:
-"c a"
-"c b";
-}
-
-body.terminal-page .coins-multi-chart-grid--3 .coins-chart-slot--0{
-grid-area:c;
-}
-
-body.terminal-page .coins-multi-chart-grid--3 .coins-chart-slot--1{
-grid-area:a;
-}
-
-body.terminal-page .coins-multi-chart-grid--3 .coins-chart-slot--2{
-grid-area:b;
+grid-template-columns:1fr 1fr 1fr;
+grid-template-rows:minmax(0, 1fr);
 }
 
 body.terminal-page .coins-multi-chart-grid--4{
@@ -828,7 +1062,43 @@ grid-template-columns:1fr 1fr;
 grid-template-rows:1fr 1fr;
 }
 
+body.terminal-page .coins-multi-chart-grid--5{
+grid-template-columns:repeat(6, minmax(0, 1fr));
+grid-template-rows:1fr 1fr;
+}
+
+body.terminal-page .coins-multi-chart-grid--5 .coins-chart-slot--0{
+grid-column:1 / 3;
+}
+
+body.terminal-page .coins-multi-chart-grid--5 .coins-chart-slot--1{
+grid-column:3 / 5;
+}
+
+body.terminal-page .coins-multi-chart-grid--5 .coins-chart-slot--2{
+grid-column:5 / 7;
+}
+
+body.terminal-page .coins-multi-chart-grid--5 .coins-chart-slot--3{
+grid-column:1 / 4;
+}
+
+body.terminal-page .coins-multi-chart-grid--5 .coins-chart-slot--4{
+grid-column:4 / 7;
+}
+
+body.terminal-page .coins-multi-chart-grid--6{
+grid-template-columns:1fr 1fr 1fr;
+grid-template-rows:1fr 1fr;
+}
+
+body.terminal-page .coins-multi-chart-grid--9{
+grid-template-columns:1fr 1fr 1fr;
+grid-template-rows:1fr 1fr 1fr;
+}
+
 body.terminal-page .coins-chart-slot{
+position:relative;
 display:flex;
 flex-direction:column;
 min-height:0;
@@ -848,6 +1118,176 @@ background:var(--coins-panel-bg, #0f0f0f);
 
 body.terminal-page.coins-multi-chart-on .coins-chart-slot-bar{
 display:flex;
+gap:6px;
+position:absolute;
+top:0;
+left:0;
+right:0;
+z-index:8;
+background:transparent;
+border-bottom-color:transparent;
+pointer-events:none;
+}
+
+body.terminal-page.coins-multi-chart-on .coins-chart-slot-bar :is(button, select){
+pointer-events:auto;
+}
+
+body.terminal-page.coins-multi-chart-on .coins-chart-slot:hover .coins-chart-slot-bar{
+background:var(--coins-panel-bg, #0f0f0f);
+border-bottom-color:#1f2937;
+}
+
+body.terminal-page.coins-multi-chart-on .chart-symbol-caption{
+display:none;
+}
+
+body.terminal-page.coins-multi-chart-on .chart-indicator-legend{
+display:none;
+}
+
+body.terminal-page.coins-multi-chart-on .coins-chart-slot.is-active{
+z-index:2;
+}
+
+/* Рамка внутри ячейки: outline срезался overflow:hidden и был виден с одной стороны. */
+body.terminal-page.coins-multi-chart-on .coins-chart-slot.is-active::before{
+content:"";
+position:absolute;
+inset:0;
+box-shadow:inset 0 0 0 1px #3b82f6;
+pointer-events:none;
+z-index:20;
+}
+
+body.terminal-page .coins-chart-slot-symbol{
+flex:1 1 auto;
+min-width:0;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+font-size:12px;
+color:#e5e7eb;
+}
+
+body.terminal-page .coins-chart-slot-trade{
+display:inline-flex;
+gap:4px;
+margin-left:auto;
+}
+
+body.terminal-page .coins-cell-buy,
+body.terminal-page .coins-cell-sell,
+body.terminal-page .coins-chart-slot-expand{
+width:22px;
+height:20px;
+padding:0;
+border:0;
+border-radius:4px;
+color:#fff;
+font-size:12px;
+line-height:20px;
+cursor:pointer;
+}
+
+body.terminal-page .coins-chart-slot-expand{
+flex:0 0 auto;
+background:transparent;
+color:#e5e7eb;
+font-size:14px;
+}
+
+body.terminal-page .coins-chart-slot-expand:hover{
+background:#1f2937;
+color:#fff;
+}
+
+body.terminal-page .coins-cell-buy{
+background:#26a69a;
+}
+
+body.terminal-page .coins-cell-sell{
+background:#ef5350;
+}
+
+body.terminal-page .coins-cell-trade-lines{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:6;
+}
+
+body.terminal-page .coins-cell-trade-badges{
+position:absolute;
+inset:0;
+z-index:7;
+pointer-events:none;
+}
+
+body.terminal-page[data-grid-count="4"] .coins-chart-slot-symbol,
+body.terminal-page[data-grid-count="5"] .coins-chart-slot-symbol,
+body.terminal-page[data-grid-count="6"] .coins-chart-slot-symbol,
+body.terminal-page[data-grid-count="4"] .coins-chart-slot-tf,
+body.terminal-page[data-grid-count="5"] .coins-chart-slot-tf,
+body.terminal-page[data-grid-count="6"] .coins-chart-slot-tf{
+font-size:11px;
+}
+
+body.terminal-page[data-grid-count="9"] .coins-chart-slot-symbol,
+body.terminal-page[data-grid-count="9"] .coins-chart-slot-tf{
+font-size:10px;
+}
+
+body.terminal-page[data-grid-count="9"] .coins-cell-buy,
+body.terminal-page[data-grid-count="9"] .coins-cell-sell,
+body.terminal-page[data-grid-count="9"] .coins-chart-slot-expand{
+width:18px;
+height:16px;
+font-size:11px;
+line-height:16px;
+}
+
+/*
+ * Бейджи позиции и СЛ/ТП: при нескольких ячейках меньше.
+ * Один график — прежний размер (базовые правила trade-chart-overlay.css).
+ * Касается и основной ячейки (overlay), и дополнительных (coins-cell-trade-badges).
+ */
+body.terminal-page[data-grid-count="2"] .trade-pos-badge,
+body.terminal-page[data-grid-count="3"] .trade-pos-badge,
+body.terminal-page[data-grid-count="2"] .trade-order-badge,
+body.terminal-page[data-grid-count="3"] .trade-order-badge{
+transform:translateY(-50%) scale(0.957);
+}
+
+body.terminal-page[data-grid-count="2"] .trade-pos-handles,
+body.terminal-page[data-grid-count="3"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.87);
+}
+
+body.terminal-page[data-grid-count="4"] .trade-pos-badge,
+body.terminal-page[data-grid-count="5"] .trade-pos-badge,
+body.terminal-page[data-grid-count="6"] .trade-pos-badge,
+body.terminal-page[data-grid-count="4"] .trade-order-badge,
+body.terminal-page[data-grid-count="5"] .trade-order-badge,
+body.terminal-page[data-grid-count="6"] .trade-order-badge{
+transform:translateY(-50%) scale(0.85);
+}
+
+body.terminal-page[data-grid-count="4"] .trade-pos-handles,
+body.terminal-page[data-grid-count="5"] .trade-pos-handles,
+body.terminal-page[data-grid-count="6"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.773);
+}
+
+body.terminal-page[data-grid-count="9"] .trade-pos-badge,
+body.terminal-page[data-grid-count="9"] .trade-order-badge{
+transform:translateY(-50%) scale(0.744);
+}
+
+body.terminal-page[data-grid-count="9"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.676);
 }
 
 body.terminal-page .coins-chart-slot-tf{
@@ -1051,6 +1491,7 @@ top:0;
 height:12px;
 margin-top:-6px;
 cursor:row-resize;
+z-index:8;
 }
 
 body.terminal-page .coins-layout-resize--v::after{

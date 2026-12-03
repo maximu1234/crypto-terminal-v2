@@ -4,7 +4,7 @@
  */
 import {
 createVolumeChart
-} from "./chart-import.js?v=5e72069f";
+} from "./chart-import.js?v=07a54463";
 
 import {
 calculateMacd,

@@ -3,12 +3,12 @@
  */
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=a65f5c56";
+} from "../../market-api.js?v=e0ff532c";
 
 import {
 seriesPriceToUsdt,
 usdtPriceToSeries
-} from "../../chart/btc-quote.js?v=7996cc43";
+} from "../../chart/btc-quote.js?v=27041f2c";
 
 import {
 maskTradeDisplay
@@ -20,6 +20,53 @@ registerChartScaleLabelProvider
 
 const BADGE_LEFT =
 12;
+
+let publishedOpenOrders =
+[];
+
+export function listCachedOpenOrders(
+symbol
+){
+
+const sym =
+normalizeOverlaySymbol(
+symbol
+);
+
+if(
+!sym
+){
+return [];
+}
+
+return publishedOpenOrders.filter(
+row=>
+normalizeOverlaySymbol(
+row?.symbol
+) ===
+sym
+);
+
+}
+
+function publishOpenOrders(
+list
+){
+
+publishedOpenOrders =
+Array.isArray(
+list
+)
+? list.slice()
+: [];
+
+window.dispatchEvent(
+new CustomEvent(
+"trade-cached-orders"
+)
+);
+
+}
 
 function escapeHtml(
 value
@@ -143,23 +190,47 @@ host
 
 const data =
 host?.series?.data?.();
-const last =
-data?.[
+
+if(
+!Array.isArray(
+data
+)
+){
+return 0;
+}
+
+for(
+let i =
 data.length -
-1
+1;
+i >=
+0;
+i--
+){
+
+const bar =
+data[
+i
 ];
 const close =
 Number(
-last?.close
+bar?.close ??
+bar?.value
 );
 
-return Number.isFinite(
+if(
+Number.isFinite(
 close
 ) &&
 close >
 0
-? close
-: 0;
+){
+return close;
+}
+
+}
+
+return 0;
 
 }
 
@@ -1277,6 +1348,12 @@ o=>
 o.orderId !==
 order.orderId
 );
+publishedOpenOrders =
+publishedOpenOrders.filter(
+o=>
+o.orderId !==
+order.orderId
+);
 scheduleDraw();
 window.dispatchEvent(
 new CustomEvent(
@@ -1553,6 +1630,10 @@ scheduleDraw();
 return;
 }
 
+publishOpenOrders(
+result.orders
+);
+
 const symNorm =
 symbol.toUpperCase();
 
@@ -1804,6 +1885,11 @@ signal
 function applyStreamOrders(
 allOrders
 ){
+
+publishOpenOrders(
+allOrders ||
+[]
+);
 
 if(
 chartSwitchFrozen

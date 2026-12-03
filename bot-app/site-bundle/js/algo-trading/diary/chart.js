@@ -12,16 +12,16 @@ effectiveChartScaleFontSize
 
 import {
 withChartLocalTime
-} from "../../chart/chart-local-time.js?v=23978500";
+} from "../../chart/chart-local-time.js?v=b06bde44";
 
 import {
 candleSeriesPaint,
 registerCandleSeries
-} from "../../chart/candle-color-prefs.js?v=a9347502";
+} from "../../chart/candle-color-prefs.js?v=19bd9305";
 
 import {
 createCanvasLwChart
-} from "../../chart/canvas-lw-host.js?v=b3c4379d";
+} from "../../chart/canvas-lw-host.js?v=ee907aef";
 
 import {
 candleAlignSec,
@@ -30,7 +30,7 @@ markerForExecutionSide
 
 import {
 diaryFetchKlineBatch
-} from "./chart-klines.js?v=9940a141";
+} from "./chart-klines.js?v=0a5a8f3f";
 
 export const DIARY_CHART_TFS =
 Object.freeze([

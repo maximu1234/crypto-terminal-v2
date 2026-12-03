@@ -4,12 +4,12 @@
  */
 import {
 isAlgoBotLiteShell
-} from "../page-routes.js?v=4dc7f350";
+} from "../page-routes.js?v=e66023a9";
 import {
 applyPersistedAuthSessionNow,
 clearCloudAuthProblem,
 importAuthSessionTransferString
-} from "../cloud-sync.js?v=65dec5d9";
+} from "../cloud-sync.js?v=0b238f60";
 import {
 forceRestoreDesktopAuthSession
 } from "../auth-storage.js?v=67aa0041";

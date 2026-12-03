@@ -14,12 +14,12 @@ positionDomChartCrosshair,
 positionDomChartCrosshairHorz,
 positionTabletProbeHorizInStack,
 hideTabletProbeHorizInStack
-} from "./chart-dom-crosshair.js?v=724fa04d";
+} from "./chart-dom-crosshair.js?v=e5fff2c2";
 
 import {
 chartPlotMetrics,
 isClientOnChartPriceScale
-} from "./chart-factory.js?v=cb6b61e8";
+} from "./chart-factory.js?v=42be1f01";
 
 export function linkChartsCrosshair({
 mainChart,
@@ -2601,7 +2601,15 @@ if(
 return ()=>{};
 }
 
+const timeStack =
+stackEl ||
+wrapEl?.closest?.(
+"#charts-plot-panes, #charts-stack-panes, .screener-widget-zoom-body, .screener-widget-body, .widget-chart-body, .coins-chart-slot-body, .screener-widget"
+);
 const timeHost =
+timeStack?.querySelector(
+":scope > .chart-time-scale"
+) ||
 linkedWrapEl ||
 wrapEl;
 const timeLabelEl =

@@ -3,7 +3,7 @@
  */
 import {
 loadMarketHistory
-} from "../market-api.js?v=a65f5c56";
+} from "../market-api.js?v=e0ff532c";
 
 import {
 readAlgoPattern12Settings
@@ -17,11 +17,11 @@ import {
 normalizeAlgoScanTf,
 ALGO_TICKER_SCAN_HISTORY_REQUESTS,
 ALGO_TICKER_SCAN_DELAY_MS
-} from "./ticker-scanner.js?v=8e85c0f3";
+} from "./ticker-scanner.js?v=b22dca16";
 
 import {
 resolveAlgoScanUniverseItems
-} from "./scan-universe.js?v=a5c65d53";
+} from "./scan-universe.js?v=316c716d";
 
 import {
 optimizeAlgoStrategyParams,

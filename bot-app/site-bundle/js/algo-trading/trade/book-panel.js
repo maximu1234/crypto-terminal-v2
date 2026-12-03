@@ -17,18 +17,18 @@ loadAllAlerts,
 removeAlert,
 formatAlertDate,
 formatAlertTicker
-} from "../../alerts.js?v=c9f5f4f1";
+} from "../../alerts.js?v=832c1bea";
 
 import {
 isAlgoBotAlertRow,
 rememberBotAlertShapeId,
 retagKnownAlgoBotAlerts
-} from "../bot-alert-bridge.js?v=e1743142";
+} from "../bot-alert-bridge.js?v=3b0aa993";
 
 import {
 fetchAlgoBotStatus,
 subscribeAlgoBotStatus
-} from "../bot-bridge.js?v=0c03d029";
+} from "../bot-bridge.js?v=8eddd983";
 
 import {
 isAlgoBotLiteMode
@@ -988,7 +988,7 @@ isAlgoBotLiteMode()
 return;
 }
 void import(
-"../diary/modal.js?v=0aab3406"
+"../diary/modal.js?v=c6d24ff1"
 ).then(
 (mod)=>{
 if(

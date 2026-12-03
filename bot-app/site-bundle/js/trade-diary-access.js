@@ -1,6 +1,6 @@
 import {
 isTradeRuntime
-} from "./page-routes.js?v=4dc7f350";
+} from "./page-routes.js?v=e66023a9";
 
 export function isDesktopTradeDiaryContext(){
 

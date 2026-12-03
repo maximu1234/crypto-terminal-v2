@@ -16,7 +16,7 @@ CHART_BUILD_ID,
 CHART_PAGE_ENTRY,
 TERMINAL_ENTRY,
 jsUrl
-} from "./asset-manifest.js?v=5123c03a";
+} from "./asset-manifest.js?v=25aa1aa1";
 
 function isDesktopTradeMode(){
 
@@ -42,7 +42,7 @@ if(
 ){
 tradeDesktopBootPromise =
 import(
-"./trade-desktop-boot.js?v=1d6f71b2"
+"./trade-desktop-boot.js?v=e2ff7869"
 );
 }
 
@@ -68,7 +68,7 @@ if(
 ){
 tradeWebBootPromise =
 import(
-"./trade-web/boot.js?v=627d7ed2"
+"./trade-web/boot.js?v=bc3dda91"
 );
 }
 
@@ -357,19 +357,6 @@ await initTradeLayerBeforeChart();
 await loadLightweightCharts();
 await loadChartEntryWithRetry();
 await initTradeLayerAfterChart();
-
-void import(
-jsUrl(
-"scalping-dom/boot.js"
-)
-).then(
-m=>
-m.maybeMount()
-).catch(
-()=>{
-/* optional plugin */
-}
-);
 
 try{
 sessionStorage.removeItem(

@@ -5,10 +5,10 @@ import {
 beginAlgoChartPaneSettle,
 finishAlgoChartPaneSettle,
 noteAlgoChartViewportReady
-} from "./chart-pane-settle.js?v=3ecfb41d";
+} from "./chart-pane-settle.js?v=61f1376b";
 import {
 klineGapFillEnds
-} from "../kline-history-pages.js?v=f9dac656";
+} from "../kline-history-pages.js?v=af559daa";
 
 function algoRsiPaneWaiting(host){
 

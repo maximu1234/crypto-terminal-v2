@@ -33,6 +33,52 @@ wrapEl.querySelector(
 /**
  * Вертикаль + горизонталь внутри wrap (виджеты, iPhone, рисование).
  */
+/** Сетка: длинная цена на метке курсора уменьшает шрифт, а не обрезается. */
+function fitCrosshairPriceLabelFont(
+el,
+chart,
+text,
+gutter
+){
+
+if(!chart?.isAxisFitText?.()){
+el.style.removeProperty("--chart-axis-px");
+return;
+}
+
+let px =
+Number(chart.getEffectiveAxisLabelPx?.()) || 12;
+const canvas =
+fitCrosshairPriceLabelFont.canvas ||
+(
+fitCrosshairPriceLabelFont.canvas =
+document.createElement("canvas")
+);
+const ctx =
+canvas.getContext("2d");
+
+/* padding метки: 10px слева + 4px справа */
+const avail =
+Math.max(0, gutter - 14);
+
+while(ctx && px > 6){
+
+ctx.font =
+`${px}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
+
+if(ctx.measureText(String(text)).width <= avail){
+break;
+}
+
+px -= 0.5;
+
+}
+
+el.style.setProperty("--chart-axis-px", `${px}px`);
+
+}
+
+
 export function ensureDomChartCrosshair(
 wrapEl
 ){
@@ -1901,6 +1947,12 @@ priceLabelEl.style.left =
 "auto";
 priceLabelEl.style.width =
 `${gutter}px`;
+fitCrosshairPriceLabelFont(
+priceLabelEl,
+mainChart,
+labelText,
+gutter
+);
 priceLabelEl.classList.remove(
 "hidden"
 );

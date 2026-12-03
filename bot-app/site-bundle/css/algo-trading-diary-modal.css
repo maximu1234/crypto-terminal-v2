@@ -9,7 +9,7 @@ align-items:center;
 justify-content:center;
 padding:24px;
 box-sizing:border-box;
-background:rgba(0,0,0,.55);
+background:transparent;
 overflow:hidden;
 }
 

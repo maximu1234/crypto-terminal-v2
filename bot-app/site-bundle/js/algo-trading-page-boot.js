@@ -7,11 +7,11 @@ waitForSiteCssReady
 
 import {
 jsImport
-} from "./asset-manifest.js?v=2a113a5b";
+} from "./asset-manifest.js?v=25aa1aa1";
 
 import {
 isAlgoBotLiteShell
-} from "./page-routes.js?v=4dc7f350";
+} from "./page-routes.js?v=e66023a9";
 
 import {
 isAlgoTradingNavEnabled

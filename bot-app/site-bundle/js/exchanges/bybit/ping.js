@@ -1,6 +1,6 @@
 import {
 fetchBybit
-} from "../../bybit-fetch.js?v=a72b26f0";
+} from "../../bybit-fetch.js?v=b74a9d79";
 
 export async function pingBybitPublicFromAdapter(){
 

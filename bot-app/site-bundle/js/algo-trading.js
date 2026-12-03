@@ -13,7 +13,7 @@ applyRsiSeriesColorMode,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 syncLinkedChartTimescales
-} from "./chart-import.js?v=5e72069f";
+} from "./chart-import.js?v=07a54463";
 
 import {
 applyLiveSeriesUpdate,
@@ -34,16 +34,16 @@ peekHistoryCache,
 putHistoryCache,
 mergeCandleRows,
 logicalIndexShift
-} from "./market-history-cache.js?v=dedca4e1";
+} from "./market-history-cache.js?v=2e3913a7";
 
 import {
 ALGO_TICKER_SCAN_HISTORY_REQUESTS
-} from "./algo-trading/ticker-scanner.js?v=8e85c0f3";
+} from "./algo-trading/ticker-scanner.js?v=b22dca16";
 
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=eac4a600";
+} from "./indicators/rsi-pane.js?v=d7ad43e7";
 
 import {
 buildChartRsiPoints
@@ -52,21 +52,21 @@ buildChartRsiPoints
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "./market-api.js?v=a65f5c56";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=22428043";
+} from "./market-ws.js?v=48fca60e";
 
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=b341cfb3";
+} from "./algo-trading-list.js?v=219f3ee3";
 
 import {
 mountAlgoTickerScanUi
-} from "./algo-trading/ticker-scan-ui.js?v=dc130461";
+} from "./algo-trading/ticker-scan-ui.js?v=38c354cc";
 
 import {
 getTickerStrategyOverlay,
@@ -81,11 +81,11 @@ mountAlgoStrategyParamOptimizeUi
 
 import {
 mountAlgoRuntimeUi
-} from "./algo-trading/runtime-ui.js?v=698834fd";
+} from "./algo-trading/runtime-ui.js?v=b612c8d5";
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=a8eff3e0";
+} from "./algo-trading/bot-strategy-ui.js?v=69ea2d0b";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,23 +101,23 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=09a30c78";
+} from "./algo-trading/bot-session-log-server-ui.js?v=124b9945";
 
 import {
 syncBotStrategiesToMain
-} from "./algo-trading/bot-bridge.js?v=0c03d029";
+} from "./algo-trading/bot-bridge.js?v=8eddd983";
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=d2b487f7";
+} from "./algo-trading/trade/boot.js?v=6c704847";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=d0620726";
+} from "./algo-trading/drawings.js?v=9ae25367";
 
 import {
 mountAlgoTradingIndicators
-} from "./algo-trading/indicators.js?v=b09a69a1";
+} from "./algo-trading/indicators.js?v=0c0ce9f8";
 
 import {
 mountAlgoPatternEntryOverlay
@@ -125,11 +125,11 @@ mountAlgoPatternEntryOverlay
 
 import {
 mountRsiTouchFlipHost
-} from "./algo-trading/rsi-touch-flip-panel.js?v=deaf0fb4";
+} from "./algo-trading/rsi-touch-flip-panel.js?v=781896da";
 
 import {
 mountMacdFlipTouchHost
-} from "./algo-trading/macd-flip-touch-panel.js?v=b9b4d234";
+} from "./algo-trading/macd-flip-touch-panel.js?v=f502d11e";
 
 import {
 loadRsiTouchFlipPrefs,
@@ -259,11 +259,15 @@ syncRsiLevelDom as syncRsiLevelDomEl,
 setRsiHud as setRsiHudEl,
 lastRsiValue as lastRsiValueFromCandles,
 layoutRsiPane
-} from "./algo-trading/page-rsi.js?v=07344fc8";
+} from "./algo-trading/page-rsi.js?v=bd0b9398";
 
 import {
 bindAlgoStatsPanelResize
 } from "./algo-trading/stats-panel-resize.js?v=2da2612d";
+
+import {
+mountCoinsLayoutResize
+} from "./terminal-layout-resize.js?v=81735e58";
 
 import {
 isAlgoBotLiteMode,
@@ -272,7 +276,7 @@ mountAlgoBotLiteLayout
 
 import {
 loadAlgoBotLiteHistory
-} from "./algo-trading/lite-history.js?v=7c788f22";
+} from "./algo-trading/lite-history.js?v=263de071";
 
 /** Глубина ботов / сканов / «Подобрать»: ~10 000. График сначала ~5000, затем догрузка. */
 const HISTORY_REQUESTS =
@@ -309,10 +313,10 @@ key
 
 import {
 bindAlgoChartPaneSettle
-} from "./algo-trading/chart-pane-settle.js?v=3ecfb41d";
+} from "./algo-trading/chart-pane-settle.js?v=61f1376b";
 import {
 loadSymbol as loadSymbolMoved
-} from "./algo-trading/chart-load-symbol.js?v=a7a72170";
+} from "./algo-trading/chart-load-symbol.js?v=8749d8bc";
 import {
 applyRsiData as applyRsiDataMoved,
 deepenAlgoHistoryIfNeeded as deepenAlgoHistoryIfNeededMoved,
@@ -323,7 +327,7 @@ resizeAlgoCharts as resizeAlgoChartsMoved,
 fitViewport as fitViewportMoved,
 mergeOlderAlgoCandles as mergeOlderAlgoCandlesMoved,
 applyLiveCandleTick as applyLiveCandleTickMoved
-} from "./algo-trading/chart-data.js?v=203062a1";
+} from "./algo-trading/chart-data.js?v=5888b559";
 import {
 rsiPaneSettingsFromFlipPrefs as rsiPaneSettingsFromFlipPrefsMoved,
 readFlipPanePatchFromDom as readFlipPanePatchFromDomMoved,
@@ -379,7 +383,7 @@ bindTpShareInputs as bindTpShareInputsMoved,
 bindSide as bindSideMoved,
 setNum as setNumMoved,
 setCheck as setCheckMoved
-} from "./algo-trading/page-controls.js?v=0ab2f5b3";
+} from "./algo-trading/page-controls.js?v=e9fc4f20";
 export async function mountAlgoTradingPage(){
 
 setActiveAnalysisBotId(
@@ -493,6 +497,7 @@ set algoResizeRaf(value){ algoResizeRaf = value; },
 get algoStatsPanelCollapsed(){ return algoStatsPanelCollapsed; },
 get appendFutureWhitespaceBars(){ return appendFutureWhitespaceBars; },
 get applyRsiData(){ return applyRsiData; },
+get applyRsiSeriesColorMode(){ return applyRsiSeriesColorMode; },
 get applyStrategyPatchToMemoryFromMemory(){ return applyStrategyPatchToMemoryFromMemory; },
 get bindAlgoNumericField(){ return bindAlgoNumericField; },
 get buildAlgoPrefsSnapshot(){ return buildAlgoPrefsSnapshot; },
@@ -749,6 +754,21 @@ rsi.chart;
 rsiSeries =
 rsi.series;
 }
+
+/** Шкалы цены и индикаторов — шрифт на 2 шага меньше дефолта (12 → 10px). */
+const ALGO_AXIS_LABEL_PX = 10;
+
+function applyAlgoAxisFonts(){
+/* Плашка текущей цены (HUD) — тот же размер, что и подписи шкалы. */
+document.body.style.setProperty("--chart-axis-px", `${ALGO_AXIS_LABEL_PX}px`);
+chart?.setAxisLabelPx?.(ALGO_AXIS_LABEL_PX);
+rsiChart?.setAxisLabelPx?.(ALGO_AXIS_LABEL_PX);
+for(const id of ["rsi-chart", "volume-chart", "ao-chart", "macd-chart"]){
+document.getElementById(id)?.__canvasLwChart?.setAxisLabelPx?.(ALGO_AXIS_LABEL_PX);
+}
+}
+
+applyAlgoAxisFonts();
 
 const mem =
 createAlgoStrategyMemory();
@@ -1492,6 +1512,7 @@ id ===
 id ===
 "rsi"
 ){
+applyAlgoAxisFonts();
 fitViewport();
 scheduleResizeAlgoCharts();
 }
@@ -2633,6 +2654,17 @@ window.addEventListener(
 ()=>{
 scheduleResizeAlgoCharts();
 chartIndicators?.syncViewports?.();
+}
+);
+
+mountCoinsLayoutResize(
+{
+force:
+true,
+onLayoutChange:()=>{
+scheduleResizeAlgoCharts();
+chartIndicators?.syncViewports?.();
+}
 }
 );
 

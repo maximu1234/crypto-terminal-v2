@@ -3,11 +3,11 @@
  */
 import {
 cssUrl
-} from "./asset-manifest.js?v=2a113a5b";
+} from "./asset-manifest.js?v=25aa1aa1";
 
 import {
 isSystemAdminUser
-} from "./system-admin-access.js?v=c9bf5a7a";
+} from "./system-admin-access.js?v=34ddbb13";
 
 import {
 beginChromeOverlay,
@@ -23,11 +23,11 @@ closeChromeSurface
 
 import {
 mountTelegramSettingsPanel
-} from "./telegram-settings-panel.js?v=80429f2d";
+} from "./telegram-settings-panel.js?v=67d39bbb";
 
 import {
 mountFavoritesCloudSettingsPanel
-} from "./favorites-settings-panel.js?v=d4d723f8";
+} from "./favorites-settings-panel.js?v=08da52a2";
 
 const SECTIONS =
 [
@@ -36,6 +36,12 @@ id:
 "system",
 label:
 "Системные"
+},
+{
+id:
+"appearance",
+label:
+"Внешний вид"
 },
 {
 id:
@@ -445,7 +451,7 @@ const {
 closeCloudSettingsDropdown
 } =
 await import(
-"./auth-ui.js?v=eccc3f9e"
+"./auth-ui.js?v=016fd2ac"
 );
 closeCloudSettingsDropdown();
 await openAppSettingsWindow();
@@ -662,7 +668,7 @@ const {
 mountSystemSettingsPanel
 } =
 await import(
-"./app-settings-system-panel.js?v=47d93089"
+"./app-settings-system-panel.js?v=f3f6521d"
 );
 
 systemCtl =
@@ -709,7 +715,7 @@ const {
 mountCloudAuthPanelInSettings
 } =
 await import(
-"./auth-ui.js?v=eccc3f9e"
+"./auth-ui.js?v=016fd2ac"
 );
 
 mountCloudAuthPanelInSettings(
@@ -776,7 +782,7 @@ mountExchangeConnectionsPanel,
 updateTradeExchangeConnectionChrome
 } =
 await import(
-"./trade-exchange-settings.js?v=6eb96ccd"
+"./trade-exchange-settings.js?v=2c3ab66d"
 );
 
 const host =
@@ -871,7 +877,7 @@ const {
 mountTradingSettingsPanel
 } =
 await import(
-"./trade-trading-settings-panel.js?v=65e75e66"
+"./trade-trading-settings-panel.js?v=f483ec55"
 );
 
 const host =
@@ -886,6 +892,25 @@ host
 
 await mountTradingSettingsPanel(
 host
+);
+return;
+
+}
+
+if(
+sectionId ===
+"appearance"
+){
+
+const {
+mountAppearanceSettingsPanel
+} =
+await import(
+"./app-settings-appearance-panel.js?v=6d145bc4"
+);
+
+mountAppearanceSettingsPanel(
+panel
 );
 return;
 
@@ -921,7 +946,7 @@ const {
 mountSecretSettingsPanel
 } =
 await import(
-"./app-settings-secret.js?v=7ebb2da8"
+"./app-settings-secret.js?v=08ecbf54"
 );
 
 await mountSecretSettingsPanel(

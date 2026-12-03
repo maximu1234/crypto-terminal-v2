@@ -43,18 +43,18 @@ SCREENER_WIDGET_OSCILLATOR_MACD,
 SCREENER_WIDGET_OSCILLATOR_RSI,
 getScreenerWidgetOscillator,
 setScreenerWidgetOscillator
-} from "./screener-widget-oscillator.js?v=859b6111";
+} from "./screener-widget-oscillator.js?v=b189da16";
 
 import {
 CANDLE_COLOR_CLASSIC,
 CANDLE_COLOR_MONO,
 getCandleColorMode,
 setCandleColorMode
-} from "./chart/candle-color-prefs.js?v=a9347502";
+} from "./chart/candle-color-prefs.js?v=19bd9305";
 
 import {
 renderHeaderNav
-} from "./site-header-nav.js?v=37f95bcf";
+} from "./site-header-nav.js?v=53ad5018";
 
 const APP_HEADER_NAV_ID =
 "app-header-nav";
@@ -350,7 +350,7 @@ ${snapshotLogoBlock}
 <input type="checkbox" class="app-settings-toggle-input" id="app-settings-screener-widget-ao" />
 <span class="app-settings-toggle-label">Показывать AO в виджетах</span>
 </label>
-<p class="app-settings-panel-hint">Скринер: виджеты 4 и 6 и окно увеличения. Вотчлист: сетка до 6 графиков. Одновременно включён только один индикатор.</p>
+<p class="app-settings-panel-hint">Скринер: виджеты 4 и 6 и окно увеличения. Одновременно включён только один индикатор.</p>
 <p class="app-settings-panel-lead app-settings-panel-lead--spaced">Алерты.</p>
 <label class="app-settings-field-row" for="app-settings-alert-notify-mode">
 <span class="app-settings-field-label">Канал уведомлений</span>

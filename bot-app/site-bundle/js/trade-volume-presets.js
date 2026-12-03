@@ -3,7 +3,7 @@
  */
 import {
   getLoadedTradeExchangeModules
-} from "./trade/module-router.js?v=d07ab08d";
+} from "./trade/module-router.js?v=49d6b8a9";
 
 function mod() {
   return getLoadedTradeExchangeModules();

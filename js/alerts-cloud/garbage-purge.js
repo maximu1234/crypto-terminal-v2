@@ -5,7 +5,7 @@ readPersistedAuthSession
 
 import {
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=fdc317a6";
+} from "../cloud-sync.js?v=0b238f60";
 
 import {
 withTimeout
@@ -13,7 +13,7 @@ withTimeout
 
 import {
 purgeAlertRowByCloudId
-} from "./worker-client.js?v=eb3ec785";
+} from "./worker-client.js?v=0c237386";
 
 function alertKeepKey(
 symbol,

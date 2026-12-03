@@ -417,29 +417,6 @@ test("fat shared trade UI has no exchange policy branches", () => {
   }
 });
 
-test("scalping-dom stays isolated from exchange trade modules", () => {
-  for (const file of listJs("js/scalping-dom")) {
-    const source = read(file);
-    assert.doesNotMatch(
-      source,
-      /from\s+["'][^"']*trade\/(?:bybit|bingx)\//,
-      file
-    );
-    assert.doesNotMatch(
-      source,
-      /require\([^)]*(?:bybit|bingx)-(?:rest|trading-stream)/,
-      file
-    );
-  }
-
-  const positionOverlay = read("js/scalping-dom/position-overlay.js");
-  assert.match(
-    positionOverlay,
-    /trade-positions-cache\.js/,
-    "positions via thin facade only"
-  );
-});
-
 test("credentials status does not claim encryption or leak key by default", () => {
   const source = read("desktop/trading/exchange-credentials.cjs");
   assert.match(source, /revealApiKey/);

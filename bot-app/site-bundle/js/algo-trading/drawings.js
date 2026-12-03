@@ -3,12 +3,12 @@
  */
 import {
 initWidgetDrawings
-} from "../chart-widget-host.js?v=331d8755";
+} from "../chart-widget-host.js?v=838f46ce";
 
 import {
 mountDrawToolbar,
 mountDrawToolIcons
-} from "../draw-ui-shared.js?v=a56e8714";
+} from "../draw-ui-shared.js?v=9bf487f0";
 
 /**
  * @param {{

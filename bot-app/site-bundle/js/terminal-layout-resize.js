@@ -82,6 +82,7 @@ if(
 return {
 listWidth:null,
 rsiHeight:null,
+rsiHeightGrid:null,
 volumeHeight:null,
 aoHeight:null,
 macdHeight:null
@@ -105,6 +106,13 @@ Number.isFinite(
 parsed?.rsiHeight
 )
 ? parsed.rsiHeight
+: null;
+
+const rsiHeightGrid =
+Number.isFinite(
+parsed?.rsiHeightGrid
+)
+? parsed.rsiHeightGrid
 : null;
 
 const volumeHeight =
@@ -131,6 +139,7 @@ parsed?.macdHeight
 return {
 listWidth,
 rsiHeight,
+rsiHeightGrid,
 volumeHeight,
 aoHeight,
 macdHeight
@@ -141,6 +150,7 @@ macdHeight
 return {
 listWidth:null,
 rsiHeight:null,
+rsiHeightGrid:null,
 volumeHeight:null,
 aoHeight:null,
 macdHeight:null
@@ -169,6 +179,12 @@ prefs?.rsiHeight
 )
 ? prefs.rsiHeight
 : null,
+rsiHeightGrid:
+Number.isFinite(
+prefs?.rsiHeightGrid
+)
+? prefs.rsiHeightGrid
+: null,
 volumeHeight:
 Number.isFinite(
 prefs?.volumeHeight
@@ -193,6 +209,8 @@ if(
 out.listWidth ===
 null &&
 out.rsiHeight ===
+null &&
+out.rsiHeightGrid ===
 null &&
 out.volumeHeight ===
 null &&
@@ -237,12 +255,24 @@ DESKTOP_MQ
 
 export function mountCoinsLayoutResize(
 {
-onLayoutChange = ()=>{}
+onLayoutChange = ()=>{},
+force = false
 } = {}
 ){
 
+const desktop =
+typeof window !==
+"undefined" &&
+window.matchMedia(
+DESKTOP_MQ
+).matches;
+
 if(
+!desktop ||
+(
+!force &&
 !isDesktopCoinsLayout()
+)
 ){
 return ()=>{};
 }
@@ -300,6 +330,8 @@ let listWidth =
 saved.listWidth;
 let rsiHeight =
 saved.rsiHeight;
+let rsiHeightGrid =
+saved.rsiHeightGrid;
 let volumeHeight =
 saved.volumeHeight;
 let aoHeight =
@@ -662,12 +694,77 @@ app.style.setProperty(
 
 }
 
+const multiRsi =
+document.body.classList.contains(
+"coins-multi-chart-on"
+);
+
 if(
+multiRsi
+){
+
+const rows =
+Math.max(
+1,
+Number(
+document.body.dataset.gridRows
+) ||
+1
+);
+const cellH =
+chartsStack.clientHeight /
+rows;
+const floor =
+40;
+const cap =
+Math.max(
+floor,
+Math.round(
+cellH *
+0.42
+)
+);
+const raw =
+Number.isFinite(
+rsiHeightGrid
+)
+? rsiHeightGrid
+: 72;
+const shownRsi =
+Math.min(
+cap,
+Math.max(
+floor,
+raw
+)
+);
+
+if(
+dragMode ===
+"rsi"
+){
+rsiHeightGrid =
+shownRsi;
+}
+
+document.body.style.setProperty(
+"--coins-rsi-h",
+`${shownRsi}px`
+);
+rsiWrap.style.setProperty(
+"--coins-rsi-h",
+`${shownRsi}px`
+);
+
+}else if(
 rsiHeight ==
 null
 ){
 
 rsiWrap.style.removeProperty(
+"--coins-rsi-h"
+);
+document.body.style.removeProperty(
 "--coins-rsi-h"
 );
 
@@ -678,7 +775,9 @@ clampCoinsRsiHeight(
 rsiHeight,
 limits
 );
-
+document.body.style.removeProperty(
+"--coins-rsi-h"
+);
 rsiWrap.style.setProperty(
 "--coins-rsi-h",
 `${rsiHeight}px`
@@ -774,6 +873,7 @@ writeCoinsLayoutPrefs(
 {
 listWidth,
 rsiHeight,
+rsiHeightGrid,
 volumeHeight,
 aoHeight,
 macdHeight
@@ -809,7 +909,8 @@ listWidth ??
 limits.defaultListW;
 
 dragStartRsiH =
-rsiHeight ??
+rsiWrap.getBoundingClientRect().height ||
+rsiHeight ||
 limits.defaultRsiH;
 
 dragStartVolumeH =
@@ -952,6 +1053,22 @@ e.clientY;
 
 macdHeight =
 dragStartMacdH +
+delta;
+
+}else if(
+dragMode ===
+"rsi" &&
+document.body.classList.contains(
+"coins-multi-chart-on"
+)
+){
+
+const delta =
+dragStartY -
+e.clientY;
+
+rsiHeightGrid =
+dragStartRsiH +
 delta;
 
 }else{

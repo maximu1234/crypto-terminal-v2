@@ -59,13 +59,13 @@ calcPositionVolumeUsd
 
 import {
 applyPositionVolumeFromDrawing
-} from "../trade-volume-presets.js?v=96f85ef6";
+} from "../trade-volume-presets.js?v=548724e3";
 
 import {
 stashDrawingStopsFromDrawing,
 clearDrawingStopsPending,
 hasDrawingStopsPending
-} from "../trade-auto-stops.js?v=d5c7346b";
+} from "../trade-auto-stops.js?v=620a107d";
 
 import {
 touchShapeRevision

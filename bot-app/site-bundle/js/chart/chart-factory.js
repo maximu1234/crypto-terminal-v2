@@ -22,7 +22,7 @@ lwPriceScaleModeId
 import {
 candleSeriesPaint,
 registerCandleSeries
-} from "./candle-color-prefs.js?v=a9347502";
+} from "./candle-color-prefs.js?v=19bd9305";
 
 import {
 liveBarPeriodSec
@@ -30,7 +30,7 @@ liveBarPeriodSec
 
 import {
 withChartLocalTime
-} from "./chart-local-time.js?v=23978500";
+} from "./chart-local-time.js?v=b06bde44";
 
 import {
 attachChartWheelDeadband
@@ -38,7 +38,7 @@ attachChartWheelDeadband
 
 import {
 createCanvasLwChart
-} from "./canvas-lw-host.js?v=b3c4379d";
+} from "./canvas-lw-host.js?v=ee907aef";
 
 /* time-axis: stable ticks + crisp labels (timefix4) */
 
@@ -54,7 +54,7 @@ hideDomChartCrosshairVert,
 positionDomChartCrosshairHorz,
 positionTabletProbeHorizInStack,
 hideTabletProbeHorizInStack
-} from "./chart-dom-crosshair.js?v=724fa04d";
+} from "./chart-dom-crosshair.js?v=e5fff2c2";
 
 const chartHostElements =
 new WeakMap();
@@ -255,6 +255,7 @@ priceScaleMode:
 chartOpts?.priceScaleMode,
 axisWidth:
 effectiveChartPriceScaleWidth(),
+timeScaleVisible: true,
 rightMarginRatio: 0.15,
 paint:{
 ...candleSeriesPaint(),
@@ -276,7 +277,10 @@ return made;
 
 }
 
-export function createScreenerChart(container){
+export function createScreenerChart(
+container,
+options = {}
+){
 
 const made =
 createCanvasLwChart(
@@ -284,6 +288,7 @@ container,
 {
 priceScaleMode: "logarithmic",
 axisWidth: effectiveChartPriceScaleWidth(),
+axisLabelPx: options.axisLabelPx,
 timeScaleVisible: true,
 rightOffsetBars: 4,
 rightMarginRatio: 0.15,
@@ -340,12 +345,12 @@ restoreScreenerViewport,
 applyScreenerZoom,
 tfPeriodSec,
 rsiPlotTimeOffsetSec
-} from "./chart-viewport.js?v=6127482c";
+} from "./chart-viewport.js?v=1a014b72";
 
 import {
 copyVisibleTimeRange,
 tfPeriodSec
-} from "./chart-viewport.js?v=6127482c";
+} from "./chart-viewport.js?v=1a014b72";
 
 
 
@@ -412,10 +417,11 @@ const RSI_LINE_COLOR_ABOVE =
 const RSI_LINE_COLOR_BELOW =
 "#ef4444";
 
-/** Baseline RSI: выше 50 — зелёный, ниже — красный; иначе одна нейтральная линия. */
+/** Выше 50 — зелёный, ниже — красный. Свой цвет важнее, пока не включены «Линии цветом». */
 export function applyRsiSeriesColorMode(
 series,
-colorLines
+colorLines,
+lineColor
 ){
 
 if(
@@ -424,14 +430,33 @@ if(
 return;
 }
 
+const custom =
+!colorLines &&
+/^#[0-9a-fA-F]{6}$/.test(
+String(
+lineColor ||
+""
+)
+)
+? String(
+lineColor
+)
+: "";
+
 const above =
 colorLines
 ? RSI_LINE_COLOR_ABOVE
-: RSI_LINE_COLOR_NEUTRAL;
+: (
+custom ||
+RSI_LINE_COLOR_NEUTRAL
+);
 const below =
 colorLines
 ? RSI_LINE_COLOR_BELOW
-: RSI_LINE_COLOR_NEUTRAL;
+: (
+custom ||
+RSI_LINE_COLOR_NEUTRAL
+);
 
 try{
 
@@ -472,7 +497,10 @@ false
 
 }
 
-export function createRSIChart(container){
+export function createRSIChart(
+container,
+options = {}
+){
 
 const chart =
 createCanvasLwChart(
@@ -481,13 +509,14 @@ container,
 pane: true,
 priceScaleMode: "regular",
 axisWidth: effectiveChartPriceScaleWidth(),
-timeScaleVisible: true,
+axisLabelPx: options.axisLabelPx,
+timeScaleVisible: false,
 rightOffsetBars: 24
 }
 ).chart;
 
 chart.timeScale().applyOptions({
-visible: true,
+visible: false,
 rightOffset: 24
 });
 
@@ -555,7 +584,10 @@ minMove:0.01
 
 applyRsiSeriesColorMode(
 series,
-false
+options.colorLines ===
+true,
+options.lineColor ||
+""
 );
 
 applyRsiFixedPriceScale(
@@ -661,7 +693,7 @@ px
 
 wrapEl?.style.setProperty(
 "--chart-time-scale-height",
-`${CHART_TIME_SCALE_HEIGHT}px`
+"0px"
 );
 
 document
@@ -689,7 +721,7 @@ document
 ?.style
 .setProperty(
 "--chart-time-scale-height",
-`${CHART_TIME_SCALE_HEIGHT}px`
+"0px"
 );
 
 }
@@ -1420,8 +1452,12 @@ chartEl,
 chart
 );
 
+const scaleVisible =
+chart?.timeScale?.().options?.().visible;
 const timeH =
-readChartTimeScaleHeightPx(
+scaleVisible === false
+? 0
+: readChartTimeScaleHeightPx(
 chartEl
 );
 
@@ -1504,7 +1540,7 @@ if(
 Number.isFinite(
 n
 ) &&
-n >
+n >=
 0
 ){
 return n;
@@ -1605,10 +1641,10 @@ y30
 );
 
 bandEl.style.top =
-`${Math.round(top)}px`;
+`${top}px`;
 
 bandEl.style.height =
-`${Math.round(Math.abs(y30 - y70))}px`;
+`${Math.abs(y30 - y70)}px`;
 
 }
 
@@ -1627,39 +1663,9 @@ wrapH <
 return wrapH;
 }
 
-let timeScaleH =
-28;
-
-try{
-
-const raw =
-getComputedStyle(
-wrapEl
-).getPropertyValue(
-"--chart-time-scale-height"
-).trim();
-
-if(
-raw.endsWith(
-"px"
-)
-){
-timeScaleH =
-parseFloat(
-raw
-) ||
-timeScaleH;
-}
-
-}catch{
-/* ignore */
-}
-
 return Math.max(
 1,
-wrapH -
-timeScaleH -
-1
+wrapH - 1
 );
 
 }
@@ -1675,12 +1681,9 @@ wrapEl
 );
 
 return Math.max(
-0.5,
+0,
 Math.min(
-Math.round(
-y
-) +
-0.5,
+y,
 plotMax
 )
 );
@@ -1757,7 +1760,7 @@ lineEl.classList.remove(
 export {
 linkChartsCrosshair,
 mountWidgetStackCrosshair
-} from "./chart-crosshair-link.js?v=c986412e";
+} from "./chart-crosshair-link.js?v=82f8b113";
 
 
 
@@ -1968,6 +1971,16 @@ hud.style.left = "auto";
 hud.style.width = `${gutter}px`;
 hud.style.top = `${y}px`;
 
+/* Сетка: шрифт плашки = шрифт шкалы после подгонки под ширину. */
+if(chart.isAxisFitText?.()){
+hud.style.setProperty(
+"--chart-axis-px",
+`${chart.getEffectiveAxisLabelPx?.() || 12}px`
+);
+}else{
+hud.style.removeProperty("--chart-axis-px");
+}
+
 }catch{
 hud.classList.add("hidden");
 }
@@ -2010,6 +2023,11 @@ ro.observe(
 wrapEl
 );
 
+window.addEventListener(
+"chart-axis-fit",
+scheduleUpdate
+);
+
 chart.timeScale().subscribeVisibleLogicalRangeChange(
 scheduleUpdate
 );
@@ -2042,6 +2060,10 @@ hudRaf
 );
 }
 
+window.removeEventListener(
+"chart-axis-fit",
+scheduleUpdate
+);
 ro.disconnect();
 hud?.remove();
 

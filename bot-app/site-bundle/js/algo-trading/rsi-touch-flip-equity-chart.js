@@ -5,10 +5,10 @@
  */
 import {
   createCanvasLwChart
-} from "../chart/canvas-lw-host.js?v=b3c4379d";
+} from "../chart/canvas-lw-host.js?v=ee907aef";
 import {
   RSI_TOUCH_FLIP_EQUITY_POS_COLOR
-} from "./rsi-touch-flip-equity.js?v=40586292";
+} from "./rsi-touch-flip-equity.js?v=20359428";
 
 const BG =
 "#0f1419";

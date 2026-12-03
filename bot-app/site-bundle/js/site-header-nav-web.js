@@ -11,11 +11,6 @@ label: "Терминал",
 match: /^\/(?:terminal|coins)(?:\.html)?\/?$/i
 },
 {
-href: "/watchlist.html",
-label: "Вотчлист",
-match: /^\/watchlist(?:\.html)?\/?$/i
-},
-{
 href: "/alerts/",
 label: "Алерты",
 match: /^\/alerts(?:\/|$)/i

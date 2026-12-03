@@ -10,7 +10,7 @@ isCloudLoggedIn,
 isCloudLoggedInEffective,
 onCloudSyncChange,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=fdc317a6";
+} from "../cloud-sync.js?v=0b238f60";
 
 import {
 getCachedAlertAuth,

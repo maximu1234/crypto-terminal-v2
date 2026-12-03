@@ -13,23 +13,24 @@ export {
   getTradePositionsCacheSyncError,
   syncTradePositionsCache,
   initTradePositionsCache
-} from "./positions-cache.js?v=c46f95e7";
+} from "./positions-cache.js?v=bb80aa1a";
 
 export {
   stopTradeStreamBridge,
   startTradeStreamBridge,
   initTradeStreamBridge
-} from "./stream-bridge.js?v=9815cef3";
+} from "./stream-bridge.js?v=993d438b";
 
 export {
   createTradeChartOverlay,
   initTradeChartOverlay
-} from "./chart-overlay.js?v=84784a48";
+} from "./chart-overlay.js?v=2fa56346";
 
 export {
   createTradeChartOrders,
-  initTradeChartOrders
-} from "./chart-orders.js?v=f507d42b";
+  initTradeChartOrders,
+  listCachedOpenOrders
+} from "./chart-orders.js?v=c9dada0f";
 
 
 export {
@@ -43,7 +44,7 @@ export {
   applyAutoStopsAfterEntry,
   maybeApplyAutoStopsForNewPosition,
   wireAutoStopSettings
-} from "./auto-stops.js?v=49a27c35";
+} from "./auto-stops.js?v=e9ae48ec";
 
 export {
   stashDrawingStopsFromDrawing,
@@ -58,11 +59,11 @@ export {
 export {
   initTradeMarketEntry,
   openWidgetMarketPosition
-} from "./market-entry.js?v=3034168b";
+} from "./market-entry.js?v=450cc4cc";
 
 export {
   initTradeBookPanel
-} from "./book-panel.js?v=89a8cd5f";
+} from "./book-panel.js?v=84eff9fe";
 
 export {
   getTradeConfig
@@ -79,12 +80,12 @@ export {
   diaryApplyDetailToTrade,
   diaryAfterDetailSuccess,
   diaryFetchKlineBatch
-} from "./diary/index.js?v=0dc26c6e";
+} from "./diary/index.js?v=559f6a1b";
 
 
 export {
   bootTradeDiaryPage
-} from "./diary/page.js?v=870c1757";
+} from "./diary/page.js?v=27b120a9";
 
 export {
   mountTradeDiaryPeriodPicker
@@ -110,7 +111,7 @@ export {
 export {
   mountTradeLeverageControl,
   initTradeLeverageSettings
-} from "./leverage-settings.js?v=5e62d513";
+} from "./leverage-settings.js?v=cd9b836f";
 
 export {
   POSITION_COLUMN_WIDTHS,
@@ -136,7 +137,7 @@ export {
   mountTradeChartMarkersToggle,
   initTradeChartExecutionMarkers,
   applyDiaryTradeDeepLink
-} from "./chart-execution-markers.js?v=d4ba8700";
+} from "./chart-execution-markers.js?v=aa4dbffb";
 
 export {
   fetchTradeHistoryForSymbol

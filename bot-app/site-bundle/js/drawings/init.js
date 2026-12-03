@@ -5,11 +5,11 @@ formatDrawColor
 
 import {
 TRASH_ICON_SVG
-} from "../draw-ui-shared.js?v=a56e8714";
+} from "../draw-ui-shared.js?v=9bf487f0";
 
 import {
 closeAllWidgetDrawToolsMenus
-} from "../watchlist-draw-ui.js?v=dcc02ce7";
+} from "../watchlist-draw-ui.js?v=58a51c4c";
 
 import {
 ensureDrawToolsVisible
@@ -23,7 +23,7 @@ recordDrawingTombstone
 import {
 EXCHANGE_CHANGED_EVENT,
 loadMarketHistory
-} from "../market-api.js?v=a65f5c56";
+} from "../market-api.js?v=e0ff532c";
 
 import {
 registerDrawingsStoragePoller,
@@ -50,7 +50,7 @@ ensureDomChartCrosshair,
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack,
 fullCrosshairOptions
-} from "../chart-import.js?v=5e72069f";
+} from "../chart-import.js?v=07a54463";
 
 import {
 STROKE,
@@ -71,7 +71,7 @@ bindFvpDataSource,
 clearFvpLtfCache,
 isFvpType,
 fvpBodyDist
-} from "./fixed-volume-profile.js?v=77a3231c";
+} from "./fixed-volume-profile.js?v=427f4fff";
 
 import {
 distToSegment
@@ -118,11 +118,11 @@ getPositionHandleScreens as resolvePositionHandleScreens
 
 import {
 createDrawPrefs
-} from "./draw-prefs.js?v=9419b223";
+} from "./draw-prefs.js?v=f9ba77e1";
 
 import {
 createPositionDraw
-} from "./position-draw.js?v=ad2feff2";
+} from "./position-draw.js?v=0b933244";
 
 import {
 pickUi
@@ -130,15 +130,15 @@ pickUi
 
 import {
 createDrawHitTester
-} from "./draw-hit.js?v=ea3c167b";
+} from "./draw-hit.js?v=36ab34eb";
 
 import {
 createDrawRenderer
-} from "./draw-render.js?v=53f5b4c4";
+} from "./draw-render.js?v=47cbed28";
 
 import {
 snapPlotToCandleWick
-} from "./draw-magnet.js?v=df326ca8";
+} from "./draw-magnet.js?v=f3d77b13";
 
 import {
 computeChartRulerMetrics,
@@ -152,7 +152,7 @@ updateChartRulerLabelEl
 
 import {
 mountTabletDrawInput
-} from "../drawings-tablet-input.js?v=6d782616";
+} from "../drawings-tablet-input.js?v=c4c45413";
 
 import {
 cloneDrawingsForUndo,
@@ -161,23 +161,23 @@ createDrawUndoStack
 
 import {
 createDrawDesktopSelection
-} from "./draw-edit-desktop.js?v=0562045e";
+} from "./draw-edit-desktop.js?v=a5f92de0";
 
 import {
 createDrawingsPersist
-} from "./drawings-persist.js?v=116f0a53";
+} from "./drawings-persist.js?v=29cb8c55";
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=18bda169";
+} from "./draw-style-bar.js?v=6e440546";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=8223a927";
+} from "./draw-alerts-chart.js?v=abf57df9";
 
 import {
 createDrawPlacement
-} from "./draw-placement.js?v=5235ba9f";
+} from "./draw-placement.js?v=25702acb";
 
 import {
 createDrawTextEditor,
@@ -198,7 +198,7 @@ syncElliottGroupActive
 import {
 closeFibFlyout,
 syncFibGroupActive
-} from "./fib-toolbar.js?v=b2cc1989";
+} from "./fib-toolbar.js?v=20b598d4";
 
 import {
 createBrushPlacement
@@ -206,23 +206,23 @@ createBrushPlacement
 
 import {
 createDrawEditInteraction
-} from "./draw-edit-interaction.js?v=be1dd44f";
+} from "./draw-edit-interaction.js?v=10c964d0";
 
 import {
 createDrawChartInput
-} from "./draw-chart-input.js?v=c9609a2d";
+} from "./draw-chart-input.js?v=d906ef4e";
 
 import {
 createDrawPriceScale
-} from "./draw-price-scale.js?v=732fa8ec";
+} from "./draw-price-scale.js?v=4438b5cd";
 
 import {
 createDrawRedrawLoop
-} from "./draw-redraw-loop.js?v=87810b6b";
+} from "./draw-redraw-loop.js?v=cf57a804";
 
 import {
 isAlgoReducedCloudClient
-} from "../page-routes.js?v=4dc7f350";
+} from "../page-routes.js?v=e66023a9";
 
 import {
 timeFromX as timeFromXMoved,
@@ -230,7 +230,7 @@ manualPriceToCoordinate as manualPriceToCoordinateMoved,
 plotCoordinateToPrice as plotCoordinateToPriceMoved,
 resolvePointFromPlotXY as resolvePointFromPlotXYMoved,
 hitTest as hitTestMoved
-} from "./draw-plot-hit.js?v=cbda3668";
+} from "./draw-plot-hit.js?v=91840008";
 import {
 setupTabletNativeSelectionBlock as setupTabletNativeSelectionBlockMoved,
 drawBrushPlacementPreview as drawBrushPlacementPreviewMoved,
@@ -315,13 +315,18 @@ chartCanvasEl as chartCanvasElMoved,
 onTextDblClick as onTextDblClickMoved,
 syncDrawingsHiddenButton as syncDrawingsHiddenButtonMoved,
 bindHideDrawingsToolbarButtons as bindHideDrawingsToolbarButtonsMoved,
+bindMagnetToolbarButtons as bindMagnetToolbarButtonsMoved,
+syncDrawMagnetButton as syncDrawMagnetButtonMoved,
 touchStorageSnap as touchStorageSnapMoved,
 syncDrawingsFromStorageIfChanged as syncDrawingsFromStorageIfChangedMoved,
 startCoordRetryBurst as startCoordRetryBurstMoved,
 applyRemoteDrawingsToChart as applyRemoteDrawingsToChartMoved,
 syncDrawingsFromStorageNow as syncDrawingsFromStorageNowMoved,
 defaultHrayAnchorTime as defaultHrayAnchorTimeMoved
-} from "./draw-session.js?v=69c5893b";
+} from "./draw-session.js?v=355b92f5";
+let drawingsOwnerSeq =
+0;
+
 export function initDrawings({
 
 chart,
@@ -362,6 +367,9 @@ sharedStyleBarSync = null,
 clearPeerSelections = null
 
 }){
+
+const drawingsOwnerId =
+++drawingsOwnerSeq;
 
 const coordChart =
 timeChart ||
@@ -408,6 +416,8 @@ get drawUndo(){ return drawUndo; },
 get drawings(){ return drawings; },
 set drawings(value){ drawings = value; },
 get drawingsHidden(){ return drawingsHidden; },
+get drawMagnetSticky(){ return drawMagnetSticky; },
+setDrawMagnetSticky,
 get ensureDrawToolsVisible(){ return ensureDrawToolsVisible; },
 get ephemeralDrawingsByFlag(){ return ephemeralDrawingsByFlag; },
 get fibSettingsSyncDeferred(){ return fibSettingsSyncDeferred; },
@@ -606,6 +616,76 @@ let placement = null;
 let placementPointerXY = null;
 /** Cmd/Meta зажат — перекрестье к хаю/лою свечи под вертикалью. */
 let drawMagnetKeyDown = false;
+
+const DRAW_MAGNET_STICKY_KEY =
+"terminal-draw-magnet";
+
+function readTerminalDrawMagnetSticky(){
+
+try{
+if(
+!document.body?.classList.contains(
+"terminal-page"
+)
+){
+return false;
+}
+
+return localStorage.getItem(
+DRAW_MAGNET_STICKY_KEY
+) ===
+"1";
+}catch{
+return false;
+}
+
+}
+
+let drawMagnetSticky =
+readTerminalDrawMagnetSticky();
+
+function setDrawMagnetSticky(
+next
+){
+
+drawMagnetSticky =
+!!next;
+
+try{
+if(
+document.body?.classList.contains(
+"terminal-page"
+)
+){
+localStorage.setItem(
+DRAW_MAGNET_STICKY_KEY,
+drawMagnetSticky
+? "1"
+: "0"
+);
+}
+}catch{
+/* ignore */
+}
+
+syncDrawMagnetButton();
+
+if(
+placement &&
+placementPointerXY
+){
+refreshPlacementPreviewFromPointer();
+}
+
+if(
+dragState &&
+reapplyActiveDragCoordsHook
+){
+reapplyActiveDragCoordsHook();
+scheduleDragRedraw();
+}
+
+}
 /** Последняя позиция crosshair в plot (fallback для Cmd без pointermove). */
 let lastCrosshairPlotXY = null;
 /** Shift-линейка: начало { time, price } и текущий конец в plot px. */
@@ -630,6 +710,8 @@ let rangeHandlerChartSub =
 null;
 let rangeHandlerCoordSub =
 null;
+let rangeHandlerPriceSub =
+false;
 
 function refreshDrawToolsAccessUi(){
 return refreshDrawToolsAccessUiMoved(
@@ -889,6 +971,7 @@ get coordChart(){ return coordChart; },
 get distToSegment(){ return distToSegment; },
 get drawBodyHitThreshold(){ return drawBodyHitThreshold; },
 get drawMagnetKeyDown(){ return drawMagnetKeyDown; },
+get drawMagnetSticky(){ return drawMagnetSticky; },
 get drawings(){ return drawings; },
 get drawingsHidden(){ return drawingsHidden; },
 get elliottBodyDist(){ return elliottBodyDist; },
@@ -1407,7 +1490,9 @@ baseline
 : null,
 initialPositionTpSl,
 touchStorageSnap,
-storageKeySuffix
+storageKeySuffix,
+ownerId:
+drawingsOwnerId
 }));
 
 /** Эфемерные фигуры (не в localStorage) — переживают reload poller'а. */
@@ -1795,6 +1880,7 @@ matchAlert(
 alert
 ){
 
+
 const src =
 String(
 alert?.source ||
@@ -1943,6 +2029,7 @@ getDrawMagnetKeyDown:()=>drawMagnetKeyDown,
 setDrawMagnetKeyDown:v=>{
 drawMagnetKeyDown = v;
 },
+getDrawMagnetSticky:()=>drawMagnetSticky,
 getShiftKeyDown:()=>chartRulerShiftDown,
 enableMagnet,
 getLastCrosshairPlotXY:()=>lastCrosshairPlotXY,
@@ -2162,6 +2249,18 @@ function bindHideDrawingsToolbarButtons(){
 return bindHideDrawingsToolbarButtonsMoved(
 drawSessionHost(),
 ...arguments
+);
+}
+
+function syncDrawMagnetButton(){
+return syncDrawMagnetButtonMoved(
+drawSessionHost()
+);
+}
+
+function bindMagnetToolbarButtons(){
+return bindMagnetToolbarButtonsMoved(
+drawSessionHost()
 );
 }
 
@@ -2487,6 +2586,19 @@ rangeHandler
 );
 }
 
+try{
+chart.priceScale(
+"right"
+).subscribeVisibleLogicalRangeChange(
+rangeHandler
+);
+rangeHandlerPriceSub =
+true;
+}catch{
+rangeHandlerPriceSub =
+false;
+}
+
 const onKeyDown = e=>{
 
 if(!alive || !isActive()){
@@ -2792,6 +2904,9 @@ e.target.closest?.(
 ) ||
 e.target.closest?.(
 ".draw-tool-hide-drawings"
+) ||
+e.target.closest?.(
+".draw-tool-magnet"
 )
 ){
 return;
@@ -2832,6 +2947,20 @@ if(
 hideBtn &&
 tools.contains(
 hideBtn
+)
+){
+return;
+}
+
+const magnetBtn =
+e.target.closest?.(
+".draw-tool-magnet"
+);
+
+if(
+magnetBtn &&
+tools.contains(
+magnetBtn
 )
 ){
 return;
@@ -2880,6 +3009,7 @@ e.detail?.pointerType
 
 bindClearAllToolbarButtons();
 bindHideDrawingsToolbarButtons();
+bindMagnetToolbarButtons();
 
 }
 
@@ -3270,6 +3400,15 @@ return;
 if(
 e.detail?.local
 ){
+
+if(
+e.detail.owner !==
+drawingsOwnerId
+){
+loadDrawings();
+updateStyleBar();
+}
+
 touchStorageSnap();
 scheduleRedraw();
 return;
@@ -3453,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=849224e8"
+"../alerts-cloud-sync.js?v=07f0feeb"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({
@@ -3742,6 +3881,7 @@ getTool: ()=> tool,
 getSelectedId: ()=> selectedId,
 getSelectedIds: selectedIdsList,
 getSelected,
+getSymbol,
 getPlacement: ()=> placement,
 getDrawings: ()=> drawings,
 getDesktopEdit: ()=> desktopEdit,
@@ -3885,6 +4025,12 @@ false
 refreshDrawToolsAccessUi,
 clearAllDrawings:
 clearAllDrawingsOnChart,
+setDrawingsHidden,
+setDrawMagnetSticky,
+getDrawingsHidden:()=>
+drawingsHidden,
+getDrawMagnetSticky:()=>
+drawMagnetSticky,
 
 scheduleRedraw,
 scheduleDragRedraw,
@@ -4251,6 +4397,22 @@ rangeHandlerCoordSub =
 null;
 }
 
+if(
+rangeHandlerPriceSub
+){
+try{
+chart.priceScale(
+"right"
+).unsubscribeVisibleLogicalRangeChange(
+rangeHandler
+);
+}catch{
+/* ignore */
+}
+rangeHandlerPriceSub =
+false;
+}
+
 if(chartApplyPatchRestore){
 
 chartApplyPatchRestore();
@@ -4270,6 +4432,7 @@ onPriceAlertsChanged
 
 }
 
+canvas.__plaqueEl?.remove();
 canvas.remove();
 
 chartRulerLabelEl?.remove();

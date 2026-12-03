@@ -9,7 +9,11 @@ const PLUS_CHROME_SELECTOR =
 ".rsi-scale-touch-strip",
 ".price-alert-scale-plus",
 ".trade-order-plus-menu",
-".price-alert-badge"
+".price-alert-badge",
+/* Линии позиции/ордеров на графике: палец тащит СЛ/ТП, а не двигает график. */
+".trade-pos-badge",
+".trade-pos-handle",
+".trade-order-badge"
 ].join(
 ","
 );

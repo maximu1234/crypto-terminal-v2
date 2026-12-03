@@ -349,14 +349,39 @@ return null;
 
 const ts =
 host.coordChart.timeScale();
+const candles = candleSeries(host);
+
+/* Время внутри свечи старшего ТФ — колонка этой свечи (как в TradingView). */
+if(
+candles.length &&
+t >= candles[0].time &&
+t <= candles[candles.length - 1].time
+){
+
+const barOpen =
+host.containingBarOpenTime(
+candles,
+t
+);
+const snapped =
+barOpen == null
+? null
+: ts.timeToCoordinate(barOpen);
+
+if(
+snapped != null
+){
+return snapped;
+}
+
+}
+
 const direct =
 ts.timeToCoordinate(t);
 
 if(direct != null){
 return direct;
 }
-
-const candles = candleSeries(host);
 
 if(!candles.length){
 return null;
@@ -1539,6 +1564,79 @@ host.setDrawingsHidden(
 );
 
 });
+
+}
+
+export function syncDrawMagnetButton(host){
+
+host.tools?.querySelectorAll(
+".draw-tool-magnet"
+).forEach(btn=>{
+
+const on =
+!!host.drawMagnetSticky;
+
+btn.classList.toggle(
+"active",
+on
+);
+btn.setAttribute(
+"aria-pressed",
+on
+? "true"
+: "false"
+);
+
+const label =
+on
+? "Магнит включён"
+: "Магнит";
+
+btn.title =
+label;
+btn.setAttribute(
+"aria-label",
+label
+);
+
+});
+
+}
+
+export function bindMagnetToolbarButtons(host){
+
+host.tools?.querySelectorAll(
+".draw-tool-magnet"
+).forEach(btn=>{
+
+if(
+btn.dataset.magnetBound ===
+"1"
+){
+return;
+}
+
+btn.dataset.magnetBound =
+"1";
+
+btn.addEventListener(
+"click",
+e=>{
+
+e.preventDefault();
+e.stopPropagation();
+host.setDrawMagnetSticky(
+!host.drawMagnetSticky
+);
+
+}
+);
+
+});
+
+syncDrawMagnetButton(
+host
+);
 
 }
 

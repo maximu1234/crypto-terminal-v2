@@ -3,12 +3,12 @@
  */
 import {
 noteAlgoRsiPlaced
-} from "./chart-pane-settle.js?v=3ecfb41d";
+} from "./chart-pane-settle.js?v=61f1376b";
 import {
 klineGapFillEnds,
 KLINE_PAGE_CONCURRENCY,
 mapWithConcurrency
-} from "../kline-history-pages.js?v=f9dac656";
+} from "../kline-history-pages.js?v=af559daa";
 
 export function applyRsiData(host, 
 {
@@ -145,7 +145,9 @@ return;
 host.applyRsiSeriesColorMode?.(
 host.rsiSeries,
 host.rsiPaneSettings.colorLines ===
-true
+true,
+host.rsiPaneSettings.lineColor ||
+""
 );
 
 host.rsiSeries.setData(
@@ -779,8 +781,32 @@ rsiH
 }
 
 host.layoutRsi();
-host.chartIndicators?.notifyLayoutChange?.();
 host.drawingTools?.resize?.();
+
+const paneDrag =
+document.body?.classList.contains(
+"coins-layout-dragging-v"
+) ||
+document.body?.classList.contains(
+"coins-layout-dragging-h"
+);
+
+if(
+paneDrag
+){
+
+/*
+ * Свечи и RSI в том же кадре, что и очистка холста.
+ * Оверлеи и сохранение окна — на отпускании мыши.
+ */
+host.chart.flushLayout?.();
+host.rsiChart?.flushLayout?.();
+host.drawingTools?.redraw?.();
+return;
+
+}
+
+host.chartIndicators?.notifyLayoutChange?.();
 host.drawingTools?.scheduleRedraw?.();
 host.runWithPreservedVisibleLogicalRange(
 host.chart,
@@ -789,6 +815,8 @@ host.chartIndicators?.notifyMainChartOverlaysSync?.();
 host.entryOverlay?.refreshPositions?.();
 }
 );
+host.chart.flushLayout?.();
+host.rsiChart?.flushLayout?.();
 
 if(
 host.pendingFitViewport &&

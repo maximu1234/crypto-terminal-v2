@@ -18,7 +18,7 @@ scaleFromCandles,
 visibleIndexSpan,
 WHEEL_ZOOM_GESTURE_MS,
 zoomOutFloorSpacing
-} from "./live-plan.js?v=timefix10";
+} from "./live-plan.js?v=timefix19";
 
 import {
 fractionalIndexAtTime
@@ -32,15 +32,27 @@ nicePriceTicks,
 priceToY,
 yToPrice,
 shiftPriceScale,
-zoomPriceScale
-} from "./price-scale.js?v=scale-pan8";
+zoomPriceScale,
+priceScaleDragAnchorY
+} from "./price-scale.js?v=scale-pan9";
+
+import {
+APPEARANCE_EVENT,
+appearanceColor
+} from "../appearance-theme.js?v=ac275520";
+
+const liveCandleCharts =
+new Set();
 
 const BG =
 "#0e1116";
 const GRID =
 "rgba(255,255,255,0.06)";
-const AXIS =
-"#d1d5db";
+function axisInk(){
+
+return appearanceColor("scaleText");
+
+}
 function positivePrice(value, fallback){
 
 const n =
@@ -65,6 +77,12 @@ const AXIS_LABEL_FONT =
 "12px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif";
 const AXIS_LABEL_PAD =
 10;
+/* Минимальный шрифт подписей шкалы при подгонке под узкую панель. */
+const AXIS_FIT_MIN_PX =
+6;
+/* Запас справа, чтобы цифры не упирались в край панели. */
+const AXIS_FIT_RIGHT_PAD =
+3;
 
 function priceDigits(price){
 
@@ -158,10 +176,72 @@ height
 
 }
 
+/** Хотя бы одна колонка ряда пересекает плот (не время guide). */
+function candleColumnsHitPlot(chart){
+
+const layout =
+chart.layout;
+const count =
+chart.candles.length;
+
+if(
+!layout ||
+count <
+1 ||
+!(
+chart.barSpacing >
+0
+)
+){
+return true;
+}
+
+const last =
+count -
+1;
+const x0 =
+candleX(
+0,
+last,
+layout.plotRight,
+chart.rightGap,
+chart.barSpacing,
+chart.panPx
+);
+const x1 =
+candleX(
+last,
+last,
+layout.plotRight,
+chart.rightGap,
+chart.barSpacing,
+chart.panPx
+);
+const left =
+Math.min(
+x0,
+x1
+);
+const right =
+Math.max(
+x0,
+x1
+);
+
+return (
+right >=
+layout.plotLeft &&
+left <=
+layout.plotRight
+);
+
+}
+
 export class CandleBenchChart {
 
 constructor(stage, options = {}){
 
+liveCandleCharts.add(this);
 this.stage = stage;
 this.history = document.createElement("canvas");
 this.live = document.createElement("canvas");
@@ -203,6 +283,29 @@ this.barSpacing = 8;
 this.panPx = 0;
 this.axisW = options.axisWidth || 64;
 this.axisMin = this.axisW;
+this.axisLabelPx = 12;
+this.axisFitText = false;
+this.axisFitPx = 0;
+const labelPx =
+Math.round(
+Number(
+options.axisLabelPx
+)
+);
+if(
+Number.isFinite(
+labelPx
+)
+){
+this.axisLabelPx =
+Math.max(
+8,
+Math.min(
+12,
+labelPx
+)
+);
+}
 this.timeH = 0;
 this.rightOffsetBars = 12;
 this.rightMarginRatio = 0;
@@ -213,6 +316,8 @@ this.marginTop = 0;
 this.marginBottom = 0;
 this.showGrid = options.showGrid === true;
 this.formatTime = null;
+this.externalTimeCanvas = null;
+this.externalTimeCtx = null;
 this._timeAxisStep = 0;
 this.manualScale = null;
 this.scale = null;
@@ -448,6 +553,20 @@ x <= this.layout.plotRight
 
 }
 
+flushRebuild(){
+
+/*
+ * Тянут границу панели: rAF оставляет старый кадр, а рисунки
+ * уже в новом размере — линии прыгают, пока кнопку не отпустят.
+ */
+this._rebuildEpoch =
+(this._rebuildEpoch || 0) + 1;
+this.queued = false;
+this.rebuildWanted = false;
+this.rebuild();
+
+}
+
 scheduleRebuild(){
 
 this.rebuildWanted = true;
@@ -459,9 +578,18 @@ return;
 this.queued = true;
 let ran =
 false;
+const epoch =
+this._rebuildEpoch || 0;
 
 const run =
 ()=>{
+
+if(
+(this._rebuildEpoch || 0) !==
+epoch
+){
+return;
+}
 
 if(ran){
 return;
@@ -539,6 +667,75 @@ this.rightGap,
 this.barSpacing,
 this.panPx
 );
+
+/*
+ * Окно правее последней свечи. Запас visibleIndexSpan
+ * всё ещё захватывает её для шкалы, но колонка уже за
+ * левым краем: подписи есть, свечей нет. clampPan
+ * пользователя туда не пускает — так уезжает чужой pan.
+ */
+if(
+this.candlesVisible &&
+this.candles.length > 1 &&
+this.barSpacing > 0 &&
+!candleColumnsHitPlot(this)
+){
+
+const nextPan =
+clampPan(
+0,
+this.candles.length,
+this.layout.plotLeft,
+this.layout.plotRight,
+this.rightGap,
+this.barSpacing
+);
+
+if(nextPan !== this.panPx){
+this.panPx = nextPan;
+}
+
+if(!candleColumnsHitPlot(this)){
+const fit =
+Math.max(
+0.5,
+this.layout.plotW /
+(
+Math.min(
+this.candles.length,
+40
+) +
+this.rightOffsetBars +
+1
+)
+);
+this.barSpacing =
+Math.min(
+500,
+fit
+);
+this.panPx =
+clampPan(
+0,
+this.candles.length,
+this.layout.plotLeft,
+this.layout.plotRight,
+this.rightGap,
+this.barSpacing
+);
+}
+
+span =
+visibleIndexSpan(
+this.candles.length,
+this.layout.plotLeft,
+this.layout.plotRight,
+this.rightGap,
+this.barSpacing,
+this.panPx
+);
+
+}
 
 if(this.manualScale){
 this.scale = this.manualScale;
@@ -694,10 +891,106 @@ this.panPx
 
 }
 
-fitPriceAxis(){
+axisLabelFont(px = this.axisLabelPx){
 
-if(!this.scale || !this.layout){
-return false;
+return `${px}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
+
+}
+
+/** Сетка из нескольких ячеек: длинные цены уменьшают шрифт, а не обрезаются. */
+setAxisFitText(on){
+
+const next = Boolean(on);
+
+if(next === this.axisFitText){
+return;
+}
+
+this.axisFitText = next;
+this.axisFitPx = 0;
+this.scheduleRebuild?.();
+
+}
+
+/** Размер шрифта, при котором самый широкий текст влезает в availW. */
+fitAxisPx(texts, availW){
+
+const base = this.axisLabelPx;
+
+if(!this.axisFitText || !(availW > 0)){
+return base;
+}
+
+const mctx =
+this._axisMeasureCtx ||
+(this._axisMeasureCtx = document.createElement("canvas").getContext("2d"));
+
+if(!mctx){
+return base;
+}
+
+let px = base;
+
+while(px > AXIS_FIT_MIN_PX){
+
+mctx.font = this.axisLabelFont(px);
+let widest = 0;
+
+for(const text of texts){
+widest = Math.max(widest, mctx.measureText(String(text)).width);
+}
+
+if(widest <= availW){
+break;
+}
+
+px -= 0.5;
+
+}
+
+return Math.max(AXIS_FIT_MIN_PX, px);
+
+}
+
+/** Фактический размер шрифта шкалы после подгонки под ширину. */
+getEffectiveAxisLabelPx(){
+
+return this.axisFitText && this.axisFitPx > 0
+? this.axisFitPx
+: this.axisLabelPx;
+
+}
+
+setAxisLabelPx(px){
+
+const next =
+Math.max(
+8,
+Math.min(
+12,
+Math.round(
+Number(px) || 12
+)
+)
+);
+
+if(
+next ===
+this.axisLabelPx
+){
+return;
+}
+
+this.axisLabelPx =
+next;
+this.scheduleRebuild();
+
+}
+
+measurePriceAxis(){
+
+if(!this.scale || !this.layout || !this.hctx){
+return 64;
 }
 
 const ctx =
@@ -712,7 +1005,7 @@ this.layout.plotH,
 this.priceScaleMode
 );
 
-ctx.font = AXIS_LABEL_FONT;
+ctx.font = this.axisLabelFont();
 
 let labelW =
 0;
@@ -731,8 +1024,105 @@ if(
 last &&
 Number.isFinite(last.close)
 ){
-ctx.font =
-"12px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif";
+labelW = Math.max(
+labelW,
+ctx.measureText(fmt(last.close)).width
+);
+}
+
+return Math.min(
+120,
+Math.max(
+56,
+Math.ceil(labelW) + 18
+)
+);
+
+}
+
+setAxisWidth(px){
+
+if(
+px ==
+null
+){
+this.axisWidthLock = 0;
+this.axisMin = 56;
+this.scheduleRebuild();
+return;
+}
+
+const next =
+Math.max(
+40,
+Math.min(
+120,
+Math.round(
+Number(px) || 64
+)
+)
+);
+
+this.axisWidthLock = next;
+this.axisMin = next;
+
+if(this.axisW === next){
+return;
+}
+
+this.axisW = next;
+this.scheduleRebuild();
+
+}
+
+fitPriceAxis(){
+
+if(this.axisWidthLock){
+
+if(this.axisW !== this.axisWidthLock){
+this.axisW = this.axisWidthLock;
+return true;
+}
+
+return false;
+}
+
+if(!this.scale || !this.layout){
+return false;
+}
+
+const ctx =
+this.hctx;
+const fmt =
+this.formatAxisPrice || formatPrice;
+const ticks =
+nicePriceTicks(
+this.scale.min,
+this.scale.max,
+this.layout.plotH,
+this.priceScaleMode
+);
+
+ctx.font = this.axisLabelFont();
+
+let labelW =
+0;
+
+for(const price of ticks){
+labelW = Math.max(
+labelW,
+ctx.measureText(fmt(price)).width
+);
+}
+
+const last =
+this.candles[this.candles.length - 1];
+
+if(
+last &&
+Number.isFinite(last.close)
+){
+ctx.font = this.axisLabelFont();
 labelW = Math.max(
 labelW,
 ctx.measureText(fmt(last.close)).width
@@ -884,6 +1274,8 @@ ctx.lineWidth = 1;
 ctx.textBaseline = "middle";
 
 if(!this.scale){
+ctx.fillStyle = "rgba(255,255,255,0.12)";
+ctx.fillRect(plotRight, 0, 1, cssH);
 this.drawTimeAxis();
 this.afterDraw?.();
 return;
@@ -924,8 +1316,39 @@ ctx.strokeStyle =
 this.showGrid || this.opaque
 ? GRID
 : "rgba(0,0,0,0)";
-ctx.font = AXIS_LABEL_FONT;
-ctx.fillStyle = AXIS;
+
+let tickPx = this.axisLabelPx;
+
+if(this.axisFitText){
+
+const fitTexts =
+labels.map(label=>label.text);
+const lastCandle =
+this.candles[this.candles.length - 1];
+
+if(lastCandle && this.lastValueVisible){
+fitTexts.push(
+(this.formatAxisPrice || formatPrice)(lastCandle.close)
+);
+}
+
+tickPx =
+this.fitAxisPx(
+fitTexts,
+Math.max(0, cssW - plotRight) -
+AXIS_LABEL_PAD -
+AXIS_FIT_RIGHT_PAD
+);
+
+if(tickPx !== this.axisFitPx){
+this.axisFitPx = tickPx;
+window.dispatchEvent(new CustomEvent("chart-axis-fit"));
+}
+
+}
+
+ctx.font = this.axisLabelFont(tickPx);
+ctx.fillStyle = axisInk();
 ctx.textAlign = this.alignAxisLabelsLeft ? "left" : "right";
 ctx.beginPath();
 
@@ -1106,10 +1529,182 @@ return Number(a.time) +
 
 }
 
-drawTimeAxis(){
+bindExternalTimeAxis(el){
+
+if(!el){
+return;
+}
+
+let canvas =
+el.querySelector(
+"canvas.chart-time-scale-canvas"
+);
+
+if(!canvas){
+canvas =
+document.createElement("canvas");
+canvas.className =
+"chart-time-scale-canvas";
+el.appendChild(canvas);
+}
+
+this.externalTimeCanvas = canvas;
+this.externalTimeCtx =
+canvas.getContext("2d", { alpha: true });
+this.timeH = 0;
+this._bindExternalTimeDrag(el);
+
+}
+
+_beginTimeDrag(event, anchorX, captureEl){
+
+const last =
+this.candles.length - 1;
+
+this.scaleDrag = null;
+this.drag = null;
+this.timeDrag = {
+id: event.pointerId,
+x: event.clientX,
+anchorX,
+anchorIndex: candleIndexAt(
+anchorX,
+last,
+this.layout.plotRight,
+this.rightGap,
+this.barSpacing,
+this.panPx
+),
+spacing: this.barSpacing
+};
+captureEl.setPointerCapture(event.pointerId);
+event.preventDefault();
+
+}
+
+_applyTimeDrag(event){
 
 if(
-!(this.timeH > 0) ||
+!this.timeDrag ||
+event.pointerId !== this.timeDrag.id ||
+!this.layout
+){
+return false;
+}
+
+const factor =
+Math.exp(
+-(event.clientX - this.timeDrag.x) * 0.005
+);
+const nextSpacing =
+Math.min(
+64,
+Math.max(
+this.zoomOutFloor(),
+this.timeDrag.spacing * factor
+)
+);
+const last =
+this.candles.length - 1;
+
+this.barSpacing = nextSpacing;
+this.panPx =
+clampPan(
+panForAnchor(
+this.timeDrag.anchorIndex,
+this.timeDrag.anchorX,
+last,
+this.layout.plotRight,
+this.rightGap,
+nextSpacing
+),
+this.candles.length,
+this.layout.plotLeft,
+this.layout.plotRight,
+this.rightGap,
+nextSpacing
+);
+this.userMovedView = true;
+this.zoomHold = null;
+this.scheduleRebuild();
+return true;
+
+}
+
+_bindExternalTimeDrag(el){
+
+if(el.dataset.timeDragBound === "1"){
+return;
+}
+
+el.dataset.timeDragBound = "1";
+
+el.addEventListener(
+"pointerdown",
+event=>{
+
+if(event.button !== 0 || !this.layout || !this.candles.length){
+return;
+}
+
+if(this.stage.closest(".chart-draw-interaction")){
+return;
+}
+
+const anchorX =
+event.clientX -
+this.stage.getBoundingClientRect().left;
+
+if(anchorX >= this.layout.plotRight){
+return;
+}
+
+this._beginTimeDrag(event, anchorX, el);
+event.stopPropagation();
+
+}
+);
+
+el.addEventListener(
+"pointermove",
+event=>{
+this._applyTimeDrag(event);
+}
+);
+
+el.addEventListener(
+"dblclick",
+event=>{
+
+const anchorX =
+event.clientX -
+this.stage.getBoundingClientRect().left;
+
+if(this.layout && anchorX >= this.layout.plotRight){
+return;
+}
+
+this.barSpacing = 8;
+this.panPx = 0;
+this.manualScale = null;
+this.onAutoScale?.();
+this.scheduleRebuild();
+
+}
+);
+
+}
+
+drawTimeAxis(){
+
+const external =
+this.externalTimeCanvas;
+
+if(
+(
+!external &&
+!(this.timeH > 0)
+) ||
 typeof this.formatTime !== "function" ||
 this.candles.length < 2 ||
 !this.layout
@@ -1117,14 +1712,72 @@ this.candles.length < 2 ||
 return;
 }
 
-const ctx =
+let ctx =
 this.hctx;
-const {
-cssH,
-plotLeft,
-plotRight
-} =
-this.layout;
+let plotLeft =
+this.layout.plotLeft;
+let plotRight =
+this.layout.plotRight;
+let stripY =
+this.layout.cssH - this.timeH;
+let stripH =
+this.timeH;
+let dpr =
+this.layout.dpr || 1;
+
+if(external){
+
+const host =
+external.parentElement;
+const cssW =
+Math.max(
+1,
+Math.floor(
+host?.clientWidth ||
+this.layout.cssW
+)
+);
+const cssH =
+Math.max(
+1,
+Math.floor(
+host?.clientHeight ||
+28
+)
+);
+
+dpr =
+window.devicePixelRatio || 1;
+const bw =
+Math.floor(cssW * dpr);
+const bh =
+Math.floor(cssH * dpr);
+
+if(
+external.width !== bw ||
+external.height !== bh
+){
+external.width = bw;
+external.height = bh;
+}
+
+ctx = this.externalTimeCtx;
+ctx.setTransform(
+dpr, 0, 0, dpr, 0, 0
+);
+ctx.clearRect(
+0, 0, cssW, cssH
+);
+plotRight =
+Math.min(
+plotRight,
+cssW
+);
+stripY = 0;
+stripH = cssH;
+
+}
+
 /*
  * Метки — к unix-времени (как TV), не к колонкам экрана:
  * при панорамировании «12:00» едет вместе со свечой.
@@ -1142,12 +1795,8 @@ timeRight <= timeLeft
 return;
 }
 
-const stripY =
-cssH - this.timeH;
 const stripW =
 Math.max(0, plotRight - plotLeft);
-const dpr =
-this.layout.dpr || 1;
 
 ctx.save();
 ctx.beginPath();
@@ -1155,29 +1804,31 @@ ctx.rect(
 plotLeft,
 stripY,
 stripW,
-this.timeH
+stripH
 );
 ctx.clip();
 /*
  * Стираем полосу непрозрачно: иначе при панорамировании
  * антиалиас текста даёт «раздвоение» цифр (особенно скринер/zoom).
+ * Внешняя шкала под индикаторами прозрачная: фон даёт полоса вёрстки.
  */
+if(!external){
 ctx.fillStyle = BG;
 ctx.fillRect(
 plotLeft,
 stripY,
 stripW,
-this.timeH
+stripH
 );
-ctx.font = FONT;
-ctx.fillStyle = AXIS;
+}
+ctx.font = this.axisLabelFont();
+ctx.fillStyle = axisInk();
 ctx.textAlign = "center";
-ctx.textBaseline = "top";
+ctx.textBaseline = "middle";
 
 const y =
-Math.round((stripY + 4) * dpr) / dpr;
-let lastX =
--Infinity;
+stripY +
+stripH / 2;
 const plotW =
 plotRight - plotLeft;
 let densestStepSec =
@@ -1256,11 +1907,6 @@ continue;
 const x =
 Math.round(rawX * dpr) / dpr;
 
-if(x - lastX < 48){
-continue;
-}
-
-lastX = x;
 ctx.fillText(
 this.formatTime(
 time,
@@ -1393,14 +2039,20 @@ ctx.restore();
 
 const tagColor =
 candle.close >= candle.open
-? "#16a34a"
-: "#dc2626";
+? appearanceColor("priceHudUp")
+: appearanceColor("priceHudDown");
 const text =
 (this.formatAxisPrice || formatPrice)(candle.close);
-ctx.font = AXIS_LABEL_FONT;
+ctx.font =
+this.axisLabelFont(this.getEffectiveAxisLabelPx());
 ctx.textBaseline = "middle";
 ctx.textAlign = "left";
-const tagH = 16;
+const tagH =
+Math.max(
+12,
+this.axisLabelPx +
+4
+);
 const tagX =
 layout.plotRight;
 const tagW =
@@ -1425,7 +2077,7 @@ rects.push(col);
 if(this.lastValueVisible){
 ctx.fillStyle = tagColor;
 ctx.fillRect(tagX, tagY, tagW, tagH);
-ctx.fillStyle = "#ffffff";
+ctx.fillStyle = appearanceColor("priceHudText");
 ctx.fillText(
 text,
 tagX + AXIS_LABEL_PAD,
@@ -1538,6 +2190,19 @@ if(event.button !== 0 || event.defaultPrevented){
 return;
 }
 
+/*
+ * Кнопки поверх холста (меню «+» в ячейке) не должны начинать перетаскивание:
+ * preventDefault на pointerdown гасит следующий click.
+ */
+if(
+event.target instanceof Element &&
+event.target.closest(
+"button, input, select, textarea, a, .trade-order-plus-menu, .trade-pos-badge, .trade-order-badge"
+)
+){
+return;
+}
+
 if(stage.closest(".chart-draw-interaction")){
 return;
 }
@@ -1570,28 +2235,11 @@ if(
 this._onTimeAxis(stage, event) &&
 this.candles.length
 ){
-const x =
-this._localX(stage, event);
-const last =
-this.candles.length - 1;
-this.scaleDrag = null;
-this.drag = null;
-this.timeDrag = {
-id: event.pointerId,
-x: event.clientX,
-anchorX: x,
-anchorIndex: candleIndexAt(
-x,
-last,
-this.layout.plotRight,
-this.rightGap,
-this.barSpacing,
-this.panPx
-),
-spacing: this.barSpacing
-};
-stage.setPointerCapture(event.pointerId);
-event.preventDefault();
+this._beginTimeDrag(
+event,
+this._localX(stage, event),
+stage
+);
 return;
 }
 
@@ -1633,7 +2281,13 @@ Math.exp(-dy * 0.006);
 const rect =
 stage.getBoundingClientRect();
 const y =
-this.scaleDrag.y - rect.top;
+priceScaleDragAnchorY(
+this.scaleDrag.y - rect.top,
+this.layout.plotTop,
+this.layout.plotH,
+this.invertScale
+);
+
 const ratio =
 (
 y - this.layout.plotTop
@@ -1660,49 +2314,8 @@ return;
 
 }
 
-if(
-this.timeDrag &&
-event.pointerId === this.timeDrag.id &&
-this.layout
-){
-
-const factor =
-Math.exp(
--(event.clientX - this.timeDrag.x) * 0.005
-);
-const nextSpacing =
-Math.min(
-64,
-Math.max(
-this.zoomOutFloor(),
-this.timeDrag.spacing * factor
-)
-);
-const last =
-this.candles.length - 1;
-
-this.barSpacing = nextSpacing;
-this.panPx =
-clampPan(
-panForAnchor(
-this.timeDrag.anchorIndex,
-this.timeDrag.anchorX,
-last,
-this.layout.plotRight,
-this.rightGap,
-nextSpacing
-),
-this.candles.length,
-this.layout.plotLeft,
-this.layout.plotRight,
-this.rightGap,
-nextSpacing
-);
-this.userMovedView = true;
-this.zoomHold = null;
-this.scheduleRebuild();
+if(this._applyTimeDrag(event)){
 return;
-
 }
 
 if(
@@ -2028,6 +2641,16 @@ this.scheduleRebuild();
 return;
 }
 
+/*
+ * Сброс зума — только по шкале времени.
+ * Двойной клик по свечам (и второй клик отрезка, фибо,
+ * прямоугольника) ставил barSpacing = 8 одним кадром,
+ * и график прыгал крупнее без колеса.
+ */
+if(!this._onTimeAxis(stage, event)){
+return;
+}
+
 this.barSpacing = 8;
 this.panPx = 0;
 this.manualScale = null;
@@ -2059,5 +2682,27 @@ menu.style.top = `${event.clientY}px`;
 );
 
 }
+
+}
+
+if(typeof window !== "undefined"){
+
+window.addEventListener(
+APPEARANCE_EVENT,
+()=>{
+
+for(const chart of liveCandleCharts){
+
+if(!chart.stage?.isConnected){
+liveCandleCharts.delete(chart);
+continue;
+}
+
+chart.scheduleRebuild();
+
+}
+
+}
+);
 
 }

@@ -1,19 +1,19 @@
 import {
 getSupabase,
 isSupabaseConfigured
-} from "../supabase-client.js?v=1c4904d5";
+} from "../supabase-client.js?v=79a67314";
 
 import {
 isCloudLoggedIn,
 isCloudLoggedInEffective,
 onCloudSyncChange,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=65dec5d9";
+} from "../cloud-sync.js?v=0b238f60";
 
 import {
 clearAlertAuthCache,
 readAlertTokenSync
-} from "../alert-auth-cache.js?v=7d0f1599";
+} from "../alert-auth-cache.js?v=8f63cc55";
 
 import {
 normalizeAlertWorkerBaseUrl
@@ -22,7 +22,7 @@ normalizeAlertWorkerBaseUrl
 import {
 isAlertsPage,
 isDrawingsUiPage
-} from "../cloud-sync-throttle.js?v=3c85c6a2";
+} from "../cloud-sync-throttle.js?v=9c6598be";
 
 import {
 IS_YANDEX,
@@ -34,12 +34,12 @@ isAlertsPullInBackoff,
 broadcastAlertsRegistrySync,
 setAlertsRealtimeChannel,
 setAlertsRealtimeUserId
-} from "./debug.js?v=70efdb39";
+} from "./debug.js?v=f4fc538e";
 
 import {
 getAuthed,
 runCloudOp
-} from "./worker-client.js?v=44b72911";
+} from "./worker-client.js?v=0c237386";
 
 import {
 pullRegistryFromCloudNow,
@@ -47,16 +47,16 @@ pushUnsyncedAlerts,
 scheduleRegistryCloudSync,
 isRegistryCloudSyncPaused,
 syncAllLocalAlertsToCloud
-} from "./registry-sync.js?v=e798971a";
+} from "./registry-sync.js?v=346ebab3";
 
 import {
 isAlertsCloudDisabled,
 syncAlertsCloudPauseToServer
-} from "../supabase-usage-prefs.js?v=c94c0b40";
+} from "../supabase-usage-prefs.js?v=cc2dc7f1";
 
 import {
 isAlgoReducedCloudClient
-} from "../page-routes.js?v=4dc7f350";
+} from "../page-routes.js?v=e66023a9";
 
 const IS_IOS_SAFARI =
 /iP(hone|ad|od)/i.test(
@@ -220,7 +220,7 @@ immediate: true
 async n=>{
 
 const { stripAlertFlagsNotInRegistry } =
-await import("../alerts.js?v=c9f5f4f1");
+await import("../alerts.js?v=832c1bea");
 
 stripAlertFlagsNotInRegistry({
 emitDrawingsEvents: false
@@ -258,7 +258,7 @@ oldRow
 ){
 
 const { applyRemoteAlertFired } =
-await import("../alerts.js?v=c9f5f4f1");
+await import("../alerts.js?v=832c1bea");
 
 applyRemoteAlertFired(
 oldRow
@@ -300,7 +300,7 @@ row?.deleted_at &&
 row.symbol &&
 row.shape_id
 ){
-void import("../alerts.js?v=c9f5f4f1").then(
+void import("../alerts.js?v=832c1bea").then(
 ({ applyRemoteAlertRemoved })=>{
 applyRemoteAlertRemoved(row);
 }
@@ -322,7 +322,7 @@ row?.symbol &&
 row?.shape_id &&
 triggered
 ){
-void import("../alerts.js?v=c9f5f4f1").then(
+void import("../alerts.js?v=832c1bea").then(
 ({ applyRemoteAlertFired })=>{
 applyRemoteAlertFired(row);
 }
@@ -338,7 +338,7 @@ row.symbol &&
 row.shape_id
 ){
 
-void import("../alerts.js?v=c9f5f4f1").then(
+void import("../alerts.js?v=832c1bea").then(
 ({ applyRemoteAlertUpsert })=>{
 
 if(
@@ -384,7 +384,7 @@ if(
 return;
 }
 
-void import("../alerts.js?v=c9f5f4f1").then(
+void import("../alerts.js?v=832c1bea").then(
 ({ applyRemoteAlertFired })=>{
 applyRemoteAlertFired(
 row
@@ -963,7 +963,7 @@ isAlgoReducedCloudClient()
 /* История без reconcile Active — closed-app fires на странице Алго. */
 try{
 const { pullAlertHistoryFromCloud } =
-await import("./registry-sync.js?v=e798971a");
+await import("./registry-sync.js?v=346ebab3");
 
 await pullAlertHistoryFromCloud({
 force: true
@@ -1027,7 +1027,7 @@ if(
 !isAlertsPage()
 ){
 const { mergeRegistryFromChartDrawings } =
-await import("../alerts.js?v=c9f5f4f1");
+await import("../alerts.js?v=832c1bea");
 
 mergeRegistryFromChartDrawings({
 stripFlags: stripOpts
@@ -1040,7 +1040,7 @@ await pushUnsyncedAlerts();
  * сработавших в воркере (пока приложение было закрыто). */
 {
 const { pullAlertHistoryFromCloud } =
-await import("./registry-sync.js?v=e798971a");
+await import("./registry-sync.js?v=346ebab3");
 
 await pullAlertHistoryFromCloud({
 force: !!opts.force
@@ -1052,7 +1052,7 @@ immediate: true
 });
 
 const { stripAlertFlagsNotInRegistry } =
-await import("../alerts.js?v=c9f5f4f1");
+await import("../alerts.js?v=832c1bea");
 
 stripAlertFlagsNotInRegistry(
 stripOpts
@@ -1303,7 +1303,7 @@ void ensureCloudLoginResolved(8000)
 .then(async()=>{
 
 const { pullAlertHistoryFromCloud } =
-await import("./registry-sync.js?v=e798971a");
+await import("./registry-sync.js?v=346ebab3");
 
 await pullAlertHistoryFromCloud();
 await pullRegistryFromCloudNow({

@@ -44,16 +44,16 @@ hideTabletProbeHorizInStack,
 hideTabletProbeCrosshair,
 formatCrosshairTimeLabel,
 isUserCrosshairEvent
-} from "./chart/chart-dom-crosshair.js?v=724fa04d";
+} from "./chart/chart-dom-crosshair.js?v=e5fff2c2";
 
 import {
 TABLET_LW_NATIVE_PRICE_SCALE,
 clearTabletProbeCrosshairForChart
-} from "./chart/chart-factory.js?v=cb6b61e8";
+} from "./chart/chart-factory.js?v=42be1f01";
 
 import {
 shouldHandleTabletPriceScalePointer
-} from "./tablet-gesture-policy.js?v=54c860db";
+} from "./tablet-gesture-policy.js?v=190cd48a";
 
 export {
 createCandlestickChart,
@@ -99,7 +99,7 @@ coinsTfVisibleBars,
 applyCoinsChartViewport,
 computeCoinsChartViewportPlan,
 refreshCoinsChartBarSpacing
-} from "./chart/chart-factory.js?v=cb6b61e8";
+} from "./chart/chart-factory.js?v=42be1f01";
 
 /* Tablet gestures: import ./chart-tablet-gestures.js only from tablet paths
    (tablet-widget-chart / terminal-tablet-controller) — never re-export here. */

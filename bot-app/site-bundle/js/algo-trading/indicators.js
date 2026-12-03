@@ -6,7 +6,7 @@
  */
 import {
 initChartIndicators
-} from "../chart-indicators.js?v=f0cf2927";
+} from "../chart-indicators.js?v=1b3a896d";
 
 import {
 createPattern12Indicator

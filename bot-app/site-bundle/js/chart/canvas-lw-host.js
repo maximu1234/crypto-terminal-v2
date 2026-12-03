@@ -6,13 +6,15 @@
 
 import {
 CandleBenchChart
-} from "../canvas-bench/chart.js?v=timefix9";
+} from "../canvas-bench/chart.js?v=timefix19";
 
 import {
 candleIndexAt,
 candleOpenAtIndex,
-candleX
-} from "../canvas-bench/live-plan.js?v=timefix10";
+candleX,
+clampPan,
+panForAnchor
+} from "../canvas-bench/live-plan.js?v=timefix19";
 
 import {
 PRICE_SCALE_LOG,
@@ -27,7 +29,7 @@ scaleLabelTextColorForBackground
 
 import {
 formatCanvasAxisTime
-} from "./chart-local-time.js?v=23978500";
+} from "./chart-local-time.js?v=b06bde44";
 
 import {
 fractionalIndexAtTime,
@@ -571,6 +573,28 @@ y: prevY + t * (nextY - prevY)
 
 }
 
+function findChartTimeAxisEl(
+container
+){
+
+if(
+typeof container?.closest !==
+"function"
+){
+return null;
+}
+
+const root =
+container.closest(
+"#charts-plot-panes, .screener-widget-zoom-body, .screener-widget-body, .widget-chart-body, .coins-chart-slot-body, #charts-stack-panes, .screener-widget"
+);
+
+return root?.querySelector(
+":scope > .chart-time-scale"
+) || null;
+
+}
+
 export function createCanvasLwChart(
 container,
 chartOpts = {}
@@ -584,7 +608,8 @@ container.style.position = "relative";
 
 const engine = new CandleBenchChart(container, {
 opaque: false,
-scaleMenu: false
+scaleMenu: false,
+axisLabelPx: chartOpts.axisLabelPx
 });
 engine.axisMin = chartOpts.axisWidth || engine.axisW;
 engine.axisW = engine.axisMin;
@@ -618,7 +643,19 @@ if(Number.isFinite(chartOpts.rightMarginRatio)){
 engine.rightMarginRatio = chartOpts.rightMarginRatio;
 }
 
-if(chartOpts.timeScaleVisible){
+const timeAxisEl =
+chartOpts.timeAxisEl ||
+(
+chartOpts.timeScaleVisible
+? findChartTimeAxisEl(container)
+: null
+);
+
+if(timeAxisEl){
+engine.bindExternalTimeAxis(timeAxisEl);
+engine.formatTime = formatAxisTime;
+engine.timeH = 0;
+}else if(chartOpts.timeScaleVisible){
 engine.timeH = 22;
 engine.formatTime = formatAxisTime;
 }
@@ -667,6 +704,7 @@ engine.priceLineVisible = false;
 engine.lastValueVisible = false;
 }
 const rangeListeners = new Set();
+const afterDrawListeners = new Set();
 /*
  * Guide panes must rebuild on every main view change. rangesClose in
  * notifyRange would skip sub-0.25-bar pans, so time labels on RSI stayed
@@ -1381,20 +1419,39 @@ if(!Number.isFinite(tag.y)){
 continue;
 }
 
-ctx.font = "12px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif";
+const labelPx =
+Math.max(
+8,
+Math.min(12, Number(engine.axisLabelPx) || 12)
+);
+ctx.font =
+typeof engine.axisLabelFont === "function"
+? engine.axisLabelFont()
+: `${labelPx}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
 ctx.textBaseline = "middle";
 ctx.textAlign = "left";
 const w =
 Math.max(0, layout.cssW - layout.plotRight);
 const h =
-16;
+Math.max(12, labelPx + 4);
 const y =
 tag.y - h / 2;
+const pad =
+labelPx <= 10
+? 6
+: 10;
+
+if(engine.axisFitText && typeof engine.fitAxisPx === "function"){
+ctx.font =
+engine.axisLabelFont(
+engine.fitAxisPx([String(tag.text)], w - pad - 3)
+);
+}
 
 ctx.fillStyle = tag.color;
 ctx.fillRect(layout.plotRight, y, w, h);
 ctx.fillStyle = scaleLabelTextColorForBackground(tag.color);
-ctx.fillText(String(tag.text), layout.plotRight + 10, tag.y);
+ctx.fillText(String(tag.text), layout.plotRight + pad, tag.y);
 
 }
 
@@ -2135,6 +2192,18 @@ engine.layout.plotW < 2 ||
 return;
 }
 
+if(
+!logicalRangeFitsSeries(
+pinnedRange,
+engine.candles.length,
+engine.rightOffsetBars
+)
+){
+pinnedRange = null;
+pinWaitingForLayout = false;
+return;
+}
+
 applyLogicalRange(engine, pinnedRange);
 pinWaitingForLayout = false;
 
@@ -2260,6 +2329,19 @@ paintStudies();
 paintMarkers();
 notifyRange();
 notifyPriceRange();
+
+for(
+const listener of afterDrawListeners
+){
+
+try{
+listener();
+}catch{
+/* overlay paint must not break the frame */
+}
+
+}
+
 };
 engine.onLive = ()=>{
 
@@ -2409,6 +2491,23 @@ return;
 }
 
 /*
+ * Чужое индексное окно (другая ячейка, догон истории, панель)
+ * длиннее этой серии уезжает в пустоту: шкала и рисунки
+ * остаются, свечи пропадают. Пока ряд не загружен — окно
+ * можно отложить, его проверит следующий вызов.
+ */
+if(
+engine.candles.length > 1 &&
+!logicalRangeFitsSeries(
+range,
+engine.candles.length,
+engine.rightOffsetBars
+)
+){
+return;
+}
+
+/*
  * Сразу после колёсика не принимать чужое узкое окно:
  * оно раздувает свечи и выглядит как сброс зума.
  * Порог 1.5 (раньше 2.2): даже «умеренный» sync после жеста
@@ -2500,6 +2599,12 @@ rangeListeners.add(listener);
 },
 unsubscribeVisibleLogicalRangeChange(listener){
 rangeListeners.delete(listener);
+},
+subscribeAfterDraw(listener){
+afterDrawListeners.add(listener);
+},
+unsubscribeAfterDraw(listener){
+afterDrawListeners.delete(listener);
 },
 subscribeGuideViewChange(listener){
 guideViewListeners.add(listener);
@@ -2642,8 +2747,11 @@ options.maxZoomOutBars
 }
 
 if(options?.visible === true){
-engine.timeH = 22;
 engine.formatTime = formatAxisTime;
+engine.timeH =
+engine.externalTimeCanvas
+? 0
+: 22;
 }
 
 if(options?.visible === false){
@@ -2699,6 +2807,163 @@ engine.userMovedView = true;
 lastNotified = null;
 engine.scheduleRebuild();
 },
+/*
+ * Сдвиг пальцем в пикселях. setVisibleLogicalRange глушит
+ * шаг меньше 0.25 бара и заново делит окно.
+ */
+panByPixels(dx){
+
+const layout =
+engine.layout;
+const delta =
+Number(dx) || 0;
+
+if(
+!layout ||
+!engine.candles.length ||
+!delta
+){
+return false;
+}
+
+const next =
+clampPan(
+engine.panPx + delta,
+engine.candles.length,
+layout.plotLeft,
+layout.plotRight,
+engine.rightGap,
+engine.barSpacing
+);
+
+if(
+next ===
+engine.panPx
+){
+return false;
+}
+
+engine.panPx = next;
+engine.userMovedView = true;
+engine.zoomHold = null;
+lastNotified = null;
+engine.scheduleRebuild();
+return true;
+
+},
+/*
+ * factor умножает ширину свечи. Больше 1 — приближение.
+ * Ценовую шкалу не трогает.
+ */
+zoomByFactor(factor, plotX){
+
+const layout =
+engine.layout;
+const scale =
+Number(factor);
+
+if(
+!layout ||
+!engine.candles.length ||
+!(scale > 0) ||
+scale ===
+1
+){
+return false;
+}
+
+const minSpacing =
+typeof engine.zoomOutFloor ===
+"function"
+? engine.zoomOutFloor()
+: 0.05;
+const maxSpacing =
+64;
+let nextSpacing =
+engine.barSpacing * scale;
+
+if(
+scale <
+1
+){
+nextSpacing =
+Math.min(
+engine.barSpacing,
+Math.max(
+minSpacing,
+nextSpacing
+)
+);
+}else{
+nextSpacing =
+Math.max(
+engine.barSpacing,
+Math.min(
+maxSpacing,
+nextSpacing
+)
+);
+}
+
+if(
+!(
+Math.abs(
+nextSpacing -
+engine.barSpacing
+) >
+1e-6
+)
+){
+return false;
+}
+
+const x =
+Number.isFinite(
+Number(plotX)
+)
+? Number(plotX)
+: layout.plotW / 2;
+const last =
+engine.candles.length - 1;
+const index =
+candleIndexAt(
+x,
+last,
+layout.plotRight,
+engine.rightGap,
+engine.barSpacing,
+engine.panPx
+);
+
+engine.barSpacing = nextSpacing;
+engine.wheelZoomAt =
+typeof performance !==
+"undefined"
+? performance.now()
+: Date.now();
+engine.panPx =
+clampPan(
+panForAnchor(
+index,
+x,
+last,
+layout.plotRight,
+engine.rightGap,
+nextSpacing
+),
+engine.candles.length,
+layout.plotLeft,
+layout.plotRight,
+engine.rightGap,
+nextSpacing
+);
+engine.userMovedView = true;
+engine.zoomHold = null;
+lastNotified = null;
+engine.scheduleRebuild();
+return true;
+
+},
 fitContent(){
 engine.panPx = 0;
 const count = engine.candles.length || 1;
@@ -2713,7 +2978,8 @@ options(){
 return {
 rightOffset: engine.rightOffsetBars,
 barSpacing: engine.barSpacing,
-maxZoomOutBars: engine.maxZoomOutBars
+maxZoomOutBars: engine.maxZoomOutBars,
+visible: engine.timeH > 0
 };
 }
 };
@@ -2815,6 +3081,7 @@ options(){
 return {
 mode: engine.priceScaleMode === PRICE_SCALE_REGULAR ? 0 : 1,
 autoScale: !engine.manualScale,
+invertScale: !!engine.invertScale,
 scaleMargins: {
 top: reportedScaleMargins.top,
 bottom: reportedScaleMargins.bottom
@@ -2869,6 +3136,8 @@ applyOptions(options){
 if(options?.width || options?.height){
 container.style.width = options.width ? `${options.width}px` : container.style.width;
 container.style.height = options.height ? `${options.height}px` : container.style.height;
+engine.syncCanvasSize();
+engine.scheduleRebuild();
 }
 
 const right = options?.rightPriceScale;
@@ -3003,6 +3272,9 @@ resize(width, height){
 chart.applyOptions({ width, height });
 engine.scheduleRebuild();
 },
+flushLayout(){
+engine.flushRebuild();
+},
 remove(){
 try{
 chart.bindTimeGuide?.(
@@ -3015,6 +3287,7 @@ null
 engine._ro?.disconnect();
 guideViewListeners.clear();
 rangeListeners.clear();
+afterDrawListeners.clear();
 priceRangeListeners.clear();
 clickListeners.clear();
 crosshairListeners.clear();
@@ -3040,6 +3313,12 @@ crosshairListeners.add(listener);
 },
 unsubscribeCrosshairMove(listener){
 crosshairListeners.delete(listener);
+},
+subscribeAfterDraw(listener){
+afterDrawListeners.add(listener);
+},
+unsubscribeAfterDraw(listener){
+afterDrawListeners.delete(listener);
 },
 setCrosshairPosition(){},
 clearCrosshairPosition(){},
@@ -3075,6 +3354,42 @@ paintStudies();
 engine.scheduleRebuild();
 }
 
+},
+setAxisLabelPx(px){
+engine.setAxisLabelPx?.(px);
+},
+setAxisFitText(on){
+engine.setAxisFitText?.(on);
+},
+isAxisFitText(){
+return Boolean(engine.axisFitText);
+},
+getEffectiveAxisLabelPx(){
+return engine.getEffectiveAxisLabelPx?.() ?? engine.axisLabelPx;
+},
+getAxisLabelPx(){
+return engine.axisLabelPx;
+},
+measurePriceAxis(){
+return engine.measurePriceAxis?.() || engine.axisW || 64;
+},
+setAxisWidth(px){
+engine.setAxisWidth?.(px);
+},
+setChartLook(look){
+const clean = look === "clean";
+engine.chartLook = clean ? "clean" : "standard";
+engine.showGrid = !clean;
+if(!pane){
+engine.priceLineVisible = true;
+}
+engine.scheduleRebuild();
+},
+syncSize(){
+container.style.width = "";
+container.style.height = "";
+engine.syncCanvasSize();
+engine.scheduleRebuild();
 }
 };
 

@@ -15,7 +15,7 @@ export {
   diaryInterpretDetailResult,
   diaryApplyDetailToTrade,
   diaryAfterDetailSuccess
-} from "./detail.js?v=2cfa505b";
+} from "./detail.js?v=501de0ae";
 
 export {
   diaryFetchKlineBatch

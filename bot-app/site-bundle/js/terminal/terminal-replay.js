@@ -461,9 +461,23 @@ deps = nextDeps || null;
 const btn = document.getElementById("terminal-replay-btn");
 const chart = deps?.getChart?.();
 
+let preparing = false;
+
 btn?.addEventListener("click", () => {
 if(phase === "off"){
+if(preparing){
+return;
+}
+preparing = true;
+void Promise.resolve()
+.then(() => deps?.prepareReplay?.())
+.catch(() => {})
+.then(() => {
+preparing = false;
+if(phase === "off"){
 beginPick();
+}
+});
 return;
 }
 stopTerminalReplay();

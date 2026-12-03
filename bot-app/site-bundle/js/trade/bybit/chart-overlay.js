@@ -8,21 +8,21 @@ syncTradePositionsCache,
 upsertTradePositionInCache,
 markTradePositionRecentlyClosed,
 isTradePositionRecentlyClosed
-} from "./positions-cache.js?v=c46f95e7";
+} from "./positions-cache.js?v=bb80aa1a";
 
 import {
 markStopDismissed,
 clearDismissedStops
-} from "./auto-stops.js?v=49a27c35";
+} from "./auto-stops.js?v=e9ae48ec";
 
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=a65f5c56";
+} from "../../market-api.js?v=e0ff532c";
 
 import {
 seriesPriceToUsdt,
 usdtPriceToSeries
-} from "../../chart/btc-quote.js?v=7996cc43";
+} from "../../chart/btc-quote.js?v=27041f2c";
 
 import {
 getTradeConfig
@@ -764,10 +764,36 @@ stopDragListeners.up
 );
 document.removeEventListener(
 "pointercancel",
-stopDragListeners.up
+stopDragListeners.cancel
 );
 stopDragListeners =
 null;
+
+}
+
+function abortStopDrag(){
+
+if(
+!dragStop
+){
+return;
+}
+
+const kind =
+dragStop.kind;
+
+dragStop =
+null;
+detachStopDragListeners();
+badgeLayoutCache?.elementsByKind?.get(
+kind
+)?.classList.remove(
+"is-dragging",
+"is-invalid"
+);
+invalidateBadgeLayoutCache();
+scheduleDraw();
+refreshEntryHoverFromPointer();
 
 }
 
@@ -793,10 +819,27 @@ void commitStopDrag();
 
 };
 
+/* Браузер отобрал палец (скролл/жест): не ставим стоп на полпути. */
+const cancel =
+e=>{
+
+if(
+!dragStop ||
+e.pointerId !==
+dragStop.pointerId
+){
+return;
+}
+
+abortStopDrag();
+
+};
+
 stopDragListeners =
 {
 move,
-up
+up,
+cancel
 };
 document.addEventListener(
 "pointermove",
@@ -808,7 +851,7 @@ up
 );
 document.addEventListener(
 "pointercancel",
-up
+cancel
 );
 
 }
@@ -858,6 +901,22 @@ true;
 invalidateBadgeLayoutCache();
 draw();
 attachStopDragListeners();
+
+/* Плашка под пальцем пересоздаётся в draw(), кнопка СЛ/ТП скрыта —
+   на iPad событие уходит в удалённый узел и перенос «отлипает».
+   Держим палец на корне оверлея, который живёт всё время переноса. */
+try{
+if(
+e.pointerType !==
+"mouse"
+){
+root?.setPointerCapture?.(
+e.pointerId
+);
+}
+}catch{
+/* ignore */
+}
 badgeLayoutCache?.elementsByKind?.get(
 kind
 )?.classList.add(
@@ -3824,46 +3883,81 @@ resolvedRow;
 list.length ===
 0
 ){
-if(
-getTradeConfig().streamMissClearsCache
-){
-position =
-null;
-removeTradePositionFromCache(
-sym,
-tradePositionIpcOptions(
-position
-)
-);
-}else{
-/* Bybit: empty snapshot after open is lag — keep cache, no tombstone. */
-position =
+const cached =
 getCachedPosition(
 sym,
 tradePositionIpcOptions(
 position
 )
+);
+const optimisticAt =
+Number(
+cached?._optimisticAt
 ) ||
+0;
+const keepFreshOpen =
+!!cached?._optimistic &&
+optimisticAt >
+0 &&
+Date.now() -
+optimisticAt <
+8000;
+
+/*
+ * Пустой снимок после закрытия единственной позиции не должен
+ * возвращать линию и бейдж из кэша. Держим только что открытую
+ * сделку: REST/WS ещё не успели её подтвердить.
+ */
+if(
+keepFreshOpen
+){
+position =
+cached;
+}else{
+const dropOpts =
+tradePositionIpcOptions(
+position ||
+cached
+);
+position =
 null;
+pendingStopPrice =
+null;
+dragStop =
+null;
+detachStopDragListeners();
+removeTradePositionFromCache(
+sym,
+dropOpts
+);
+invalidateBadgeLayoutCache();
 }
 
 }else if(
 !symbolMatches.length
 ){
 /* Symbol missing from a non-empty snapshot → closed on exchange */
+const dropOpts =
+tradePositionIpcOptions(
+position
+);
 position =
 null;
+pendingStopPrice =
+null;
+dragStop =
+null;
+detachStopDragListeners();
 removeTradePositionFromCache(
 sym,
 {
-...tradePositionIpcOptions(
-position
-),
+...dropOpts,
 markRecentlyClosed:
 getTradeConfig().streamMissClearsCache !==
 false
 }
 );
+invalidateBadgeLayoutCache();
 }
 
 scheduleDraw(

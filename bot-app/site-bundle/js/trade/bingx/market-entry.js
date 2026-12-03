@@ -35,7 +35,7 @@ getTradeConfig
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=d18f7e87";
+} from "./chart-execution-markers.js?v=e83a3b5b";
 
 const REFRESH_MS =
 1500;
@@ -60,18 +60,7 @@ symbol ||
 
 }
 
-function getCurrentSymbol(){
-
-const fromHost =
-window.__tradeChartHost?.getSymbol?.();
-
-if(
-fromHost
-){
-return normalizeSymbol(
-fromHost
-);
-}
+function symbolFromHeader(){
 
 const label =
 document.getElementById(
@@ -85,6 +74,43 @@ label.replace(
 ""
 )
 );
+
+}
+
+function getCurrentSymbol(){
+
+/*
+ * В сетке шапка показывает активную ячейку.
+ * Хост графика остаётся первой ячейкой, чтобы линии позиции не прыгали.
+ */
+if(
+document.body.classList.contains(
+"coins-multi-chart-on"
+)
+){
+const fromHeader =
+symbolFromHeader();
+
+if(
+fromHeader
+){
+return fromHeader;
+}
+
+}
+
+const fromHost =
+window.__tradeChartHost?.getSymbol?.();
+
+if(
+fromHost
+){
+return normalizeSymbol(
+fromHost
+);
+}
+
+return symbolFromHeader();
 
 }
 

@@ -6,8 +6,12 @@ isTerminalPage
 } from "./terminal-state.js?v=4747a92f";
 
 import {
+consumeTerminalGridCoin
+} from "../terminal-multi-chart.js?v=9b7b069c";
+
+import {
 isTerminalReplayActive
-} from "./terminal-replay.js?v=1b9e6de6";
+} from "./terminal-replay.js?v=5a697640";
 
 import {
 normalizeMinVolume,
@@ -18,18 +22,18 @@ import {
 isActiveRealtimeMarketDataset,
 isExchangeTradingEnabled,
 peekMarketQuote
-} from "../market-api.js?v=a65f5c56";
+} from "../market-api.js?v=e0ff532c";
 
 import {
 connectKlineStream,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "../market-ws.js?v=22428043";
+} from "../market-ws.js?v=48fca60e";
 
 import {
 connectTickerStream,
 fetchTickersInto
-} from "../tickers.js?v=094c36f5";
+} from "../tickers.js?v=783adc86";
 
 import {
 createTickerUiBatcher
@@ -37,7 +41,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=54dc0499";
+} from "../alert-monitor.js?v=fe659ba9";
 
 import {
 getFavoriteGroup,
@@ -100,7 +104,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=6b76f436"
+"../trade-open-positions.js?v=4174990e"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;
@@ -1855,6 +1859,14 @@ div.onclick = async e=>{
 
 if(
 e.target.closest(".coin-flag-wrap")
+){
+return;
+}
+
+if(
+consumeTerminalGridCoin(
+item.symbol
+)
 ){
 return;
 }

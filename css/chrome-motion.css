@@ -84,20 +84,6 @@ body.trade-page #list .trade-book-panel.chrome-surface.chrome-surface--shown{
   transform:none;
 }
 
-/* --- Scalping DOM (стакан) --- */
-.scalping-dom-root.chrome-surface{
-  opacity:0;
-  transform:translateX(12px);
-  transition:
-    opacity var(--chrome-motion-ms) var(--chrome-motion-ease),
-    transform var(--chrome-motion-ms) var(--chrome-motion-ease);
-}
-
-.scalping-dom-root.chrome-surface.chrome-surface--shown{
-  opacity:1;
-  transform:none;
-}
-
 /* --- Draw popovers / template menu / save modal --- */
 .draw-popover.chrome-surface,
 .draw-template-menu.chrome-surface,
@@ -154,12 +140,6 @@ body.trade-page #list .trade-book-panel.chrome-surface.chrome-surface--shown{
   display:flex !important;
   pointer-events:none;
   opacity:0;
-}
-
-.scalping-dom-root.chrome-surface.chrome-surface--closing{
-  pointer-events:none;
-  opacity:0;
-  transform:translateX(10px);
 }
 
 /* --- Trade / diary overlays --- */

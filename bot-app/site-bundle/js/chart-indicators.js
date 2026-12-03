@@ -254,16 +254,16 @@ createIndicatorSettingsDialog
 await Promise.all(
 [
 import(
-"./indicators/rsi-pane.js?v=eac4a600"
+"./indicators/rsi-pane.js?v=d7ad43e7"
 ),
 import(
 "./indicators/volume-pane.js?v=373ca7d3"
 ),
 import(
-"./indicators/ao-pane.js?v=558f240e"
+"./indicators/ao-pane.js?v=1967e11d"
 ),
 import(
-"./indicators/macd-pane.js?v=b26d22f8"
+"./indicators/macd-pane.js?v=4cd29a7d"
 ),
 import(
 "./indicators/moving-average.js?v=20ab4a92"
@@ -286,7 +286,7 @@ createPattern12IndicatorOverride
 "./indicators/pattern-12.js?v=4570161f"
 ),
 import(
-"./indicators/horizontal-volume.js?v=d1bbc0a9"
+"./indicators/horizontal-volume.js?v=3de959bd"
 ),
 import(
 "./indicators/volume-bubbles.js?v=e86f5f25"
@@ -396,7 +396,15 @@ legendEl.setAttribute(
 let legendStructureKey =
 "";
 
-chartWrap?.appendChild(
+const caption =
+chartWrap?.querySelector(
+".chart-symbol-caption"
+);
+
+(
+caption ||
+chartWrap
+)?.appendChild(
 legendEl
 );
 

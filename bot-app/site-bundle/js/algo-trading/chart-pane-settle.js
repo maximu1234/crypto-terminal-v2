@@ -5,7 +5,7 @@
  */
 import {
 createCoinsChartSwitchVeil
-} from "../terminal/terminal-chart-switch-veil.js?v=a93ba7fd";
+} from "../terminal/terminal-chart-switch-veil.js?v=484444ef";
 
 const RSI_SETTLE_MAX_FRAMES = 6;
 const RSI_SETTLE_WAIT_MS = 2000;

@@ -70,6 +70,21 @@ document.getElementById(
 
 }
 
+function userRsiLineLook(
+host
+){
+
+return {
+colorLines:
+host.userRsiPaneSettings?.colorLines ===
+true,
+lineColor:
+host.userRsiPaneSettings?.lineColor ||
+""
+};
+
+}
+
 export function applyEffectiveRsiPaneSettings(host, 
 flipPatch
 ){
@@ -86,9 +101,9 @@ host.normalizeRsiPaneSettings(
 flipPatch ||
 readFlipPanePatchFromDom(host)
 ),
-colorLines:
-host.userRsiPaneSettings?.colorLines ===
-true
+...userRsiLineLook(
+host
+)
 }
 );
 }else{
@@ -99,7 +114,9 @@ host.userRsiPaneSettings;
 host.applyRsiSeriesColorMode?.(
 host.rsiSeries,
 host.rsiPaneSettings.colorLines ===
-true
+true,
+host.rsiPaneSettings.lineColor ||
+""
 );
 syncRsiHudPeriod(host);
 syncRsiLevelDom(host);
@@ -118,9 +135,14 @@ return null;
 }
 
 return host.normalizeRsiPaneSettings(
-rsiPaneSettingsFromFlipPrefs(host, 
+{
+...rsiPaneSettingsFromFlipPrefs(host, 
 readFlipPanePatchFromDom(host)
+),
+...userRsiLineLook(
+host
 )
+}
 );
 
 }
@@ -143,7 +165,10 @@ host.normalizeRsiPaneSettings(
 ...host.userRsiPaneSettings,
 colorLines:
 next?.colorLines ===
-true
+true,
+lineColor:
+next?.lineColor ||
+""
 }
 );
 
@@ -717,7 +742,43 @@ host.rsiPaneSettings
 
 }
 
+function algoPaneDragActive(){
+
+return document.body?.classList.contains(
+"coins-layout-dragging-v"
+) ||
+document.body?.classList.contains(
+"coins-layout-dragging-h"
+);
+
+}
+
 export function scheduleResizeAlgoCharts(host){
+
+/*
+ * Пока тянут разделитель, размер и отрисовка должны случиться
+ * в том же кадре. Иначе applyOptions очищает холст, а
+ * scheduleRebuild рисует его только на следующем кадре —
+ * график мигает на каждом движении мыши.
+ */
+if(
+algoPaneDragActive()
+){
+
+if(
+host.algoResizeRaf
+){
+cancelAnimationFrame(
+host.algoResizeRaf
+);
+host.algoResizeRaf =
+0;
+}
+
+host.resizeAlgoCharts();
+return;
+
+}
 
 if(
 host.algoResizeRaf

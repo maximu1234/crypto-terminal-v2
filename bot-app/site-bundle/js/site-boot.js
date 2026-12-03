@@ -1,55 +1,57 @@
+import "./appearance-theme.js?v=ac275520";
+
 import {
 initAlertMonitor
-} from "./alert-monitor.js?v=54dc0499";
+} from "./alert-monitor.js?v=fe659ba9";
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=eccc3f9e";
+} from "./auth-ui.js?v=016fd2ac";
 
 import {
 isAlertsPage
-} from "./cloud-sync-throttle.js?v=3c85c6a2";
+} from "./cloud-sync-throttle.js?v=9c6598be";
 
 import {
 isAlgoReducedCloudClient,
 isAlgoBotLiteShell,
 isAlgoTradingPage,
 isScriptPage
-} from "./page-routes.js?v=4dc7f350";
+} from "./page-routes.js?v=e66023a9";
 
 import {
 initAlertsCloudSync,
 scheduleRegistryCloudSync
-} from "./alerts-cloud-sync.js?v=849224e8";
+} from "./alerts-cloud-sync.js?v=07f0feeb";
 
 import {
 stripAlertFlagsNotInRegistry
-} from "./alerts.js?v=c9f5f4f1";
+} from "./alerts.js?v=832c1bea";
 
 import {
 isCloudLoggedIn,
 isCloudLoggedInEffective,
 isCloudSyncEnabled,
 onCloudSyncChange
-} from "./cloud-sync.js?v=65dec5d9";
+} from "./cloud-sync.js?v=0b238f60";
 
 import {
 isSupabaseConfigured
-} from "./supabase-client.js?v=1c4904d5";
+} from "./supabase-client.js?v=79a67314";
 
 import {
 initExchangeContext
-} from "./market-api.js?v=a65f5c56";
+} from "./market-api.js?v=e0ff532c";
 
 import {
 initBybitNetworkUi
-} from "./bybit-network-ui.js?v=422fbeb0";
+} from "./bybit-network-ui.js?v=8fc8c1a7";
 
 import {
 resetBybitEndpoints,
 preloadBybitProxyConfig,
 warmBybitWorkerProxy
-} from "./bybit-fetch.js?v=a72b26f0";
+} from "./bybit-fetch.js?v=b74a9d79";
 
 import {
 ensureDrawToolsVisible
@@ -65,12 +67,12 @@ initFocusBlurAfterPick
 
 import {
 initDesktopAppUi
-} from "./desktop-app-ui.js?v=8d368158";
+} from "./desktop-app-ui.js?v=7d4a9471";
 
 import {
 initSiteHeader,
 enforceSiteHeaderAfterBoot
-} from "./site-header.js?v=bfe5f376";
+} from "./site-header.js?v=cbf74be6";
 
 import {
 FEATURE_NAV_PREF_EVENT,
@@ -130,7 +132,7 @@ return;
 }
 
 void import(
-"./statistics-background.js?v=cc2751f1"
+"./statistics-background.js?v=40649b74"
 ).then(
 m=>
 m.resumeStatsBackgroundJob?.()
@@ -154,7 +156,7 @@ return;
 }
 
 void import(
-"./script-scan-background.js?v=24e8ef5b"
+"./script-scan-background.js?v=5d8ddf29"
 ).then(
 m=>
 m.resumeScriptScanBackgroundJob?.()
@@ -172,7 +174,7 @@ err
 function stopScriptScanBackgroundFromBoot(){
 
 return import(
-"./script-scan-background.js?v=24e8ef5b"
+"./script-scan-background.js?v=5d8ddf29"
 ).then(
 m=>
 m.stopScriptScanBackground?.()
@@ -202,7 +204,7 @@ return;
 }
 
 void import(
-"./algo-trading/desktop-site-boot.js?v=8fdebff2"
+"./algo-trading/desktop-site-boot.js?v=99a2a52c"
 ).then(
 m=>
 m.bootAlgoDesktopBackgroundJobs?.()
@@ -226,7 +228,7 @@ return Promise.resolve();
 }
 
 return import(
-"./algo-trading/desktop-site-boot.js?v=8fdebff2"
+"./algo-trading/desktop-site-boot.js?v=99a2a52c"
 ).then(
 m=>
 m.stopAlgoDesktopBackgroundJobs?.()
@@ -564,7 +566,7 @@ isAlgoReducedCloudClient();
 if(
 !algoCloudLite
 ){
-import("./favorites-cloud-sync.js?v=02d4640e").then(
+import("./favorites-cloud-sync.js?v=709b2be0").then(
 ({ initFavoritesCloudSync })=>{
 initFavoritesCloudSync();
 }
