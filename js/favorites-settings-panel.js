@@ -5,11 +5,11 @@ import {
 isCloudLoggedIn,
 getCloudUserEmail,
 onCloudSyncChange
-} from "./cloud-sync.js?v=a86a55ec";
+} from "./cloud-sync.js?v=ba09263b";
 
 import {
 syncFavoritesCloudOnDemand
-} from "./favorites-cloud-sync.js?v=7df78aa0";
+} from "./favorites-cloud-sync.js?v=7b009a95";
 
 function setStatus(
 el,

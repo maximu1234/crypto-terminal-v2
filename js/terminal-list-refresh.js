@@ -5,7 +5,7 @@ import {
 readCoinsPrefs,
 writeCoinsPrefs,
 normalizeListRefreshMs
-} from "./terminal/terminal-prefs.js?v=03df250d";
+} from "./terminal/terminal-prefs.js?v=ad1efb7f";
 
 import {
 setTickerPollInterval
