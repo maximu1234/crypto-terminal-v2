@@ -79,7 +79,7 @@ isFavoritesAutoCloudDisabled,
 isAlertsCloudDisabled,
 isAutoDevicePullDisabled,
 scaleSupabasePollMs
-} from "./supabase-usage-prefs.js?v=70c6fc7f";
+} from "./supabase-usage-prefs.js?v=09e4f120";
 
 import {
 isAlgoBotLiteShell
@@ -1806,7 +1806,7 @@ readLanRemoteConn,
 isMultichartRemoteControlHost
 } =
 await import(
-"./algo-trading/bot-remote-client.js?v=7e74a284"
+"./algo-trading/bot-remote-client.js?v=cba0fd53"
 );
 
 if(
@@ -2532,7 +2532,7 @@ isFavoritesAutoCloudDisabled()
 return;
 }
 
-void import("./favorites-cloud-sync.js?v=1ffa916e").then(
+void import("./favorites-cloud-sync.js?v=f6c7d32f").then(
 m=>{
 m.applyFavoritesFromRealtimeRow(
 row
@@ -2670,7 +2670,7 @@ settingsChannel = channel;
 export async function mergeFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=1ffa916e");
+await import("./favorites-cloud-sync.js?v=f6c7d32f");
 
 return m.reconcileLocalFavoritesWithCloud();
 
@@ -2680,7 +2680,7 @@ return m.reconcileLocalFavoritesWithCloud();
 export async function pullFavoritesIfCloudNewer(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=1ffa916e");
+await import("./favorites-cloud-sync.js?v=f6c7d32f");
 
 await m.pullFavoritesFromCloudNow();
 return favoritesToCloudList(
@@ -2704,7 +2704,7 @@ return collectAllLocalDrawings();
 async function syncFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=1ffa916e");
+await import("./favorites-cloud-sync.js?v=f6c7d32f");
 
 await m.reconcileLocalFavoritesWithCloud();
 
@@ -2738,7 +2738,7 @@ return;
 }
 
 const m =
-await import("./favorites-cloud-sync.js?v=1ffa916e");
+await import("./favorites-cloud-sync.js?v=f6c7d32f");
 
 m.pushFavoritesAfterLocalEdit(
 favorites
@@ -4327,7 +4327,7 @@ try{
 const {
 clearAllTelegramChatCaches
 } =
-await import("./alerts-cloud/telegram-id.js?v=b1ce8305");
+await import("./alerts-cloud/telegram-id.js?v=669efab1");
 
 clearAllTelegramChatCaches();
 
@@ -4611,7 +4611,7 @@ return;
 try{
 
 const favoritesCloud =
-await import("./favorites-cloud-sync.js?v=1ffa916e");
+await import("./favorites-cloud-sync.js?v=f6c7d32f");
 
 if(
 !isFavoritesAutoCloudDisabled() &&
@@ -4625,7 +4625,7 @@ if(
 !isAlertsCloudDisabled()
 ){
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=1c1a403c");
+await import("./alerts-cloud-sync.js?v=d958163c");
 
 await alertsCloud.hydrateAlertsAfterAuth({
 force: true
@@ -4728,9 +4728,9 @@ await ensureCloudLoginResolved(
 );
 
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=1c1a403c");
+await import("./alerts-cloud-sync.js?v=d958163c");
 const { stripAlertFlagsNotInRegistry } =
-await import("./alerts.js?v=685507b7");
+await import("./alerts.js?v=b58a75ec");
 
 const stripOpts =
 isAlertsPage()

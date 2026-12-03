@@ -3,7 +3,7 @@
  */
 import {
 initWidgetDrawings
-} from "../chart-widget-host.js?v=eed49fcf";
+} from "../chart-widget-host.js?v=7acb1242";
 
 import {
 mountDrawToolbar,
