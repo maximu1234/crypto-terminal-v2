@@ -7,7 +7,7 @@ isTerminalPage
 
 import {
 consumeTerminalGridCoin
-} from "../terminal-multi-chart.js?v=5fd3a51a";
+} from "../terminal-multi-chart.js?v=a794e41b";
 
 import {
 isTerminalReplayActive
@@ -41,7 +41,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=59cf0983";
+} from "../alert-monitor.js?v=9f7816f2";
 
 import {
 getFavoriteGroup,
@@ -104,7 +104,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=64adc353"
+"../trade-open-positions.js?v=82e7b6a0"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;

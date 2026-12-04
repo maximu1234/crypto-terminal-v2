@@ -16,6 +16,7 @@ export function createMarketHub() {
   let generation = 0;
   let sequence = 0;
   const rejectedSymbols = new Set();
+  const retriedSymbols = new Set();
   let stopped = true;
   let socket = null;
   let publishTimer = 0;
@@ -58,8 +59,14 @@ export function createMarketHub() {
       const name = normalize(symbol);
       if (name) next.push(name);
     }
+    let revived = false;
+    for (const symbol of next) {
+      if (!rejectedSymbols.delete(symbol)) continue;
+      engines.get(symbol)?.clearMissing();
+      revived = true;
+    }
     const same = next.length === foreground.size && next.every((symbol) => foreground.has(symbol));
-    if (same) return;
+    if (same && !revived) return;
     foreground.clear();
     for (const symbol of next) foreground.add(symbol);
     generation += 1;
@@ -196,6 +203,15 @@ export function createMarketHub() {
     if (!symbol || rejectedSymbols.has(symbol)) return;
     rejectedSymbols.add(symbol);
     engines.get(symbol)?.markMissing();
+    if (retriedSymbols.has(symbol)) return;
+    retriedSymbols.add(symbol);
+    window.setTimeout(() => {
+      if (!rejectedSymbols.has(symbol) || !foreground.has(symbol)) return;
+      rejectedSymbols.delete(symbol);
+      engines.get(symbol)?.clearMissing();
+      generation += 1;
+      socket?.close();
+    }, 1500);
   }
 
   function handleMessage(raw) {
@@ -433,6 +449,13 @@ function createEngine(symbol) {
     },
     markMissing() {
       missing = true;
+      bookReady = false;
+      engine.bookReady = false;
+      dirty = true;
+    },
+    clearMissing() {
+      if (!missing) return;
+      missing = false;
       bookReady = false;
       engine.bookReady = false;
       dirty = true;

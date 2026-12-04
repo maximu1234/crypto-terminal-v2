@@ -13,7 +13,7 @@ FAVORITES_BY_EXCHANGE_KEY
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=82648c9e";
+} from "./cloud-sync.js?v=7a643f71";
 
 import {
 EXCHANGE_CHANGED_EVENT

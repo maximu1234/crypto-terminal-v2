@@ -2190,6 +2190,28 @@ let refreshInflight =
 null;
 let refreshAgain =
 false;
+let refreshQueued =
+false;
+
+function queueCachedOpenOrdersRefresh(){
+
+if(
+refreshQueued
+){
+return;
+}
+
+refreshQueued =
+true;
+queueMicrotask(
+()=>{
+refreshQueued =
+false;
+void refreshCachedOpenOrders();
+}
+);
+
+}
 
 export async function refreshCachedOpenOrders(){
 
@@ -2315,7 +2337,7 @@ event.detail.orders
 return;
 }
 
-void refreshCachedOpenOrders();
+queueCachedOpenOrdersRefresh();
 
 }
 );
@@ -2330,7 +2352,7 @@ event.detail?.skipChartOrdersSync
 return;
 }
 
-void refreshCachedOpenOrders();
+queueCachedOpenOrdersRefresh();
 
 }
 );

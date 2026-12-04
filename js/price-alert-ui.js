@@ -12,15 +12,15 @@ formatRsiAlertLevel,
 isMacdAlert,
 isOscillatorAlert,
 isRsiAlert
-} from "./alerts.js?v=c1da141d";
+} from "./alerts.js?v=58991a7d";
 
 import {
 isCloudLoggedInEffective
-} from "./cloud-sync.js?v=82648c9e";
+} from "./cloud-sync.js?v=7a643f71";
 
 import {
 getTelegramChatId
-} from "./alerts-cloud-sync.js?v=d4fe1720";
+} from "./alerts-cloud-sync.js?v=8f2b416c";
 
 import {
 formatPrice,

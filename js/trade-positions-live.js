@@ -8,7 +8,7 @@ subscribeTicker
 import {
 getAllCachedPositions,
 applyLiveMarkPrice
-} from "./trade-positions-cache.js?v=858df4f3";
+} from "./trade-positions-cache.js?v=9aefdd1b";
 
 const unsubBySymbol =
 new Map();

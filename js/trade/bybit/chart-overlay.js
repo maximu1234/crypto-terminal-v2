@@ -4300,7 +4300,7 @@ host?.getSymbol?.()
 
 if(
 !sym ||
-!position
+dragStop
 ){
 return;
 }
@@ -4312,16 +4312,25 @@ tradePositionIpcOptions(
 position
 )
 );
+const live =
+cached &&
+Number(
+cached.size
+) >
+0
+? cached
+: null;
 
 if(
-dragStop
+!live
+){
+
+if(
+!position
 ){
 return;
 }
 
-if(
-!cached
-){
 position =
 null;
 pendingStopPrice =

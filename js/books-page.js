@@ -9,15 +9,15 @@ import {
   getVolumeStateForSymbol,
   saveVolumeStateForSymbol
 } from "./trade/bybit/volume-presets.js?v=7d0ef0d1";
-import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=9a57c511";
-import { createMarketHub } from "./terminal-dom/market-feed.js?v=216b1cc8";
+import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=6e0fe7a1";
+import { createMarketHub } from "./terminal-dom/market-feed.js?v=cc54f420";
 import { startTradeStreamBridge } from "./trade/bybit/stream-bridge.js?v=993d438b";
 import { createDomView } from "./terminal-dom/dom-view.js?v=cd9d3022";
-import { createDomTrade } from "./terminal-dom/dom-trade.js?v=05433228";
+import { createDomTrade } from "./terminal-dom/dom-trade.js?v=eca9a9ca";
 import { normalizeSymbol } from "./terminal-dom/price-math.js?v=40d387cb";
-import { initWidgetDrawings } from "./chart-widget-host.js?v=00a67007";
-import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=49308788";
-import { loadTradeExchangeModules } from "./trade/module-router.js?v=f49cd3f1";
+import { initWidgetDrawings } from "./chart-widget-host.js?v=101ee0ab";
+import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=af1a7b45";
+import { loadTradeExchangeModules } from "./trade/module-router.js?v=f089b70e";
 import { chartLevelsFromDrawings } from "./terminal-dom/chart-levels.js?v=be1e0cc5";
 import { mountQwertyKeyInput } from "./qwerty-key-input.js?v=7ac067d9";
 import { getTerminalBlueSymbols } from "./favorites.js?v=d5f9b002";
@@ -193,22 +193,27 @@ export function mountBooksPage() {
     const kept = book.view.captureLook();
     book.view.attach(session);
     book.view.applyLook(book.look || kept);
-    void tradeModulesReady.then(() => paintBookChart(book));
+    void tradeModulesReady.then(() => showBookChart(book, book.symbol));
   }
 
-  function paintBookChart(book) {
-    if (!books.includes(book)) return;
-    requestAnimationFrame(() => {
-      if (!books.includes(book)) return;
+  function showBookChart(book, symbol) {
+    if (!books.includes(book) || book.symbol !== symbol) return;
+    applyChartScale();
+    const loaded = book.chart?.load(symbol, book.interval);
+    whenChartReady(book, () => {
+      if (!books.includes(book) || book.symbol !== symbol) return;
       applyChartScale();
-      const loaded = book.chart?.load(book.symbol, book.interval);
-      whenChartReady(book, () => {
-        if (!books.includes(book)) return;
-        applyChartScale();
-        attachChartChrome(book);
-        void Promise.resolve(loaded).then((applied) => {
-          if (applied && books.includes(book)) armBookLines(book);
-        });
+      attachChartChrome(book);
+      const arm = () => {
+        if (books.includes(book) && book.symbol === symbol) armBookLines(book);
+      };
+      void Promise.resolve(loaded).then((applied) => {
+        if (!books.includes(book) || book.symbol !== symbol) return;
+        if (applied) {
+          arm();
+          return;
+        }
+        void Promise.resolve(book.chart?.load(symbol, book.interval)).then(() => arm());
       });
     });
   }
@@ -323,17 +328,27 @@ export function mountBooksPage() {
   }
 
   function whenChartReady(book, done) {
-    let tries = 0;
-    const tick = () => {
-      if (!book.chart) return;
-      if (book.chart.chart && book.chart.series) {
-        done();
-        return;
-      }
-      if (tries++ > 40) return;
-      requestAnimationFrame(tick);
+    book.chartReadyWatch?.disconnect?.();
+    let settled = false;
+    const finish = () => {
+      if (settled || !books.includes(book)) return;
+      if (!(book.chart?.chart && book.chart?.series)) return;
+      settled = true;
+      book.chartReadyWatch?.disconnect?.();
+      book.chartReadyWatch = null;
+      done();
     };
-    requestAnimationFrame(tick);
+    const observer = new ResizeObserver(finish);
+    book.chartReadyWatch = observer;
+    if (book.chartMount) observer.observe(book.chartMount);
+    let frames = 0;
+    const poll = () => {
+      if (settled || !books.includes(book)) return;
+      finish();
+      if (settled || frames++ > 180) return;
+      requestAnimationFrame(poll);
+    };
+    requestAnimationFrame(poll);
   }
 
   function attachChartChrome(book) {
@@ -628,13 +643,7 @@ export function mountBooksPage() {
     book.drawingTools?.onSymbolChange?.();
     book.refreshVolume?.();
     syncChartLevels(book);
-    void tradeModulesReady.then(() => {
-      if (!books.includes(book) || book.symbol !== symbol) return null;
-      book.disposeLines?.arm?.(symbol);
-      return book.chart?.load(symbol, book.interval);
-    }).then((applied) => {
-      if (applied && books.includes(book) && book.symbol === symbol) armBookLines(book);
-    });
+    void tradeModulesReady.then(() => showBookChart(book, symbol));
     syncFeed();
     scheduleSave();
   }
@@ -645,6 +654,8 @@ export function mountBooksPage() {
     books.splice(index, 1);
     if (menuState?.anchor === book.tfButton || menuState?.anchor === book.drawButton) closeMenu();
     if (volumeMenu?.book === book) closeVolumeMenu();
+    book.chartReadyWatch?.disconnect?.();
+    book.chartReadyWatch = null;
     book.disposeLines?.();
     book.drawingTools?.destroy?.();
     book.chart?.destroy?.();

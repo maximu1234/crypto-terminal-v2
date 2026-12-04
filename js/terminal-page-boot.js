@@ -16,7 +16,7 @@ CHART_BUILD_ID,
 CHART_PAGE_ENTRY,
 TERMINAL_ENTRY,
 jsUrl
-} from "./asset-manifest.js?v=aa88a9fe";
+} from "./asset-manifest.js?v=f4318eb0";
 
 function isDesktopTradeMode(){
 
@@ -42,7 +42,7 @@ if(
 ){
 tradeDesktopBootPromise =
 import(
-"./trade-desktop-boot.js?v=4fbae048"
+"./trade-desktop-boot.js?v=4523b8ef"
 );
 }
 
@@ -68,7 +68,7 @@ if(
 ){
 tradeWebBootPromise =
 import(
-"./trade-web/boot.js?v=6da1f7d6"
+"./trade-web/boot.js?v=b8ad7c87"
 );
 }
 
@@ -371,7 +371,7 @@ isDesktopTradeMode()
 ){
 const dom =
 await import(
-"./terminal-dom/mount.js?v=5e84b80a"
+"./terminal-dom/mount.js?v=278fc490"
 );
 dom.mountTerminalDom();
 }
