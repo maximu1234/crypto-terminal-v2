@@ -4,11 +4,11 @@
  */
 import {
 listCachedPositionsForSymbol
-} from "../trade-positions-cache.js?v=b264be59";
+} from "../trade-positions-cache.js?v=858df4f3";
 
 import {
 listCachedOpenOrders
-} from "../trade-chart-orders.js?v=38c2b5a1";
+} from "../trade-chart-orders.js?v=e5f8ac2e";
 
 import {
 formatTradePnl,
@@ -1103,7 +1103,14 @@ result.message ||
 "Не удалось обновить"
 );
 schedule();
+return;
 }
+
+window.dispatchEvent(
+new CustomEvent(
+"trade-open-positions-changed"
+)
+);
 
 }
 

@@ -2,13 +2,14 @@
  * Жест и вид заявки — из стакана. На Bybit уходит тот же путь,
  * что у графика Терминала: placeOrder, openPosition, trading-stop.
  */
-import { openWidgetMarketPosition } from "../trade/bybit/market-entry.js?v=466d459b";
+import { openWidgetMarketPosition } from "../trade/bybit/market-entry.js?v=db5863c5";
 import {
   getCachedPosition,
   listCachedPositionsForSymbol,
-  removeTradePositionFromCache
+  removeTradePositionFromCache,
+  upsertTradePositionInCache
 } from "../trade/bybit/positions-cache.js?v=bb80aa1a";
-import { listCachedOpenOrders } from "../trade/bybit/chart-orders.js?v=c9dada0f";
+import { listCachedOpenOrders } from "../trade/bybit/chart-orders.js?v=30678702";
 import {
   formatUnits,
   parsePriceUnits,
@@ -57,7 +58,7 @@ export function createDomTrade(getSymbol) {
       positionQty: qty,
       averageUnits: avg,
       orders,
-      volumeUsdt: 0,
+      volumeUsdt: Math.abs(qty) * unitsToNumber(avg),
       seq
     };
   }
@@ -93,12 +94,10 @@ export function createDomTrade(getSymbol) {
         }
       } else if (command.type === "stop-loss" || command.type === "take-profit") {
         const target = command.type === "stop-loss" ? "sl" : "tp";
-        const result = await trading.setPositionStop(
-          symbol,
-          target,
-          Number(priceText(command.units))
-        );
+        const price = Number(priceText(command.units));
+        const result = await trading.setPositionStop(symbol, target, price);
         if (result?.ok === false) window.alert(result.message || "Не удалось поставить защиту");
+        else rememberStop(symbol, target, price);
       } else if (command.type === "cancel") {
         await cancelIds(symbol, command.ids, trading);
       } else if (command.type === "move") {
@@ -134,8 +133,14 @@ export function createDomTrade(getSymbol) {
 
   async function cancelIds(symbol, ids, trading) {
     const list = ids || [];
-    if (list.includes("pos-sl")) await trading.cancelPositionStop(symbol, "sl");
-    if (list.includes("pos-tp")) await trading.cancelPositionStop(symbol, "tp");
+    if (list.includes("pos-sl")) {
+      const result = await trading.cancelPositionStop(symbol, "sl");
+      if (result?.ok !== false) rememberStop(symbol, "sl", 0);
+    }
+    if (list.includes("pos-tp")) {
+      const result = await trading.cancelPositionStop(symbol, "tp");
+      if (result?.ok !== false) rememberStop(symbol, "tp", 0);
+    }
     for (const id of list) {
       if (id === "pos-sl" || id === "pos-tp" || String(id).startsWith("opt-")) continue;
       await trading.cancelOrder(symbol, id);
@@ -145,8 +150,14 @@ export function createDomTrade(getSymbol) {
 
   async function moveIds(symbol, ids, units, trading) {
     const price = Number(priceText(units));
-    if (ids.includes("pos-sl")) await trading.setPositionStop(symbol, "sl", price);
-    if (ids.includes("pos-tp")) await trading.setPositionStop(symbol, "tp", price);
+    if (ids.includes("pos-sl")) {
+      const result = await trading.setPositionStop(symbol, "sl", price);
+      if (result?.ok !== false) rememberStop(symbol, "sl", price);
+    }
+    if (ids.includes("pos-tp")) {
+      const result = await trading.setPositionStop(symbol, "tp", price);
+      if (result?.ok !== false) rememberStop(symbol, "tp", price);
+    }
     for (const id of ids) {
       if (id === "pos-sl" || id === "pos-tp") continue;
       const order = listCachedOpenOrders(symbol).find((row) => String(row.orderId) === String(id));
@@ -182,6 +193,16 @@ export function createDomTrade(getSymbol) {
       return;
     }
     removeTradePositionFromCache(symbol, options);
+    window.dispatchEvent(new CustomEvent("trade-open-positions-changed"));
+  }
+
+  function rememberStop(symbol, target, price) {
+    const position = getCachedPosition(symbol);
+    if (!position) return;
+    const next = { ...position, _optimistic: false };
+    if (target === "sl") next.stopLoss = price;
+    else next.takeProfit = price;
+    upsertTradePositionInCache(next);
     window.dispatchEvent(new CustomEvent("trade-open-positions-changed"));
   }
 

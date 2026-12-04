@@ -3,7 +3,7 @@
  */
 import {
 cssUrl
-} from "./asset-manifest.js?v=83147eae";
+} from "./asset-manifest.js?v=aa88a9fe";
 
 import {
 isWatchlistPage
@@ -11,27 +11,27 @@ isWatchlistPage
 
 import {
 initTradeExchangeSettings
-} from "./trade-exchange-settings.js?v=57984410";
+} from "./trade-exchange-settings.js?v=287c9c85";
 
 import {
 initTradeVolumePresets
-} from "./trade-volume-presets.js?v=abca4952";
+} from "./trade-volume-presets.js?v=7121d332";
 
 import {
 initTradeLeverageSettings
-} from "./trade-leverage-settings.js?v=dd01a341";
+} from "./trade-leverage-settings.js?v=72fa15c0";
 
 import {
 initTradeMarketEntry
-} from "./trade-market-entry.js?v=0d532236";
+} from "./trade-market-entry.js?v=00aa3b3c";
 
 import {
 initTradeBookPanel
-} from "./trade-book-panel.js?v=5aa27eef";
+} from "./trade-book-panel.js?v=f36d6f25";
 
 import {
 loadTradeExchangeModules
-} from "./trade/module-router.js?v=66b3dbf0";
+} from "./trade/module-router.js?v=f49cd3f1";
 
 import {
 getActiveExchangeId
@@ -176,7 +176,7 @@ const {
 initExchangeTradingGate
 } =
 await import(
-"./exchange-trading-gate.js?v=74af6972"
+"./exchange-trading-gate.js?v=6afc2dbd"
 );
 
 await initExchangeTradingGate();
@@ -196,7 +196,7 @@ const {
 initExchangeTradingGate
 } =
 await import(
-"./exchange-trading-gate.js?v=74af6972"
+"./exchange-trading-gate.js?v=6afc2dbd"
 );
 
 await initExchangeTradingGate();
@@ -214,7 +214,7 @@ const {
 initTradePositionsLive
 } =
 await import(
-"./trade-positions-live.js?v=2cfc1f61"
+"./trade-positions-live.js?v=057dacf1"
 );
 
 initTradePositionsLive();
@@ -243,7 +243,7 @@ const {
 initTradeOpenPositions
 } =
 await import(
-"./trade-open-positions.js?v=56264619"
+"./trade-open-positions.js?v=64adc353"
 );
 
 initTradeOpenPositions();
@@ -273,7 +273,7 @@ const {
 initTradePositionsCache
 } =
 await import(
-"./trade-positions-cache.js?v=b264be59"
+"./trade-positions-cache.js?v=858df4f3"
 );
 
 initTradePositionsCache();
@@ -327,7 +327,7 @@ const {
 initTradeChartOverlay
 } =
 await import(
-"./trade-chart-overlay.js?v=bb3a3f83"
+"./trade-chart-overlay.js?v=14f8288e"
 );
 
 initTradeChartOverlay();
@@ -336,7 +336,7 @@ const {
 initTradeChartOrders
 } =
 await import(
-"./trade-chart-orders.js?v=38c2b5a1"
+"./trade-chart-orders.js?v=e5f8ac2e"
 );
 
 initTradeChartOrders();
@@ -345,7 +345,7 @@ const {
 initTradeChartExecutionMarkers
 } =
 await import(
-"./trade-chart-execution-markers.js?v=9a06af4a"
+"./trade-chart-execution-markers.js?v=40e78343"
 );
 
 initTradeChartExecutionMarkers();

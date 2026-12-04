@@ -23,7 +23,7 @@ linkChartsCrosshair
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=e9de9c18";
+} from "./terminal/terminal-prefs.js?v=40aa1290";
 
 import {
 calculateRSI,
@@ -58,7 +58,7 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=499eaf23";
+} from "./chart-widget-host.js?v=00a67007";
 
 import {
 createCellLowerPanes
@@ -829,7 +829,7 @@ for(
 let i =
 0;
 i <
-12;
+60;
 i++
 ){
 
@@ -1005,9 +1005,34 @@ return 0;
 
 }
 
+let chartLoadAttempts =
+0;
+let loading =
+false;
+
 const resizeObserver =
 new ResizeObserver(
 ()=>{
+if(
+!chart
+){
+if(
+ensureChart() &&
+symbol &&
+!candles.length &&
+!loading &&
+chartLoadAttempts <
+3
+){
+chartLoadAttempts +=
+1;
+void load(
+symbol,
+tf
+);
+}
+return;
+}
 syncChartSize();
 }
 );
@@ -1557,6 +1582,10 @@ nextTf ||
 loadSeq++;
 const seq =
 loadSeq;
+loading =
+true;
+
+try{
 
 userAdjustedZoom =
 false;
@@ -1651,6 +1680,18 @@ console.warn(
 "Terminal screener chart pane:",
 err
 );
+
+}
+
+}finally{
+
+if(
+seq ===
+loadSeq
+){
+loading =
+false;
+}
 
 }
 

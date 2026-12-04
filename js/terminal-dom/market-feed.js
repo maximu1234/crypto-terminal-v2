@@ -15,6 +15,7 @@ export function createMarketHub() {
   const foreground = new Set();
   let generation = 0;
   let sequence = 0;
+  const rejectedSymbols = new Set();
   let stopped = true;
   let socket = null;
   let publishTimer = 0;
@@ -34,6 +35,7 @@ export function createMarketHub() {
       engine = createEngine(name);
       engines.set(name, engine);
     }
+    if (rejectedSymbols.has(name)) engine.markMissing();
     return engine;
   }
 
@@ -116,7 +118,7 @@ export function createMarketHub() {
     const topics = [];
     for (const engine of engines.values()) {
       const symbol = engine.session.symbol;
-      if (!foreground.has(symbol)) continue;
+      if (!foreground.has(symbol) || rejectedSymbols.has(symbol)) continue;
       topics.push(`orderbook.1000.${symbol}`);
       topics.push(`publicTrade.${symbol}`);
       topics.push(`tickers.${symbol}`);
@@ -168,11 +170,32 @@ export function createMarketHub() {
   }
 
   function sendOp(ws, op, topics) {
-    for (let offset = 0; offset < topics.length; offset += 10) {
-      const args = topics.slice(offset, offset + 10);
+    const groups = [];
+    if (op === "subscribe") {
+      const bySymbol = new Map();
+      for (const topic of topics) {
+        const symbol = topic.split(".").pop();
+        const group = bySymbol.get(symbol);
+        if (group) group.push(topic);
+        else bySymbol.set(symbol, [topic]);
+      }
+      groups.push(...bySymbol.values());
+    } else {
+      for (let offset = 0; offset < topics.length; offset += 10) {
+        groups.push(topics.slice(offset, offset + 10));
+      }
+    }
+    for (const args of groups) {
       if (!args.length || ws.readyState !== WebSocket.OPEN) continue;
       ws.send(JSON.stringify({ op, args }));
     }
+  }
+
+  function noteRejected(topic) {
+    const symbol = normalize(String(topic || "").split(".").pop());
+    if (!symbol || rejectedSymbols.has(symbol)) return;
+    rejectedSymbols.add(symbol);
+    engines.get(symbol)?.markMissing();
   }
 
   function handleMessage(raw) {
@@ -183,7 +206,10 @@ export function createMarketHub() {
       return;
     }
     if (root?.success === false) {
-      console.warn("[terminal-dom]", root.ret_msg || "subscribe failed");
+      const message = String(root.ret_msg || root.retMsg || "subscribe failed");
+      console.warn("[terminal-dom]", message);
+      const topic = /topic:([^,\s]+)/.exec(message)?.[1];
+      if (topic && /handler not found|invalid symbol/i.test(message)) noteRejected(topic);
     }
     const topic = root?.topic;
     const data = root?.data;
@@ -194,6 +220,7 @@ export function createMarketHub() {
       const engine = engines.get(symbol);
       if (!engine) return;
       const updateId = Number(data.u);
+      engine.noteBookPrices(data.b, data.a);
       const bids = readLevels(data.b);
       const asks = readLevels(data.a);
       const snapshot = root.type === "snapshot";
@@ -343,6 +370,7 @@ function createEngine(symbol) {
   let bookDirty = true;
   let clustersDirty = true;
   let bookReady = false;
+  let missing = false;
   let tickText = "0.01";
   let tickUnits = parsePriceUnits("0.01");
   let priceDecimals = 2;
@@ -375,11 +403,38 @@ function createEngine(symbol) {
       engine.filtersLoaded = filtersLoaded;
       dirty = true;
     },
+    noteBookPrices(bidRows, askRows) {
+      if (filtersLoaded) return;
+      let finest = 0;
+      let decimals = priceDecimals;
+      for (const row of [...(bidRows || []), ...(askRows || [])]) {
+        const text = String(row?.[0] ?? "").trim();
+        if (!text || /e/i.test(text)) continue;
+        const dot = text.indexOf(".");
+        const places = dot < 0 ? 0 : text.length - dot - 1;
+        if (places > decimals) decimals = places;
+        const tick = places > 0
+          ? parsePriceUnits(`0.${"0".repeat(places - 1)}1`)
+          : parsePriceUnits("1");
+        if (tick > 0 && (finest === 0 || tick < finest)) finest = tick;
+      }
+      if (decimals > priceDecimals) priceDecimals = Math.min(8, decimals);
+      if (finest > 0 && finest < tickUnits) {
+        tickUnits = finest;
+        dirty = true;
+      }
+    },
     forceResync() {
       bookReady = false;
       engine.bookReady = false;
       bookRefresh = false;
       syncedU = 0;
+      dirty = true;
+    },
+    markMissing() {
+      missing = true;
+      bookReady = false;
+      engine.bookReady = false;
       dirty = true;
     },
     applyBookSnapshot(updateId, bidRows, askRows) {
@@ -502,7 +557,8 @@ function createEngine(symbol) {
         lastUnits,
         changePercent: change,
         upTick,
-        bookReady: bookReady && publishedBids.length > 0 && publishedAsks.length > 0,
+        missing,
+        bookReady: !missing && bookReady && publishedBids.length > 0 && publishedAsks.length > 0,
         bids: publishedBids,
         asks: publishedAsks,
         bestBid: bestBid,

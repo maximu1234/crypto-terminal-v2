@@ -82,6 +82,13 @@ test("terminal dom stays bybit-only and off the website boot path", () => {
   assert.match(books, /mountVolume\(book\)/);
   assert.match(books, /trade-apply-position-volume/);
   assert.match(books, /mountStyleBar:\s*true/);
+  assert.match(books, /startTradeStreamBridge/);
+  assert.match(books, /mountQwertyKeyInput/);
+  assert.match(books, /getTerminalBlueSymbols/);
+  assert.match(books, /books-blue-flag/);
+  const trade = fs.readFileSync(path.join(dir, "dom-trade.js"), "utf8");
+  assert.match(trade, /rememberStop/);
+  assert.match(trade, /upsertTradePositionInCache/);
   assert.match(view, /books-volume-slot/);
   assert.match(nav, /WEB_HEADER_NAV_ITEMS\[1\],\s*BOOKS_NAV_ITEM/);
 });

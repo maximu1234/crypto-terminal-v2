@@ -18,14 +18,14 @@ import {
   placePending,
   moveStop,
   moveOrder
-} from "./trade-lite.js?v=3d780783";
+} from "./trade-lite.js?v=39c0b371";
 import {
   initMobileAlertsLite,
   createMobilePriceAlert
-} from "./alerts-lite.js?v=e93b4277";
+} from "./alerts-lite.js?v=c27fe2fa";
 import {
   openMobileAccount
-} from "./account.js?v=d631e656";
+} from "./account.js?v=55cda43d";
 import {
   mountMobileRsiPane
 } from "./terminal/rsi-pane.js?v=21a8d860";
@@ -516,7 +516,7 @@ export async function mountMobileTerminalPage(root) {
     }
     const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const { initDrawings } = await import("../drawings.js?v=db4fdee9");
+      const { initDrawings } = await import("../drawings.js?v=1d7e76d4");
       drawApi = initDrawings({
         chart: chartMount.chart,
         series: chartMount.series,

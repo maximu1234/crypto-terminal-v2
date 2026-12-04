@@ -4314,6 +4314,12 @@ position
 );
 
 if(
+dragStop
+){
+return;
+}
+
+if(
 !cached
 ){
 position =
@@ -4327,7 +4333,14 @@ invalidateBadgeLayoutCache();
 scheduleDraw(
 true
 );
+return;
 }
+
+position =
+cached;
+scheduleDraw(
+true
+);
 
 },
 {

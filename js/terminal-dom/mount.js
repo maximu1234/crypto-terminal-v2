@@ -6,10 +6,10 @@ import { getActiveExchangeId } from "../exchanges/context.js?v=16fdeacc";
 import { EXCHANGE_CHANGED_EVENT } from "../exchanges/context.js?v=16fdeacc";
 import {
   getTerminalLayoutCount
-} from "../terminal-multi-chart.js?v=046b126b";
-import { createMarketHub } from "./market-feed.js?v=76452625";
-import { createDomView } from "./dom-view.js?v=6c520ffb";
-import { createDomTrade } from "./dom-trade.js?v=5abbf4de";
+} from "../terminal-multi-chart.js?v=5fd3a51a";
+import { createMarketHub } from "./market-feed.js?v=216b1cc8";
+import { createDomView } from "./dom-view.js?v=cd9d3022";
+import { createDomTrade } from "./dom-trade.js?v=05433228";
 import { setTerminalDomKeyHandlers } from "./keys.js?v=540d9355";
 import { normalizeSymbol } from "./price-math.js?v=40d387cb";
 import { getActiveTradeVolumeUsdt } from "../trade/bybit/volume-presets.js?v=7d0ef0d1";
@@ -158,6 +158,8 @@ export function mountTerminalDom() {
     if (!name) return;
     symbol = name;
     const look = view?.captureLook() || readLook();
+    delete look.scale;
+    delete look.scaleSet;
     hub.retainSymbols([symbol]);
     const session = hub.get(symbol);
     view?.attach(session);

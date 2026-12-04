@@ -2,11 +2,11 @@ import "./appearance-theme.js?v=ac275520";
 
 import {
 initAlertMonitor
-} from "./alert-monitor.js?v=a548ce20";
+} from "./alert-monitor.js?v=59cf0983";
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=deb37246";
+} from "./auth-ui.js?v=8f604b68";
 
 import {
 isAlertsPage
@@ -22,18 +22,18 @@ isScriptPage
 import {
 initAlertsCloudSync,
 scheduleRegistryCloudSync
-} from "./alerts-cloud-sync.js?v=e3650843";
+} from "./alerts-cloud-sync.js?v=d4fe1720";
 
 import {
 stripAlertFlagsNotInRegistry
-} from "./alerts.js?v=2b52b998";
+} from "./alerts.js?v=c1da141d";
 
 import {
 isCloudLoggedIn,
 isCloudLoggedInEffective,
 isCloudSyncEnabled,
 onCloudSyncChange
-} from "./cloud-sync.js?v=d85e23ea";
+} from "./cloud-sync.js?v=82648c9e";
 
 import {
 isSupabaseConfigured
@@ -204,7 +204,7 @@ return;
 }
 
 void import(
-"./algo-trading/desktop-site-boot.js?v=476cfefa"
+"./algo-trading/desktop-site-boot.js?v=fb6ee2c1"
 ).then(
 m=>
 m.bootAlgoDesktopBackgroundJobs?.()
@@ -228,7 +228,7 @@ return Promise.resolve();
 }
 
 return import(
-"./algo-trading/desktop-site-boot.js?v=476cfefa"
+"./algo-trading/desktop-site-boot.js?v=fb6ee2c1"
 ).then(
 m=>
 m.stopAlgoDesktopBackgroundJobs?.()
@@ -566,7 +566,7 @@ isAlgoReducedCloudClient();
 if(
 !algoCloudLite
 ){
-import("./favorites-cloud-sync.js?v=ca552e50").then(
+import("./favorites-cloud-sync.js?v=c4dfdb9b").then(
 ({ initFavoritesCloudSync })=>{
 initFavoritesCloudSync();
 }

@@ -148,6 +148,24 @@ font-family:Menlo,Consolas,monospace;
 font-size:12px;
 font-weight:600;
 padding:0 6px;
+text-transform:uppercase;
+}
+
+body.books-page .books-blue-flag{
+width:16px;
+height:16px;
+padding:0;
+border:1px solid #2563eb;
+border-radius:2px;
+background:#3b82f6;
+cursor:pointer;
+flex:0 0 auto;
+}
+
+body.books-page .books-blue-flag:hover,
+body.books-page .books-blue-flag.is-open{
+background:#60a5fa;
+border-color:#60a5fa;
 }
 
 body.books-page .books-chart-tools{

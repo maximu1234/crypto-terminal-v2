@@ -9,14 +9,18 @@ import {
   getVolumeStateForSymbol,
   saveVolumeStateForSymbol
 } from "./trade/bybit/volume-presets.js?v=7d0ef0d1";
-import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=9cb0a0d8";
-import { createMarketHub } from "./terminal-dom/market-feed.js?v=76452625";
-import { createDomView } from "./terminal-dom/dom-view.js?v=6c520ffb";
-import { createDomTrade } from "./terminal-dom/dom-trade.js?v=5abbf4de";
+import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=9a57c511";
+import { createMarketHub } from "./terminal-dom/market-feed.js?v=216b1cc8";
+import { startTradeStreamBridge } from "./trade/bybit/stream-bridge.js?v=993d438b";
+import { createDomView } from "./terminal-dom/dom-view.js?v=cd9d3022";
+import { createDomTrade } from "./terminal-dom/dom-trade.js?v=05433228";
 import { normalizeSymbol } from "./terminal-dom/price-math.js?v=40d387cb";
-import { initWidgetDrawings } from "./chart-widget-host.js?v=499eaf23";
-import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=9785b156";
+import { initWidgetDrawings } from "./chart-widget-host.js?v=00a67007";
+import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=49308788";
+import { loadTradeExchangeModules } from "./trade/module-router.js?v=f49cd3f1";
 import { chartLevelsFromDrawings } from "./terminal-dom/chart-levels.js?v=be1e0cc5";
+import { mountQwertyKeyInput } from "./qwerty-key-input.js?v=7ac067d9";
+import { getTerminalBlueSymbols } from "./favorites.js?v=d5f9b002";
 
 const LAYOUT_KEY = "terminal_books_layout_v1";
 const DEFAULTS = [
@@ -98,7 +102,14 @@ export function mountBooksPage() {
   window.addEventListener("trade-open-positions-changed", bumpAccounts);
   window.addEventListener("trade-position-updated", bumpAccounts);
 
-    if (bybit()) {
+  const tradeModulesReady = (
+    bybit() ? loadTradeExchangeModules("bybit") : Promise.resolve()
+  ).catch((err) => {
+    console.warn("Books trade modules:", err);
+  });
+
+  if (bybit()) {
+    void startTradeStreamBridge();
     const seed = stored ? stored.books : DEFAULTS.map(([symbol, interval]) => ({ symbol, interval }));
     placing = true;
     for (const column of seed) addBook(column.symbol, column.interval, column.look);
@@ -182,14 +193,30 @@ export function mountBooksPage() {
     const kept = book.view.captureLook();
     book.view.attach(session);
     book.view.applyLook(book.look || kept);
+    void tradeModulesReady.then(() => paintBookChart(book));
+  }
+
+  function paintBookChart(book) {
+    if (!books.includes(book)) return;
     requestAnimationFrame(() => {
+      if (!books.includes(book)) return;
       applyChartScale();
-      void book.chart?.load(book.symbol, book.interval);
+      const loaded = book.chart?.load(book.symbol, book.interval);
       whenChartReady(book, () => {
+        if (!books.includes(book)) return;
         applyChartScale();
         attachChartChrome(book);
+        void Promise.resolve(loaded).then((applied) => {
+          if (applied && books.includes(book)) armBookLines(book);
+        });
       });
     });
+  }
+
+  function armBookLines(book) {
+    if (!book.disposeLines || !books.includes(book)) return;
+    book.disposeLines.arm?.(book.symbol);
+    book.chart?.syncChartSize?.();
   }
 
   function mountChart(book) {
@@ -201,6 +228,15 @@ export function mountBooksPage() {
     input.spellcheck = false;
     input.autocomplete = "off";
     input.setAttribute("aria-label", "Монета");
+    mountQwertyKeyInput(input, {
+      onInput() {
+        const upper = input.value.toUpperCase();
+        if (upper === input.value) return;
+        const pos = input.selectionStart ?? upper.length;
+        input.value = upper;
+        input.setSelectionRange(pos, pos);
+      }
+    });
     input.addEventListener("keydown", (event) => {
       if (event.key !== "Enter") return;
       const next = normalizeSymbol(input.value);
@@ -209,6 +245,27 @@ export function mountBooksPage() {
       if (next === book.symbol) return;
       event.preventDefault();
       retarget(book, next);
+    });
+    const blue = document.createElement("button");
+    blue.type = "button";
+    blue.className = "books-blue-flag";
+    blue.title = "Монеты с синим флагом";
+    blue.setAttribute("aria-label", "Монеты с синим флагом");
+    blue.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setActive(book);
+      const symbols = getTerminalBlueSymbols();
+      const items = symbols.length
+        ? symbols.map((symbol) => ({
+          id: symbol,
+          label: symbol,
+          current: symbol === book.symbol
+        }))
+        : [{ id: "", label: "Нет синих флагов", current: false }];
+      toggleMenu(blue, items, (item) => {
+        if (!item.id || item.id === book.symbol) return;
+        retarget(book, item.id);
+      });
     });
     const tools = document.createElement("div");
     tools.className = "books-chart-tools";
@@ -247,7 +304,7 @@ export function mountBooksPage() {
       })), (item) => pickDrawTool(book, item.id));
     });
     tools.append(tfButton, drawButton);
-    bar.append(input, tools);
+    bar.append(input, blue, tools);
     const mount = document.createElement("div");
     mount.className = "books-chart-mount";
     book.chartCell.append(bar, mount);
@@ -325,6 +382,7 @@ export function mountBooksPage() {
       }
     }
     syncChartLevels(book);
+    armBookLines(book);
   }
 
   function timeframeLabel(interval) {
@@ -559,6 +617,8 @@ export function mountBooksPage() {
 
   function retarget(book, symbol) {
     const look = book.view.captureLook();
+    delete look.scale;
+    delete look.scaleSet;
     book.symbol = symbol;
     book.symbolInput.value = symbol;
     book.accountKey = "";
@@ -568,7 +628,13 @@ export function mountBooksPage() {
     book.drawingTools?.onSymbolChange?.();
     book.refreshVolume?.();
     syncChartLevels(book);
-    void book.chart?.load(symbol, book.interval);
+    void tradeModulesReady.then(() => {
+      if (!books.includes(book) || book.symbol !== symbol) return null;
+      book.disposeLines?.arm?.(symbol);
+      return book.chart?.load(symbol, book.interval);
+    }).then((applied) => {
+      if (applied && books.includes(book) && book.symbol === symbol) armBookLines(book);
+    });
     syncFeed();
     scheduleSave();
   }
@@ -748,7 +814,10 @@ export function mountBooksPage() {
   }
 
   function bumpAccounts() {
-    for (const book of books) book.accountKey = "";
+    for (const book of books) {
+      book.trade?.bump?.();
+      book.accountKey = "";
+    }
   }
 
   function onKeyDown(event) {

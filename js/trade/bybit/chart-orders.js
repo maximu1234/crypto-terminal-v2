@@ -2185,3 +2185,156 @@ export function initTradeChartOrders(){
 return createTradeChartOrders();
 
 }
+
+let refreshInflight =
+null;
+let refreshAgain =
+false;
+
+export async function refreshCachedOpenOrders(){
+
+if(
+refreshInflight
+){
+refreshAgain =
+true;
+return refreshInflight;
+}
+
+refreshInflight =
+fetchCachedOpenOrders();
+
+try{
+return await refreshInflight;
+}finally{
+refreshInflight =
+null;
+
+if(
+refreshAgain
+){
+refreshAgain =
+false;
+return refreshCachedOpenOrders();
+}
+
+}
+
+}
+
+async function fetchCachedOpenOrders(){
+
+const api =
+tradingApi();
+
+if(
+!api?.getOpenOrders
+){
+publishOpenOrders(
+[]
+);
+return null;
+}
+
+const status =
+await api.getStatus?.();
+
+if(
+!status?.configured
+){
+publishOpenOrders(
+[]
+);
+return null;
+}
+
+try{
+const result =
+await api.getOpenOrders();
+
+if(
+!result?.ok
+){
+return result;
+}
+
+publishOpenOrders(
+result.orders
+);
+return result;
+}catch{
+return null;
+}
+
+}
+
+function installOpenOrdersCacheListener(){
+
+if(
+installOpenOrdersCacheListener.installed ||
+typeof window ===
+"undefined"
+){
+return;
+}
+
+installOpenOrdersCacheListener.installed =
+true;
+
+window.addEventListener(
+"trade-stream-orders",
+event=>{
+
+if(
+!Array.isArray(
+event.detail?.orders
+)
+){
+return;
+}
+
+publishOpenOrders(
+event.detail.orders
+);
+
+}
+);
+
+window.addEventListener(
+"trade-orders-refresh",
+event=>{
+
+if(
+Array.isArray(
+event.detail?.orders
+)
+){
+publishOpenOrders(
+event.detail.orders
+);
+return;
+}
+
+void refreshCachedOpenOrders();
+
+}
+);
+
+window.addEventListener(
+"trade-book-refresh",
+event=>{
+
+if(
+event.detail?.skipChartOrdersSync
+){
+return;
+}
+
+void refreshCachedOpenOrders();
+
+}
+);
+
+}
+
+installOpenOrdersCacheListener();

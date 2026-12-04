@@ -18,7 +18,9 @@ import {
 } from "./order-rules.js?v=fdee6824";
 
 const SCALES = [1, 2, 5, 10, 25];
+const SCALE_KEY = "terminal_dom_scale_by_symbol_v1";
 const ORDER_GUTTER = 46;
+const DIGIT_FONT = 'Verdana, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
 const RIGHT_PAD = 56;
 const BG = "#0C0F14";
 const WHITE = "#FFFFFF";
@@ -94,6 +96,7 @@ export function createDomLadder(canvas, hooks) {
   const askMap = new Map();
   const cols = [];
   const ordersAt = new Map();
+  let entryHit = null;
 
   function scaleFactor() {
     return SCALES[clamp(state.scaleIndex, 0, SCALES.length - 1)];
@@ -101,9 +104,15 @@ export function createDomLadder(canvas, hooks) {
 
   function attach(session) {
     state.session = session;
-    state.scaleTouched = false;
     state.follow = true;
     state.center = 0;
+    const factor = savedScale(session?.symbol);
+    if (factor) {
+      state.scaleTouched = true;
+      state.scaleIndex = SCALES.indexOf(factor);
+    } else {
+      state.scaleTouched = false;
+    }
   }
 
   function recenter() {
@@ -117,6 +126,7 @@ export function createDomLadder(canvas, hooks) {
     if (index < 0) return;
     state.scaleTouched = true;
     state.scaleIndex = index;
+    storeScale(state.session?.symbol, factor);
     draw();
   }
 
@@ -155,8 +165,11 @@ export function createDomLadder(canvas, hooks) {
     if (look.candleColumn >= 16) state.colW = look.candleColumn;
     if (look.volumeSens > 0) state.volSens = clamp(look.volumeSens, 0.25, 8);
     if (look.clusterMinutes > 0) state.clusterMinutes = look.clusterMinutes;
-    if (look.scaleSet) setScaleFactor(look.scale);
-    else draw();
+    if (look.scaleSet && state.session?.symbol && !savedScale(state.session.symbol)) {
+      setScaleFactor(look.scale);
+    } else {
+      draw();
+    }
   }
 
   function resize() {
@@ -181,6 +194,10 @@ export function createDomLadder(canvas, hooks) {
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, width, height);
     const frame = state.session?.frame;
+    if (frame?.missing) {
+      paint("нет такой монеты", 12, MUTED, false, 12, height / 2);
+      return;
+    }
     if (!frame?.bookReady || !frame.bids?.length || !frame.asks?.length) {
       paint("загрузка стакана", 12, MUTED, false, 12, height / 2);
       return;
@@ -238,13 +255,15 @@ export function createDomLadder(canvas, hooks) {
     ctx.stroke();
 
     const hasPos = frame.positionQty !== 0 && frame.averageUnits > 0 && frame.lastUnits > 0;
+    const closeAt = frame.positionQty > 0 ? edges.bidRow : edges.askLevel;
+    const markUnits = hasPos && closeAt > 0 ? closeAt : frame.lastUnits;
     const pnl = hasPos
-      ? (unitsToNumber(frame.lastUnits) - unitsToNumber(frame.averageUnits)) * frame.positionQty
+      ? (unitsToNumber(markUnits) - unitsToNumber(frame.averageUnits)) * frame.positionQty
       : 0;
     const entry = hasPos ? floorUnits(frame.averageUnits, state.step) : 0;
-    const lastLevel = hasPos ? floorUnits(frame.lastUnits, state.step) : 0;
-    const posLo = Math.min(entry, lastLevel);
-    const posHi = Math.max(entry, lastLevel);
+    const market = hasPos ? floorUnits(markUnits, state.step) : 0;
+    const posLo = Math.min(entry, market);
+    const posHi = Math.max(entry, market);
     const hoverPrice = state.hoverRow >= 0 && state.hoverRow < state.rows
       ? floorUnits(state.top - state.hoverRow * state.step, state.step)
       : null;
@@ -255,7 +274,7 @@ export function createDomLadder(canvas, hooks) {
     }
     paintChartLevels();
     paintHover(frame, edges, font, hasPos, hoverPrice);
-    paintEntry(frame, hasPos, pnl);
+    paintEntry(frame, hasPos);
   }
 
   function paintRow(i, frame, edges, font, hasPos, pnl, posLo, posHi, hoverPrice, lane, fillUsd, columns) {
@@ -283,7 +302,7 @@ export function createDomLadder(canvas, hooks) {
 
     if (hasOrder) {
       ctx.fillStyle = longOrder ? BUY_ORDER : SELL_ORDER;
-      ctx.fillRect(state.bookX, y, state.width - state.bookX, state.rowH);
+      ctx.fillRect(state.bookX, y, Math.max(0, bookRight - state.bookX), state.rowH);
     } else if (lit && isAsk) {
       ctx.fillStyle = bestAsk ? ASK_HOT : ASK_BG;
       ctx.fillRect(state.bookX, y, bodyWidth, state.rowH);
@@ -333,17 +352,28 @@ export function createDomLadder(canvas, hooks) {
       const qtyLabel = bookAmount(usd, qty, spreadRow);
       paint(qtyLabel, font, WHITE, false, state.bookX + 4, y + state.rowH / 2);
     }
-    if (hasOrder) drawBadge(working.kind, font, y);
+    if (hasOrder) {
+      const badge = drawBadge(working.kind, font, y);
+      if (working.kind === "StopLoss" || working.kind === "TakeProfit") {
+        const risk = stopRiskUsd(frame, working.exactUnits > 0 ? working.exactUnits : price);
+        if (risk !== 0) {
+          drawRiskPin(
+            signedStake(risk),
+            font,
+            badge,
+            working.kind === "StopLoss" ? SL_BADGE : TP_BADGE
+          );
+        }
+      }
+    }
 
     const round = Math.round(price / state.step) % 10 === 0;
-    const shown = groupPrice(formatUnits(price, frame.priceDecimals));
-    const strong = (lit && (round || spreadRow)) || hasOrder || inPos;
+    const shown = groupPrice(formatUnits(working?.exactUnits > 0 ? working.exactUnits : price, frame.priceDecimals));
+    const strong = (lit && (round || spreadRow)) || hasOrder;
     const priceWidth = measure(shown, font, strong);
     paint(shown, font, lit || hasOrder || inPos ? WHITE : MUTED, strong, bookRight - 4 - priceWidth, y + state.rowH / 2);
-    if (hasOrder) {
-      const tag = `$ ${compactUsd(working.usd)}`;
-      const tagW = measure(tag, font, true);
-      paint(tag, font, WHITE, true, state.width - 4 - tagW, y + state.rowH / 2);
+    if (hasOrder && working.usd > 0) {
+      drawEdgeTag(stakeText(working.usd), font, y, longOrder ? BID : ASK);
     }
 
     const levels = state.session?.levels || [];
@@ -409,18 +439,35 @@ export function createDomLadder(canvas, hooks) {
     return protectionRole(price, edges.bidRow, edges.askLevel, frame.positionQty) != null;
   }
 
-  function paintEntry(frame, hasPos, pnl) {
-    if (!hasPos) return;
-    const y = ((state.top - frame.averageUnits) / state.step) * state.rowH + state.rowH / 2;
-    if (y < -state.rowH || y > state.height + state.rowH) return;
-    ctx.strokeStyle = pnl >= 0 ? BID : ASK;
-    ctx.lineWidth = 2;
+  function paintEntry(frame, hasPos) {
+    entryHit = null;
+    if (!hasPos || !(state.step > 0) || !(state.rowH > 0)) return;
+    const index = Math.round((state.top - frame.averageUnits) / state.step);
+    const y = index * state.rowH;
+    if (y < -state.rowH || y > state.height) return;
+    const font = clamp(state.rowFont, 8, 20);
+    const sideColor = frame.positionQty > 0 ? BID : ASK;
+    entryHit = drawBadge("Entry", font, y, sideColor);
+    const notional = frame.volumeUsdt > 0
+      ? frame.volumeUsdt
+      : Math.abs(frame.positionQty) * unitsToNumber(frame.averageUnits);
+    drawEdgeTag(stakeText(notional), font, y, sideColor);
+  }
+
+  function drawEdgeTag(text, font, y, color) {
+    const height = Math.max(1, state.rowH - 2);
+    const width = Math.max(1, RIGHT_PAD - 2);
+    const left = state.width - RIGHT_PAD;
+    const top = y + 1;
+    ctx.fillStyle = color;
+    ctx.fillRect(left, top, width, height);
+    ctx.save();
     ctx.beginPath();
-    ctx.moveTo(state.bookX, y);
-    ctx.lineTo(state.priceX, y);
-    ctx.stroke();
-    const sign = pnl > 0 ? "+" : "";
-    drawPill(`${sign}${compactUsd(pnl)}$`, pnl >= 0 ? BID : ASK, WHITE, state.priceX - 2, y, state.rowFont);
+    ctx.rect(left, top, width, height);
+    ctx.clip();
+    const textW = measure(text, font, true);
+    paint(text, font, WHITE, true, left + Math.max(2, (width - textW) / 2), y + state.rowH / 2);
+    ctx.restore();
   }
 
   function layoutColumns(width) {
@@ -508,23 +555,39 @@ export function createDomLadder(canvas, hooks) {
     const dragging = state.drag?.moved ? new Set(state.drag.ids) : null;
     for (const order of frame.orders || []) {
       if (dragging?.has(order.id)) continue;
-      addOrder(order);
+      if (order.role === "StopLoss" || order.role === "TakeProfit") addStop(order);
+      else addOrder(order);
     }
     if (state.drag?.moved && state.drag.row >= 0 && state.drag.row < state.rows && state.drag.mark) {
       const price = floorUnits(state.top - state.drag.row * state.step, state.step);
-      ordersAt.set(price, state.drag.mark);
+      ordersAt.set(price, { ...state.drag.mark, exactUnits: price });
     }
   }
 
   function addOrder(order) {
     const price = floorUnits(order.units, state.step);
-    const prev = ordersAt.get(price) || { usd: 0, buy: false, sell: false, kind: "None" };
+    putOrder(price, order, 0);
+  }
+
+  function addStop(order) {
+    putOrder(stopRow(order.units), order, order.units);
+  }
+
+  function stopRow(units) {
+    if (!(state.step > 0)) return floorUnits(units, state.step);
+    const index = Math.round((state.top - units) / state.step);
+    return floorUnits(state.top - index * state.step, state.step);
+  }
+
+  function putOrder(price, order, exactUnits) {
+    const prev = ordersAt.get(price) || { usd: 0, buy: false, sell: false, kind: "None", exactUnits: 0 };
     const kind = strongerMark(prev.kind, order.role || "Limit");
     ordersAt.set(price, {
       usd: prev.usd + order.qty * unitsToNumber(order.units),
       buy: prev.buy || order.side === "Buy",
       sell: prev.sell || order.side === "Sell",
-      kind
+      kind,
+      exactUnits: exactUnits > 0 ? exactUnits : prev.exactUnits
     });
   }
 
@@ -568,14 +631,71 @@ export function createDomLadder(canvas, hooks) {
     return `${pct.toFixed(2)}%`;
   }
 
-  function drawBadge(kind, font, y) {
-    const letters = kind === "StopLoss" ? "SL" : kind === "TakeProfit" ? "TP" : kind === "Stop" ? "S" : "L";
+  function drawBadge(kind, font, y, color) {
+    const letters = kind === "StopLoss" ? "SL"
+      : kind === "TakeProfit" ? "TP"
+        : kind === "Entry" ? "E"
+          : kind === "Stop" ? "S" : "L";
     const label = `× ${letters}`;
     const width = measure(label, font, true) + 8;
     const left = state.bookX - 2 - width;
-    ctx.fillStyle = kind === "StopLoss" ? SL_BADGE : kind === "TakeProfit" ? TP_BADGE : ORDER_BADGE;
-    ctx.fillRect(left, y + 1, width, Math.max(1, state.rowH - 2));
+    const top = y + 1;
+    const height = Math.max(1, state.rowH - 2);
+    ctx.fillStyle = color || (kind === "StopLoss" ? SL_BADGE : kind === "TakeProfit" ? TP_BADGE : ORDER_BADGE);
+    ctx.fillRect(left, top, width, height);
     paint(label, font, WHITE, true, left + 4, y + state.rowH / 2);
+    return { left, top, width, height };
+  }
+
+  function drawRiskPin(text, font, badge, color) {
+    const size = clamp(font, 8, 20);
+    const width = Math.max(percentPlaqueWidth(size), Math.ceil(measure(text, size, true) + 10));
+    const height = Math.max(state.rowH, size + 2);
+    const right = badge.left + badge.width;
+    const left = Math.max(1, right - width);
+    const top = badge.top + badge.height;
+    const boxW = Math.max(8, right - left);
+    ctx.fillStyle = color;
+    ctx.fillRect(left, top, boxW, height);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, top, boxW, height);
+    ctx.clip();
+    const textW = measure(text, size, true);
+    paint(text, size, WHITE, true, left + Math.max(2, (boxW - textW) / 2), top + height / 2);
+    ctx.restore();
+  }
+
+  function percentPlaqueWidth(font) {
+    return Math.ceil(measure("0.00%", font, true) + 10);
+  }
+
+  function stopRiskUsd(frame, units) {
+    const stop = unitsToNumber(units);
+    const avg = unitsToNumber(frame.averageUnits);
+    if (!(stop > 0) || !(avg > 0) || !frame.positionQty) return 0;
+    return (stop - avg) * frame.positionQty;
+  }
+
+  function stakeText(usd) {
+    const abs = Math.abs(usd);
+    if (!(abs > 0)) return "0$";
+    if (abs >= 1000) return `${compactUsd(abs)}$`;
+    if (abs >= 100) return `${Math.round(abs)}$`;
+    if (abs >= 10) return `${trimStake(abs, 1)}$`;
+    return `${trimStake(abs, 2)}$`;
+  }
+
+  function signedStake(usd) {
+    const body = stakeText(Math.abs(usd));
+    if (usd < 0) return `-${body}`;
+    if (usd > 0) return `+${body}`;
+    return body;
+  }
+
+  function trimStake(value, digits) {
+    const text = value.toFixed(digits);
+    return digits === 0 ? text : text.replace(/0+$/, "").replace(/\.$/, "");
   }
 
   function drawPill(value, background, foreground, right, yCenter, font) {
@@ -589,14 +709,14 @@ export function createDomLadder(canvas, hooks) {
   }
 
   function paint(value, size, color, bold, x, y) {
-    ctx.font = `${bold ? 700 : 500} ${size}px Menlo, Consolas, monospace`;
+    ctx.font = `${bold ? 700 : 500} ${size}px ${DIGIT_FONT}`;
     ctx.fillStyle = color;
     ctx.textBaseline = "middle";
     ctx.fillText(value, x, y);
   }
 
   function measure(value, size, bold) {
-    ctx.font = `${bold ? 700 : 500} ${size}px Menlo, Consolas, monospace`;
+    ctx.font = `${bold ? 700 : 500} ${size}px ${DIGIT_FONT}`;
     return ctx.measureText(value).width;
   }
 
@@ -632,13 +752,24 @@ export function createDomLadder(canvas, hooks) {
   function idsAt(level, match) {
     const ids = [];
     for (const order of state.session?.frame?.orders || []) {
-      if (floorUnits(order.units, state.step) === level && match(order)) ids.push(order.id);
+      if (!match(order)) continue;
+      const snapped = order.role === "StopLoss" || order.role === "TakeProfit"
+        ? stopRow(order.units)
+        : floorUnits(order.units, state.step);
+      if (snapped === level) ids.push(order.id);
     }
     return ids;
   }
 
   function onBadge(point) {
     return state.bookX > 0 && point.x >= state.bookX - ORDER_GUTTER && point.x < state.bookX && orderAt(point) !== 0;
+  }
+
+  function entryAt(point) {
+    const hit = entryHit;
+    if (!hit) return false;
+    return point.x >= hit.left && point.x < hit.left + hit.width
+      && point.y >= hit.top && point.y < hit.top + hit.height;
   }
 
   function orderAt(point) {
@@ -690,6 +821,16 @@ export function createDomLadder(canvas, hooks) {
   function onPointerDown(event) {
     const point = pointOf(event);
     state.press = point;
+    if (entryAt(point)) {
+      event.preventDefault();
+      if (event.button !== 0) {
+        post({ type: "close" });
+        return;
+      }
+      state.drag = { entry: true };
+      canvas.setPointerCapture?.(event.pointerId);
+      return;
+    }
     if (event.button === 0 && onBadge(point)) {
       const level = orderAt(point);
       const mark = ordersAt.get(level);
@@ -738,9 +879,11 @@ export function createDomLadder(canvas, hooks) {
     if (split !== state.splitHover) state.splitHover = split;
     canvas.style.cursor = split || state.drag?.split
       ? "ew-resize"
-      : state.drag?.ids || onBadge(point)
-        ? "ns-resize"
-        : "default";
+      : entryAt(point) || state.drag?.entry
+        ? "pointer"
+        : state.drag?.ids || onBadge(point)
+          ? "ns-resize"
+          : "default";
     const row = rowAt(point.y);
     if (row !== state.hoverRow || ((state.stopArmed || state.protectArmed) && Math.abs(point.x - state.hoverX) > 0.5)) {
       state.hoverRow = row;
@@ -749,6 +892,7 @@ export function createDomLadder(canvas, hooks) {
     } else {
       state.hoverX = point.x;
     }
+    if (state.drag?.entry) return;
     if (state.drag?.ids) {
       if (Math.abs(point.y - state.press.y) > 3) state.drag.moved = true;
       const next = rowAt(point.y);
@@ -776,7 +920,10 @@ export function createDomLadder(canvas, hooks) {
 
   function onPointerUp(event) {
     const point = pointOf(event);
-    if (state.drag?.ids) {
+    if (state.drag?.entry) {
+      const moved = state.press && Math.abs(point.y - state.press.y) > 3;
+      if (!moved) post({ type: "close" });
+    } else if (state.drag?.ids) {
       const inside = point.y >= 0 && point.y <= state.height;
       if (inside && state.drag.moved && state.drag.ids.length) {
         const to = priceAt(point.y);
@@ -791,7 +938,7 @@ export function createDomLadder(canvas, hooks) {
   }
 
   function leave() {
-    if (state.drag?.split || state.drag?.scroll || state.drag?.ids) return;
+    if (state.drag?.split || state.drag?.scroll || state.drag?.ids || state.drag?.entry) return;
     state.hoverRow = -1;
     state.hoverX = -1;
     state.splitHover = false;
@@ -825,6 +972,7 @@ export function createDomLadder(canvas, hooks) {
     if (event.shiftKey) {
       state.scaleTouched = true;
       state.scaleIndex = clamp(state.scaleIndex - dir, 0, SCALES.length - 1);
+      storeScale(state.session?.symbol, scaleFactor());
     } else if (event.ctrlKey) {
       state.volSens = clamp(state.volSens * (dir > 0 ? 0.8 : 1.25), 0.25, 8);
     } else if (state.step > 0) {
@@ -841,6 +989,19 @@ export function createDomLadder(canvas, hooks) {
     const rect = canvas.getBoundingClientRect();
     return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   }
+
+  function onSymbolScale(event) {
+    const symbol = event.detail?.symbol;
+    const factor = Number(event.detail?.factor);
+    if (!symbol || symbol !== state.session?.symbol) return;
+    const index = SCALES.indexOf(factor);
+    if (index < 0 || (state.scaleTouched && state.scaleIndex === index)) return;
+    state.scaleTouched = true;
+    state.scaleIndex = index;
+    draw();
+  }
+
+  window.addEventListener("terminal-dom-scale", onSymbolScale);
 
   canvas.addEventListener("pointerdown", onPointerDown);
   canvas.addEventListener("pointermove", onPointerMove);
@@ -947,8 +1108,39 @@ export function createDomLadder(canvas, hooks) {
     },
     get shownScaleUsd() {
       return state.shownScaleUsd;
+    },
+    destroy() {
+      window.removeEventListener("terminal-dom-scale", onSymbolScale);
     }
   };
+}
+
+function readScaleMap() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SCALE_KEY) || "{}");
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function savedScale(symbol) {
+  if (!symbol) return 0;
+  const factor = Number(readScaleMap()[symbol]);
+  return SCALES.includes(factor) ? factor : 0;
+}
+
+function storeScale(symbol, factor) {
+  if (!symbol || !SCALES.includes(factor)) return;
+  const map = readScaleMap();
+  if (map[symbol] === factor) return;
+  map[symbol] = factor;
+  try {
+    localStorage.setItem(SCALE_KEY, JSON.stringify(map));
+  } catch {
+    /* ignore */
+  }
+  window.dispatchEvent(new CustomEvent("terminal-dom-scale", { detail: { symbol, factor } }));
 }
 
 function protectionLabel(role) {
