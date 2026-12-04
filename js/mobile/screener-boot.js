@@ -12,7 +12,7 @@ import {
 } from "./viewport.js?v=09b0598a";
 import {
   mountMobileNav
-} from "./nav.js?v=9e5b616a";
+} from "./nav.js?v=bd66eb80";
 import {
   mountMobileScreenerPage
 } from "./screener-page.js?v=31788ff6";

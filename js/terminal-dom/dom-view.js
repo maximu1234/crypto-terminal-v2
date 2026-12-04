@@ -3,7 +3,7 @@
  * Объём сделки берётся из пресетов Терминала сверху, не из кнопок под стаканом.
  * Компактный режим — для страницы нескольких стаканов: крестик и узкий тикер.
  */
-import { createDomLadder } from "./dom-ladder.js?v=f7e505e4";
+import { createDomLadder } from "./dom-ladder.js?v=70e541b9";
 import {
   compactUsd,
   percentText,
@@ -37,6 +37,12 @@ export function createDomView(host, hooks) {
   const changeEl = document.createElement("span");
   changeEl.className = "terminal-dom-change";
   titleRow.append(symbolEl, changeEl);
+  let volumeSlot = null;
+  if (compact) {
+    volumeSlot = document.createElement("div");
+    volumeSlot.className = "books-volume-slot";
+    titleRow.append(volumeSlot);
+  }
   if (compact && hooks.onClose) {
     const close = document.createElement("button");
     close.type = "button";
@@ -273,6 +279,7 @@ export function createDomView(host, hooks) {
 
   return {
     root,
+    volumeSlot,
     pulse,
     attach,
     destroy,
@@ -280,6 +287,7 @@ export function createDomView(host, hooks) {
     applyLook,
     setStopArmed: (armed) => ladder.setStopArmed(armed),
     setProtectArmed: (armed) => ladder.setProtectArmed(armed),
+    setChartLevels: (levels) => ladder.setChartLevels(levels),
     redraw: () => ladder.draw()
   };
 

@@ -4,7 +4,7 @@
 import {
   initAuthUi,
   mountCloudAuthPanelInSettings
-} from "../auth-ui.js?v=a824e650";
+} from "../auth-ui.js?v=deb37246";
 
 let sheet = null;
 let ready = null;

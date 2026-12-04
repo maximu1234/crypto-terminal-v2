@@ -3,7 +3,7 @@
  */
 import {
 createScriptWidgetGrid
-} from "./script-page-widgets.js?v=b3bbcf71";
+} from "./script-page-widgets.js?v=6556c50c";
 
 import {
 getSharedPatternScanner,

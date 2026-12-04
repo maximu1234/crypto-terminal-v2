@@ -1,10 +1,10 @@
 import {
 loadAllAlerts
-} from "./alerts.js?v=6527811e";
+} from "./alerts.js?v=2b52b998";
 
 import {
 purgeAlertGarbageFromCloud
-} from "./alerts-cloud/garbage-purge.js?v=637190b1";
+} from "./alerts-cloud/garbage-purge.js?v=c46a6568";
 
 const CONFIRM_PHRASE =
 "PURGE_ALERT_GARBAGE";

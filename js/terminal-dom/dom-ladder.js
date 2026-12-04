@@ -7,6 +7,7 @@ import {
   floorUnits,
   formatUnits,
   groupPrice,
+  parsePriceUnits,
   unitsToNumber
 } from "./price-math.js?v=40d387cb";
 import {
@@ -85,7 +86,8 @@ export function createDomLadder(canvas, hooks) {
     height: 1,
     drag: null,
     press: null,
-    splitHover: false
+    splitHover: false,
+    chartLevels: []
   };
 
   const bidMap = new Map();
@@ -251,6 +253,7 @@ export function createDomLadder(canvas, hooks) {
     for (let i = 0; i < state.rows; i++) {
       paintRow(i, frame, edges, font, hasPos, pnl, posLo, posHi, hoverPrice, lane, fillUsd, columns);
     }
+    paintChartLevels();
     paintHover(frame, edges, font, hasPos, hoverPrice);
     paintEntry(frame, hasPos, pnl);
   }
@@ -355,6 +358,25 @@ export function createDomLadder(canvas, hooks) {
       ctx.stroke();
       ctx.setLineDash([]);
     }
+  }
+
+  function paintChartLevels() {
+    const levels = state.chartLevels;
+    if (!levels.length || !(state.step > 0) || !(state.rowH > 0)) return;
+    ctx.save();
+    ctx.lineWidth = 1;
+    for (const level of levels) {
+      const units = parsePriceUnits(level.price);
+      if (!(units > 0)) continue;
+      const y = Math.round((state.top - units) / state.step) * state.rowH + 0.5;
+      if (y < 0 || y > state.height) continue;
+      ctx.strokeStyle = level.color || "#3b82f6";
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(state.width, y);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   function paintHover(frame, edges, font, hasPos, hoverPrice) {
@@ -847,6 +869,10 @@ export function createDomLadder(canvas, hooks) {
     setProtectArmed(armed) {
       if (state.protectArmed === armed) return;
       state.protectArmed = armed;
+      draw();
+    },
+    setChartLevels(levels) {
+      state.chartLevels = Array.isArray(levels) ? levels : [];
       draw();
     },
     get following() {

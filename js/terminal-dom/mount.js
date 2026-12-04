@@ -6,13 +6,14 @@ import { getActiveExchangeId } from "../exchanges/context.js?v=16fdeacc";
 import { EXCHANGE_CHANGED_EVENT } from "../exchanges/context.js?v=16fdeacc";
 import {
   getTerminalLayoutCount
-} from "../terminal-multi-chart.js?v=272e770b";
+} from "../terminal-multi-chart.js?v=046b126b";
 import { createMarketHub } from "./market-feed.js?v=76452625";
-import { createDomView } from "./dom-view.js?v=2c268e62";
-import { createDomTrade } from "./dom-trade.js?v=cfda8b1a";
+import { createDomView } from "./dom-view.js?v=6c520ffb";
+import { createDomTrade } from "./dom-trade.js?v=5abbf4de";
 import { setTerminalDomKeyHandlers } from "./keys.js?v=540d9355";
 import { normalizeSymbol } from "./price-math.js?v=40d387cb";
 import { getActiveTradeVolumeUsdt } from "../trade/bybit/volume-presets.js?v=7d0ef0d1";
+import { onTerminalChartLevels } from "./chart-levels.js?v=be1e0cc5";
 
 const ENABLED_KEY = "scalping_dom_enabled_v1";
 const LOOK_KEY = "terminal_dom_look_v1";
@@ -33,6 +34,7 @@ export function mountTerminalDom() {
   let cDown = false;
   let resizeDrag = null;
   let resizeObserver = null;
+  let chartLevels = [];
 
   const trade = createDomTrade(() => symbol);
 
@@ -108,6 +110,7 @@ export function mountTerminalDom() {
       frame: () => hub.get(symbol).frame
     });
     view.applyLook(readLook());
+    view.setChartLevels(chartLevels);
     handle.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
       resizeDrag = {
@@ -314,6 +317,10 @@ export function mountTerminalDom() {
     if (document.hidden) releaseMods();
   });
 
+  onTerminalChartLevels((levels) => {
+    chartLevels = levels;
+    view?.setChartLevels(levels);
+  });
   apply();
 }
 

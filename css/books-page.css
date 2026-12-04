@@ -43,9 +43,65 @@ cursor:default;
 
 body.books-page #books-grid{
 flex:1 1 auto;
+min-width:0;
 min-height:0;
 display:grid;
 background:#080a0e;
+}
+
+body.books-page .books-chart .chart-time-scale{
+flex:0 0 var(--books-time-h, 18px);
+height:var(--books-time-h, 18px);
+min-height:0;
+}
+
+body.books-page .books-chart .screener-chart > .drawings-layer{
+z-index:5;
+}
+
+body.books-page .coins-cell-trade-lines{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:6;
+}
+
+body.books-page .coins-cell-trade-badges{
+position:absolute;
+inset:0;
+z-index:7;
+pointer-events:none;
+}
+
+body.books-page .trade-pos-badge,
+body.books-page .trade-order-badge,
+body.books-page .trade-pos-handles{
+transform:translateY(-50%) scale(0.957);
+transform-origin:left center;
+}
+
+body.books-page[data-books-density="2"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.87);
+}
+
+body.books-page[data-books-density="4"] .trade-pos-badge,
+body.books-page[data-books-density="4"] .trade-order-badge{
+transform:translateY(-50%) scale(0.85);
+}
+
+body.books-page[data-books-density="4"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.773);
+}
+
+body.books-page[data-books-density="9"] .trade-pos-badge,
+body.books-page[data-books-density="9"] .trade-order-badge{
+transform:translateY(-50%) scale(0.744);
+}
+
+body.books-page[data-books-density="9"] .trade-pos-handles{
+transform:translateY(-50%) scale(0.676);
 }
 
 body.books-page .books-book,
@@ -94,29 +150,75 @@ font-weight:600;
 padding:0 6px;
 }
 
-body.books-page .books-tfs{
+body.books-page .books-chart-tools{
 display:flex;
 align-items:center;
-gap:2px;
+gap:4px;
 margin-left:auto;
 }
 
-body.books-page .books-tf{
+body.books-page .books-menu-btn{
 height:20px;
-padding:0 5px;
+min-width:22px;
+padding:0 6px;
 border:0;
 border-radius:3px;
 background:transparent;
-color:#8b93a1;
+color:#c5cad3;
 font-family:Menlo,Consolas,monospace;
 font-size:11px;
+line-height:20px;
+cursor:pointer;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+}
+
+body.books-page .books-draw-btn{
+width:22px;
+padding:0;
+}
+
+body.books-page .books-menu-btn:hover,
+body.books-page .books-menu-btn.is-open,
+body.books-page .books-menu-btn.is-current{
+background:#243044;
+color:#f4f6fa;
+}
+
+body.books-page .books-menu{
+position:fixed;
+z-index:80;
+min-width:118px;
+margin:0;
+padding:4px;
+border:1px solid #2c3548;
+border-radius:6px;
+background:#161b26;
+box-shadow:0 8px 20px rgba(0,0,0,.45);
+}
+
+body.books-page .books-menu button{
+display:block;
+width:100%;
+height:22px;
+margin:0;
+padding:0 8px;
+border:0;
+border-radius:4px;
+background:transparent;
+color:#d5d8e0;
+font-family:system-ui,sans-serif;
+font-size:12px;
+line-height:22px;
+text-align:left;
 cursor:pointer;
 }
 
-body.books-page .books-tf:hover,
-body.books-page .books-tf.is-current{
+body.books-page .books-menu button:hover,
+body.books-page .books-menu button.is-current{
 background:#243044;
-color:#f4f6fa;
+color:#fff;
 }
 
 body.books-page .books-chart-mount{
@@ -124,11 +226,213 @@ flex:1 1 auto;
 min-height:0;
 display:flex;
 flex-direction:column;
+position:relative;
+}
+
+body.books-page .books-volume-btn{
+width:20px;
+height:20px;
+padding:0;
+border:0;
+border-radius:3px;
+background:transparent;
+color:#9ca3af;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+
+body.books-page .books-volume-btn:hover,
+body.books-page .books-volume-btn.is-open{
+background:#1a2030;
+color:#f3f4f6;
+}
+
+body.books-page .books-volume-grid{
+width:12px;
+height:12px;
+background:radial-gradient(circle,#9ca3af 1.15px,transparent 1.45px);
+background-size:4px 4px;
+}
+
+body.books-page .books-volume-value{
+min-width:18px;
+max-width:52px;
+overflow:hidden;
+text-overflow:ellipsis;
+color:#e6e8ec;
+font:600 11px/16px system-ui,sans-serif;
+font-variant-numeric:tabular-nums;
+text-align:right;
+}
+
+body.books-page .books-volume-menu{
+position:fixed;
+z-index:80;
+min-width:148px;
+padding:8px;
+border:1px solid #374151;
+border-radius:8px;
+background:#171b21;
+box-shadow:0 12px 32px rgba(0,0,0,.45);
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+body.books-page .books-volume-row{
+display:flex;
+align-items:center;
+gap:6px;
+color:#9ca3af;
+font:11px/16px system-ui,sans-serif;
+}
+
+body.books-page .books-volume-row input[type="radio"]{
+width:14px;
+height:14px;
+margin:0;
+accent-color:#6366f1;
+}
+
+body.books-page .books-volume-row input[type="number"]{
+width:72px;
+height:22px;
+padding:0 6px;
+border:1px solid #374151;
+border-radius:4px;
+background:#13181e;
+color:#f3f4f6;
+font:600 12px/20px system-ui,sans-serif;
+-moz-appearance:textfield;
+appearance:textfield;
+}
+
+body.books-page .books-volume-row input[type="number"]::-webkit-outer-spin-button,
+body.books-page .books-volume-row input[type="number"]::-webkit-inner-spin-button{
+-webkit-appearance:none;
+margin:0;
+}
+
+body.books-page .draw-style-float{
+position:fixed;
+z-index:10050;
+display:flex;
+align-items:center;
+flex-wrap:nowrap;
+gap:3px;
+width:max-content;
+max-width:none;
+padding:2px 4px;
+background:#1e222d;
+border:1px solid #2a2e39;
+border-radius:6px;
+box-shadow:0 4px 16px rgba(0,0,0,.4);
+pointer-events:auto;
+}
+
+body.books-page .draw-style-float.hidden,
+body.books-page .draw-position-risk.hidden,
+body.books-page .draw-position-risk-apply.hidden,
+body.books-page .draw-popover.hidden{
+display:none;
+}
+
+body.books-page .draw-position-risk{
+display:flex;
+align-items:center;
+flex-wrap:nowrap;
+gap:3px;
+margin:0;
+font-size:11px;
+color:#9ca3af;
+white-space:nowrap;
+}
+
+body.books-page .draw-position-risk-label{
+flex:0 0 auto;
+font:600 11px/20px system-ui,sans-serif;
+}
+
+body.books-page .draw-position-risk-input{
+width:46px;
+height:20px;
+padding:0 4px;
+border:1px solid #374151;
+border-radius:4px;
+background:#13181e;
+color:#f8fafc;
+font-size:11px;
+-moz-appearance:textfield;
+appearance:textfield;
+}
+
+body.books-page .draw-position-risk-input::-webkit-outer-spin-button,
+body.books-page .draw-position-risk-input::-webkit-inner-spin-button{
+-webkit-appearance:none;
+margin:0;
+}
+
+body.books-page .draw-position-risk-apply{
+flex:0 0 auto;
+height:20px;
+min-width:26px;
+padding:0 6px;
+border:1px solid #2f7a4f;
+border-radius:4px;
+background:#14532d;
+color:#eafff2;
+font:700 11px/18px system-ui,sans-serif;
+cursor:pointer;
+white-space:nowrap;
+}
+
+body.books-page .draw-position-risk-apply--stops{
+border-color:#1d4ed8;
+background:#1e3a5f;
+color:#dbeafe;
+}
+
+body.books-page .draw-color-btn,
+body.books-page .draw-width-btn,
+body.books-page .draw-delete-one-btn{
+flex:0 0 auto;
+width:20px;
+height:20px;
+padding:0;
+border:0;
+border-radius:4px;
+background:transparent;
+color:#d1d4dc;
+font-size:13px;
+line-height:20px;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+
+body.books-page .draw-style-float--position .draw-delete-one-btn{
+background:#2a3140;
+color:#e6e8ec;
+}
+
+body.books-page .draw-color-stripe{
+display:block;
+width:14px;
+height:4px;
+border-radius:2px;
+background:#3b82f6;
+}
+
+body.books-page .draw-style-float--position .draw-color-btn,
+body.books-page .draw-style-float--position .draw-width-btn{
+display:none;
 }
 
 body.books-page .books-vsplit{
 background:#151a22;
-cursor:ew-resize;
+pointer-events:none;
 min-width:0;
 }
 

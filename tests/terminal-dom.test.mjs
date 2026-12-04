@@ -79,5 +79,9 @@ test("terminal dom stays bybit-only and off the website boot path", () => {
   const nav = fs.readFileSync(path.join(root, "js/site-header-nav-desktop.js"), "utf8");
   assert.doesNotMatch(books, /trade\/bingx|bingx-rest/);
   assert.match(books, /compact:\s*true/);
+  assert.match(books, /mountVolume\(book\)/);
+  assert.match(books, /trade-apply-position-volume/);
+  assert.match(books, /mountStyleBar:\s*true/);
+  assert.match(view, /books-volume-slot/);
   assert.match(nav, /WEB_HEADER_NAV_ITEMS\[1\],\s*BOOKS_NAV_ITEM/);
 });

@@ -4,12 +4,19 @@
  * Таймфрейм графика не меняет минуты панели объёмов свечей.
  */
 import { getActiveExchangeId, EXCHANGE_CHANGED_EVENT } from "./exchanges/context.js?v=16fdeacc";
-import { getActiveTradeVolumeUsdt } from "./trade/bybit/volume-presets.js?v=7d0ef0d1";
-import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=b33c965e";
+import {
+  getActiveTradeVolumeUsdt,
+  getVolumeStateForSymbol,
+  saveVolumeStateForSymbol
+} from "./trade/bybit/volume-presets.js?v=7d0ef0d1";
+import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=9cb0a0d8";
 import { createMarketHub } from "./terminal-dom/market-feed.js?v=76452625";
-import { createDomView } from "./terminal-dom/dom-view.js?v=2c268e62";
-import { createDomTrade } from "./terminal-dom/dom-trade.js?v=cfda8b1a";
+import { createDomView } from "./terminal-dom/dom-view.js?v=6c520ffb";
+import { createDomTrade } from "./terminal-dom/dom-trade.js?v=5abbf4de";
 import { normalizeSymbol } from "./terminal-dom/price-math.js?v=40d387cb";
+import { initWidgetDrawings } from "./chart-widget-host.js?v=499eaf23";
+import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=9785b156";
+import { chartLevelsFromDrawings } from "./terminal-dom/chart-levels.js?v=be1e0cc5";
 
 const LAYOUT_KEY = "terminal_books_layout_v1";
 const DEFAULTS = [
@@ -27,6 +34,14 @@ const TIMEFRAMES = [
   ["D", "D"],
   ["W", "W"]
 ];
+const DRAW_TOOLS = [
+  ["trendline", "Трендовая"],
+  ["hline", "Горизонтальная"],
+  ["channel", "Канал"],
+  ["fib", "Фибоначчи"],
+  ["long", "Лонг"],
+  ["short", "Шорт"]
+];
 
 export function mountBooksPage() {
   const grid = document.getElementById("books-grid");
@@ -36,6 +51,7 @@ export function mountBooksPage() {
   if (!grid) return;
 
   const desktop = !!window.cryptoTerminalDesktop?.isDesktop;
+  document.body.classList.add("trade-page");
   if (!desktop) {
     showGate("Стаканы открываются в приложении на компьютере.");
     return;
@@ -52,6 +68,11 @@ export function mountBooksPage() {
   let saveTimer = 0;
   let savedJson = "";
   let nextId = 1;
+  let placing = false;
+  let drawTool = "cursor";
+  let applyingDrawTool = false;
+  let menuState = null;
+  let volumeMenu = null;
 
   const stored = readLayout();
   if (stored) {
@@ -61,24 +82,29 @@ export function mountBooksPage() {
 
   addButton?.addEventListener("click", () => {
     if (!bybit()) return;
-    addBook("BTCUSDT", "1", null, 0);
+    addBook("BTCUSDT", "1", null);
   });
   window.addEventListener("keydown", onKeyDown, true);
   window.addEventListener("keyup", onKeyUp, true);
   window.addEventListener("blur", releaseMods);
   window.addEventListener(EXCHANGE_CHANGED_EVENT, syncFeed);
-  window.addEventListener("resize", () => {
-    for (const book of books) book.chart?.syncChartSize?.();
-  });
+  window.addEventListener("resize", () => applyChartScale());
   window.addEventListener("pagehide", saveNow);
+  window.addEventListener("trade-apply-position-volume", (event) => {
+    refreshVolumes(normalizeSymbol(event.detail?.symbol));
+  });
+  window.addEventListener("trade-volume-change", () => refreshVolumes(""));
   window.addEventListener("trade-cached-orders", bumpAccounts);
   window.addEventListener("trade-open-positions-changed", bumpAccounts);
   window.addEventListener("trade-position-updated", bumpAccounts);
 
     if (bybit()) {
     const seed = stored ? stored.books : DEFAULTS.map(([symbol, interval]) => ({ symbol, interval }));
-    if (!seed.length) layout();
-    for (const column of seed) addBook(column.symbol, column.interval, column.look, column.weight);
+    placing = true;
+    for (const column of seed) addBook(column.symbol, column.interval, column.look);
+    placing = false;
+    layout();
+    for (const book of books) openBook(book);
     if (!stored) saveNow();
   }
   syncFeed();
@@ -116,13 +142,12 @@ export function mountBooksPage() {
     return [...new Set(books.map((book) => book.symbol).filter(Boolean))];
   }
 
-  function addBook(symbol, interval, look, weight) {
-    rememberWeights();
+  function addBook(symbol, interval, look) {
     const book = {
       id: nextId++,
       symbol: normalizeSymbol(symbol) || "BTCUSDT",
       interval: interval || "1",
-      weight: weight > 1 ? weight : averageWeight(),
+      weight: 1,
       look: look || null,
       accountKey: "",
       bookCell: document.createElement("div"),
@@ -142,19 +167,29 @@ export function mountBooksPage() {
       frame: () => hub.get(book.symbol).frame
     });
     mountChart(book);
+    mountVolume(book);
     books.push(book);
     if (!active) setActive(book);
+    if (placing) return;
     layout();
+    openBook(book);
+    syncFeed();
+    scheduleSave();
+  }
+
+  function openBook(book) {
     const session = hub.get(book.symbol);
     const kept = book.view.captureLook();
     book.view.attach(session);
     book.view.applyLook(book.look || kept);
     requestAnimationFrame(() => {
-      book.chart?.syncChartSize?.();
-      book.chart?.load(book.symbol, book.interval);
+      applyChartScale();
+      void book.chart?.load(book.symbol, book.interval);
+      whenChartReady(book, () => {
+        applyChartScale();
+        attachChartChrome(book);
+      });
     });
-    syncFeed();
-    scheduleSave();
   }
 
   function mountChart(book) {
@@ -175,29 +210,52 @@ export function mountBooksPage() {
       event.preventDefault();
       retarget(book, next);
     });
-    const frames = document.createElement("div");
-    frames.className = "books-tfs";
-    for (const [label, value] of TIMEFRAMES) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "books-tf";
-      button.textContent = label;
-      button.classList.toggle("is-current", value === book.interval);
-      button.addEventListener("click", () => {
-        if (book.interval === value) return;
-        book.interval = value;
-        markFrames(book);
+    const tools = document.createElement("div");
+    tools.className = "books-chart-tools";
+    const tfButton = document.createElement("button");
+    tfButton.type = "button";
+    tfButton.className = "books-menu-btn";
+    tfButton.title = "Таймфрейм";
+    tfButton.textContent = timeframeLabel(book.interval);
+    tfButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleMenu(tfButton, TIMEFRAMES.map(([label, value]) => ({
+        id: value,
+        label,
+        current: value === book.interval
+      })), (item) => {
+        if (book.interval === item.id) return;
+        book.interval = item.id;
+        tfButton.textContent = item.label;
         book.chart?.load(book.symbol, book.interval);
         scheduleSave();
       });
-      frames.append(button);
-    }
-    bar.append(input, frames);
+    });
+    const drawButton = document.createElement("button");
+    drawButton.type = "button";
+    drawButton.className = "books-menu-btn books-draw-btn";
+    drawButton.title = "Рисование";
+    drawButton.setAttribute("aria-label", "Рисование");
+    drawButton.innerHTML = DRAW_ICON;
+    drawButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setActive(book);
+      toggleMenu(drawButton, DRAW_TOOLS.map(([id, label]) => ({
+        id,
+        label,
+        current: active === book && drawTool === id
+      })), (item) => pickDrawTool(book, item.id));
+    });
+    tools.append(tfButton, drawButton);
+    bar.append(input, tools);
     const mount = document.createElement("div");
     mount.className = "books-chart-mount";
     book.chartCell.append(bar, mount);
-    book.frames = frames;
+    book.tfButton = tfButton;
+    book.drawButton = drawButton;
     book.symbolInput = input;
+    book.chartMount = mount;
+    book.chartCell.addEventListener("pointerenter", () => setActive(book));
     book.chart = createTerminalScreenerChartPane({
       mountEl: mount,
       showRsi: false,
@@ -207,11 +265,296 @@ export function mountBooksPage() {
     });
   }
 
-  function markFrames(book) {
-    for (const button of book.frames?.querySelectorAll(".books-tf") || []) {
-      const value = TIMEFRAMES.find(([label]) => label === button.textContent)?.[1];
-      button.classList.toggle("is-current", value === book.interval);
+  function whenChartReady(book, done) {
+    let tries = 0;
+    const tick = () => {
+      if (!book.chart) return;
+      if (book.chart.chart && book.chart.series) {
+        done();
+        return;
+      }
+      if (tries++ > 40) return;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function attachChartChrome(book) {
+    if (book.chromeReady || !book.chart?.chart || !book.chart?.series) return;
+    book.chromeReady = true;
+    const chartEl = book.chart.getChartEl?.();
+    if (book.chartMount && !book.chartMount.querySelector(".draw-style-float")) {
+      book.chartMount.insertAdjacentHTML("beforeend", POSITION_BAR_HTML);
     }
+    book.disposeLines = mountCellTradeLines({
+      chartEl,
+      series: book.chart.series,
+      chart: book.chart.chart,
+      getSymbol: () => book.symbol,
+      getMarkPrice: () => {
+        const rows = book.chart?.getCandles?.() || [];
+        return Number(rows.at(-1)?.close) || 0;
+      }
+    });
+    book.drawingTools = initWidgetDrawings({
+      chart: book.chart.chart,
+      series: book.chart.series,
+      wrapEl: chartEl,
+      uiRoot: book.chartMount || chartEl,
+      toolsRoot: chartEl,
+      getSymbol: () => book.symbol,
+      getTf: () => book.interval,
+      getCandles: () => book.chart?.getCandles?.() || [],
+      isActive: () => active === book,
+      bindToolbar: false,
+      mountStyleBar: true,
+      barPosKey: `draw_bar_books_${book.id}`,
+      drawPriceAlerts: true
+    });
+    compactBooksPositionBars();
+    book.drawingTools?.addAfterRedrawListener?.(() => {
+      syncDrawToolWithEngine();
+      syncChartLevels(book);
+    });
+    if (active === book && drawTool !== "cursor" && book.drawingTools?.getTool?.() !== drawTool) {
+      applyingDrawTool = true;
+      try {
+        book.drawingTools?.setTool?.(drawTool);
+      } finally {
+        applyingDrawTool = false;
+      }
+    }
+    syncChartLevels(book);
+  }
+
+  function timeframeLabel(interval) {
+    return TIMEFRAMES.find(([, value]) => value === interval)?.[0] || interval || "1m";
+  }
+
+  function pickDrawTool(book, tool) {
+    applyingDrawTool = true;
+    try {
+      drawTool = drawTool === tool ? "cursor" : tool;
+      for (const item of books) {
+        if (item !== book) item.drawingTools?.setTool?.("cursor");
+      }
+      book.drawingTools?.pickDrawTool?.(drawTool);
+    } finally {
+      applyingDrawTool = false;
+    }
+    paintDrawButtons();
+  }
+
+  function paintDrawButtons() {
+    for (const item of books) {
+      item.drawButton?.classList.toggle("is-current", item === active && drawTool !== "cursor");
+    }
+  }
+
+  // После фигуры или отмены движок сам ставит cursor. Страничный drawTool
+  // сбрасываем сразу, иначе следующий setActive снова вооружает инструмент.
+  function syncDrawToolWithEngine() {
+    if (applyingDrawTool || drawTool === "cursor") return;
+    if (active && !active.drawingTools) return;
+    if (books.some((item) => item.drawingTools?.getTool?.() === drawTool)) return;
+    drawTool = "cursor";
+    paintDrawButtons();
+  }
+
+  function carryDrawTool(previous, book) {
+    if (drawTool === "cursor") return;
+    const engine = previous?.drawingTools || book?.drawingTools;
+    const engineTool = engine?.getTool?.();
+    if (engine && engineTool !== drawTool) {
+      drawTool = "cursor";
+      return;
+    }
+    if (!previous || previous === book || engineTool !== drawTool) return;
+    applyingDrawTool = true;
+    try {
+      previous.drawingTools?.setTool?.("cursor");
+      if (book?.drawingTools && book.drawingTools.getTool?.() !== drawTool) {
+        book.drawingTools.setTool(drawTool);
+      }
+    } finally {
+      applyingDrawTool = false;
+    }
+  }
+
+  function toggleMenu(anchor, items, onPick) {
+    if (menuState?.anchor === anchor) {
+      closeMenu();
+      return;
+    }
+    closeMenu();
+    closeVolumeMenu();
+    const menu = document.createElement("div");
+    menu.className = "books-menu";
+    for (const item of items) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = item.label;
+      button.classList.toggle("is-current", item.current);
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        onPick(item);
+        closeMenu();
+      });
+      menu.append(button);
+    }
+    document.body.append(menu);
+    const rect = anchor.getBoundingClientRect();
+    const box = menu.getBoundingClientRect();
+    let top = rect.bottom + 4;
+    if (top + box.height > window.innerHeight - 8) top = Math.max(8, rect.top - box.height - 4);
+    const left = Math.max(8, Math.min(rect.right - box.width, window.innerWidth - box.width - 8));
+    menu.style.left = `${Math.round(left)}px`;
+    menu.style.top = `${Math.round(top)}px`;
+    anchor.classList.add("is-open");
+    const onPointer = (event) => {
+      if (menu.contains(event.target) || anchor.contains(event.target)) return;
+      closeMenu();
+    };
+    const onKey = (event) => {
+      if (event.key === "Escape") closeMenu();
+    };
+    setTimeout(() => {
+      document.addEventListener("pointerdown", onPointer, true);
+      document.addEventListener("keydown", onKey, true);
+    }, 0);
+    menuState = { menu, anchor, onPointer, onKey };
+  }
+
+  function closeMenu() {
+    if (!menuState) return;
+    document.removeEventListener("pointerdown", menuState.onPointer, true);
+    document.removeEventListener("keydown", menuState.onKey, true);
+    menuState.anchor.classList.remove("is-open");
+    menuState.menu.remove();
+    menuState = null;
+  }
+
+  function mountVolume(book) {
+    const slot = book.view.volumeSlot;
+    if (!slot) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "books-volume-btn";
+    button.title = "Объём";
+    button.setAttribute("aria-label", "Объём");
+    button.innerHTML = `<span class="books-volume-grid"></span>`;
+    const value = document.createElement("span");
+    value.className = "books-volume-value";
+    slot.append(button, value);
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setActive(book);
+      toggleVolumeMenu(book, button);
+    });
+    book.volumeValue = value;
+    book.volumeButton = button;
+    book.refreshVolume = () => paintVolume(book);
+    paintVolume(book);
+  }
+
+  function paintVolume(book) {
+    const state = getVolumeStateForSymbol(book.symbol);
+    const amount = state.slots?.[state.activeIndex] ?? 0;
+    if (book.volumeValue) book.volumeValue.textContent = formatVolume(amount);
+    if (volumeMenu?.book === book) paintVolumeRows(volumeMenu.menu, book, state);
+  }
+
+  function refreshVolumes(symbol) {
+    for (const book of books) {
+      if (symbol && book.symbol !== symbol) continue;
+      book.refreshVolume?.();
+    }
+  }
+
+  function toggleVolumeMenu(book, anchor) {
+    if (volumeMenu?.book === book) {
+      closeVolumeMenu();
+      return;
+    }
+    closeMenu();
+    closeVolumeMenu();
+    const menu = document.createElement("div");
+    menu.className = "books-volume-menu";
+    document.body.append(menu);
+    const state = getVolumeStateForSymbol(book.symbol);
+    paintVolumeRows(menu, book, state);
+    const rect = anchor.getBoundingClientRect();
+    const box = menu.getBoundingClientRect();
+    let top = rect.bottom + 4;
+    if (top + box.height > window.innerHeight - 8) top = Math.max(8, rect.top - box.height - 4);
+    const left = Math.max(8, Math.min(rect.right - box.width, window.innerWidth - box.width - 8));
+    menu.style.left = `${Math.round(left)}px`;
+    menu.style.top = `${Math.round(top)}px`;
+    anchor.classList.add("is-open");
+    anchor.setAttribute("aria-expanded", "true");
+    const onPointer = (event) => {
+      if (menu.contains(event.target) || anchor.contains(event.target)) return;
+      closeVolumeMenu();
+    };
+    const onKey = (event) => {
+      if (event.key === "Escape") closeVolumeMenu();
+    };
+    setTimeout(() => {
+      document.addEventListener("pointerdown", onPointer, true);
+      document.addEventListener("keydown", onKey, true);
+    }, 0);
+    volumeMenu = { menu, anchor, book, onPointer, onKey };
+  }
+
+  function paintVolumeRows(menu, book, state) {
+    menu.replaceChildren();
+    const slots = state.slots || [];
+    for (let index = 0; index < slots.length; index += 1) {
+      const row = document.createElement("label");
+      row.className = "books-volume-row";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = `books-vol-${book.id}`;
+      radio.checked = index === state.activeIndex;
+      const field = document.createElement("input");
+      field.type = "number";
+      field.min = "0";
+      field.step = "any";
+      field.inputMode = "decimal";
+      field.value = String(slots[index] ?? 0);
+      field.setAttribute("aria-label", `Объём ${index + 1}`);
+      const commit = (makeActive) => {
+        const next = getVolumeStateForSymbol(book.symbol);
+        const parsed = Number(String(field.value).replace(",", "."));
+        next.slots[index] = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+        if (makeActive) next.activeIndex = index;
+        saveVolumeStateForSymbol(book.symbol, next);
+        refreshVolumes(book.symbol);
+      };
+      radio.addEventListener("change", () => commit(true));
+      field.addEventListener("change", () => commit(true));
+      field.addEventListener("keydown", (event) => {
+        event.stopPropagation();
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commit(true);
+        }
+      });
+      const mark = document.createElement("span");
+      mark.textContent = "$";
+      row.append(radio, field, mark);
+      menu.append(row);
+    }
+  }
+
+  function closeVolumeMenu() {
+    if (!volumeMenu) return;
+    document.removeEventListener("pointerdown", volumeMenu.onPointer, true);
+    document.removeEventListener("keydown", volumeMenu.onKey, true);
+    volumeMenu.anchor.classList.remove("is-open");
+    volumeMenu.anchor.setAttribute("aria-expanded", "false");
+    volumeMenu.menu.remove();
+    volumeMenu = null;
   }
 
   function retarget(book, symbol) {
@@ -222,7 +565,10 @@ export function mountBooksPage() {
     const session = hub.get(symbol);
     book.view.attach(session);
     book.view.applyLook(look);
-    book.chart?.load(symbol, book.interval);
+    book.drawingTools?.onSymbolChange?.();
+    book.refreshVolume?.();
+    syncChartLevels(book);
+    void book.chart?.load(symbol, book.interval);
     syncFeed();
     scheduleSave();
   }
@@ -231,6 +577,10 @@ export function mountBooksPage() {
     const index = books.indexOf(book);
     if (index < 0) return;
     books.splice(index, 1);
+    if (menuState?.anchor === book.tfButton || menuState?.anchor === book.drawButton) closeMenu();
+    if (volumeMenu?.book === book) closeVolumeMenu();
+    book.disposeLines?.();
+    book.drawingTools?.destroy?.();
     book.chart?.destroy?.();
     book.view.destroy();
     if (active === book) {
@@ -244,7 +594,10 @@ export function mountBooksPage() {
   }
 
   function setActive(book) {
+    const previous = active;
     active = book;
+    carryDrawTool(previous, book);
+    paintDrawButtons();
     for (const item of books) {
       item.view.setStopArmed(vDown && item === book);
       item.view.setProtectArmed(cDown && item === book);
@@ -255,7 +608,7 @@ export function mountBooksPage() {
     const parts = [];
     books.forEach((book, index) => {
       if (index) parts.push("4px");
-      parts.push(`${Math.max(1, book.weight)}fr`);
+      parts.push("1fr");
     });
     grid.style.gridTemplateColumns = parts.join(" ") || "1fr";
     grid.style.gridTemplateRows = books.length ? rowTemplate() : "1fr";
@@ -272,7 +625,6 @@ export function mountBooksPage() {
         split.className = "books-vsplit";
         split.style.gridColumn = String(column - 1);
         split.style.gridRow = "1 / span 3";
-        bindVertical(split, books[index - 1], book);
         grid.append(split);
       }
     });
@@ -285,59 +637,73 @@ export function mountBooksPage() {
       grid.append(split);
     }
     if (empty) empty.hidden = books.length > 0;
-    for (const book of books) book.chart?.syncChartSize?.();
+    applyChartScale();
+  }
+
+  function booksAxisPx(count) {
+    const n = Math.max(2, count);
+    if (n <= 3) return 11;
+    if (n <= 6) return 10;
+    return 9;
+  }
+
+  function booksTimePx(count) {
+    const n = Math.max(2, count);
+    if (n <= 3) return 22;
+    if (n <= 6) return 18;
+    return 16;
+  }
+
+  function booksDensity(count) {
+    const n = Math.max(2, count);
+    if (n <= 3) return "2";
+    if (n <= 6) return "4";
+    return "9";
+  }
+
+  function stableAxisWidth(labelPx) {
+    const canvas = stableAxisWidth.canvas || (stableAxisWidth.canvas = document.createElement("canvas"));
+    const ctx = canvas.getContext("2d");
+    ctx.font = `${labelPx}px -apple-system, BlinkMacSystemFont, 'Trebuchet MS', Roboto, Ubuntu, sans-serif`;
+    let labelW = 0;
+    for (const sample of ["100,000.00", "1,234.5678", "0.00001234"]) {
+      labelW = Math.max(labelW, ctx.measureText(sample).width);
+    }
+    return Math.max(56, Math.min(120, Math.ceil(labelW) + 18));
+  }
+
+  function applyChartScale() {
+    const count = Math.max(1, books.length);
+    const px = booksAxisPx(count);
+    const width = Math.round(stableAxisWidth(px) * 0.81);
+    document.body.dataset.booksDensity = booksDensity(count);
+    document.body.style.setProperty("--books-time-h", `${booksTimePx(count)}px`);
+    for (const book of books) {
+      const chart = book.chart?.chart;
+      chart?.setAxisLabelPx?.(px);
+      chart?.setAxisWidth?.(width);
+      chart?.setAxisFitText?.(true);
+      book.chart?.syncChartSize?.();
+    }
+  }
+
+  function chartLevelsOf(book) {
+    return chartLevelsFromDrawings(
+      book.drawingTools?.getStyleBarDelegate?.().getDrawings?.(),
+      book.drawingTools?.getDrawingsHidden?.()
+    );
+  }
+
+  function syncChartLevels(book) {
+    const next = chartLevelsOf(book);
+    const key = JSON.stringify(next);
+    if (key === book.levelKey) return;
+    book.levelKey = key;
+    book.view.setChartLevels(next);
   }
 
   function rowTemplate() {
     return `minmax(120px, ${bookWeight}fr) 4px minmax(64px, ${chartWeight}fr)`;
-  }
-
-  function rememberWeights() {
-    for (const book of books) {
-      const width = book.bookCell.getBoundingClientRect().width;
-      if (width > 1) book.weight = width;
-    }
-  }
-
-  function averageWeight() {
-    const known = books.map((book) => book.weight).filter((weight) => weight > 1);
-    if (!known.length) return 1;
-    return known.reduce((sum, weight) => sum + weight, 0) / known.length;
-  }
-
-  function applyColumns() {
-    const parts = [];
-    books.forEach((book, index) => {
-      if (index) parts.push("4px");
-      parts.push(`${Math.max(1, book.weight)}fr`);
-    });
-    grid.style.gridTemplateColumns = parts.join(" ") || "1fr";
-  }
-
-  function bindVertical(split, left, right) {
-    split.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      rememberWeights();
-      const startX = event.clientX;
-      const leftWidth = left.bookCell.getBoundingClientRect().width;
-      const rightWidth = right.bookCell.getBoundingClientRect().width;
-      const move = (ev) => {
-        const sum = leftWidth + rightWidth;
-        const nextLeft = clamp(leftWidth + ev.clientX - startX, 120, sum - 120);
-        left.weight = nextLeft;
-        right.weight = sum - nextLeft;
-        applyColumns();
-      };
-      const end = () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", end);
-        scheduleSave();
-      };
-      split.setPointerCapture?.(event.pointerId);
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", end);
-      event.preventDefault();
-    });
   }
 
   function bindHorizontal(split) {
@@ -369,6 +735,7 @@ export function mountBooksPage() {
 
   function tick() {
     if (!bybit()) return;
+    syncDrawToolWithEngine();
     for (const book of books) {
       const account = book.trade.readAccount();
       const key = accountSignature(account);
@@ -385,6 +752,7 @@ export function mountBooksPage() {
   }
 
   function onKeyDown(event) {
+    if (event.key === "Escape") setTimeout(syncDrawToolWithEngine, 0);
     if (!active || !bybit()) return;
     if (typing(event) || event.metaKey || event.ctrlKey || event.altKey) return;
     const frame = hub.get(active.symbol).frame;
@@ -452,6 +820,7 @@ export function mountBooksPage() {
 
   function saveNow() {
     const payload = {
+      version: 2,
       books: books.map((book) => ({
         symbol: book.symbol,
         interval: book.interval,
@@ -477,6 +846,9 @@ export function mountBooksPage() {
       if (!raw) return null;
       const data = JSON.parse(raw);
       if (!data || !Array.isArray(data.books)) return null;
+      if (data.version !== 2) {
+        for (const book of data.books) book.weight = 1;
+      }
       return data;
     } catch {
       return null;
@@ -505,4 +877,48 @@ function swallow(event) {
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
+}
+
+const DRAW_ICON = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 11.5 11 3l2 2-8.5 8.5H2.5v-2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.6 4.4 11.6 6.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+
+const POSITION_BAR_HTML = `
+<div class="draw-style-float hidden">
+<form class="draw-position-risk hidden" action="#" title="Сумма риска при срабатывании стопа">
+<span class="draw-position-risk-label" title="Стоп-лосс, $">$</span>
+<input type="number" class="draw-position-risk-input" min="0" step="any" inputmode="decimal" enterkeyhint="go" autocomplete="off"/>
+</form>
+<button type="button" class="float-color-btn draw-color-btn" title="Цвет"><span class="color-stripe draw-color-stripe"></span></button>
+<button type="button" class="float-width-btn draw-width-btn" title="Толщина"><span class="width-line-preview draw-width-preview"></span><span class="draw-width-label">1px</span></button>
+<button type="button" class="float-delete draw-delete-one-btn" title="Удалить">×</button>
+</div>
+<div class="draw-popover draw-color-popover hidden"></div>
+<div class="draw-popover draw-width-popover hidden">
+<button type="button" class="width-option active" data-width="1"><span>1</span></button>
+<button type="button" class="width-option" data-width="2"><span>2</span></button>
+<button type="button" class="width-option" data-width="3"><span>3</span></button>
+<button type="button" class="width-option" data-width="4"><span>4</span></button>
+</div>`;
+
+function compactBooksPositionBars() {
+  for (const bar of document.querySelectorAll(".draw-style-float")) {
+    if (bar.dataset.booksCompact === "1") continue;
+    bar.dataset.booksCompact = "1";
+    const apply = bar.querySelector(".draw-position-risk-apply:not(.draw-position-risk-apply--stops)");
+    const stops = bar.querySelector(".draw-position-risk-apply--stops");
+    if (apply) {
+      apply.textContent = "OK";
+      apply.title = "Применить объём к этому стакану";
+    }
+    if (stops) {
+      stops.textContent = "SL";
+      stops.title = "Объём, стоп и тейк на следующее открытие";
+    }
+  }
+}
+
+function formatVolume(amount) {
+  const n = Number(amount);
+  if (!Number.isFinite(n) || n <= 0) return "0";
+  if (Number.isInteger(n) || n >= 100) return String(Math.round(n));
+  return String(Math.round(n * 100) / 100);
 }

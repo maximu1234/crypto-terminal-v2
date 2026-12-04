@@ -241,6 +241,26 @@ font-size:12px;
 line-height:16px;
 }
 
+:is(body.terminal-page, body.books-page) .books-volume-slot{
+margin-left:auto;
+display:flex;
+align-items:center;
+gap:2px;
+flex:0 0 auto;
+min-width:0;
+}
+
+:is(body.terminal-page, body.books-page) .terminal-dom-root--compact .terminal-dom-symbol{
+min-width:0;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+:is(body.terminal-page, body.books-page) .books-volume-slot + .terminal-dom-close{
+margin-left:2px;
+}
+
 :is(body.terminal-page, body.books-page) .terminal-dom-close{
 margin-left:auto;
 width:22px;
