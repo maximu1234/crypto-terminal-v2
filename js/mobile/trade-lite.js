@@ -3,18 +3,18 @@
  */
 import {
   installWebTradingShell
-} from "../trade-web/client.js?v=4050e4f8";
+} from "../trade-web/client.js?v=0026ba55";
 import {
   setActiveExchangeId
 } from "../market-api.js?v=e0ff532c";
 import {
   loadTradeExchangeModules
-} from "../trade/module-router.js?v=f089b70e";
+} from "../trade/module-router.js?v=def68c21";
 import {
   getAllCachedPositions,
   syncTradePositionsCache,
   initTradePositionsCache
-} from "../trade-positions-cache.js?v=9aefdd1b";
+} from "../trade-positions-cache.js?v=442189c9";
 
 function tradingApi() {
   return window.cryptoTerminalDesktop?.trading || null;
@@ -34,7 +34,7 @@ export async function initMobileTradeLite() {
   document.body.classList.add("trade-page");
   try {
     const { initExchangeTradingGate } = await import(
-      "../exchange-trading-gate.js?v=0e706959"
+      "../exchange-trading-gate.js?v=a1664f07"
     );
     await initExchangeTradingGate();
   } catch (err) {
@@ -42,7 +42,7 @@ export async function initMobileTradeLite() {
   }
   try {
     const { initTradePositionsLive } = await import(
-      "../trade-positions-live.js?v=19d67a1a"
+      "../trade-positions-live.js?v=52c645b7"
     );
     initTradePositionsLive();
   } catch {
@@ -99,7 +99,7 @@ export async function cancelOpenOrder(order) {
 
 export async function openMarket(symbol, side, volumeUsdt, stops = {}) {
   const { openWidgetMarketPosition } = await import(
-    "../trade-market-entry.js?v=15b55ab5"
+    "../trade-market-entry.js?v=edbeb749"
   );
   const slUsd = Number(stops.slUsd);
   const tpUsd = Number(stops.tpUsd);

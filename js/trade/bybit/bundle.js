@@ -59,11 +59,15 @@ export {
 export {
   initTradeMarketEntry,
   openWidgetMarketPosition
-} from "./market-entry.js?v=aea13731";
+} from "./market-entry.js?v=d9770dd0";
+
+export {
+  openSpotWindow
+} from "./spot-window.js?v=bb3aae24";
 
 export {
   initTradeBookPanel
-} from "./book-panel.js?v=610022d1";
+} from "./book-panel.js?v=cbf69d79";
 
 export {
   getTradeConfig
@@ -85,7 +89,7 @@ export {
 
 export {
   bootTradeDiaryPage
-} from "./diary/page.js?v=ed0dd4f4";
+} from "./diary/page.js?v=63bc8648";
 
 export {
   mountTradeDiaryPeriodPicker
@@ -137,7 +141,7 @@ export {
   mountTradeChartMarkersToggle,
   initTradeChartExecutionMarkers,
   applyDiaryTradeDeepLink
-} from "./chart-execution-markers.js?v=913231d0";
+} from "./chart-execution-markers.js?v=d1b16d2f";
 
 export {
   fetchTradeHistoryForSymbol

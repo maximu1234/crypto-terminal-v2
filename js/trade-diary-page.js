@@ -9,11 +9,11 @@ import {
 import {
   getLoadedTradeExchangeModules,
   loadTradeExchangeModules
-} from "./trade/module-router.js?v=f089b70e";
+} from "./trade/module-router.js?v=def68c21";
 
 import {
   installWebTradingShell
-} from "./trade-web/client.js?v=4050e4f8";
+} from "./trade-web/client.js?v=0026ba55";
 
 import {
   setActiveExchangeId

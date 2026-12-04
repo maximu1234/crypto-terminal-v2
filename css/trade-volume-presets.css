@@ -9,9 +9,9 @@ z-index:120;
 body.trade-page .trade-volume-presets-control{
 display:inline-flex;
 align-items:center;
-gap:6px;
-height:40px;
-padding:0 8px 0 10px;
+gap:4px;
+height:34px;
+padding:0 4px 0 6px;
 border-radius:6px;
 color:#d1d4dc;
 }
@@ -44,8 +44,8 @@ color:inherit;
 }
 
 body.trade-page .trade-volume-presets-grid{
-width:14px;
-height:14px;
+width:12px;
+height:12px;
 flex-shrink:0;
 background:
 radial-gradient(circle,#9ca3af 1.25px,transparent 1.6px);
@@ -55,16 +55,16 @@ opacity:.9;
 
 body.trade-page .trade-volume-presets-value{
 box-sizing:border-box;
-width:90px;
-min-width:90px;
-height:28px;
-padding:0 4px;
+width:7ch;
+min-width:7ch;
+height:24px;
+padding:0 2px;
 border:1px solid transparent;
 border-radius:4px;
 background:transparent;
 color:inherit;
 text-align:right;
-font:600 12px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+font:600 11px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 font-variant-numeric:tabular-nums;
 -moz-appearance:textfield;
 appearance:textfield;

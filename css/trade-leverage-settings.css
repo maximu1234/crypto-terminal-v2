@@ -9,14 +9,14 @@ z-index:120;
 body.trade-page .trade-leverage-btn{
 display:inline-flex;
 align-items:center;
-height:40px;
-padding:0 10px;
+height:34px;
+padding:0 6px;
 border:none;
 border-radius:6px;
 background:transparent;
 color:#d1d4dc;
 cursor:pointer;
-font:600 12px/1 system-ui,-apple-system,sans-serif;
+font:600 11px/1 system-ui,-apple-system,sans-serif;
 font-variant-numeric:tabular-nums;
 -webkit-tap-highlight-color:transparent;
 white-space:nowrap;

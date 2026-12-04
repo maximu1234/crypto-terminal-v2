@@ -86,6 +86,10 @@ export async function runTradeRpc(method, payload = {}, session = null) {
       );
     case "placeOrder":
       return bybit.placeOrder(payload);
+    case "getSpotHolding":
+      return bybit.getSpotHolding(payload.symbol);
+    case "placeSpotMarketOrder":
+      return bybit.placeSpotMarketOrder(payload);
     case "cancelOrder":
       return bybit.cancelOrder(payload.symbol, payload.orderId);
     case "amendOrder":

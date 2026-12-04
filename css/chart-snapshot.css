@@ -48,8 +48,8 @@ display:inline-flex;
 align-items:center;
 justify-content:center;
 box-sizing:border-box;
-width:34px;
-height:40px;
+width:30px;
+height:34px;
 margin:0;
 padding:0;
 border:none;
@@ -71,8 +71,8 @@ cursor:default;
 }
 
 .chart-snapshot-btn-icon{
-width:18px;
-height:18px;
+width:16px;
+height:16px;
 display:block;
 flex-shrink:0;
 background-color:currentColor;

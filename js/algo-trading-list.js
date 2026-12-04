@@ -28,7 +28,7 @@ syncCoinListFreezeFromFlagMenus,
 getCurrentSymbols,
 getVisibleSymbolList,
 setCoinOpenPositionChecker
-} from "./algo-trading/coin-list-host.js?v=b3ca49dd";
+} from "./algo-trading/coin-list-host.js?v=c37273f5";
 
 import {
 hasOpenPosition,
@@ -37,7 +37,7 @@ initAlgoOpenPositions
 
 import {
 mountCoinsListRefreshControls
-} from "./terminal-list-refresh.js?v=d9a3e3d3";
+} from "./terminal-list-refresh.js?v=1470099d";
 
 import {
 ALGO_MARKET_LONG_5M,

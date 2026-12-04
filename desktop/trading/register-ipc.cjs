@@ -27,6 +27,8 @@ attachAutoStopsAfterOpen,
 cancelPositionStop,
 setPositionStop,
 placeTradeOrder,
+getSpotHolding,
+placeSpotMarketOrder,
 cancelTradeOrder,
 amendTradeOrder,
 reconcileOrdersOnPositionOpen,
@@ -593,6 +595,70 @@ err
 ){
 log.warn(
 "trading:placeOrder:",
+err.message
+);
+return {
+ok:
+false,
+message:
+err.message
+};
+}
+
+}
+);
+
+handleTrustedDesktopUi(
+ipcMain,
+
+"trading:getSpotHolding",
+async(
+_event,
+payload
+)=>{
+
+try{
+return await getSpotHolding(
+payload ||
+{}
+);
+}catch(
+err
+){
+log.warn(
+"trading:getSpotHolding:",
+err.message
+);
+return {
+ok:
+false,
+message:
+err.message
+};
+}
+
+}
+);
+
+handleTrustedDesktopUi(
+ipcMain,
+
+"trading:placeSpotMarketOrder",
+async(
+_event,
+payload
+)=>{
+
+try{
+return await placeSpotMarketOrder(
+payload ||
+{}
+);
+}catch(
+err
+){
+log.warn(
+"trading:placeSpotMarketOrder:",
 err.message
 );
 return {

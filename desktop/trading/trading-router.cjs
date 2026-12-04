@@ -269,6 +269,62 @@ payload ||
 );
 }
 
+function spotOnly(){
+
+return {
+ok:
+false,
+message:
+"Спот только на Bybit"
+};
+
+}
+
+async function getSpotHolding(
+payload
+){
+
+const adapter =
+getAdapter(
+payload?.exchangeId
+);
+
+if(
+typeof adapter.getSpotHolding !==
+"function"
+){
+return spotOnly();
+}
+
+return adapter.getSpotHolding(
+payload?.symbol
+);
+
+}
+
+async function placeSpotMarketOrder(
+payload
+){
+
+const adapter =
+getAdapter(
+payload?.exchangeId
+);
+
+if(
+typeof adapter.placeSpotMarketOrder !==
+"function"
+){
+return spotOnly();
+}
+
+return adapter.placeSpotMarketOrder(
+payload ||
+{}
+);
+
+}
+
 async function cancelTradeOrder(
 payload
 ){
@@ -569,6 +625,8 @@ attachAutoStopsAfterOpen,
 cancelPositionStop,
 setPositionStop,
 placeTradeOrder,
+getSpotHolding,
+placeSpotMarketOrder,
 cancelTradeOrder,
 amendTradeOrder,
 reconcileOrdersOnPositionOpen,

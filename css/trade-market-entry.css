@@ -3,7 +3,7 @@
 body.trade-page .trade-topbar-trade-actions{
 display:flex;
 align-items:center;
-gap:14px;
+gap:4px;
 flex:0 0 auto;
 margin-left:auto;
 }
@@ -24,13 +24,13 @@ box-shadow:0 1px 0 rgba(0,0,0,.35);
 body.trade-page .trade-market-entry-btn{
 display:inline-flex;
 align-items:center;
-gap:6px;
+gap:4px;
 min-width:0;
-height:40px;
-padding:0 12px;
+height:34px;
+padding:0 8px;
 border:none;
 cursor:pointer;
-font:600 13px/1 system-ui,-apple-system,sans-serif;
+font:600 12px/1 system-ui,-apple-system,sans-serif;
 font-variant-numeric:tabular-nums;
 white-space:nowrap;
 -webkit-tap-highlight-color:transparent;
@@ -86,7 +86,7 @@ filter:brightness(1.08);
 }
 
 body.trade-page .trade-market-entry-arrow{
-font-size:12px;
+font-size:11px;
 line-height:1;
 opacity:.9;
 }
@@ -96,9 +96,240 @@ min-width:4ch;
 text-align:right;
 }
 
+.trade-spot-open{
+height:34px;
+margin-left:0;
+padding:0 8px;
+border:0;
+border-radius:6px;
+background:#243044;
+color:#d7deea;
+font:600 11px/34px Verdana,sans-serif;
+cursor:pointer;
+flex:0 0 auto;
+}
+
+.trade-spot-open:hover{
+background:#31415c;
+}
+
+.trade-spot-window{
+position:fixed;
+inset:0;
+z-index:12000;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(6,10,16,.55);
+}
+
+.trade-spot-window-card{
+width:min(360px,calc(100vw - 32px));
+padding:16px;
+border-radius:12px;
+background:#161c27;
+color:#e8edf5;
+box-shadow:0 16px 48px rgba(0,0,0,.45);
+font-family:Verdana,sans-serif;
+}
+
+.trade-spot-window-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
+.trade-spot-window-head h2{
+margin:0;
+font-size:15px;
+font-weight:700;
+}
+
+.trade-spot-window-close{
+width:28px;
+height:28px;
+border:0;
+border-radius:6px;
+background:transparent;
+color:#e8edf5;
+font-size:20px;
+cursor:pointer;
+}
+
+.trade-spot-window-balance{
+margin:14px 0 0;
+font-size:18px;
+font-weight:700;
+}
+
+.trade-spot-window-usd{
+margin:4px 0 14px;
+color:#9aa6b8;
+font-size:13px;
+}
+
+.trade-spot-window-field{
+display:flex;
+align-items:center;
+gap:8px;
+margin:0 0 8px;
+font-size:12px;
+color:#c5ceda;
+}
+
+.trade-spot-window-field input{
+flex:1;
+min-width:0;
+height:32px;
+padding:0 8px;
+border:1px solid #2c3648;
+border-radius:6px;
+background:#0f141c;
+color:#e8edf5;
+font:13px Verdana,sans-serif;
+}
+
+.trade-spot-window-buy,
+.trade-spot-window-sell,
+.trade-spot-window-sell-row button{
+height:32px;
+border:0;
+border-radius:6px;
+font:600 12px/32px Verdana,sans-serif;
+cursor:pointer;
+}
+
+.trade-spot-window-buy{
+width:100%;
+margin:0 0 14px;
+background:#167d4a;
+color:#fff;
+}
+
+.trade-spot-unit{
+display:flex;
+align-items:center;
+gap:6px;
+margin:-2px 0 8px;
+font-size:12px;
+color:#c5ceda;
+cursor:pointer;
+user-select:none;
+}
+
+.trade-spot-unit input{
+margin:0;
+accent-color:#8d2b3a;
+}
+
+.trade-spot-scale{
+position:relative;
+margin:0 0 12px;
+height:22px;
+}
+
+.trade-spot-scale input[type="range"]{
+-webkit-appearance:none;
+appearance:none;
+width:100%;
+height:22px;
+margin:0;
+background:transparent;
+cursor:pointer;
+}
+
+.trade-spot-scale input[type="range"]:disabled{
+cursor:default;
+opacity:.45;
+}
+
+.trade-spot-scale input[type="range"]::-webkit-slider-runnable-track{
+height:3px;
+background:#2c3648;
+border-radius:2px;
+}
+
+.trade-spot-scale input[type="range"]::-webkit-slider-thumb{
+-webkit-appearance:none;
+width:14px;
+height:14px;
+margin-top:-5.5px;
+border:0;
+border-radius:50%;
+background:#e8edf5;
+}
+
+.trade-spot-scale input[type="range"]::-moz-range-track{
+height:3px;
+background:#2c3648;
+border-radius:2px;
+}
+
+.trade-spot-scale input[type="range"]::-moz-range-thumb{
+width:14px;
+height:14px;
+border:0;
+border-radius:50%;
+background:#e8edf5;
+}
+
+.trade-spot-scale-marks{
+position:absolute;
+left:7px;
+right:7px;
+top:14px;
+height:6px;
+pointer-events:none;
+}
+
+.trade-spot-scale-marks i{
+position:absolute;
+width:1px;
+height:6px;
+background:#8b97a8;
+}
+
+.trade-spot-scale-marks i[data-pct="25"]{left:25%;}
+.trade-spot-scale-marks i[data-pct="50"]{left:50%;}
+.trade-spot-scale-marks i[data-pct="75"]{left:75%;}
+
+.trade-spot-window-sell-row{
+display:flex;
+gap:8px;
+}
+
+.trade-spot-window-sell-row button{
+flex:1;
+background:#243044;
+color:#e8edf5;
+}
+
+.trade-spot-window-sell{
+background:#8d2b3a !important;
+color:#fff !important;
+}
+
+.trade-spot-window-buy:disabled,
+.trade-spot-window-sell-row button:disabled{
+opacity:.45;
+cursor:default;
+}
+
+.trade-spot-window-note{
+min-height:18px;
+margin:10px 0 0;
+font-size:12px;
+color:#f0c36a;
+}
+
 @media (max-width:640px){
 
 body.trade-page .trade-market-entry{
+display:none !important;
+}
+
+.trade-spot-open{
 display:none !important;
 }
 

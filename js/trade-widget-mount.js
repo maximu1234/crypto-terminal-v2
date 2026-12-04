@@ -3,15 +3,15 @@
  */
 import {
 createTradeChartOverlay
-} from "./trade-chart-overlay.js?v=06425630";
+} from "./trade-chart-overlay.js?v=a945d216";
 
 import {
 createTradeChartOrders
-} from "./trade-chart-orders.js?v=dab46008";
+} from "./trade-chart-orders.js?v=0ffb9ada";
 
 import {
 createTradePlusMenuHandler
-} from "./trade-order-plus-ui.js?v=3e611527";
+} from "./trade-order-plus-ui.js?v=fe74a9e8";
 
 import {
 TRADE_VOLUME_SLOT_COUNT,
@@ -20,7 +20,7 @@ focusActiveVolumePresetInput,
 getVolumeStateForSymbol,
 saveVolumeStateForSymbol,
 getActiveTradeVolumeUsdt
-} from "./trade-volume-presets.js?v=f771d2c5";
+} from "./trade-volume-presets.js?v=f93ab9fa";
 
 import {
 marketMap
@@ -28,11 +28,11 @@ marketMap
 
 import {
 getLoadedTradeExchangeModules
-} from "./trade/module-router.js?v=f089b70e";
+} from "./trade/module-router.js?v=def68c21";
 
 import {
 mountTradeLeverageControl
-} from "./trade-leverage-settings.js?v=2cd8b40d";
+} from "./trade-leverage-settings.js?v=c55947af";
 
 function normalizeSymbol(
 symbol
@@ -651,6 +651,44 @@ entry.innerHTML =
 
 mountEl.appendChild(
 entry
+);
+
+const spotBtn =
+document.createElement(
+"button"
+);
+spotBtn.type =
+"button";
+spotBtn.className =
+"trade-spot-open";
+spotBtn.textContent =
+"Спот";
+spotBtn.title =
+"Купить или продать эту монету на споте";
+mountEl.appendChild(
+spotBtn
+);
+spotBtn.addEventListener(
+"click",
+event=>{
+event.stopPropagation();
+const open =
+getLoadedTradeExchangeModules()?.openSpotWindow;
+if(
+typeof open !==
+"function"
+){
+window.alert(
+"Спот доступен только на Bybit."
+);
+return;
+}
+open({
+symbol:
+getSymbol(),
+getVolumeUsdt
+});
+}
 );
 
 const buyBtn =

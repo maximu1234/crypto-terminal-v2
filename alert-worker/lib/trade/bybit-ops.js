@@ -830,6 +830,159 @@ export async function applySymbolPositionSettings(symbol, settings) {
   });
 }
 
+const spotRulesCache = new Map();
+const SPOT_RULES_MS = 60_000;
+
+function spotBaseCoin(symbol) {
+  const sym = stripSymbol(symbol);
+  return sym.endsWith("USDT") ? sym.slice(0, -4) : "";
+}
+
+function floorToStep(value, step) {
+  const amount = Number(value);
+  const stepSize = Number(step);
+  if (!(amount > 0)) {
+    return "";
+  }
+  if (!(stepSize > 0)) {
+    return String(amount);
+  }
+  const decimals = (String(step).split(".")[1] || "").length;
+  const floored = Math.floor(amount / stepSize + 1e-8) * stepSize;
+  if (!(floored > 0)) {
+    return "";
+  }
+  return floored.toFixed(decimals).replace(/\.?0+$/, "");
+}
+
+async function getSpotRules(symbol) {
+  const sym = stripSymbol(symbol);
+  const cached = spotRulesCache.get(sym);
+  if (cached && Date.now() - cached.at < SPOT_RULES_MS) {
+    return cached.rules;
+  }
+  const result = await publicGet("/v5/market/instruments-info", {
+    category: "spot",
+    symbol: sym
+  });
+  const row = result.ok ? result.data?.result?.list?.[0] : null;
+  const lot = row?.lotSizeFilter;
+  const rules = row && row.status !== "Closed" && lot
+    ? {
+      basePrecision: lot.basePrecision || "0.000001",
+      quotePrecision: lot.quotePrecision || "0.01",
+      minOrderQty: lot.minOrderQty || "0",
+      minOrderAmt: lot.minOrderAmt || "0"
+    }
+    : null;
+  spotRulesCache.set(sym, { at: Date.now(), rules });
+  return rules;
+}
+
+export async function getSpotHolding(symbol) {
+  const sym = stripSymbol(symbol);
+  const base = spotBaseCoin(sym);
+  if (!base) {
+    return fail("Нужна пара к USDT");
+  }
+  const rules = await getSpotRules(sym);
+  if (!rules) {
+    return {
+      ok: true,
+      available: false,
+      symbol: sym,
+      base,
+      qty: "0",
+      usd: "0"
+    };
+  }
+  const wallet = await signedGet("/v5/account/wallet-balance", {
+    accountType: "UNIFIED",
+    coin: base
+  });
+  if (!wallet.ok) {
+    return wallet;
+  }
+  const accounts = wallet.data?.result?.list || [];
+  let coin = null;
+  for (const account of accounts) {
+    coin = (account.coin || []).find(
+      (row) => String(row.coin || "").toUpperCase() === base
+    );
+    if (coin) {
+      break;
+    }
+  }
+  const walletQty = Number(coin?.walletBalance || 0);
+  const free = String(coin?.availableToWithdraw ?? coin?.walletBalance ?? "0");
+  const freeQty = Number(free);
+  const usdAll = Number(coin?.usdValue || 0);
+  const usd = walletQty > 0 && Number.isFinite(freeQty)
+    ? (usdAll * freeQty) / walletQty
+    : usdAll;
+  return {
+    ok: true,
+    available: true,
+    symbol: sym,
+    base,
+    qty: free,
+    usd: Number.isFinite(usd) ? String(usd) : "0"
+  };
+}
+
+export async function placeSpotMarketOrder(payload) {
+  const sym = stripSymbol(payload?.symbol);
+  const side = payload?.side === "Sell" ? "Sell" : "Buy";
+  const rules = await getSpotRules(sym);
+  if (!rules) {
+    return fail("На споте Bybit нет этой пары");
+  }
+  const body = {
+    category: "spot",
+    symbol: sym,
+    side,
+    orderType: "Market",
+    timeInForce: "IOC",
+    isLeverage: 0
+  };
+  if (side === "Buy") {
+    const quote = floorToStep(payload?.quoteUsdt, rules.quotePrecision);
+    if (!quote) {
+      return fail("Укажите сумму в USDT");
+    }
+    if (Number(quote) < Number(rules.minOrderAmt || 0)) {
+      return fail("Сумма меньше минимальной для спота");
+    }
+    body.qty = quote;
+    body.marketUnit = "quoteCoin";
+  } else {
+    const holding = await getSpotHolding(sym);
+    if (!holding.ok) {
+      return holding;
+    }
+    const qty = floorToStep(payload?.baseQty, rules.basePrecision);
+    if (!qty) {
+      return fail("Укажите количество монет");
+    }
+    if (Number(qty) > Number(holding.qty || 0) + 1e-12) {
+      return fail("Не хватает монет на споте");
+    }
+    if (Number(qty) < Number(rules.minOrderQty || 0)) {
+      return fail("Количество меньше минимального для спота");
+    }
+    body.qty = qty;
+    body.marketUnit = "baseCoin";
+  }
+  const result = await signedPost("/v5/order/create", body);
+  if (!result.ok) {
+    return result;
+  }
+  return {
+    ok: true,
+    orderId: result.data?.result?.orderId || ""
+  };
+}
+
 export async function pingBybit() {
   const started = Date.now();
   const result = await publicGet("/v5/market/time", {});

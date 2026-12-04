@@ -6899,6 +6899,505 @@ levStr
 
 }
 
+const spotRulesCache =
+new Map();
+
+function spotBaseCoin(
+symbol
+){
+
+const sym =
+stripSymbolSuffix(
+symbol
+);
+
+if(
+!sym.endsWith(
+"USDT"
+)
+){
+return "";
+}
+
+return sym.slice(
+0,
+-4
+);
+
+}
+
+function floorToStep(
+value,
+step
+){
+
+const amount =
+Number(
+value
+);
+const stepSize =
+Number(
+step
+);
+
+if(
+!(
+amount >
+0
+)
+){
+return "";
+}
+
+if(
+!(
+stepSize >
+0
+)
+){
+return String(
+amount
+);
+}
+
+const decimals =
+(
+String(
+step
+).split(
+"."
+)[
+1
+] ||
+""
+).length;
+const floored =
+Math.floor(
+amount /
+stepSize +
+1e-8
+) *
+stepSize;
+
+if(
+!(
+floored >
+0
+)
+){
+return "";
+}
+
+return floored.toFixed(
+decimals
+).replace(
+/\.?0+$/,
+""
+);
+
+}
+
+async function getSpotRules(
+symbol
+){
+
+const sym =
+stripSymbolSuffix(
+symbol
+);
+const cached =
+spotRulesCache.get(
+sym
+);
+
+if(
+cached &&
+Date.now() -
+cached.at <
+INSTRUMENT_CACHE_MS
+){
+return cached.rules;
+}
+
+const result =
+await publicMarketGet(
+"/v5/market/instruments-info",
+{
+category:
+"spot",
+symbol:
+sym
+}
+);
+const row =
+result.ok
+? result.data?.result?.list?.[
+0
+]
+: null;
+const lot =
+row?.lotSizeFilter;
+const rules =
+row &&
+row.status !==
+"Closed" &&
+lot
+? {
+basePrecision:
+lot.basePrecision ||
+"0.000001",
+quotePrecision:
+lot.quotePrecision ||
+"0.01",
+minOrderQty:
+lot.minOrderQty ||
+"0",
+minOrderAmt:
+lot.minOrderAmt ||
+"0"
+}
+: null;
+
+spotRulesCache.set(
+sym,
+{
+at:
+Date.now(),
+rules
+}
+);
+
+return rules;
+
+}
+
+async function getSpotHolding(
+symbol
+){
+
+const sym =
+stripSymbolSuffix(
+symbol
+);
+const base =
+spotBaseCoin(
+sym
+);
+
+if(
+!base
+){
+return {
+ok:
+false,
+message:
+"Нужна пара к USDT"
+};
+}
+
+const rules =
+await getSpotRules(
+sym
+);
+
+if(
+!rules
+){
+return {
+ok:
+true,
+available:
+false,
+symbol:
+sym,
+base,
+qty:
+"0",
+usd:
+"0"
+};
+}
+
+const wallet =
+await privateGet(
+"/v5/account/wallet-balance",
+{
+accountType:
+"UNIFIED",
+coin:
+base
+}
+);
+
+if(
+!wallet.ok
+){
+return wallet;
+}
+
+const accounts =
+wallet.data?.result?.list ||
+[];
+let coin =
+null;
+
+for(
+const account of accounts
+){
+coin =
+(
+account.coin ||
+[]
+).find(
+(
+row
+)=>
+String(
+row.coin ||
+""
+).toUpperCase() ===
+base
+);
+
+if(
+coin
+){
+break;
+}
+
+}
+
+const walletQty =
+Number(
+coin?.walletBalance ||
+0
+);
+const free =
+String(
+coin?.availableToWithdraw ??
+coin?.walletBalance ??
+"0"
+);
+const freeQty =
+Number(
+free
+);
+const usdAll =
+Number(
+coin?.usdValue ||
+0
+);
+const usd =
+walletQty >
+0 &&
+Number.isFinite(
+freeQty
+)
+? usdAll *
+freeQty /
+walletQty
+: usdAll;
+
+return {
+ok:
+true,
+available:
+true,
+symbol:
+sym,
+base,
+qty:
+free,
+usd:
+Number.isFinite(
+usd
+)
+? String(
+usd
+)
+: "0"
+};
+
+}
+
+async function placeSpotMarketOrder(
+payload
+){
+
+const sym =
+stripSymbolSuffix(
+payload?.symbol
+);
+const side =
+payload?.side ===
+"Sell"
+? "Sell"
+: "Buy";
+const rules =
+await getSpotRules(
+sym
+);
+
+if(
+!rules
+){
+return {
+ok:
+false,
+message:
+"На споте Bybit нет этой пары"
+};
+}
+
+const body =
+{
+category:
+"spot",
+symbol:
+sym,
+side,
+orderType:
+"Market",
+timeInForce:
+"IOC",
+isLeverage:
+0
+};
+
+if(
+side ===
+"Buy"
+){
+const quote =
+floorToStep(
+payload?.quoteUsdt,
+rules.quotePrecision
+);
+
+if(
+!quote
+){
+return {
+ok:
+false,
+message:
+"Укажите сумму в USDT"
+};
+}
+
+if(
+Number(
+quote
+) <
+Number(
+rules.minOrderAmt ||
+0
+)
+){
+return {
+ok:
+false,
+message:
+"Сумма меньше минимальной для спота"
+};
+}
+
+body.qty =
+quote;
+body.marketUnit =
+"quoteCoin";
+}else{
+const holding =
+await getSpotHolding(
+sym
+);
+
+if(
+!holding.ok
+){
+return holding;
+}
+
+const qty =
+floorToStep(
+payload?.baseQty,
+rules.basePrecision
+);
+
+if(
+!qty
+){
+return {
+ok:
+false,
+message:
+"Укажите количество монет"
+};
+}
+
+if(
+Number(
+qty
+) >
+Number(
+holding.qty ||
+0
+) +
+1e-12
+){
+return {
+ok:
+false,
+message:
+"Не хватает монет на споте"
+};
+}
+
+if(
+Number(
+qty
+) <
+Number(
+rules.minOrderQty ||
+0
+)
+){
+return {
+ok:
+false,
+message:
+"Количество меньше минимального для спота"
+};
+}
+
+body.qty =
+qty;
+body.marketUnit =
+"baseCoin";
+}
+
+const result =
+await privatePost(
+"/v5/order/create",
+body
+);
+
+if(
+!result.ok
+){
+return result;
+}
+
+return {
+ok:
+true,
+orderId:
+result.data?.result?.orderId ||
+""
+};
+
+}
+
 module.exports =
 {
 getWalletBalance,
@@ -6928,5 +7427,7 @@ EXEC_HISTORY_MAX_LOOKBACK_MS,
 mapPositionRow,
 mapOrderRow,
 getSymbolPositionSettings,
-applySymbolPositionSettings
+applySymbolPositionSettings,
+getSpotHolding,
+placeSpotMarketOrder
 };

@@ -33,7 +33,11 @@ getTradeConfig
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=913231d0";
+} from "./chart-execution-markers.js?v=d1b16d2f";
+
+import {
+openSpotWindow
+} from "./spot-window.js?v=bb3aae24";
 
 const REFRESH_MS =
 1500;
@@ -943,6 +947,35 @@ entry.innerHTML =
 actions.insertBefore(
 entry,
 volumeWrap
+);
+
+const spotBtn =
+document.createElement(
+"button"
+);
+spotBtn.type =
+"button";
+spotBtn.className =
+"trade-spot-open";
+spotBtn.textContent =
+"Спот";
+spotBtn.title =
+"Купить или продать эту монету на споте";
+entry.after(
+spotBtn
+);
+spotBtn.addEventListener(
+"click",
+()=>{
+openSpotWindow({
+getSymbol:
+getCurrentSymbol,
+getVolumeUsdt:()=>
+getActiveTradeVolumeUsdt(
+getCurrentSymbol()
+)
+});
+}
 );
 
 mountTradeChartMarkersToggle(
