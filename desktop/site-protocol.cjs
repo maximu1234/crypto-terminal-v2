@@ -10,7 +10,7 @@ require(
 "electron"
 );
 const {
-loadLocalDominancePack
+dominanceHttpResult
 } =
 require(
 "./dominance-local.cjs"
@@ -349,49 +349,23 @@ if(
 reqUrl.pathname ===
 "/api/dominance"
 ){
-try{
-const pack =
-await loadLocalDominancePack();
+const result =
+await dominanceHttpResult();
 return new Response(
-JSON.stringify(
-pack
-),
+result.body,
 {
 status:
-200,
+result.status,
 headers:{
 "Content-Type":
 "application/json; charset=utf-8",
 "Access-Control-Allow-Origin":
 "*",
 "Cache-Control":
-"public, max-age=300"
+result.cacheControl
 }
 }
 );
-}catch(
-err
-){
-return new Response(
-JSON.stringify({
-ok:
-false,
-message:
-err?.message ||
-"Не удалось загрузить доминацию"
-}),
-{
-status:
-502,
-headers:{
-"Content-Type":
-"application/json; charset=utf-8",
-"Cache-Control":
-"no-store"
-}
-}
-);
-}
 }
 
 if(

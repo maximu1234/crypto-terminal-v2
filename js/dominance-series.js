@@ -3,15 +3,56 @@
 export const BTC_DOMINANCE_SYMBOL = "BTC.D";
 export const OTHERS_DOMINANCE_SYMBOL = "OTHERS.D";
 
-const DOMINANCE_SYMBOLS = new Set([
+/** Порядок в списке монет. Новые индексы добавлять сюда. */
+export const DOMINANCE_SYMBOLS = [
   BTC_DOMINANCE_SYMBOL,
   OTHERS_DOMINANCE_SYMBOL
-]);
+];
+
+const DOMINANCE_SYMBOL_SET = new Set(DOMINANCE_SYMBOLS);
+
+/** Соседи ближе этого — однодневный выброс, а не разворот. */
+export const OTHERS_SPIKE_NEIGHBOR_PP = 0.8;
+/** Точка должна оторваться от обоих соседей хотя бы на столько. */
+export const OTHERS_SPIKE_JUMP_PP = 1;
 
 export function isDominanceSymbol(symbol) {
-  return DOMINANCE_SYMBOLS.has(
+  return DOMINANCE_SYMBOL_SET.has(
     String(symbol || "").trim().toUpperCase()
   );
+}
+
+export function dominanceSymbolOrder(symbol) {
+  return DOMINANCE_SYMBOLS.indexOf(
+    String(symbol || "").trim().toUpperCase()
+  );
+}
+
+/**
+ * Однодневный скачок OTHERS.D между близкими соседями заменяется их средним.
+ * Сырой ряд с сервера не меняется: это только вид графика.
+ */
+export function calmIsolatedSpikes(rows) {
+  if (!rows || rows.length < 3) {
+    return rows || [];
+  }
+  const out = rows.map((row) => [row[0], row[1]]);
+  for (let i = 1; i < rows.length - 1; i += 1) {
+    const prev = rows[i - 1][1];
+    const cur = rows[i][1];
+    const next = rows[i + 1][1];
+    if (Math.abs(prev - next) > OTHERS_SPIKE_NEIGHBOR_PP) {
+      continue;
+    }
+    if (
+      Math.abs(cur - prev) < OTHERS_SPIKE_JUMP_PP ||
+      Math.abs(cur - next) < OTHERS_SPIKE_JUMP_PP
+    ) {
+      continue;
+    }
+    out[i][1] = (prev + next) / 2;
+  }
+  return out;
 }
 
 function weekBucket(ts) {

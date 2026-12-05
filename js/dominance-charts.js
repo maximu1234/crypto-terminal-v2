@@ -4,12 +4,14 @@
  */
 import {
   BTC_DOMINANCE_SYMBOL,
+  DOMINANCE_SYMBOLS,
   OTHERS_DOMINANCE_SYMBOL,
+  calmIsolatedSpikes,
   candlesFromPoints,
   dominanceChange24,
   dominanceLevelText,
   isDominanceSymbol
-} from "./dominance-series.js?v=f5d9ae89";
+} from "./dominance-series.js?v=bcc36c21";
 
 export { isDominanceSymbol };
 
@@ -33,15 +35,18 @@ function seriesFor(symbol, tf) {
   const btc = symbol === BTC_DOMINANCE_SYMBOL;
   const daily = btc ? pack?.btc : pack?.others;
   const hourly = btc ? pack?.btcHourly : pack?.othersHourly;
-  if (fine && hourly?.length > 24) {
-    return hourly;
+  const rows = fine && hourly?.length > 24
+    ? hourly
+    : withRecentHours(daily, hourly);
+  if (symbol === OTHERS_DOMINANCE_SYMBOL) {
+    return calmIsolatedSpikes(rows);
   }
-  return withRecentHours(daily, hourly);
+  return rows;
 }
 
 export function dominanceListRows(query) {
   const q = String(query || "").trim().toUpperCase();
-  return [BTC_DOMINANCE_SYMBOL, OTHERS_DOMINANCE_SYMBOL]
+  return DOMINANCE_SYMBOLS
     .filter((symbol) => !q || symbol.includes(q))
     .map((symbol) => {
       const points = seriesFor(symbol, "60");
@@ -50,7 +55,7 @@ export function dominanceListRows(query) {
         symbol,
         listPin: true,
         change24: dominanceChange24(points),
-        volume24: Number(last) || 0,
+        volume24: 0,
         levelText: points?.length
           ? dominanceLevelText(symbol, last)
           : "…"

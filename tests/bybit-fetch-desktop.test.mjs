@@ -24,9 +24,10 @@ test("desktop does not race Vercel /api/bybit for candle history", () => {
   );
   assert.match(bulk, /!isDesktopShell\(\)/);
   assert.match(via, /isDesktopShell\(\)/);
-  assert.match(desktopVia, /fetchBybitThroughDesktopRelay/);
+  assert.match(desktopVia, /fetchBybitDesktopRelay/);
   assert.equal(desktopVia.includes("/api/bybit"), false);
-  assert.match(bulk, /fetchBybitThroughDesktopRelay/);
+  assert.match(bulk, /fetchBybitDesktopRelay/);
+  assert.match(source, /function fetchBybitDesktopRelay/);
 });
 
 test("aborted Bybit race losers do not open the network banner", () => {

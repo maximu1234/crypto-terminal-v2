@@ -16,7 +16,7 @@ TERMINAL_VISIBLE_BARS
 
 import {
 quoteCandlesToBtc
-} from "../chart/btc-quote.js?v=ecd59a25";
+} from "../chart/btc-quote.js?v=8d11e166";
 
 import {
 isChartLayoutReady,

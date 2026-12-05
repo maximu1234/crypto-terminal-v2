@@ -9,7 +9,7 @@ syncTradePositionsCache
 
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=b9cb1463";
+} from "../../market-api.js?v=0f753b00";
 
 let unsubscribe = null;
 let visibilityHandler = null;

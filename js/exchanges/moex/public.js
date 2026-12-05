@@ -12,7 +12,7 @@ moexBoardListQuery,
 moexCandlesPath,
 normalizeMoexInstrument,
 buildMoexMarketLists
-} from "./listings.js?v=12560dfd";
+} from "./listings.js?v=9f44ec8e";
 
 import {
 tfToMoexInterval,
@@ -21,7 +21,7 @@ moexIntervalMs
 
 import {
 toMoexSymbol
-} from "../symbol.js?v=c2785466";
+} from "../symbol.js?v=ceb41cb0";
 
 const SYMBOLS_CACHE_KEY =
 "moex_symbols_v2";

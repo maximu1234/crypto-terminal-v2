@@ -4,12 +4,12 @@
 import {
 scanAlgoStrategyUniverse,
 normalizeAlgoScanStrategyId
-} from "./strategy-universe-scan.js?v=009e3a14";
+} from "./strategy-universe-scan.js?v=6414ef75";
 
 import {
 normalizeAlgoScanTf,
 ALGO_TICKER_SCAN_TF
-} from "./ticker-scanner.js?v=6d7e1552";
+} from "./ticker-scanner.js?v=a35a8b19";
 
 import {
 normalizeAlgoStatsMode

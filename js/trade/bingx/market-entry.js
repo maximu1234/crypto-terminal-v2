@@ -31,7 +31,7 @@ marketMap
 
 import {
 isDominanceSymbol
-} from "../../dominance-series.js?v=f5d9ae89";
+} from "../../dominance-series.js?v=bcc36c21";
 
 import {
 getTradeConfig
@@ -39,7 +39,7 @@ getTradeConfig
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=f28d510d";
+} from "./chart-execution-markers.js?v=05173a5c";
 
 const REFRESH_MS =
 1500;

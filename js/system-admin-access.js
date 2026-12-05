@@ -1,7 +1,7 @@
 import {
 isCloudLoggedInEffective,
 getEffectiveCloudUserEmail
-} from "./cloud-sync.js?v=c214689a";
+} from "./cloud-sync.js?v=ef877faf";
 
 function normalizeEmail(raw){
 

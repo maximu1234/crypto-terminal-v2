@@ -3,7 +3,7 @@
  */
 import {
 findPattern12HitsInLookback
-} from "./pattern-12-scanner.js?v=9bd883b9";
+} from "./pattern-12-scanner.js?v=2ae8855b";
 
 import {
 unpackCandles

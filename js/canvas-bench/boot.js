@@ -6,11 +6,11 @@
 
 import {
 loadBybitHistory
-} from "../api.js?v=dce6e4ce";
+} from "../api.js?v=2890ac58";
 
 import {
 subscribeKline
-} from "../ws.js?v=1233389c";
+} from "../ws.js?v=77725a40";
 
 import {
 CandleBenchChart

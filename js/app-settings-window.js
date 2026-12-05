@@ -3,11 +3,11 @@
  */
 import {
 cssUrl
-} from "./asset-manifest.js?v=7bb06c30";
+} from "./asset-manifest.js?v=b61d74b6";
 
 import {
 isSystemAdminUser
-} from "./system-admin-access.js?v=eeff318c";
+} from "./system-admin-access.js?v=a149493b";
 
 import {
 beginChromeOverlay,
@@ -23,11 +23,11 @@ closeChromeSurface
 
 import {
 mountTelegramSettingsPanel
-} from "./telegram-settings-panel.js?v=5e958f9b";
+} from "./telegram-settings-panel.js?v=f7eff216";
 
 import {
 mountFavoritesCloudSettingsPanel
-} from "./favorites-settings-panel.js?v=c43ce7e4";
+} from "./favorites-settings-panel.js?v=d126145c";
 
 const SECTIONS =
 [
@@ -451,7 +451,7 @@ const {
 closeCloudSettingsDropdown
 } =
 await import(
-"./auth-ui.js?v=061d6338"
+"./auth-ui.js?v=e0dd6827"
 );
 closeCloudSettingsDropdown();
 await openAppSettingsWindow();
@@ -715,7 +715,7 @@ const {
 mountCloudAuthPanelInSettings
 } =
 await import(
-"./auth-ui.js?v=061d6338"
+"./auth-ui.js?v=e0dd6827"
 );
 
 mountCloudAuthPanelInSettings(
@@ -782,7 +782,7 @@ mountExchangeConnectionsPanel,
 updateTradeExchangeConnectionChrome
 } =
 await import(
-"./trade-exchange-settings.js?v=c8ffd550"
+"./trade-exchange-settings.js?v=0d3c1602"
 );
 
 const host =
@@ -877,7 +877,7 @@ const {
 mountTradingSettingsPanel
 } =
 await import(
-"./trade-trading-settings-panel.js?v=562d60d6"
+"./trade-trading-settings-panel.js?v=0962c448"
 );
 
 const host =
@@ -946,7 +946,7 @@ const {
 mountSecretSettingsPanel
 } =
 await import(
-"./app-settings-secret.js?v=320b8a4a"
+"./app-settings-secret.js?v=5359a589"
 );
 
 await mountSecretSettingsPanel(

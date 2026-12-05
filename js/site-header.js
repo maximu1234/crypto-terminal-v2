@@ -277,7 +277,7 @@ window.cryptoTerminalDesktop?.isDesktop ||
 window.cryptoTerminalDesktop?.webTrading
 ){
 void import(
-"./script-terminal-status.js?v=6da82b84"
+"./script-terminal-status.js?v=7ec7c98e"
 ).then(
 m=>
 m.mountScriptTerminalStatus()

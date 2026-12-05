@@ -2,19 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import {
+  calmIsolatedSpikes,
   candlesFromPoints,
   dominanceChange24,
   dominanceLevelText,
+  dominanceSymbolOrder,
   isDominanceSymbol
 } from "../js/dominance-series.js";
 
 const require = createRequire(import.meta.url);
-const { buildOthers, calmIsolatedSpikes } = require("../api/dominance.js");
+const { buildOthers } = require("../api/dominance.js");
 
 test("dominance symbols are only the two index charts", () => {
   assert.equal(isDominanceSymbol("btc.d"), true);
   assert.equal(isDominanceSymbol("OTHERS.D"), true);
   assert.equal(isDominanceSymbol("BTCUSDT"), false);
+  assert.ok(dominanceSymbolOrder("BTC.D") < dominanceSymbolOrder("OTHERS.D"));
 });
 
 test("a single daily point opens from the previous close", () => {

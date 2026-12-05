@@ -29,7 +29,7 @@ marketMap
 
 import {
 isDominanceSymbol
-} from "../../dominance-series.js?v=f5d9ae89";
+} from "../../dominance-series.js?v=bcc36c21";
 
 import {
 getTradeConfig
@@ -37,7 +37,7 @@ getTradeConfig
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=d728b649";
+} from "./chart-execution-markers.js?v=a9eca67b";
 
 import {
 openSpotWindow

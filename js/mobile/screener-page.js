@@ -4,14 +4,14 @@
  */
 import {
   mountMobileReadOnlyChart
-} from "./chart-lite.js?v=a1b8b5f7";
+} from "./chart-lite.js?v=8cf17add";
 import {
   loadMarketSymbols,
   peekMarketSymbolsCache
-} from "../market-api.js?v=b9cb1463";
+} from "../market-api.js?v=0f753b00";
 import {
   fetchTickersInto
-} from "../tickers.js?v=ca7aac9d";
+} from "../tickers.js?v=8481c930";
 import {
   filterSymbolsByMinVolume,
   normalizeMinVolume,

@@ -34,7 +34,7 @@ require(
 "./site-protocol.cjs"
 );
 const {
-loadLocalDominancePack
+dominanceHttpResult
 } =
 require(
 "./dominance-local.cjs"
@@ -424,54 +424,29 @@ async function serveDominance(
 res
 ){
 
-try{
-const pack =
-await loadLocalDominancePack();
-res.writeHead(
-200,
-{
-"Content-Type":
-"application/json; charset=utf-8",
-"Access-Control-Allow-Origin":
-"*",
-"Cache-Control":
-"public, max-age=300"
-}
-);
-res.end(
-JSON.stringify(
-pack
-)
-);
-}catch(
-err
-){
+const result =
+await dominanceHttpResult();
+
 if(
 res.headersSent
 ){
 return;
 }
+
 res.writeHead(
-502,
+result.status,
 {
 "Content-Type":
 "application/json; charset=utf-8",
 "Access-Control-Allow-Origin":
 "*",
 "Cache-Control":
-"no-store"
+result.cacheControl
 }
 );
 res.end(
-JSON.stringify({
-ok:
-false,
-message:
-err?.message ||
-"Не удалось загрузить доминацию"
-})
+result.body
 );
-}
 
 }
 

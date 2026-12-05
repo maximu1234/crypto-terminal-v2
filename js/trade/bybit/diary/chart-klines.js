@@ -3,7 +3,7 @@
  */
 import {
   fetchBybit
-} from "../../../bybit-fetch.js?v=ff1541d9";
+} from "../../../bybit-fetch.js?v=13f2f41a";
 
 export async function diaryFetchKlineBatch(symbol, tf, end) {
   const path =

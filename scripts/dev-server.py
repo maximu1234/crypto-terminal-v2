@@ -11,6 +11,8 @@ import re
 import socketserver
 import subprocess
 import sys
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -28,6 +30,11 @@ TWELVEDATA_BASE = "https://api.twelvedata.com"
 INTERVAL_RE = (
     r"^(1min|5min|15min|30min|45min|1h|2h|4h|8h|1day|1week|1month)$"
 )
+
+_DOMINANCE_CACHE_SEC = 30 * 60
+_dominance_lock = threading.Lock()
+_dominance_body = None
+_dominance_at = 0.0
 
 
 class ThreadingHTTPServer(
@@ -167,27 +174,39 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
             self.send_error(502, f"MOEX upstream failed: {err}")
 
     def _serve_dominance(self) -> None:
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        try:
-            proc = subprocess.run(
-                ["node", os.path.join(root, "api", "dominance.js"), "--full"],
-                capture_output=True,
-                timeout=40,
-                cwd=root,
-                check=False,
-            )
-        except (OSError, subprocess.TimeoutExpired) as err:
-            self.send_error(502, f"dominance failed: {err}")
-            return
-        if proc.returncode != 0 or not proc.stdout:
-            detail = (proc.stderr or b"").decode("utf-8", "replace")[:300]
-            self.send_error(502, detail or "dominance failed")
-            return
+        global _dominance_body, _dominance_at
+        now = time.time()
+        with _dominance_lock:
+            if _dominance_body and now - _dominance_at < _DOMINANCE_CACHE_SEC:
+                body = _dominance_body
+            else:
+                body = None
+        if body is None:
+            root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            try:
+                proc = subprocess.run(
+                    ["node", os.path.join(root, "api", "dominance.js"), "--full"],
+                    capture_output=True,
+                    timeout=40,
+                    cwd=root,
+                    check=False,
+                )
+            except (OSError, subprocess.TimeoutExpired) as err:
+                self.send_error(502, f"dominance failed: {err}")
+                return
+            if proc.returncode != 0 or not proc.stdout:
+                detail = (proc.stderr or b"").decode("utf-8", "replace")[:300]
+                self.send_error(502, detail or "dominance failed")
+                return
+            body = proc.stdout
+            with _dominance_lock:
+                _dominance_body = body
+                _dominance_at = time.time()
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Cache-Control", "public, max-age=300")
         self.end_headers()
-        self.wfile.write(proc.stdout)
+        self.wfile.write(body)
 
     def _serve_twelvedata_proxy(self, parsed: urllib.parse.ParseResult) -> None:
         api_key = (

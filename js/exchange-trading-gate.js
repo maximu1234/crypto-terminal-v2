@@ -6,21 +6,21 @@ import {
 getActiveExchangeId,
 isExchangeTradingEnabled,
 EXCHANGE_CHANGED_EVENT
-} from "./market-api.js?v=b9cb1463";
+} from "./market-api.js?v=0f753b00";
 
 import {
 clearTradePositionsCache
-} from "./trade-positions-cache.js?v=81fd714a";
+} from "./trade-positions-cache.js?v=313d3772";
 
 import {
 stopTradeStreamBridge,
 startTradeStreamBridge
-} from "./trade-stream-bridge.js?v=6396cf51";
+} from "./trade-stream-bridge.js?v=3ce750c1";
 
 import {
 loadTradeExchangeModules,
 resetTradeExchangeModules
-} from "./trade/module-router.js?v=1edd2e01";
+} from "./trade/module-router.js?v=1a03fdc7";
 
 const BODY_CLASS =
 "exchange-trading-inactive";

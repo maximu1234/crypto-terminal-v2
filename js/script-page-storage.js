@@ -11,7 +11,7 @@ PATTERN_SCAN_DEPTH_OPTIONS,
 normalizePatternScanSideFilter,
 normalizeScriptScanIndicatorId,
 SCRIPT_SCAN_INDICATOR_PATTERN12
-} from "./pattern-12-scanner.js?v=9bd883b9";
+} from "./pattern-12-scanner.js?v=2ae8855b";
 
 import {
 getActiveExchangeId

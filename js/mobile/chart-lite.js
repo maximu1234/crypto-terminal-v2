@@ -10,13 +10,13 @@ import {
 } from "../chart-import.js?v=07a54463";
 import {
   loadMarketHistory
-} from "../market-api.js?v=b9cb1463";
+} from "../market-api.js?v=0f753b00";
 import {
   isDominanceSymbol
-} from "../dominance-series.js?v=f5d9ae89";
+} from "../dominance-series.js?v=bcc36c21";
 import {
   subscribeKline
-} from "../market-ws.js?v=0c4aaa94";
+} from "../market-ws.js?v=d47a7084";
 import {
   ensureOhlcRollover,
   ingestLiveOhlcKline,
@@ -269,41 +269,41 @@ export async function mountMobileReadOnlyChart(hostEl, symbol, tf = "60") {
 
   const periodSec = liveBarPeriodSec(resolution);
   const dominance = isDominanceSymbol(sym);
-  unsub = dominance
-    ? () => {}
-    : subscribeKline(sym, resolution, (candle) => {
-    if (destroyed || !candle) {
-      return;
-    }
-    try {
-      const { rolled, kind, shifted } = ingestLiveOhlcKline(
-        candles,
-        candle,
-        periodSec,
-        SCREENER_MAX_BARS
-      );
-      if (!kind && !rolled) {
+  let rollTimer = null;
+  if (!dominance) {
+    unsub = subscribeKline(sym, resolution, (candle) => {
+      if (destroyed || !candle) {
         return;
       }
-      paintLiveOhlcSeries(series, candles, { kind, shifted });
-    } catch {
-      /* disposed */
-    }
-  });
-
-  const rollTimer = setInterval(() => {
-    if (destroyed || dominance || !candles.length) {
-      return;
-    }
-    if (!ensureOhlcRollover(candles, periodSec)) {
-      return;
-    }
-    try {
-      paintLiveOhlcSeries(series, candles, { kind: "new", shifted: false });
-    } catch {
-      /* ignore */
-    }
-  }, 1000);
+      try {
+        const { rolled, kind, shifted } = ingestLiveOhlcKline(
+          candles,
+          candle,
+          periodSec,
+          SCREENER_MAX_BARS
+        );
+        if (!kind && !rolled) {
+          return;
+        }
+        paintLiveOhlcSeries(series, candles, { kind, shifted });
+      } catch {
+        /* disposed */
+      }
+    });
+    rollTimer = setInterval(() => {
+      if (destroyed || !candles.length) {
+        return;
+      }
+      if (!ensureOhlcRollover(candles, periodSec)) {
+        return;
+      }
+      try {
+        paintLiveOhlcSeries(series, candles, { kind: "new", shifted: false });
+      } catch {
+        /* ignore */
+      }
+    }, 1000);
+  }
 
   let resizeTimer = null;
   const scheduleFit = () => {

@@ -6,10 +6,10 @@ import {
   loadMarketSymbols,
   peekMarketSymbolsCache,
   buildMarketLists
-} from "../market-api.js?v=b9cb1463";
+} from "../market-api.js?v=0f753b00";
 import {
   fetchTickersInto
-} from "../tickers.js?v=ca7aac9d";
+} from "../tickers.js?v=8481c930";
 import {
   filterSymbolsByMinVolume,
   normalizeMinVolume,
@@ -33,7 +33,7 @@ import {
 import {
   dominanceListRows,
   watchDominanceList
-} from "../dominance-charts.js?v=0d790c70";
+} from "../dominance-charts.js?v=5a91a116";
 
 const STORAGE_KEY = "mc-mobile-terminal-coins-v1";
 
@@ -267,28 +267,23 @@ export async function mountMobileTerminalCoins(host, hooks) {
     return list.slice();
   }
 
-  function dominancePins() {
-    const q = searchQuery.trim().toUpperCase();
-    return dominanceListRows(q).map((row) => row.symbol);
-  }
-
-  function getVisibleSymbols() {
+  function getVisibleSymbols(pinSymbols) {
     let list = filterSymbolsByMinVolume(
       baseSymbols(),
       minVolume,
       (sym) => tickerMap.get(sym)?.volume24
     );
-    const pins = new Set(dominancePins());
+    const pins = new Set(pinSymbols);
     list = list.filter((sym) => !pins.has(sym));
     const q = searchQuery.trim().toUpperCase();
     if (q) {
       list = list.filter((s) => s.includes(q));
     }
-    return dominancePins().concat(list);
+    return pinSymbols.concat(list);
   }
 
-  function sortSymbols(list) {
-    const pins = dominancePins();
+  function sortSymbols(list, pinSymbols) {
+    const pins = pinSymbols;
     const pinSet = new Set(pins);
     const out = list.filter((sym) => !pinSet.has(sym));
     const dir = sortAsc ? 1 : -1;
@@ -335,7 +330,10 @@ export async function mountMobileTerminalCoins(host, hooks) {
       return;
     }
     const active = hooks.getActiveSymbol?.() || "";
-    const visible = sortSymbols(getVisibleSymbols());
+    const pinRows = dominanceListRows(searchQuery.trim().toUpperCase());
+    const dominanceBySymbol = new Map(pinRows.map((row) => [row.symbol, row]));
+    const pinSymbols = pinRows.map((row) => row.symbol);
+    const visible = sortSymbols(getVisibleSymbols(pinSymbols), pinSymbols);
     setStatus(
       visible.length
         ? `${visible.length} тикеров`
@@ -354,7 +352,7 @@ export async function mountMobileTerminalCoins(host, hooks) {
         row.classList.add("is-active");
       }
       const group = getFavoriteGroup(sym, favGroups);
-      const dominance = dominanceListRows("").find((row) => row.symbol === sym);
+      const dominance = dominanceBySymbol.get(sym);
       const chg = dominance ? dominance.change24 : tickerMap.get(sym)?.change24;
       const volLabel = dominance
         ? dominance.levelText

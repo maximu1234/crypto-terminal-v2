@@ -136,46 +136,11 @@ function buildOthers(dominanceRows, coins) {
       out.push([ts, others]);
     }
   }
-  return calmIsolatedSpikes(out);
-}
-
-function calmIsolatedSpikes(rows) {
-  if (!rows || rows.length < 3) {
-    return rows || [];
-  }
-  const out = rows.map((row) => [row[0], row[1]]);
-  for (let i = 1; i < rows.length - 1; i += 1) {
-    const prev = rows[i - 1][1];
-    const cur = rows[i][1];
-    const next = rows[i + 1][1];
-    if (Math.abs(prev - next) > 0.8) {
-      continue;
-    }
-    if (Math.abs(cur - prev) < 1 || Math.abs(cur - next) < 1) {
-      continue;
-    }
-    out[i][1] = (prev + next) / 2;
-  }
   return out;
 }
 
-async function loadDominancePack() {
-  if (cache && Date.now() - cache.at < CACHE_MS) {
-    return cache.pack;
-  }
-  const now = Math.floor(Date.now() / 1000);
-  const dailyStart = now - 2100 * 86400;
-  const hourlyStart = now - 90 * 86400;
-  const [dailyQuotes, hourlyQuotes, listing] = await Promise.all([
-    cmc(`/global-metrics/quotes/historical?convertId=${USD}&interval=1d&timeStart=${dailyStart}&timeEnd=${now}`),
-    cmc(`/global-metrics/quotes/historical?convertId=${USD}&interval=1h&timeStart=${hourlyStart}&timeEnd=${now}`),
-    cmc("/cryptocurrency/listing?start=1&limit=15&sortBy=market_cap&sortType=desc&convert=USD&cryptoType=all&tagType=all&audited=false")
-  ]);
-  const ids = (listing?.cryptoCurrencyList || [])
-    .slice(0, TOP_TRACKED)
-    .map((row) => row.id)
-    .filter((id) => id != null);
-  const charts = await Promise.all(ids.map(async (id) => {
+async function loadCoinCharts(id) {
+  try {
     const [year, month] = await Promise.all([
       cmc(`/cryptocurrency/detail/chart?id=${id}&range=1Y&convertId=${USD}`),
       cmc(`/cryptocurrency/detail/chart?id=${id}&range=1M&convertId=${USD}`)
@@ -185,7 +150,33 @@ async function loadDominancePack() {
       year: chartMarketCaps(year?.points),
       month: chartMarketCaps(month?.points)
     };
-  }));
+  } catch {
+    return { id, year: [], month: [] };
+  }
+}
+
+async function loadDominancePack() {
+  if (cache && Date.now() - cache.at < cache.ttl) {
+    return cache.pack;
+  }
+  const now = Math.floor(Date.now() / 1000);
+  const dailyStart = now - 2100 * 86400;
+  const hourlyStart = now - 90 * 86400;
+  const [dailyQuotes, hourlyQuotes] = await Promise.all([
+    cmc(`/global-metrics/quotes/historical?convertId=${USD}&interval=1d&timeStart=${dailyStart}&timeEnd=${now}`),
+    cmc(`/global-metrics/quotes/historical?convertId=${USD}&interval=1h&timeStart=${hourlyStart}&timeEnd=${now}`)
+  ]);
+  let ids = [];
+  try {
+    const listing = await cmc("/cryptocurrency/listing?start=1&limit=15&sortBy=market_cap&sortType=desc&convert=USD&cryptoType=all&tagType=all&audited=false");
+    ids = (listing?.cryptoCurrencyList || [])
+      .slice(0, TOP_TRACKED)
+      .map((row) => row.id)
+      .filter((id) => id != null);
+  } catch {
+    ids = [];
+  }
+  const charts = await Promise.all(ids.map((id) => loadCoinCharts(id)));
   const yearCoins = charts
     .filter((row) => row.year.length)
     .map((row) => ({ id: row.id, caps: row.year }));
@@ -207,10 +198,14 @@ async function loadDominancePack() {
     others: buildOthers(dailyBtc, yearCoins),
     othersHourly: buildOthers(hourlyBtc, monthCoins)
   };
-  if (!pack.btc.length || !pack.others.length) {
+  if (!pack.btc.length) {
     throw new Error("Пустая история доминации");
   }
-  cache = { at: Date.now(), pack };
+  cache = {
+    at: Date.now(),
+    pack,
+    ttl: pack.others.length ? CACHE_MS : 2 * 60 * 1000
+  };
   return pack;
 }
 
@@ -234,7 +229,6 @@ async function handler(req, res) {
 
 handler.loadDominancePack = loadDominancePack;
 handler.buildOthers = buildOthers;
-handler.calmIsolatedSpikes = calmIsolatedSpikes;
 handler.chartMarketCaps = chartMarketCaps;
 
 if (require.main === module) {

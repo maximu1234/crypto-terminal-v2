@@ -38,7 +38,7 @@ logicalIndexShift
 
 import {
 ALGO_TICKER_SCAN_HISTORY_REQUESTS
-} from "./algo-trading/ticker-scanner.js?v=6d7e1552";
+} from "./algo-trading/ticker-scanner.js?v=a35a8b19";
 
 import {
 defaultRsiPaneSettings,
@@ -52,21 +52,21 @@ buildChartRsiPoints
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "./market-api.js?v=b9cb1463";
+} from "./market-api.js?v=0f753b00";
 
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=0c4aaa94";
+} from "./market-ws.js?v=d47a7084";
 
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=b7962eee";
+} from "./algo-trading-list.js?v=691fe31b";
 
 import {
 mountAlgoTickerScanUi
-} from "./algo-trading/ticker-scan-ui.js?v=ebe97136";
+} from "./algo-trading/ticker-scan-ui.js?v=ea084ba3";
 
 import {
 getTickerStrategyOverlay,
@@ -85,7 +85,7 @@ mountAlgoRuntimeUi
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=103d598b";
+} from "./algo-trading/bot-strategy-ui.js?v=a2ad5a79";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,7 +101,7 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=90717116";
+} from "./algo-trading/bot-session-log-server-ui.js?v=2189f7c5";
 
 import {
 syncBotStrategiesToMain
@@ -109,15 +109,15 @@ syncBotStrategiesToMain
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=e13f63ca";
+} from "./algo-trading/trade/boot.js?v=3fab8807";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=76f98fa7";
+} from "./algo-trading/drawings.js?v=e51e703a";
 
 import {
 mountAlgoTradingIndicators
-} from "./algo-trading/indicators.js?v=a87dc0ae";
+} from "./algo-trading/indicators.js?v=6aa65ccd";
 
 import {
 mountAlgoPatternEntryOverlay
@@ -125,11 +125,11 @@ mountAlgoPatternEntryOverlay
 
 import {
 mountRsiTouchFlipHost
-} from "./algo-trading/rsi-touch-flip-panel.js?v=3605ac99";
+} from "./algo-trading/rsi-touch-flip-panel.js?v=5e376b23";
 
 import {
 mountMacdFlipTouchHost
-} from "./algo-trading/macd-flip-touch-panel.js?v=f2c27204";
+} from "./algo-trading/macd-flip-touch-panel.js?v=aed04a0e";
 
 import {
 loadRsiTouchFlipPrefs,
@@ -276,7 +276,7 @@ mountAlgoBotLiteLayout
 
 import {
 loadAlgoBotLiteHistory
-} from "./algo-trading/lite-history.js?v=9057877f";
+} from "./algo-trading/lite-history.js?v=2daa38cf";
 
 /** Глубина ботов / сканов / «Подобрать»: ~10 000. График сначала ~5000, затем догрузка. */
 const HISTORY_REQUESTS =

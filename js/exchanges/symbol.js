@@ -1,6 +1,9 @@
 /**
  * Нормализация символов между биржами (внутренний ключ — BTCUSDT).
  */
+import {
+isDominanceSymbol
+} from "../dominance-series.js?v=bcc36c21";
 
 export function toCanonicalSymbol(
 raw
@@ -116,10 +119,9 @@ canonical ||
 ).trim().toUpperCase();
 
 if(
-raw ===
-"BTC.D" ||
-raw ===
-"OTHERS.D"
+isDominanceSymbol(
+raw
+)
 ){
 return raw;
 }

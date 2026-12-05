@@ -9,11 +9,15 @@ import {
 dominanceListRows,
 isDominanceSymbol,
 watchDominanceList
-} from "../dominance-charts.js?v=0d790c70";
+} from "../dominance-charts.js?v=5a91a116";
+
+import {
+dominanceSymbolOrder
+} from "../dominance-series.js?v=bcc36c21";
 
 import {
 consumeTerminalGridCoin
-} from "../terminal-multi-chart.js?v=8a28a484";
+} from "../terminal-multi-chart.js?v=be2957ab";
 
 import {
 isTerminalReplayActive
@@ -28,18 +32,18 @@ import {
 isActiveRealtimeMarketDataset,
 isExchangeTradingEnabled,
 peekMarketQuote
-} from "../market-api.js?v=b9cb1463";
+} from "../market-api.js?v=0f753b00";
 
 import {
 connectKlineStream,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "../market-ws.js?v=0c4aaa94";
+} from "../market-ws.js?v=d47a7084";
 
 import {
 connectTickerStream,
 fetchTickersInto
-} from "../tickers.js?v=ca7aac9d";
+} from "../tickers.js?v=8481c930";
 
 import {
 createTickerUiBatcher
@@ -47,7 +51,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=aae369bb";
+} from "../alert-monitor.js?v=2a5daee6";
 
 import {
 getFavoriteGroup,
@@ -110,7 +114,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=2b019d41"
+"../trade-open-positions.js?v=43c0ca47"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;
@@ -2392,10 +2396,12 @@ if(
 a.listPin &&
 b.listPin
 ){
-return a.symbol ===
-"BTC.D"
-? -1
-: 1;
+return dominanceSymbolOrder(
+a.symbol
+) -
+dominanceSymbolOrder(
+b.symbol
+);
 }
 
 return a.listPin

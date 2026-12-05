@@ -3,12 +3,12 @@
  */
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=b9cb1463";
+} from "../../market-api.js?v=0f753b00";
 
 import {
 seriesPriceToUsdt,
 usdtPriceToSeries
-} from "../../chart/btc-quote.js?v=ecd59a25";
+} from "../../chart/btc-quote.js?v=8d11e166";
 
 import {
 maskTradeDisplay

@@ -3,7 +3,7 @@
  */
 import {
   toBingxSymbol
-} from "../../../exchanges/symbol.js?v=c2785466";
+} from "../../../exchanges/symbol.js?v=ceb41cb0";
 
 import {
   fetchBingx

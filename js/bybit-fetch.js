@@ -574,8 +574,8 @@ msg.includes("load failed") ||
 msg.includes("network request failed") ||
 msg.includes("timed_out") ||
 msg.includes("timeout") ||
-msg.includes("cert") ||
-msg.includes("err_cert")
+msg.includes("err_cert") ||
+msg.includes("certificate")
 );
 
 }
@@ -816,6 +816,32 @@ lastErr
 
 }
 
+function canUseBybitDesktopRelay(){
+
+return (
+isDesktopShell() &&
+typeof window.cryptoTerminalDesktop?.bybitPublicWs?.fetchJson ===
+"function"
+);
+
+}
+
+function fetchBybitDesktopRelay(
+pathQuery,
+timeoutMs
+){
+
+return fetchBybitThroughDesktopRelay(
+pathQuery,
+{
+timeoutMs,
+retries:
+2
+}
+);
+
+}
+
 async function fetchBybitViaProxies(
 pathQuery,
 timeoutMs
@@ -847,16 +873,11 @@ isDesktopShell()
 ){
 
 if(
-typeof window.cryptoTerminalDesktop?.bybitPublicWs?.fetchJson ===
-"function"
+canUseBybitDesktopRelay()
 ){
-return fetchBybitThroughDesktopRelay(
+return fetchBybitDesktopRelay(
 pathQuery,
-{
-timeoutMs,
-retries:
-2
-}
+timeoutMs
 );
 }
 
@@ -915,7 +936,7 @@ function markBybitSuccess(baseIndex){
 activeApiBaseIndex =
 baseIndex;
 
-void import("./bybit-network-ui.js?v=36e2e65c").then(m=>{
+void import("./bybit-network-ui.js?v=9ec463f1").then(m=>{
 m.clearBybitNetworkIssue();
 });
 
@@ -934,7 +955,7 @@ err
 return;
 }
 
-void import("./bybit-network-ui.js?v=36e2e65c").then(m=>{
+void import("./bybit-network-ui.js?v=9ec463f1").then(m=>{
 m.showBybitNetworkIssue(err);
 });
 
@@ -1462,20 +1483,14 @@ await sleep(
 }
 
 if(
-isDesktopShell() &&
-typeof window.cryptoTerminalDesktop?.bybitPublicWs?.fetchJson ===
-"function" &&
+canUseBybitDesktopRelay() &&
 isNetworkFetchError(
 lastErr
 )
 ){
-return fetchBybitThroughDesktopRelay(
+return fetchBybitDesktopRelay(
 pathQuery,
-{
-timeoutMs,
-retries:
-2
-}
+timeoutMs
 );
 }
 

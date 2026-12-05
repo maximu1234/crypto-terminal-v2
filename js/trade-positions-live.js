@@ -3,12 +3,12 @@
  */
 import {
 subscribeTicker
-} from "./ws.js?v=1233389c";
+} from "./ws.js?v=77725a40";
 
 import {
 getAllCachedPositions,
 applyLiveMarkPrice
-} from "./trade-positions-cache.js?v=81fd714a";
+} from "./trade-positions-cache.js?v=313d3772";
 
 const unsubBySymbol =
 new Map();

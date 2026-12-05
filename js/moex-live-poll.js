@@ -3,7 +3,7 @@
  */
 import {
 toMoexSymbol
-} from "./exchanges/symbol.js?v=c2785466";
+} from "./exchanges/symbol.js?v=ceb41cb0";
 
 import {
 liveBarPeriodSec
@@ -467,7 +467,7 @@ const {
 refreshMoexMarketdata
 } =
 await import(
-"./exchanges/moex/public.js?v=d4fdd193"
+"./exchanges/moex/public.js?v=3c95c0c4"
 );
 
 return refreshMoexMarketdata();

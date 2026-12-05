@@ -2,11 +2,11 @@ import {
 loadBybitHistory,
 loadBybitSymbols,
 loadBybitOrderbook
-} from "../../api.js?v=dce6e4ce";
+} from "../../api.js?v=2890ac58";
 
 import {
 fetchBybitBulk
-} from "../../bybit-fetch.js?v=ff1541d9";
+} from "../../bybit-fetch.js?v=13f2f41a";
 
 import {
 buildCoinsMarketLists
@@ -14,7 +14,7 @@ buildCoinsMarketLists
 
 import {
 pingBybitPublicFromAdapter
-} from "./ping.js?v=02c3cb99";
+} from "./ping.js?v=807a1bfa";
 
 function isBybitRateLimit(
 json
