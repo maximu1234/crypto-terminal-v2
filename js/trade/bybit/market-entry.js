@@ -28,12 +28,16 @@ marketMap
 } from "../../terminal/terminal-state.js?v=4747a92f";
 
 import {
+isDominanceSymbol
+} from "../../dominance-series.js?v=f5d9ae89";
+
+import {
 getTradeConfig
 } from "./config.js?v=8396b3fd";
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=d1b16d2f";
+} from "./chart-execution-markers.js?v=d728b649";
 
 import {
 openSpotWindow
@@ -385,6 +389,14 @@ return;
 }
 
 if(
+isDominanceSymbol(
+symbol
+)
+){
+return;
+}
+
+if(
 btn
 ){
 btn.disabled =
@@ -720,6 +732,14 @@ window.alert(
 return;
 }
 
+if(
+isDominanceSymbol(
+symbol
+)
+){
+return;
+}
+
 closeBusy =
 true;
 
@@ -834,6 +854,14 @@ return;
 
 if(
 event.isComposing
+){
+return;
+}
+
+if(
+isDominanceSymbol(
+getCurrentSymbol()
+)
 ){
 return;
 }
@@ -1048,6 +1076,22 @@ true
 );
 
 function refreshPrices(){
+
+const chartOnly =
+isDominanceSymbol(
+getCurrentSymbol()
+);
+
+entry.hidden =
+chartOnly;
+spotBtn.hidden =
+chartOnly;
+
+if(
+chartOnly
+){
+return;
+}
 
 const tick =
 marketMap.get(

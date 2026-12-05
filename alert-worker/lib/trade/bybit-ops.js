@@ -879,6 +879,69 @@ async function getSpotRules(symbol) {
   return rules;
 }
 
+function spotTextQty(value) {
+  if (value == null) {
+    return "";
+  }
+  const text = String(value).trim();
+  if (!text || !Number.isFinite(Number(text))) {
+    return "";
+  }
+  return text;
+}
+
+function subtractSpotQty(walletText, reserved) {
+  const decimals = (walletText.split(".")[1] || "").length;
+  const scale = 10 ** Math.min(decimals, 12);
+  const freeUnits = Math.round(Number(walletText) * scale) -
+    Math.round(reserved * scale);
+  if (!(freeUnits > 0)) {
+    return "0";
+  }
+  if (!decimals) {
+    return String(freeUnits);
+  }
+  const whole = Math.trunc(freeUnits / scale);
+  const frac = String(Math.abs(freeUnits % scale))
+    .padStart(decimals, "0")
+    .replace(/0+$/, "");
+  return frac ? `${whole}.${frac}` : String(whole);
+}
+
+export function spotHoldingFromCoin(coin) {
+  const withdraw = spotTextQty(coin?.availableToWithdraw);
+  let qty = "0";
+  if (withdraw) {
+    qty = Number(withdraw) > 0 ? withdraw : "0";
+  } else {
+    const wallet = spotTextQty(coin?.walletBalance) || spotTextQty(coin?.equity);
+    const walletQty = Number(wallet);
+    if (walletQty > 0) {
+      const locked = Number(coin?.locked || 0);
+      const bonus = Number(coin?.bonus || 0);
+      const reserved =
+        (Number.isFinite(locked) && locked > 0 ? locked : 0) +
+        (Number.isFinite(bonus) && bonus > 0 ? bonus : 0);
+      qty = reserved > 0 ? subtractSpotQty(wallet, reserved) : wallet;
+    }
+  }
+  const walletQty = Number(
+    spotTextQty(coin?.walletBalance) || spotTextQty(coin?.equity) || 0
+  );
+  const freeQty = Number(qty);
+  const usdAll = Number(coin?.usdValue || 0);
+  let usd = 0;
+  if (walletQty > 0 && Number.isFinite(freeQty)) {
+    usd = freeQty === walletQty ? usdAll : (usdAll * freeQty) / walletQty;
+  } else if (freeQty > 0) {
+    usd = usdAll;
+  }
+  return {
+    qty,
+    usd: Number.isFinite(usd) ? String(usd) : "0"
+  };
+}
+
 export async function getSpotHolding(symbol) {
   const sym = stripSymbol(symbol);
   const base = spotBaseCoin(sym);
@@ -913,20 +976,14 @@ export async function getSpotHolding(symbol) {
       break;
     }
   }
-  const walletQty = Number(coin?.walletBalance || 0);
-  const free = String(coin?.availableToWithdraw ?? coin?.walletBalance ?? "0");
-  const freeQty = Number(free);
-  const usdAll = Number(coin?.usdValue || 0);
-  const usd = walletQty > 0 && Number.isFinite(freeQty)
-    ? (usdAll * freeQty) / walletQty
-    : usdAll;
+  const holding = spotHoldingFromCoin(coin);
   return {
     ok: true,
     available: true,
     symbol: sym,
     base,
-    qty: free,
-    usd: Number.isFinite(usd) ? String(usd) : "0"
+    qty: holding.qty,
+    usd: holding.usd
   };
 }
 

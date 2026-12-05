@@ -10,23 +10,28 @@ getActiveCoinsMarkets
 
 import {
 formatExchangeDisplayLabel
-} from "./exchanges/symbol.js?v=b2916b67";
+} from "./exchanges/symbol.js?v=c2785466";
 
 import {
 bybitPublicAdapter
-} from "./exchanges/bybit/public.js?v=3ec4232f";
+} from "./exchanges/bybit/public.js?v=6b7f9371";
 
 import {
 bingxPublicAdapter
-} from "./exchanges/bingx/public.js?v=abf3cb72";
+} from "./exchanges/bingx/public.js?v=0c3df297";
 
 import {
 moexPublicAdapter
-} from "./exchanges/moex/public.js?v=042981d5";
+} from "./exchanges/moex/public.js?v=d4fdd193";
 
 import {
 peekBybitSymbolsCache
-} from "./api.js?v=7b184427";
+} from "./api.js?v=dce6e4ce";
+
+import {
+isDominanceSymbol,
+loadDominanceHistory
+} from "./dominance-charts.js?v=0d790c70";
 
 const ADAPTERS =
 {
@@ -87,7 +92,7 @@ EXCHANGE_DEFINITIONS
 export {
 formatExchangeDisplayLabel,
 toCanonicalSymbol
-} from "./exchanges/symbol.js?v=b2916b67";
+} from "./exchanges/symbol.js?v=c2785466";
 
 export async function loadMarketHistory(
 symbol,
@@ -96,6 +101,18 @@ requests =
 6,
 options = {}
 ){
+
+if(
+isDominanceSymbol(
+symbol
+)
+){
+return loadDominanceHistory(
+symbol,
+tf,
+options
+);
+}
 
 const exchangeId =
 getActiveExchangeId() ||

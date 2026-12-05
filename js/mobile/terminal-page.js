@@ -2,11 +2,14 @@
  * Phone terminal shell. Desktop and iPad stay on /terminal.html.
  */
 import {
+  isDominanceSymbol
+} from "../dominance-series.js?v=f5d9ae89";
+import {
   mountMobileReadOnlyChart
-} from "./chart-lite.js?v=84e17cf5";
+} from "./chart-lite.js?v=a1b8b5f7";
 import {
   mountMobileTerminalCoins
-} from "./terminal-coins.js?v=2e4742b5";
+} from "./terminal-coins.js?v=c605e9ff";
 import {
   initMobileTradeLite,
   listCachedPositions,
@@ -18,14 +21,14 @@ import {
   placePending,
   moveStop,
   moveOrder
-} from "./trade-lite.js?v=067ad217";
+} from "./trade-lite.js?v=3cfacabc";
 import {
   initMobileAlertsLite,
   createMobilePriceAlert
-} from "./alerts-lite.js?v=d0b1d0c6";
+} from "./alerts-lite.js?v=da60c51a";
 import {
   openMobileAccount
-} from "./account.js?v=803b3fae";
+} from "./account.js?v=895864ae";
 import {
   mountMobileRsiPane
 } from "./terminal/rsi-pane.js?v=21a8d860";
@@ -371,9 +374,20 @@ export async function mountMobileTerminalPage(root) {
       /* ignore */
     }
     symbolBtn.textContent = symbol;
+    syncIndexTradeControls();
     showSheet("orders", false);
     showSheet("coins", false);
     await mountChart();
+  }
+
+  function syncIndexTradeControls() {
+    const index = isDominanceSymbol(symbol);
+    for (const selector of [".mterm-buy", ".mterm-sell", ".mterm-close", ".mterm-vol"]) {
+      const node = root.querySelector(selector);
+      if (node) {
+        node.hidden = index;
+      }
+    }
   }
 
   function openPlaceSheet(price) {
@@ -516,7 +530,7 @@ export async function mountMobileTerminalPage(root) {
     }
     const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const { initDrawings } = await import("../drawings.js?v=a2e113e7");
+      const { initDrawings } = await import("../drawings.js?v=f292dbcc");
       drawApi = initDrawings({
         chart: chartMount.chart,
         series: chartMount.series,
@@ -601,6 +615,7 @@ export async function mountMobileTerminalPage(root) {
   }
 
   symbolBtn.textContent = symbol;
+  syncIndexTradeControls();
   usdtInput?.addEventListener("change", () => {
     try {
       localStorage.setItem(STORAGE_USDT, String(volumeUsdt() || 50));
@@ -676,7 +691,7 @@ export async function mountMobileTerminalPage(root) {
       rsi.setVisible(on);
       event.target.closest("[data-act]")?.setAttribute("aria-pressed", on ? "true" : "false");
     }
-    if (act === "long" || act === "short") {
+    if ((act === "long" || act === "short") && !isDominanceSymbol(symbol)) {
       const volume = volumeUsdt();
       if (!(volume > 0)) {
         window.alert("Укажите объём USDT");
@@ -690,7 +705,7 @@ export async function mountMobileTerminalPage(root) {
         window.alert(err?.message || "Не удалось открыть сделку");
       }
     }
-    if (act === "close") {
+    if (act === "close" && !isDominanceSymbol(symbol)) {
       try {
         await closeMarket(symbol);
         await refreshPositions();

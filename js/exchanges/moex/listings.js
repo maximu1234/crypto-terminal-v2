@@ -1,6 +1,6 @@
 import {
 toMoexSymbol
-} from "../symbol.js?v=b2916b67";
+} from "../symbol.js?v=c2785466";
 
 /** @typedef {'shares'|'etf'|'indices'|'currency'} MoexMarketCategory */
 

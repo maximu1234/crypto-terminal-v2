@@ -1,7 +1,7 @@
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=b9cb1463";
 
 import {
 positionTabletProbeCrosshair,
@@ -16,15 +16,15 @@ terminalHistoryInitialRequests
 
 import {
 quoteCandlesToBtc
-} from "../chart/btc-quote.js?v=27041f2c";
+} from "../chart/btc-quote.js?v=ecd59a25";
 
 import {
 isTerminalPrimaryCellActive
-} from "../terminal-multi-chart.js?v=84540df4";
+} from "../terminal-multi-chart.js?v=8a28a484";
 
 import {
 mountChartSymbolFullName
-} from "../symbol-display-name.js?v=3885b063";
+} from "../symbol-display-name.js?v=509a8b76";
 
 import {
 perfMark,
@@ -43,7 +43,7 @@ import {
 buildChartDisplayCandles,
 settleCoinsChartViewport,
 scheduleResizeCharts
-} from "./terminal-chart-layout.js?v=bdffc39d";
+} from "./terminal-chart-layout.js?v=4dc40282";
 
 import {
 suppressTerminalHistoryLazyLoad
@@ -68,13 +68,13 @@ const {
 initWidgetDrawings
 } =
 await import(
-"../chart-widget-host.js?v=d2bc7786"
+"../chart-widget-host.js?v=156645be"
 );
 const {
 initChartIndicators
 } =
 await import(
-"../chart-indicators.js?v=1b3a896d"
+"../chart-indicators.js?v=24eaf3ee"
 );
 const {
 createPattern12EarlyT3Indicator
@@ -227,7 +227,7 @@ deps.drawingTools?.getTool?.() ??
 );
 
 void import(
-"../price-alert-ui.js?v=566662e3"
+"../price-alert-ui.js?v=e84c0c05"
 ).then(
 ({
 mountPriceAlertUi
@@ -1094,7 +1094,7 @@ const {
 createTradePlusMenuHandler
 } =
 await import(
-"../trade-order-plus-ui.js?v=fe74a9e8"
+"../trade-order-plus-ui.js?v=4008aa06"
 );
 
 tradePlusHandler =
@@ -1125,7 +1125,7 @@ const {
 mountPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=566662e3"
+"../price-alert-ui.js?v=e84c0c05"
 );
 
 let disposeAlertUi =
@@ -1185,7 +1185,7 @@ const {
 mountPriceAlertUi: mountRsiPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=566662e3"
+"../price-alert-ui.js?v=e84c0c05"
 );
 
 mountRsiPriceAlertUi(

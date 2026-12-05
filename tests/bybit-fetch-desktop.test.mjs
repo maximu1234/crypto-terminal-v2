@@ -18,8 +18,15 @@ test("desktop does not race Vercel /api/bybit for candle history", () => {
   assert.match(source, /function isDesktopShell/);
   const bulk = source.slice(source.indexOf("export async function fetchBybitBulk"));
   const via = source.slice(source.indexOf("async function fetchBybitViaProxies"));
+  const desktopVia = via.slice(
+    via.indexOf("isDesktopShell()"),
+    via.indexOf("try{")
+  );
   assert.match(bulk, /!isDesktopShell\(\)/);
   assert.match(via, /isDesktopShell\(\)/);
+  assert.match(desktopVia, /fetchBybitThroughDesktopRelay/);
+  assert.equal(desktopVia.includes("/api/bybit"), false);
+  assert.match(bulk, /fetchBybitThroughDesktopRelay/);
 });
 
 test("aborted Bybit race losers do not open the network banner", () => {

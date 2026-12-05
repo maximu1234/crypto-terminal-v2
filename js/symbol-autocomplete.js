@@ -2,7 +2,7 @@ import {
 loadMarketSymbols,
 EXCHANGE_CHANGED_EVENT,
 getActiveExchangeId
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=b9cb1463";
 
 let symbolsCache =
 null;

@@ -18,4 +18,4 @@ export {
 
 export {
   diaryFetchKlineBatch
-} from "./chart-klines.js?v=8f9f2d69";
+} from "./chart-klines.js?v=135bae8c";

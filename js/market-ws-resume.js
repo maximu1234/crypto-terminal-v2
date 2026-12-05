@@ -5,16 +5,16 @@
  */
 import {
 forceReconnectPublicSocket
-} from "./ws.js?v=0bcf7091";
+} from "./ws.js?v=1233389c";
 
 import {
 resetBingxWs
-} from "./exchanges/bingx/ws.js?v=7e674a03";
+} from "./exchanges/bingx/ws.js?v=55796443";
 
 import {
 getActiveExchangeId,
 loadMarketHistory
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=b9cb1463";
 
 import {
 lastOhlcBar,

@@ -573,7 +573,9 @@ msg.includes("networkerror") ||
 msg.includes("load failed") ||
 msg.includes("network request failed") ||
 msg.includes("timed_out") ||
-msg.includes("timeout")
+msg.includes("timeout") ||
+msg.includes("cert") ||
+msg.includes("err_cert")
 );
 
 }
@@ -844,6 +846,20 @@ if(
 isDesktopShell()
 ){
 
+if(
+typeof window.cryptoTerminalDesktop?.bybitPublicWs?.fetchJson ===
+"function"
+){
+return fetchBybitThroughDesktopRelay(
+pathQuery,
+{
+timeoutMs,
+retries:
+2
+}
+);
+}
+
 throw (
 lastErr ||
 new Error(
@@ -899,7 +915,7 @@ function markBybitSuccess(baseIndex){
 activeApiBaseIndex =
 baseIndex;
 
-void import("./bybit-network-ui.js?v=8fc8c1a7").then(m=>{
+void import("./bybit-network-ui.js?v=36e2e65c").then(m=>{
 m.clearBybitNetworkIssue();
 });
 
@@ -918,7 +934,7 @@ err
 return;
 }
 
-void import("./bybit-network-ui.js?v=8fc8c1a7").then(m=>{
+void import("./bybit-network-ui.js?v=36e2e65c").then(m=>{
 m.showBybitNetworkIssue(err);
 });
 
@@ -1443,6 +1459,24 @@ await sleep(
 
 }
 
+}
+
+if(
+isDesktopShell() &&
+typeof window.cryptoTerminalDesktop?.bybitPublicWs?.fetchJson ===
+"function" &&
+isNetworkFetchError(
+lastErr
+)
+){
+return fetchBybitThroughDesktopRelay(
+pathQuery,
+{
+timeoutMs,
+retries:
+2
+}
+);
 }
 
 throw (

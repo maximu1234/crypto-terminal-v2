@@ -21,6 +21,11 @@ overflow:hidden;
 box-shadow:0 1px 0 rgba(0,0,0,.35);
 }
 
+body.trade-page .trade-market-entry[hidden],
+.trade-spot-open[hidden]{
+display:none;
+}
+
 body.trade-page .trade-market-entry-btn{
 display:inline-flex;
 align-items:center;

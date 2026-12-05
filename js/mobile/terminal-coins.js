@@ -6,10 +6,10 @@ import {
   loadMarketSymbols,
   peekMarketSymbolsCache,
   buildMarketLists
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=b9cb1463";
 import {
   fetchTickersInto
-} from "../tickers.js?v=783adc86";
+} from "../tickers.js?v=ca7aac9d";
 import {
   filterSymbolsByMinVolume,
   normalizeMinVolume,
@@ -30,6 +30,10 @@ import {
   flagSortRank,
   FLAG_TITLES
 } from "../favorites.js?v=d5f9b002";
+import {
+  dominanceListRows,
+  watchDominanceList
+} from "../dominance-charts.js?v=0d790c70";
 
 const STORAGE_KEY = "mc-mobile-terminal-coins-v1";
 
@@ -263,21 +267,30 @@ export async function mountMobileTerminalCoins(host, hooks) {
     return list.slice();
   }
 
+  function dominancePins() {
+    const q = searchQuery.trim().toUpperCase();
+    return dominanceListRows(q).map((row) => row.symbol);
+  }
+
   function getVisibleSymbols() {
     let list = filterSymbolsByMinVolume(
       baseSymbols(),
       minVolume,
       (sym) => tickerMap.get(sym)?.volume24
     );
+    const pins = new Set(dominancePins());
+    list = list.filter((sym) => !pins.has(sym));
     const q = searchQuery.trim().toUpperCase();
     if (q) {
       list = list.filter((s) => s.includes(q));
     }
-    return list;
+    return dominancePins().concat(list);
   }
 
   function sortSymbols(list) {
-    const out = list.slice();
+    const pins = dominancePins();
+    const pinSet = new Set(pins);
+    const out = list.filter((sym) => !pinSet.has(sym));
     const dir = sortAsc ? 1 : -1;
     if (sortMode === "favorites") {
       out.sort((a, b) => {
@@ -288,11 +301,11 @@ export async function mountMobileTerminalCoins(host, hooks) {
         }
         return a.localeCompare(b);
       });
-      return out;
+      return pins.filter((sym) => list.includes(sym)).concat(out);
     }
     if (sortMode === "symbol") {
       out.sort((a, b) => dir * a.localeCompare(b));
-      return out;
+      return pins.filter((sym) => list.includes(sym)).concat(out);
     }
     const field = sortMode === "volume24" ? "volume24" : "change24";
     out.sort((a, b) => {
@@ -314,7 +327,7 @@ export async function mountMobileTerminalCoins(host, hooks) {
       }
       return a.localeCompare(b);
     });
-    return out;
+    return pins.filter((sym) => list.includes(sym)).concat(out);
   }
 
   function renderList() {
@@ -341,8 +354,11 @@ export async function mountMobileTerminalCoins(host, hooks) {
         row.classList.add("is-active");
       }
       const group = getFavoriteGroup(sym, favGroups);
-      const chg = tickerMap.get(sym)?.change24;
-      const vol = tickerMap.get(sym)?.volume24;
+      const dominance = dominanceListRows("").find((row) => row.symbol === sym);
+      const chg = dominance ? dominance.change24 : tickerMap.get(sym)?.change24;
+      const volLabel = dominance
+        ? dominance.levelText
+        : formatVolume24(tickerMap.get(sym)?.volume24);
       const chgClass =
         Number.isFinite(chg) && chg > 0
           ? "mobile-pnl-up"
@@ -357,7 +373,7 @@ export async function mountMobileTerminalCoins(host, hooks) {
         </span>
         <span class="mobile-coins-sym">${sym}</span>
         <span class="mobile-coins-chg ${chgClass}">${formatChange24(chg)}</span>
-        <span class="mobile-coins-vol">${formatVolume24(vol)}</span>
+        <span class="mobile-coins-vol">${volLabel}</span>
       `;
       row.querySelector("[data-flag]")?.addEventListener("click", (e) => {
         e.preventDefault();
@@ -491,6 +507,12 @@ export async function mountMobileTerminalCoins(host, hooks) {
     setStatus(err?.message || "Ошибка загрузки рынка");
   }
 
+  const stopDominanceWatch = watchDominanceList(() => {
+    if (!destroyed) {
+      renderList();
+    }
+  });
+
   const tickerTimer = setInterval(() => {
     if (destroyed) {
       return;
@@ -504,6 +526,7 @@ export async function mountMobileTerminalCoins(host, hooks) {
 
   return () => {
     destroyed = true;
+    stopDominanceWatch();
     clearInterval(tickerTimer);
     clearTimeout(searchTimer);
     clearTimeout(volumeTimer);

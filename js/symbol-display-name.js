@@ -8,15 +8,15 @@
 
 import {
 peekBybitSymbolsCache
-} from "./api.js?v=7b184427";
+} from "./api.js?v=dce6e4ce";
 
 import {
 fetchBybit
-} from "./bybit-fetch.js?v=b74a9d79";
+} from "./bybit-fetch.js?v=ff1541d9";
 
 import {
 peekMarketSymbolsCache
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=b9cb1463";
 
 import {
 EXCHANGE_CHANGED_EVENT
@@ -33,7 +33,7 @@ issBlockToRows
 
 import {
 MOEX_BOARD_SPECS
-} from "./exchanges/moex/listings.js?v=3a6cfc21";
+} from "./exchanges/moex/listings.js?v=12560dfd";
 
 const ACRONYMS =
 new Set([

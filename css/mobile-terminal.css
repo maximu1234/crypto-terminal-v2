@@ -639,6 +639,12 @@ body.mobile-shell:has(.mobile-terminal-main) .mobile-topbar {
   font:600 10px system-ui,sans-serif;
   gap:2px;
 }
+.mterm-vol[hidden],
+.mterm-buy[hidden],
+.mterm-sell[hidden],
+.mterm-close[hidden]{
+  display:none;
+}
 .mterm-vol input{
   width:72px;
   min-height:32px;

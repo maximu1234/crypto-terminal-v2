@@ -3,7 +3,7 @@
  */
 import {
 loadMarketHistory
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=b9cb1463";
 
 import {
 analyzeAlgoPatterns
@@ -23,11 +23,11 @@ pickStrategyStats,
 ALGO_TICKER_SCAN_HISTORY_REQUESTS,
 ALGO_TICKER_SCAN_CONCURRENCY,
 ALGO_TICKER_SCAN_DELAY_MS
-} from "./ticker-scanner.js?v=b22dca16";
+} from "./ticker-scanner.js?v=6d7e1552";
 
 import {
 resolveAlgoScanSymbols
-} from "./scan-universe.js?v=316c716d";
+} from "./scan-universe.js?v=804d8d2e";
 
 /**
  * @typedef {{

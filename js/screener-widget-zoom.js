@@ -27,7 +27,7 @@ isIpadWebViewport
 
 import {
 loadMarketHistory
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=b9cb1463";
 
 import {
 calculateRSI,
@@ -41,7 +41,7 @@ readStoredRsiPaneSettings
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=48fca60e";
+} from "./market-ws.js?v=0c4aaa94";
 
 import {
 ensureOhlcRollover,

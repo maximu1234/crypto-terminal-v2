@@ -33,6 +33,12 @@ getMime
 require(
 "./site-protocol.cjs"
 );
+const {
+loadLocalDominancePack
+} =
+require(
+"./dominance-local.cjs"
+);
 
 const DEFAULT_LOCAL_SITE_PORT =
 47391;
@@ -414,6 +420,61 @@ buf
 
 }
 
+async function serveDominance(
+res
+){
+
+try{
+const pack =
+await loadLocalDominancePack();
+res.writeHead(
+200,
+{
+"Content-Type":
+"application/json; charset=utf-8",
+"Access-Control-Allow-Origin":
+"*",
+"Cache-Control":
+"public, max-age=300"
+}
+);
+res.end(
+JSON.stringify(
+pack
+)
+);
+}catch(
+err
+){
+if(
+res.headersSent
+){
+return;
+}
+res.writeHead(
+502,
+{
+"Content-Type":
+"application/json; charset=utf-8",
+"Access-Control-Allow-Origin":
+"*",
+"Cache-Control":
+"no-store"
+}
+);
+res.end(
+JSON.stringify({
+ok:
+false,
+message:
+err?.message ||
+"Не удалось загрузить доминацию"
+})
+);
+}
+
+}
+
 function createRequestHandler({
 bundleRoot,
 remoteApiOrigin
@@ -452,6 +513,16 @@ reqUrl.pathname ===
 ){
 await serveMoexProxy(
 reqUrl,
+res
+);
+return;
+}
+
+if(
+reqUrl.pathname ===
+"/api/dominance"
+){
+await serveDominance(
 res
 );
 return;

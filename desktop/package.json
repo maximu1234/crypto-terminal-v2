@@ -156,6 +156,10 @@
       {
         "from": "../assets/bingx-pnl-diary-template-negative.png",
         "to": "assets/bingx-pnl-diary-template-negative.png"
+      },
+      {
+        "from": "../api/dominance.js",
+        "to": "api/dominance.js"
       }
     ],
     "publish": {

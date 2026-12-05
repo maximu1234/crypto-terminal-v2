@@ -12,6 +12,9 @@ function isPublicPath(pathname) {
   if (pathname.startsWith("/api/site-gate")) {
     return true;
   }
+  if (pathname === "/api/dominance") {
+    return true;
+  }
   if (
     pathname.startsWith("/css/") ||
     pathname.startsWith("/js/") ||

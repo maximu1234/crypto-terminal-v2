@@ -286,7 +286,7 @@ createPattern12IndicatorOverride
 "./indicators/pattern-12.js?v=4570161f"
 ),
 import(
-"./indicators/horizontal-volume.js?v=3de959bd"
+"./indicators/horizontal-volume.js?v=183b8d61"
 ),
 import(
 "./indicators/volume-bubbles.js?v=e86f5f25"

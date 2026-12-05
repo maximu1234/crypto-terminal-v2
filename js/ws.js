@@ -1,7 +1,7 @@
 import {
 getBybitWsUrl,
 rotateBybitWsEndpoint
-} from "./bybit-fetch.js?v=b74a9d79";
+} from "./bybit-fetch.js?v=ff1541d9";
 
 import {
 collectKlineRows,

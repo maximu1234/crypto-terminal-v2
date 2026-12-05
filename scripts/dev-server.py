@@ -9,6 +9,7 @@ import http.server
 import os
 import re
 import socketserver
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -71,6 +72,9 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
             return
         if parsed.path == "/api/twelvedata":
             self._serve_twelvedata_proxy(parsed)
+            return
+        if parsed.path == "/api/dominance":
+            self._serve_dominance()
             return
         self._apply_clean_html_url()
         super().do_GET()
@@ -161,6 +165,29 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(body)
         except (urllib.error.URLError, TimeoutError, OSError) as err:
             self.send_error(502, f"MOEX upstream failed: {err}")
+
+    def _serve_dominance(self) -> None:
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        try:
+            proc = subprocess.run(
+                ["node", os.path.join(root, "api", "dominance.js"), "--full"],
+                capture_output=True,
+                timeout=40,
+                cwd=root,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired) as err:
+            self.send_error(502, f"dominance failed: {err}")
+            return
+        if proc.returncode != 0 or not proc.stdout:
+            detail = (proc.stderr or b"").decode("utf-8", "replace")[:300]
+            self.send_error(502, detail or "dominance failed")
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(proc.stdout)
 
     def _serve_twelvedata_proxy(self, parsed: urllib.parse.ParseResult) -> None:
         api_key = (

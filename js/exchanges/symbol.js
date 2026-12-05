@@ -109,6 +109,21 @@ exchangeId,
 canonical
 ){
 
+const raw =
+String(
+canonical ||
+""
+).trim().toUpperCase();
+
+if(
+raw ===
+"BTC.D" ||
+raw ===
+"OTHERS.D"
+){
+return raw;
+}
+
 const sym =
 toCanonicalSymbol(
 canonical

@@ -16,17 +16,17 @@ removeAlert,
 stripAlertFlagsNotInRegistry,
 removeAllAlerts,
 alertExchangeId
-} from "./alerts.js?v=56805464";
+} from "./alerts.js?v=857c00e8";
 
 import {
 buildAlertChartUrl
-} from "./alert-deep-link-exchange.js?v=d0fec2ff";
+} from "./alert-deep-link-exchange.js?v=8e3e2413";
 
 import {
 getTelegramChatId,
 initAlertsCloudSync,
 pullAlertHistoryFromCloud
-} from "./alerts-cloud-sync.js?v=bd063e7a";
+} from "./alerts-cloud-sync.js?v=89097fc6";
 
 import {
 readAlertTokenSync
@@ -39,11 +39,11 @@ onCloudSyncChange,
 getCloudUserEmail,
 pullDeviceStateFromCloud,
 ensureCloudLoginResolved
-} from "./cloud-sync.js?v=68478c27";
+} from "./cloud-sync.js?v=c214689a";
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=3fe0d460";
+} from "./auth-ui.js?v=061d6338";
 
 import {
 TELEGRAM_BOT_USERNAME,
@@ -56,7 +56,7 @@ import {
 EXCHANGE_CHANGED_EVENT,
 getActiveExchangeDefinition,
 getActiveExchangeId
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=b9cb1463";
 
 import {
 mountMoexUnavailableStub

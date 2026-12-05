@@ -3,7 +3,7 @@
  */
 import {
   getActiveExchangeId
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=b9cb1463";
 
 let activeId = null;
 let modules = null;
@@ -29,8 +29,8 @@ export async function loadTradeExchangeModules(exchangeId) {
 
   const generation = ++loadGeneration;
   const pending = (id === "bingx"
-    ? import("./bingx/bundle.js?v=13a1abf2")
-    : import("./bybit/bundle.js?v=148565a4")
+    ? import("./bingx/bundle.js?v=f7dfdb2d")
+    : import("./bybit/bundle.js?v=c51712a2")
   ).then((mod) => {
     if (generation !== loadGeneration) {
       return modules;

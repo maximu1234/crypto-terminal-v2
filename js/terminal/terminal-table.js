@@ -6,8 +6,14 @@ isTerminalPage
 } from "./terminal-state.js?v=4747a92f";
 
 import {
+dominanceListRows,
+isDominanceSymbol,
+watchDominanceList
+} from "../dominance-charts.js?v=0d790c70";
+
+import {
 consumeTerminalGridCoin
-} from "../terminal-multi-chart.js?v=84540df4";
+} from "../terminal-multi-chart.js?v=8a28a484";
 
 import {
 isTerminalReplayActive
@@ -22,18 +28,18 @@ import {
 isActiveRealtimeMarketDataset,
 isExchangeTradingEnabled,
 peekMarketQuote
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=b9cb1463";
 
 import {
 connectKlineStream,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "../market-ws.js?v=48fca60e";
+} from "../market-ws.js?v=0c4aaa94";
 
 import {
 connectTickerStream,
 fetchTickersInto
-} from "../tickers.js?v=783adc86";
+} from "../tickers.js?v=ca7aac9d";
 
 import {
 createTickerUiBatcher
@@ -41,7 +47,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=09649693";
+} from "../alert-monitor.js?v=aae369bb";
 
 import {
 getFavoriteGroup,
@@ -104,7 +110,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=c7842b8c"
+"../trade-open-positions.js?v=2b019d41"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;
@@ -1140,6 +1146,15 @@ pendingLiveRsiMode =
 export function startRealtime(){
 
 if(
+isDominanceSymbol(
+coinsState().currentSymbol
+)
+){
+stopLivePriceFallbacks();
+return;
+}
+
+if(
 !isActiveRealtimeMarketDataset(
 coinsState().currentDataset
 )
@@ -1355,6 +1370,28 @@ data =
 filterMarketItemsByMinVolume(
 data,
 coinsState().minVolumeFilter
+);
+const pins =
+dominanceListRows(
+query
+);
+const pinSymbols =
+new Set(
+pins.map(
+item=>
+item.symbol
+)
+);
+data =
+data.filter(
+item=>
+!pinSymbols.has(
+item.symbol
+)
+);
+data =
+pins.concat(
+data
 );
 }
 
@@ -2051,6 +2088,7 @@ change24El.innerText =
 `${item.change24.toFixed(2)}%`;
 
 volume24El.innerText =
+item.levelText ||
 formatCoinVolume24(
 item.volume24
 );
@@ -2347,6 +2385,25 @@ return coinsState().sortAsc
 export function sortData(a,b){
 
 if(
+a.listPin ||
+b.listPin
+){
+if(
+a.listPin &&
+b.listPin
+){
+return a.symbol ===
+"BTC.D"
+? -1
+: 1;
+}
+
+return a.listPin
+? -1
+: 1;
+}
+
+if(
 positionPinEnabled
 ){
 const aPos =
@@ -2400,4 +2457,14 @@ return ar - br;
 
 return compareInnerSort(a, b);
 
+}
+
+if(
+isTerminalPage
+){
+watchDominanceList(
+()=>{
+renderList();
+}
+);
 }

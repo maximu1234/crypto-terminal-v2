@@ -10,10 +10,13 @@ import {
 } from "../chart-import.js?v=07a54463";
 import {
   loadMarketHistory
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=b9cb1463";
+import {
+  isDominanceSymbol
+} from "../dominance-series.js?v=f5d9ae89";
 import {
   subscribeKline
-} from "../market-ws.js?v=48fca60e";
+} from "../market-ws.js?v=0c4aaa94";
 import {
   ensureOhlcRollover,
   ingestLiveOhlcKline,
@@ -265,7 +268,10 @@ export async function mountMobileReadOnlyChart(hostEl, symbol, tf = "60") {
   }
 
   const periodSec = liveBarPeriodSec(resolution);
-  unsub = subscribeKline(sym, resolution, (candle) => {
+  const dominance = isDominanceSymbol(sym);
+  unsub = dominance
+    ? () => {}
+    : subscribeKline(sym, resolution, (candle) => {
     if (destroyed || !candle) {
       return;
     }
@@ -286,7 +292,7 @@ export async function mountMobileReadOnlyChart(hostEl, symbol, tf = "60") {
   });
 
   const rollTimer = setInterval(() => {
-    if (destroyed || !candles.length) {
+    if (destroyed || dominance || !candles.length) {
       return;
     }
     if (!ensureOhlcRollover(candles, periodSec)) {

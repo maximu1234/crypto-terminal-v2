@@ -3,11 +3,11 @@
  */
 import {
 syncTradePositionsCache
-} from "./trade-positions-cache.js?v=442189c9";
+} from "./trade-positions-cache.js?v=81fd714a";
 
 import {
 isExchangeTradingEnabled
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=b9cb1463";
 
 const openPositionSymbols =
 new Set();
@@ -163,7 +163,7 @@ new CustomEvent(
 );
 
 void import(
-"./terminal/terminal-table.js?v=ee89c15f"
+"./terminal/terminal-table.js?v=529dc3d9"
 ).then(
 ({
 renderList

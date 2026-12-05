@@ -1,6 +1,6 @@
 import {
 symbolListSignature
-} from "./api.js?v=7b184427";
+} from "./api.js?v=dce6e4ce";
 
 import {
 loadMarketHistory,
@@ -10,7 +10,7 @@ peekMarketSymbolsCache,
 getActiveExchangeDefinition,
 getActiveExchangeId,
 EXCHANGE_CHANGED_EVENT
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=b9cb1463";
 
 import {
 peekHistoryCache,
@@ -63,7 +63,7 @@ alignRsiWithCandleTimes
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=48fca60e";
+} from "./market-ws.js?v=0c4aaa94";
 
 import {
 ensureOhlcRollover,
@@ -77,7 +77,7 @@ paintLiveOhlcSeries
 import {
 connectTickerStream,
 fetchTickersInto
-} from "./tickers.js?v=783adc86";
+} from "./tickers.js?v=ca7aac9d";
 
 import {
 createTickerUiBatcher
@@ -85,7 +85,7 @@ createTickerUiBatcher
 
 import {
 mountReleaseMarker
-} from "./release-marker.js?v=148dcfe5";
+} from "./release-marker.js?v=9405e97f";
 
 import {
 saveScreenerState,
@@ -104,7 +104,7 @@ FAVORITES_BY_EXCHANGE_KEY
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=3fe0d460";
+} from "./auth-ui.js?v=061d6338";
 
 import {
 ensureSettled,
@@ -114,12 +114,12 @@ withTimeout
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=68478c27";
+} from "./cloud-sync.js?v=c214689a";
 
 import {
 attachSymbolAutocomplete,
 preloadTradingSymbols
-} from "./symbol-autocomplete.js?v=47993e6c";
+} from "./symbol-autocomplete.js?v=9cc48cfd";
 
 import {
 mountQwertyKeyInput,
@@ -176,7 +176,7 @@ if(
 ){
 screenerZoomMountPromise =
 import(
-"./screener-widget-zoom.js?v=b9075e4e"
+"./screener-widget-zoom.js?v=2c8c4b5c"
 ).then(
 mod=>{
 refreshZoomFavoriteUi =
@@ -1449,7 +1449,7 @@ applyScreenerGridAxis,
 screenerGridAxisPx,
 observeWidgetKlineVisibility,
 updateWidgetMeta
-} from "./screener-widgets.js?v=f6cf842b";
+} from "./screener-widgets.js?v=f61562ec";
 
 import {
 startMarketDensitySnapshot
@@ -2640,7 +2640,7 @@ setStatus(
 true
 );
 
-void import("./bybit-network-ui.js?v=8fc8c1a7").then(m=>{
+void import("./bybit-network-ui.js?v=36e2e65c").then(m=>{
 m.showBybitNetworkIssue(err);
 });
 
@@ -2823,7 +2823,7 @@ err
 screenerMarketLoadFailed = true;
 allSymbols = [];
 
-void import("./bybit-network-ui.js?v=8fc8c1a7").then(m=>{
+void import("./bybit-network-ui.js?v=36e2e65c").then(m=>{
 m.showBybitNetworkIssue(err);
 });
 

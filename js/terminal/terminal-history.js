@@ -4,7 +4,11 @@ isBtcQuoteActive,
 lastOhlcClose,
 setBtcQuoteActive,
 syncBtcQuoteLive
-} from "../chart/btc-quote.js?v=27041f2c";
+} from "../chart/btc-quote.js?v=ecd59a25";
+
+import {
+isDominanceSymbol
+} from "../dominance-series.js?v=f5d9ae89";
 
 import {
 stopTerminalReplay,
@@ -201,7 +205,7 @@ if(
 host.isTradePage
 ){
 void import(
-"../trade-volume-presets.js?v=f93ab9fa"
+"../trade-volume-presets.js?v=d001477c"
 ).then(
 ({
 switchTradeVolumeSymbol
@@ -278,7 +282,10 @@ symbol
 
 if(
 host.candles.length &&
-isBtcQuoteActive()
+isBtcQuoteActive() &&
+!isDominanceSymbol(
+symbol
+)
 ){
 const btcOk =
 await ensureBtcQuoteCandles(
@@ -320,15 +327,24 @@ host.TERMINAL_VISIBLE_BARS
 
 if(
 !host.candles.length &&
+(
+isDominanceSymbol(
+symbol
+) ||
 host.isActiveRealtimeMarketDataset(
 host.currentDataset
 )
+)
 ){
 
-void import("../bybit-network-ui.js?v=8fc8c1a7").then(m=>{
+void import("../bybit-network-ui.js?v=36e2e65c").then(m=>{
 m.showBybitNetworkIssue(
 new Error(
-`История свечей ${host.getActiveExchangeDefinition().name} пуста`
+isDominanceSymbol(
+symbol
+)
+? "Не удалось загрузить график доминации"
+: `История свечей ${host.getActiveExchangeDefinition().name} пуста`
 )
 );
 });
