@@ -9,7 +9,7 @@ import {
 import {
   getLoadedTradeExchangeModules,
   loadTradeExchangeModules
-} from "./trade/module-router.js?v=1a03fdc7";
+} from "./trade/module-router.js?v=ef010656";
 
 import {
   installWebTradingShell
@@ -17,7 +17,7 @@ import {
 
 import {
   setActiveExchangeId
-} from "./market-api.js?v=0f753b00";
+} from "./market-api.js?v=794d6779";
 
 import {
   mountMoexUnavailableStub

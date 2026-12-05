@@ -95,10 +95,6 @@ test("trading-router switches adapters and soft-fails missing methods", () => {
     .then((ping) => {
       assert.equal(ping.via, "bingx-ping");
       assert.equal(router.getRateLimitBackoffMs(), 42);
-      const stream = router.getStreamModules("bingx");
-      assert.equal(stream.enrichPositionsWithStopOrders, bingx.enrichPositionsWithStopOrders);
-      assert.equal(typeof router.getStreamModules("bybit").getRateLimitBackoffMs, "function");
-      assert.equal(router.getStreamModules("bybit").getRateLimitBackoffMs(), 0);
       return router.enrichClosedPnlTrades({});
     })
     .then((missing) => {

@@ -70,8 +70,6 @@ test("shared renderer trade entrypoints are thin facades", () => {
     "js/trade-book-panel.js",
     "js/trade-volume-presets.js",
     "js/trade-leverage-settings.js",
-    "js/trade-book-columns.js",
-    "js/trade-pnl-share-modal.js",
     "js/trade-chart-execution-markers.js",
     "js/trade-chart-orders.js",
     "js/trade-diary-page.js",

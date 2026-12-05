@@ -7,7 +7,7 @@ getBingxWsUrl
 
 import {
 toBingxSymbol
-} from "../symbol.js?v=ceb41cb0";
+} from "../symbol.js?v=8c599f1d";
 
 import {
 tfToBingxInterval

@@ -161,8 +161,7 @@ Renderer (/terminal.html — desktop)
 тонкие renderer-facades `js/trade-positions-cache.js`,
 `js/trade-stream-bridge.js`, `js/trade-chart-overlay.js`,
 `js/trade-chart-orders.js`, `js/trade-volume-presets.js`,
-`js/trade-leverage-settings.js`, `js/trade-book-columns.js`,
-`js/trade-pnl-share-modal.js`, `js/trade-chart-execution-markers.js`,
+`js/trade-leverage-settings.js`, `js/trade-chart-execution-markers.js`,
 `js/trade-diary-page.js`, `js/trade-diary-period.js`,
 `js/trade-auto-stops.js`, `js/trade-market-entry.js`,
 `js/trade-book-panel.js`, `js/trade-diary-detail.js`,
@@ -241,8 +240,6 @@ Bybit history не импортирует BingX history и наоборот. И�
 | `js/trade-market-entry.js` | Thin facade → active exchange renderer |
 | `js/trade-volume-presets.js` | Thin facade → active exchange volume presets |
 | `js/trade-leverage-settings.js` | Thin facade → active exchange leverage UI |
-| `js/trade-book-columns.js` | Thin facade → active exchange column widths |
-| `js/trade-pnl-share-modal.js` | Thin facade → active exchange PnL share |
 | `js/trade-chart-execution-markers.js` | Thin facade → active exchange history markers |
 | `js/trade-diary-page.js` | Thin facade → `bootTradeDiaryPage` |
 | `js/trade-diary-period.js` | Thin facade → period picker (+ shared date math) |

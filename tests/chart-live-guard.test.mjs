@@ -20,6 +20,20 @@ canonicalChartSymbol(
 ),
 "ETHUSDT"
 );
+assert.equal(
+canonicalChartSymbol(
+"BTC-USDT"
+),
+canonicalChartSymbol(
+"BTCUSDT"
+)
+);
+assert.equal(
+canonicalChartSymbol(
+"VEON-RX"
+),
+"VEON-RX"
+);
 
 });
 

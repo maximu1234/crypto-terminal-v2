@@ -12,7 +12,7 @@ isTradePositionSoundBaselineReady
 
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=0f753b00";
+} from "../../market-api.js?v=794d6779";
 
 import {
 getTradeConfig

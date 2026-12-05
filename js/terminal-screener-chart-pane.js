@@ -23,7 +23,7 @@ linkChartsCrosshair
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=482ffe44";
+} from "./terminal/terminal-prefs.js?v=7467d75b";
 
 import {
 calculateRSI,
@@ -32,13 +32,13 @@ alignRsiWithCandleTimes
 
 import {
 loadMarketHistory
-} from "./market-api.js?v=0f753b00";
+} from "./market-api.js?v=794d6779";
 
 import {
 subscribeKline,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=d47a7084";
+} from "./market-ws.js?v=a0b26600";
 
 import {
 applyLiveOhlcBar,
@@ -58,7 +58,7 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=0f4badc8";
+} from "./chart-widget-host.js?v=6156c1fa";
 
 import {
 createCellLowerPanes

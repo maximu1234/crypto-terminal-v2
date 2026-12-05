@@ -8,19 +8,23 @@
 
 import {
 peekBybitSymbolsCache
-} from "./api.js?v=2890ac58";
+} from "./api.js?v=7dce006e";
 
 import {
 fetchBybit
-} from "./bybit-fetch.js?v=13f2f41a";
+} from "./bybit-fetch.js?v=66362fec";
 
 import {
 peekMarketSymbolsCache
-} from "./market-api.js?v=0f753b00";
+} from "./market-api.js?v=794d6779";
 
 import {
 EXCHANGE_CHANGED_EVENT
 } from "./exchanges/context.js?v=16fdeacc";
+
+import {
+canonicalChartSymbol
+} from "./exchanges/symbol.js?v=8c599f1d";
 
 import {
 fetchBingx
@@ -33,7 +37,7 @@ issBlockToRows
 
 import {
 MOEX_BOARD_SPECS
-} from "./exchanges/moex/listings.js?v=9f44ec8e";
+} from "./exchanges/moex/listings.js?v=1f47c8ec";
 
 const ACRONYMS =
 new Set([
@@ -86,26 +90,9 @@ new Map();
 const pendingNames =
 new Map();
 
-export function canonicalChartSymbol(
-symbol
-){
-
-return String(
-symbol ||
-""
-)
-.replace(
-/\.P$/i,
-""
-)
-.replace(
-/-/g,
-""
-)
-.trim()
-.toUpperCase();
-
-}
+export {
+canonicalChartSymbol
+};
 
 function titleCaseSlug(
 slug

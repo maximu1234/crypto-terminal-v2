@@ -260,10 +260,10 @@ import(
 "./indicators/volume-pane.js?v=373ca7d3"
 ),
 import(
-"./indicators/ao-pane.js?v=1967e11d"
+"./indicators/ao-pane.js?v=c96f5376"
 ),
 import(
-"./indicators/macd-pane.js?v=4cd29a7d"
+"./indicators/macd-pane.js?v=7a40d2a3"
 ),
 import(
 "./indicators/moving-average.js?v=20ab4a92"
@@ -286,7 +286,7 @@ createPattern12IndicatorOverride
 "./indicators/pattern-12.js?v=4570161f"
 ),
 import(
-"./indicators/horizontal-volume.js?v=202245ad"
+"./indicators/horizontal-volume.js?v=7479edf8"
 ),
 import(
 "./indicators/volume-bubbles.js?v=e86f5f25"

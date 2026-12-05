@@ -68,20 +68,17 @@ export function getTradeKeysOwnerKey() {
   return activeOwnerKey;
 }
 
-function exchangeFileId(exchangeId) {
-  return exchangeId === "bybit" ? "bybit" : "bybit";
-}
+const KEY_FILE_ID = "bybit";
 
-function ownerFilePath(exchangeId) {
-  const id = exchangeFileId(exchangeId);
+function ownerFilePath() {
   if (activeOwnerKey) {
-    return path.join(keysDir(), `${id}-${activeOwnerKey}.enc`);
+    return path.join(keysDir(), `${KEY_FILE_ID}-${activeOwnerKey}.enc`);
   }
-  return path.join(keysDir(), `${id}.enc`);
+  return path.join(keysDir(), `${KEY_FILE_ID}.enc`);
 }
 
-function legacyFilePath(exchangeId) {
-  return path.join(keysDir(), `${exchangeFileId(exchangeId)}.enc`);
+function legacyFilePath() {
+  return path.join(keysDir(), `${KEY_FILE_ID}.enc`);
 }
 
 function decryptFile(file) {
@@ -122,17 +119,17 @@ function decryptFile(file) {
   }
 }
 
-export function loadTradeKeys(exchangeId = "bybit") {
-  const owned = decryptFile(ownerFilePath(exchangeId));
+export function loadTradeKeys() {
+  const owned = decryptFile(ownerFilePath());
   if (owned) {
     return owned;
   }
   /* Migrate legacy single-file blob into per-email path once. */
   if (activeOwnerKey) {
-    const legacy = decryptFile(legacyFilePath(exchangeId));
+    const legacy = decryptFile(legacyFilePath());
     if (legacy) {
       try {
-        saveTradeKeys(exchangeId, legacy);
+        saveTradeKeys(legacy);
       } catch {
         /* keep serving legacy in-memory */
       }
@@ -142,7 +139,7 @@ export function loadTradeKeys(exchangeId = "bybit") {
   return null;
 }
 
-export function saveTradeKeys(exchangeId, creds) {
+export function saveTradeKeys(creds) {
   const key = keyBytes();
   if (!key) {
     throw new Error("TRADE_KEYS_KEY missing");
@@ -161,26 +158,26 @@ export function saveTradeKeys(exchangeId, creds) {
   );
   const enc = Buffer.concat([cipher.update(payload), cipher.final()]);
   const tag = cipher.getAuthTag();
-  fs.writeFileSync(ownerFilePath(exchangeId), Buffer.concat([iv, tag, enc]));
+  fs.writeFileSync(ownerFilePath(), Buffer.concat([iv, tag, enc]));
 }
 
-export function clearTradeKeys(exchangeId = "bybit") {
+export function clearTradeKeys() {
   try {
-    fs.unlinkSync(ownerFilePath(exchangeId));
+    fs.unlinkSync(ownerFilePath());
   } catch {
     /* missing is fine */
   }
   if (activeOwnerKey) {
     try {
-      fs.unlinkSync(legacyFilePath(exchangeId));
+      fs.unlinkSync(legacyFilePath());
     } catch {
       /* ignore */
     }
   }
 }
 
-export function keysStatus(exchangeId = "bybit") {
-  const creds = loadTradeKeys(exchangeId);
+export function keysStatus() {
+  const creds = loadTradeKeys();
   const key = creds?.apiKey || "";
   return {
     exchangeId: "bybit",

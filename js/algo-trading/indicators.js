@@ -6,15 +6,15 @@
  */
 import {
 initChartIndicators
-} from "../chart-indicators.js?v=8a553e19";
+} from "../chart-indicators.js?v=6178607b";
 
 import {
 createPattern12Indicator
-} from "./pattern-12.js?v=afcb52c5";
+} from "./pattern-12.js?v=45709983";
 
 import {
 createPattern12EarlyT3Indicator
-} from "./pattern-12-early-t3.js?v=1012cc82";
+} from "./pattern-12-early-t3.js?v=04103754";
 
 import {
 ALGO_INDICATORS_STORAGE_KEY

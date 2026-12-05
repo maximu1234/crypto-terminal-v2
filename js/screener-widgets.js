@@ -1,7 +1,7 @@
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "./market-api.js?v=0f753b00";
+} from "./market-api.js?v=794d6779";
 
 import {
 peekHistoryCache,
@@ -33,7 +33,7 @@ isIpadWebViewport
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=d47a7084";
+} from "./market-ws.js?v=a0b26600";
 
 import {
 ensureOhlcRollover,

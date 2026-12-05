@@ -19,7 +19,7 @@ function wsUrl(testnet) {
  * }} handlers
  */
 export function connectBybitPrivateWs(handlers) {
-  const creds = loadTradeKeys("bybit");
+  const creds = loadTradeKeys();
   if (!creds) {
     return { close() {} };
   }

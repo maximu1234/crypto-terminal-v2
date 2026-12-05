@@ -519,81 +519,6 @@ payload?.marginMode
 );
 }
 
-function getStreamModules(
-exchangeId
-){
-
-const id =
-normalizeExchangeId(
-exchangeId ||
-activeExchangeId
-);
-
-if(
-id ===
-"bingx"
-){
-return {
-exchangeId:
-"bingx",
-getStatus:()=>
-getStatus(
-"bingx"
-),
-fetchPositionListRaw:
-bingx.fetchPositionListRaw,
-getOpenOrders:
-bingx.getOpenOrders,
-mapPositionRow:
-bingx.mapPositionRow,
-mapOrderRow:
-bingx.mapOrderRow,
-getRateLimitBackoffMs:
-bingx.getRateLimitBackoffMs,
-fetchOpenOrderRows:
-bingx.fetchOpenOrderRows,
-fetchOpenOrderRowsCached:
-bingx.fetchOpenOrderRowsCached,
-getCachedOpenOrderRows:
-bingx.getCachedOpenOrderRows,
-invalidateOpenOrderRowsCache:
-bingx.invalidateOpenOrderRowsCache,
-invalidatePositionListCache:
-bingx.invalidatePositionListCache,
-enrichPositionsWithStopOrders:
-bingx.enrichPositionsWithStopOrders,
-connectPrivateWs:
-require(
-"./bingx-private-ws.cjs"
-).connectBingxPrivateWs
-};
-}
-
-return {
-exchangeId:
-"bybit",
-getStatus:()=>
-getStatus(
-"bybit"
-),
-fetchPositionListRaw:
-bybit.fetchPositionListRaw,
-getOpenOrders:
-bybit.getOpenOrders,
-mapPositionRow:
-bybit.mapPositionRow,
-mapOrderRow:
-bybit.mapOrderRow,
-getRateLimitBackoffMs:()=>
-0,
-connectPrivateWs:
-require(
-"./bybit-private-ws.cjs"
-).connectBybitPrivateWs
-};
-
-}
-
 function getRateLimitBackoffMs(){
 
 const fn =
@@ -611,7 +536,6 @@ module.exports =
 setActiveExchange,
 getActiveExchange,
 getAdapter,
-getStreamModules,
 getStatusFor,
 saveCredentialsFor,
 clearCredentialsFor,

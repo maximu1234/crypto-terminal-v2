@@ -55,7 +55,7 @@ function fail(message) {
 }
 
 export async function signedGet(path, query) {
-  const creds = loadTradeKeys("bybit");
+  const creds = loadTradeKeys();
   if (!creds) {
     return fail("API keys not configured");
   }
@@ -86,7 +86,7 @@ export async function signedGet(path, query) {
 }
 
 export async function signedPost(path, body) {
-  const creds = loadTradeKeys("bybit");
+  const creds = loadTradeKeys();
   if (!creds) {
     return fail("API keys not configured");
   }
@@ -120,7 +120,7 @@ export async function signedPost(path, body) {
 }
 
 async function publicGet(path, query) {
-  const creds = loadTradeKeys("bybit");
+  const creds = loadTradeKeys();
   const testnet = !!creds?.testnet;
   const params = new URLSearchParams(query || {});
   const qs = params.toString();

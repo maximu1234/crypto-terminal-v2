@@ -936,7 +936,7 @@ function markBybitSuccess(baseIndex){
 activeApiBaseIndex =
 baseIndex;
 
-void import("./bybit-network-ui.js?v=9ec463f1").then(m=>{
+void import("./bybit-network-ui.js?v=11df538e").then(m=>{
 m.clearBybitNetworkIssue();
 });
 
@@ -955,7 +955,7 @@ err
 return;
 }
 
-void import("./bybit-network-ui.js?v=9ec463f1").then(m=>{
+void import("./bybit-network-ui.js?v=11df538e").then(m=>{
 m.showBybitNetworkIssue(err);
 });
 

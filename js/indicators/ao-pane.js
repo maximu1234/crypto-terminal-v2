@@ -27,7 +27,7 @@ suppressTerminalHistoryLazyLoad
 
 import {
 isCoinsPaneHeightDrag
-} from "../terminal-layout-resize.js?v=81735e58";
+} from "../terminal-layout-resize.js?v=51077153";
 
 import {
 syncPaneViewportAfterData

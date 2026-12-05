@@ -1,14 +1,18 @@
 /**
- * Live PnL по mark price (Bybit position WS не пушит каждый тик).
+ * Live PnL по mark price. Сокет берётся у активной биржи.
  */
 import {
-subscribeTicker
-} from "./ws.js?v=77725a40";
+subscribeMarketTicker
+} from "./market-ws.js?v=a0b26600";
+
+import {
+EXCHANGE_CHANGED_EVENT
+} from "./exchanges/context.js?v=16fdeacc";
 
 import {
 getAllCachedPositions,
 applyLiveMarkPrice
-} from "./trade-positions-cache.js?v=313d3772";
+} from "./trade-positions-cache.js?v=eaacd4d8";
 
 const unsubBySymbol =
 new Map();
@@ -84,7 +88,7 @@ continue;
 }
 
 const unsub =
-subscribeTicker(
+subscribeMarketTicker(
 sym,
 tick=>{
 
@@ -145,6 +149,22 @@ window.addEventListener(
 onPositionsChange
 );
 
+const onExchangeChange =
+()=>{
+for(
+const unsub of unsubBySymbol.values()
+){
+unsub?.();
+}
+unsubBySymbol.clear();
+syncTickerSubscriptions();
+};
+
+window.addEventListener(
+EXCHANGE_CHANGED_EVENT,
+onExchangeChange
+);
+
 syncTickerSubscriptions();
 
 return ()=>{
@@ -156,6 +176,11 @@ onPositionsChange
 window.removeEventListener(
 "trade-open-positions-changed",
 onPositionsChange
+);
+
+window.removeEventListener(
+EXCHANGE_CHANGED_EVENT,
+onExchangeChange
 );
 
 for(

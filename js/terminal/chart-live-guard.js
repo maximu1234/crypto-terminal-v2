@@ -4,20 +4,13 @@
  * immediately while candles[] stay on the previous ticker — applying
  * the new last price there stretches the last bar across both ranges.
  */
+import {
+canonicalChartSymbol
+} from "../exchanges/symbol.js?v=8c599f1d";
 
-export function canonicalChartSymbol(
-symbol
-){
-
-return String(
-symbol ||
-""
-).replace(
-/\.P$/i,
-""
-).trim().toUpperCase();
-
-}
+export {
+canonicalChartSymbol
+};
 
 export function shouldApplyLivePriceToChart(
 {

@@ -53,7 +53,7 @@ function sendAll(payload) {
 }
 
 async function seed() {
-  if (!loadTradeKeys("bybit")) {
+  if (!loadTradeKeys()) {
     return;
   }
   const [pos, orders] = await Promise.all([
@@ -69,7 +69,7 @@ async function seed() {
 }
 
 function ensureBybit() {
-  if (bybitCtl || !loadTradeKeys("bybit") || clients.size === 0) {
+  if (bybitCtl || !loadTradeKeys() || clients.size === 0) {
     return;
   }
   bybitCtl = connectBybitPrivateWs({

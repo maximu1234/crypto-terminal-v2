@@ -10,7 +10,7 @@ saveOptimizeUniverseResult
 
 import {
 pattern12SettingsCacheKey
-} from "./pattern-12-settings.js?v=cd75d3d2";
+} from "./pattern-12-settings.js?v=5d63f490";
 
 import {
 getActiveExchangeId,
@@ -94,7 +94,7 @@ async function loadScanner(){
 
 const mod =
 await import(
-"./strategy-param-optimize-scan.js?v=5c70a051"
+"./strategy-param-optimize-scan.js?v=0762ac6e"
 );
 
 return mod.scanAlgoStrategyParamOptimizeUniverse;

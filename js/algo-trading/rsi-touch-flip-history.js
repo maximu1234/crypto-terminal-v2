@@ -5,7 +5,7 @@
  */
 import {
   ALGO_TICKER_SCAN_HISTORY_REQUESTS
-} from "./ticker-scanner.js?v=a35a8b19";
+} from "./ticker-scanner.js?v=44ec3416";
 import {
   rsiTouchFlipTfPeriodSec
 } from "./rsi-touch-flip-mtf.js?v=063443e2";

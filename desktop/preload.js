@@ -1351,6 +1351,15 @@ ipcRenderer.invoke(
 symbol
 }
 ),
+setSymbols:(
+symbols
+)=>
+ipcRenderer.invoke(
+"bybitDepth:setSymbols",
+{
+symbols
+}
+),
 onPush:(
 callback
 )=>{

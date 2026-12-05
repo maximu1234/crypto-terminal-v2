@@ -16,7 +16,7 @@ TERMINAL_VISIBLE_BARS
 
 import {
 quoteCandlesToBtc
-} from "../chart/btc-quote.js?v=8d11e166";
+} from "../chart/btc-quote.js?v=acf98365";
 
 import {
 isChartLayoutReady,
@@ -25,7 +25,7 @@ isChromeOverlayActive
 
 import {
 isCoinsPaneHeightDrag
-} from "../terminal-layout-resize.js?v=81735e58";
+} from "../terminal-layout-resize.js?v=51077153";
 
 import {
 CHART_REDRAW_REASON

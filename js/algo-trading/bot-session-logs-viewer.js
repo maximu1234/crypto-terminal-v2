@@ -7,24 +7,24 @@ fetchLanBotStatus,
 sendLanBotCommand,
 normalizeLanBotStrategyId,
 pushAuthSessionToRemoteBot
-} from "./bot-remote-client.js?v=c3a110d6";
+} from "./bot-remote-client.js?v=16dc2830";
 import {
 formatBotStrategySettingsRows,
 loadBotStrategiesPrefs
-} from "./bot-strategy-prefs.js?v=ff8205fd";
+} from "./bot-strategy-prefs.js?v=4c158ff6";
 import {
 syncAllTickerFlagsRootToMain
-} from "./bot-bridge.js?v=6dfb0675";
+} from "./bot-bridge.js?v=6a1c4801";
 import {
 ALGO_TICKER_FLAGS_KEY
 } from "./ticker-flags.js?v=72da874e";
 import {
 loadStagedBotTickerBook,
 loadBotTickerBook
-} from "./bot-ticker-book.js?v=8b12c45e";
+} from "./bot-ticker-book.js?v=dc48d552";
 import {
 loadEarlyT3BotPrefs
-} from "./early-t3-bot-prefs.js?v=eea27f84";
+} from "./early-t3-bot-prefs.js?v=446bb512";
 import {
 loadRsiTouchFlipBook
 } from "./rsi-touch-flip-book.js?v=c8f7d685";

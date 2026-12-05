@@ -3,11 +3,11 @@
  */
 import {
 loadMarketHistory
-} from "../market-api.js?v=0f753b00";
+} from "../market-api.js?v=794d6779";
 
 import {
 readAlgoPattern12Settings
-} from "./pattern-12-settings.js?v=cd75d3d2";
+} from "./pattern-12-settings.js?v=5d63f490";
 
 import {
 normalizeAlgoStatsMode
@@ -17,18 +17,18 @@ import {
 normalizeAlgoScanTf,
 ALGO_TICKER_SCAN_HISTORY_REQUESTS,
 ALGO_TICKER_SCAN_DELAY_MS
-} from "./ticker-scanner.js?v=a35a8b19";
+} from "./ticker-scanner.js?v=44ec3416";
 
 import {
 resolveAlgoScanUniverseItems
-} from "./scan-universe.js?v=a3d7012a";
+} from "./scan-universe.js?v=6d79a8d8";
 
 import {
 optimizeAlgoStrategyParams,
 normalizeAlgoOptimizeStrategyId,
 formatAlgoOptimizeParamsBrief,
 comboToApplyPatch
-} from "./strategy-param-optimize.js?v=33a03f8b";
+} from "./strategy-param-optimize.js?v=dcd3733d";
 
 /** Тяжёлый CPU-перебор — держим низкую параллельность. */
 export const ALGO_OPTIMIZE_UNIVERSE_CONCURRENCY = 1;

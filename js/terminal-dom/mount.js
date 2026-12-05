@@ -6,10 +6,10 @@ import { getActiveExchangeId } from "../exchanges/context.js?v=16fdeacc";
 import { EXCHANGE_CHANGED_EVENT } from "../exchanges/context.js?v=16fdeacc";
 import {
   getTerminalLayoutCount
-} from "../terminal-multi-chart.js?v=be2957ab";
-import { createMarketHub } from "./market-feed.js?v=cc54f420";
+} from "../terminal-multi-chart.js?v=a419e421";
+import { createMarketHub } from "./market-feed.js?v=eff6bd84";
 import { createDomView } from "./dom-view.js?v=cd9d3022";
-import { createDomTrade } from "./dom-trade.js?v=d7006fb8";
+import { createDomTrade } from "./dom-trade.js?v=cca73054";
 import { setTerminalDomKeyHandlers } from "./keys.js?v=540d9355";
 import { normalizeSymbol } from "./price-math.js?v=40d387cb";
 import { getActiveTradeVolumeUsdt } from "../trade/bybit/volume-presets.js?v=7d0ef0d1";

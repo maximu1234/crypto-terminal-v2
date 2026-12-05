@@ -7,12 +7,12 @@ isBingxRateLimitError
 import {
 buildBingxMarketLists,
 classifyBingxContract
-} from "./markets.js?v=0dd363f8";
+} from "./markets.js?v=6145c226";
 
 import {
 toBingxSymbol,
 toCanonicalSymbol
-} from "../symbol.js?v=ceb41cb0";
+} from "../symbol.js?v=8c599f1d";
 
 import {
 tfToBingxInterval

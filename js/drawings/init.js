@@ -23,7 +23,7 @@ recordDrawingTombstone
 import {
 EXCHANGE_CHANGED_EVENT,
 loadMarketHistory
-} from "../market-api.js?v=0f753b00";
+} from "../market-api.js?v=794d6779";
 
 import {
 registerDrawingsStoragePoller,
@@ -169,11 +169,11 @@ createDrawingsPersist
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=b54cf384";
+} from "./draw-style-bar.js?v=dbba4e46";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=e776d0a8";
+} from "./draw-alerts-chart.js?v=27e61848";
 
 import {
 createDrawPlacement
@@ -3592,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=2dbb3883"
+"../alerts-cloud-sync.js?v=c3ba2111"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({

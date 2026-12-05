@@ -9,7 +9,7 @@ import {
 PATTERN_12_EARLY_T3_ID,
 defaultPattern12Settings,
 normalizePattern12Settings
-} from "./pattern-12-early-t3-math.js?v=62280714";
+} from "./pattern-12-early-t3-math.js?v=2c7c51d9";
 
 /**
  * @returns {ReturnType<typeof defaultPattern12Settings>}

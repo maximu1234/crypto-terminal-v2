@@ -6,7 +6,7 @@ optimizeAlgoStrategyParams,
 normalizeAlgoOptimizeStrategyId,
 algoOptimizeStrategyLabel,
 comboToApplyPatch
-} from "./strategy-param-optimize.js?v=33a03f8b";
+} from "./strategy-param-optimize.js?v=dcd3733d";
 
 import {
 normalizeAlgoStatsMode

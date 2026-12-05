@@ -7,7 +7,7 @@ isScreenerPage
 
 import {
 mountReleaseMarker
-} from "./release-marker.js?v=7ebe878a";
+} from "./release-marker.js?v=54cf6390";
 
 export function initDesktopAppUi(){
 

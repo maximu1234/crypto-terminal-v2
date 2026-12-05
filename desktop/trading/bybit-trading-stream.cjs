@@ -7,26 +7,41 @@ require(
 );
 
 const {
-getStreamModules,
-getActiveExchange
+getStatus
 } =
 require(
-"./trading-router.cjs"
+"./exchange-credentials.cjs"
+);
+const bybitRest =
+require(
+"./bybit-rest.cjs"
+);
+const {
+connectBybitPrivateWs
+} =
+require(
+"./bybit-private-ws.cjs"
 );
 
-let streamModules =
-getStreamModules(
-getActiveExchange()
-);
-
-function refreshStreamModules(){
-
-streamModules =
-getStreamModules(
-getActiveExchange()
-);
-
-}
+const streamModules =
+{
+getStatus:()=>
+getStatus(
+"bybit"
+),
+mapPositionRow:
+bybitRest.mapPositionRow,
+mapOrderRow:
+bybitRest.mapOrderRow,
+fetchPositionListRaw:
+bybitRest.fetchPositionListRaw,
+getOpenOrders:
+bybitRest.getOpenOrders,
+getRateLimitBackoffMs:()=>
+0,
+connectPrivateWs:
+connectBybitPrivateWs
+};
 
 function getStreamStatus(){
 
@@ -1451,8 +1466,6 @@ orders
 
 function startTradingStream(){
 
-refreshStreamModules();
-
 if(
 !getStreamStatus().configured
 ){
@@ -1464,7 +1477,7 @@ return;
 }
 
 const exchangeId =
-getActiveExchange();
+"bybit";
 
 if(
 socketCtl &&

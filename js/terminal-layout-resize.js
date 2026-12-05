@@ -20,7 +20,7 @@ clampCoinsRsiHeight,
 clampCoinsVolumeHeight,
 clampCoinsAoHeight,
 clampCoinsMacdHeight
-} from "./terminal-layout-math.js?v=9457222d";
+} from "./terminal-layout-math.js?v=98c0b7a5";
 
 import {
 isTerminalPage

@@ -262,11 +262,11 @@ display:flex;
 flex-direction:column;
 align-items:center;
 justify-content:flex-start;
-gap:2px;
+gap:1px;
 flex:0 0 auto;
-width:49.5px;
+width:36px;
 box-sizing:border-box;
-padding:8px 0;
+padding:0;
 border-right:var(--coins-block-separator);
 background:var(--coins-panel-bg);
 overflow-x:hidden;
@@ -276,16 +276,17 @@ overflow-y:auto;
 
 body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-btn{
 box-sizing:border-box;
-width:46px;
-height:35px;
-min-height:35px;
+width:100%;
+height:auto;
+min-height:0;
+aspect-ratio:1;
 padding:0;
 margin:0;
 border:none;
-border-radius:0;
+border-radius:4px;
 background:transparent;
 color:#d1d4dc;
-flex:0 0 35px;
+flex:0 0 auto;
 flex-shrink:0;
 display:inline-flex;
 align-items:center;
@@ -309,21 +310,30 @@ body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-tool-icon,
 body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-pos-icon,
 body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-btn .draw-tool-icon--xl{
 display:block;
-width:25px;
-height:35px;
-max-width:25px;
-max-height:35px;
+width:92%;
+height:92%;
+max-width:none;
+max-height:none;
 object-fit:contain;
 object-position:center;
 image-rendering:auto;
 flex-shrink:0;
 }
 
-body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-tool-hide-drawings svg{
-width:22px;
-height:22px;
-max-width:22px;
-max-height:22px;
+
+body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-btn.draw-tool-hide-drawings svg.draw-tool-icon{
+width:calc(92% * 0.9 * 0.9 * 0.5 * 1.4);
+height:calc(92% * 0.9 * 0.9 * 0.5 * 1.4);
+}
+
+body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-btn.draw-tool-magnet .draw-tool-icon{
+width:calc(92% * 1.05 * 1.1 * 1.15 * 0.95);
+height:calc(92% * 1.05 * 1.1 * 1.15 * 0.95);
+}
+
+body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-btn[data-draw-tool="text"] .draw-tool-icon{
+width:calc(92% * 0.95);
+height:calc(92% * 0.95);
 }
 
 body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-tool-hide-drawings .draw-tool-hide-drawings-eye-off{
@@ -371,10 +381,10 @@ background:var(--coins-panel-bg);
 
 body.terminal-page .terminal-checklist-panel{
 position:absolute;
-left:49.5px;
+left:36px;
 bottom:8px;
 z-index:40;
-width:min(210px, calc(100% - 58px));
+width:min(210px, calc(100% - 44px));
 box-sizing:border-box;
 padding:6px 8px 6px;
 border:1px solid #2e2e30;
@@ -1606,10 +1616,11 @@ overflow-anchor:none;
 @media (pointer:coarse) and (min-width:768px){
 
 body.terminal-page #draw-toolbar.draw-toolbar-vertical .draw-btn{
-width:46px;
-height:35px;
-min-height:35px;
-flex:0 0 35px;
+width:100%;
+height:auto;
+min-height:0;
+aspect-ratio:1;
+flex:0 0 auto;
 }
 
 }

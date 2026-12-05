@@ -91,9 +91,8 @@ shtPt4LineBars:
 100,
 showPatternLines:
 false,
-/* TEMP: свеча confirm макро-свинга (убрать после отладки). */
 showMacroConfirmMarks:
-true,
+false,
 /* Только сетапы, где pt4 строго после confirm pt3 (ближе к realtime). */
 requirePt3ConfirmBeforePt4:
 false,
@@ -272,8 +271,7 @@ false,
 showPatternLines:
 !!raw?.showPatternLines,
 showMacroConfirmMarks:
-raw?.showMacroConfirmMarks !==
-false,
+!!raw?.showMacroConfirmMarks,
 requirePt3ConfirmBeforePt4:
 !!raw?.requirePt3ConfirmBeforePt4,
 tempFastPt4:
@@ -525,7 +523,9 @@ eventPrice
 }
 
 function buildEarlyT3SwingLog(
-candles
+candles,
+opts =
+{}
 ){
 
 const log =
@@ -538,10 +538,32 @@ candles.length <
 return log;
 }
 
+const rsiLen =
+clampInt(
+opts.rsiLength,
+1,
+999,
+EARLY_T3_RSI_LENGTH
+);
+const rsiOb =
+clampInt(
+opts.overbought,
+1,
+100,
+EARLY_T3_OVERBOUGHT
+);
+const rsiOs =
+clampInt(
+opts.oversold,
+0,
+99,
+EARLY_T3_OVERSOLD
+);
+
 const rsi =
 buildRsiByIndex(
 candles,
-EARLY_T3_RSI_LENGTH
+rsiLen
 );
 const cap =
 Math.min(
@@ -589,10 +611,10 @@ continue;
 
 const isOB =
 rsiVal >=
-EARLY_T3_OVERBOUGHT;
+rsiOb;
 const isOS =
 rsiVal <=
-EARLY_T3_OVERSOLD;
+rsiOs;
 let up =
 false;
 let down =
@@ -4025,6 +4047,427 @@ nthMicUp
 
 }
 
+export function scanCompletePatternsForTest(
+side,
+candles,
+senLog,
+micLog,
+preHighs,
+settings,
+earlyLog
+){
+
+return scanCompletePatterns(
+side,
+candles,
+senLog,
+micLog,
+preHighs,
+settings,
+earlyLog
+);
+
+}
+
+function lngPt3FromEarlyLog(
+log,
+candles,
+b2,
+pr1,
+pr2
+){
+
+let i3 =
+-1;
+let b3 =
+null;
+let pr3 =
+null;
+let b3Confirm =
+null;
+let bestP3 =
+null;
+const lastBar =
+candles.length -
+1;
+const sz =
+log?.types?.length ||
+0;
+
+if(
+!log ||
+b2 ==
+null ||
+pr1 ==
+null ||
+pr2 ==
+null ||
+pr2 <=
+pr1 ||
+sz <
+1
+){
+return {
+i3,
+b3,
+pr3,
+b3Confirm
+};
+}
+
+for(
+let k =
+0;
+k <
+sz;
+k++
+){
+
+if(
+log.types[
+k
+] !==
+-1
+){
+continue;
+}
+
+const bk =
+log.bars[
+k
+];
+const confirmK =
+log.confirmBars[
+k
+];
+const pk =
+log.prices[
+k
+];
+
+if(
+bk <=
+b2
+){
+continue;
+}
+
+if(
+!barInHistory(
+b2,
+lastBar
+) ||
+!barInHistory(
+confirmK,
+lastBar
+)
+){
+continue;
+}
+
+if(
+!lngBoxIntact(
+candles,
+b2,
+confirmK,
+pr1,
+pr2
+)
+){
+continue;
+}
+
+if(
+pk <=
+pr1 ||
+pk >=
+pr2
+){
+continue;
+}
+
+if(
+bestP3 ==
+null ||
+pk <
+bestP3
+){
+bestP3 =
+pk;
+i3 =
+k;
+b3 =
+bk;
+pr3 =
+pk;
+b3Confirm =
+confirmK;
+}
+
+}
+
+return {
+i3,
+b3,
+pr3,
+b3Confirm
+};
+
+}
+
+function shtPt3FromEarlyLog(
+log,
+candles,
+b2,
+pr1,
+pr2
+){
+
+let i3 =
+-1;
+let b3 =
+null;
+let pr3 =
+null;
+let b3Confirm =
+null;
+let bestP3 =
+null;
+const lastBar =
+candles.length -
+1;
+const sz =
+log?.types?.length ||
+0;
+
+if(
+!log ||
+b2 ==
+null ||
+pr1 ==
+null ||
+pr2 ==
+null ||
+pr1 <=
+pr2 ||
+sz <
+1
+){
+return {
+i3,
+b3,
+pr3,
+b3Confirm
+};
+}
+
+for(
+let k =
+0;
+k <
+sz;
+k++
+){
+
+if(
+log.types[
+k
+] !==
+1
+){
+continue;
+}
+
+const bk =
+log.bars[
+k
+];
+const confirmK =
+log.confirmBars[
+k
+];
+const pk =
+log.prices[
+k
+];
+
+if(
+bk <=
+b2
+){
+continue;
+}
+
+if(
+!barInHistory(
+b2,
+lastBar
+) ||
+!barInHistory(
+confirmK,
+lastBar
+)
+){
+continue;
+}
+
+if(
+!shtBoxIntact(
+candles,
+b2,
+confirmK,
+pr1,
+pr2
+)
+){
+continue;
+}
+
+if(
+pk >=
+pr1 ||
+pk <=
+pr2
+){
+continue;
+}
+
+if(
+bestP3 ==
+null ||
+pk >
+bestP3
+){
+bestP3 =
+pk;
+i3 =
+k;
+b3 =
+bk;
+pr3 =
+pk;
+b3Confirm =
+confirmK;
+}
+
+}
+
+return {
+i3,
+b3,
+pr3,
+b3Confirm
+};
+
+}
+
+function oneChainAfterPt12(
+side,
+pt3Log,
+micLog,
+candles,
+pt2,
+pr1,
+settings
+){
+
+const lastBar =
+candles.length -
+1;
+const pt3 =
+side ===
+"long"
+? lngPt3FromEarlyLog(
+pt3Log,
+candles,
+pt2.b2,
+pr1,
+pt2.pr2
+)
+: shtPt3FromEarlyLog(
+pt3Log,
+candles,
+pt2.b2,
+pr1,
+pt2.pr2
+);
+
+if(
+pt3.i3 <
+0 ||
+pt3.b3 ==
+null ||
+pt3.pr3 ==
+null ||
+!barInHistory(
+pt3.b3,
+lastBar
+)
+){
+return [];
+}
+
+const pt4 =
+side ===
+"long"
+? lngPt4AfterPt3(
+micLog,
+candles,
+pt3.b3,
+pr1,
+pt2.pr2,
+pt3.pr3,
+lngWaveCMicNth(
+settings.lngWaveCMode
+)
+)
+: shtPt4AfterPt3(
+micLog,
+candles,
+pt3.b3,
+pr1,
+pt2.pr2,
+pt3.pr3,
+shtWaveCMicNth(
+settings.shtWaveCMode
+)
+);
+
+if(
+pt4.i4 <
+0 ||
+pt4.b4 ==
+null ||
+pt4.pr4 ==
+null ||
+!barInHistory(
+pt4.b4,
+lastBar
+)
+){
+return [];
+}
+
+return [
+{
+b3:
+pt3.b3,
+p3:
+pt3.pr3,
+b3Confirm:
+pt3.b3Confirm,
+b4:
+pt4.b4,
+p4:
+pt4.pr4,
+b4Confirm:
+pt4.b4Confirm
+}
+];
+
+}
+
+
 function scanCompletePatterns(
 side,
 candles,
@@ -4134,7 +4577,17 @@ continue;
 }
 
 const seq =
-side ===
+settings.onePt34Per12
+? oneChainAfterPt12(
+side,
+pt3Log,
+micLog,
+candles,
+pt2,
+pr1,
+settings
+)
+: side ===
 "long"
 ? lngScanChainsAfterPt12(
 pt3Log,
@@ -4643,7 +5096,15 @@ settings.patternMode ===
 const earlyLog =
 settings.earlyPt3Confirm
 ? buildEarlyT3SwingLog(
-candles
+candles,
+{
+rsiLength:
+settings.earlyT3RsiLen,
+overbought:
+settings.earlyT3OB,
+oversold:
+settings.earlyT3OS
+}
 )
 : null;
 
@@ -4667,8 +5128,10 @@ fractalDownColor:
 swingLineColor:
 "#22d3ee",
 overbought:
+settings.lngRsiOverbought ??
 settings.rsiOverbought,
 oversold:
+settings.lngRsiOversold ??
 settings.rsiOversold
 }
 );
@@ -4688,8 +5151,10 @@ fractalDownColor:
 swingLineColor:
 "rgba(0,150,136,0.6)",
 overbought:
+settings.lngMicRsiOverbought ??
 settings.rsiOverbought,
 oversold:
+settings.lngMicRsiOversold ??
 settings.rsiOversold,
 fastConfirmBars:
 settings.tempFastPt4
@@ -4872,8 +5337,10 @@ fractalDownColor:
 swingLineColor:
 "#e040fb",
 overbought:
+settings.shtRsiOverbought ??
 settings.rsiOverbought,
 oversold:
+settings.shtRsiOversold ??
 settings.rsiOversold
 }
 );
@@ -4893,8 +5360,10 @@ fractalDownColor:
 swingLineColor:
 "rgba(0,150,136,0.6)",
 overbought:
+settings.shtMicRsiOverbought ??
 settings.rsiOverbought,
 oversold:
+settings.shtMicRsiOversold ??
 settings.rsiOversold,
 fastConfirmBars:
 settings.tempFastPt4

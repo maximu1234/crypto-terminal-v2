@@ -32,13 +32,13 @@ clampMaxPt1Pt4Bars,
 resolveMaxPt1Pt4BarsFromPrefs,
 ENTRY_TIMEOUT_BARS,
 ENTRY_MAX_PT1_PT4_BARS
-} from "./pattern-entry-logic.js?v=516b2a3a";
+} from "./pattern-entry-logic.js?v=7037b25d";
 
 import {
 clampPullbackBeforeArmPct,
 normalizePullbackBeforeArmEnabled,
 DEFAULT_PULLBACK_BEFORE_ARM_PCT
-} from "./temp-pullback-before-arm.js?v=f6ddff7a";
+} from "./pullback-before-arm.js?v=3af7ff79";
 
 import {
 normalizeAlgoSupertrendFilterEnabled,
@@ -588,7 +588,7 @@ maxPt1Pt4Bars:
 resolveMaxPt1Pt4BarsFromPrefs(
 raw
 ),
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 normalizePullbackBeforeArmEnabled(
 raw.pullbackBeforeArm
@@ -759,7 +759,7 @@ timeoutBars:
 ENTRY_TIMEOUT_BARS,
 maxPt1Pt4Bars:
 ENTRY_MAX_PT1_PT4_BARS,
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 false,
 pullbackBeforeArmPct:

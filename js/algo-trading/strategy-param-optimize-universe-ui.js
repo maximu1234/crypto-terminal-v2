@@ -4,7 +4,7 @@
 import {
 normalizeAlgoOptimizeStrategyId,
 algoOptimizeStrategyLabel
-} from "./strategy-param-optimize.js?v=33a03f8b";
+} from "./strategy-param-optimize.js?v=dcd3733d";
 
 import {
 ALGO_OPTIMIZE_UNIVERSE_BG_EVENT,
@@ -14,12 +14,12 @@ isAlgoOptimizeUniverseJobRunning,
 getAlgoOptimizeUniverseJobStrategy,
 readAlgoOptimizeUniverseJob,
 resumeAlgoOptimizeUniverseJob
-} from "./optimize-universe-background.js?v=28b3f3ba";
+} from "./optimize-universe-background.js?v=12f33ed4";
 
 import {
 normalizeAlgoScanTf,
 ALGO_TICKER_SCAN_TF
-} from "./ticker-scanner.js?v=a35a8b19";
+} from "./ticker-scanner.js?v=44ec3416";
 
 import {
 normalizeAlgoStatsMode
@@ -32,13 +32,13 @@ saveOptimizeUniverseResult
 
 import {
 pattern12SettingsCacheKey
-} from "./pattern-12-settings.js?v=cd75d3d2";
+} from "./pattern-12-settings.js?v=5d63f490";
 
 import {
 publishBotTickerBookFromOptimizeRows,
 loadBotTickerBook,
 persistBotTickerBookToMain
-} from "./bot-ticker-book.js?v=8b12c45e";
+} from "./bot-ticker-book.js?v=dc48d552";
 
 import {
 writeTickerStrategyOverlays

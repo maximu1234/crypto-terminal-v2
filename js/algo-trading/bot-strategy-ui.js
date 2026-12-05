@@ -13,11 +13,11 @@ normalizeLaunchStrategyId,
 botStrategyListLabel,
 botSidesDirectionLabel,
 formatBotStrategySettingsRows
-} from "./bot-strategy-prefs.js?v=ff8205fd";
+} from "./bot-strategy-prefs.js?v=4c158ff6";
 import {
 loadEarlyT3BotPrefs,
 saveEarlyT3BotPrefs
-} from "./early-t3-bot-prefs.js?v=eea27f84";
+} from "./early-t3-bot-prefs.js?v=446bb512";
 import {
 snapshotRsiTouchFlipBook,
 rsiTouchFlipShareBudgetFits,
@@ -74,7 +74,7 @@ setActiveAnalysisBotId
 } from "./active-analysis-bot.js?v=c1b8293b";
 import {
 clampMaxPt1Pt4Bars
-} from "./pattern-entry-logic.js?v=516b2a3a";
+} from "./pattern-entry-logic.js?v=7037b25d";
 import {
 syncBotStrategiesToMain,
 syncAllTickerFlagsRootToMain,
@@ -94,22 +94,22 @@ isAlgoBotDesktop,
 fetchAlgoBotCloudLock,
 clearAlgoBotCloudLock,
 ensureAlgoBotCloudLock
-} from "./bot-bridge.js?v=6dfb0675";
+} from "./bot-bridge.js?v=6a1c4801";
 import {
 stageBotTickerBookFromPublished,
 hydrateBotTickerBookFromMain,
 loadStagedBotTickerBook,
 loadBotTickerBook,
 persistBotTickerBookToMain
-} from "./bot-ticker-book.js?v=8b12c45e";
+} from "./bot-ticker-book.js?v=dc48d552";
 import {
 isMultichartRemoteControlHost
-} from "./bot-remote-client.js?v=c3a110d6";
+} from "./bot-remote-client.js?v=16dc2830";
 import {
 mountRemoteSessionLogsEntry,
 mountRemoteWatchlistsPushEntry,
 mountLocalSessionLogsEntry
-} from "./bot-session-logs-viewer.js?v=5188a535";
+} from "./bot-session-logs-viewer.js?v=7d4d335a";
 import {
 rebalanceTpShares
 } from "./pattern-trade-stats-partial.js?v=68baa161";
@@ -391,7 +391,7 @@ const maxPt1Pt4BarsInput =
 document.getElementById(
 "algo-bot-st1-max-pt1-pt4-bars"
 );
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 const pullbackInput =
 document.getElementById(
 "algo-bot-st1-pullback"
@@ -1058,7 +1058,7 @@ applyRunBtn();
 );
 
 void import(
-"./optimize-universe-background.js?v=28b3f3ba"
+"./optimize-universe-background.js?v=12f33ed4"
 ).then(
 m=>
 m.stopAlgoOptimizeUniverseJob?.()
@@ -2126,7 +2126,7 @@ const trail =
 el(
 "trail"
 );
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 const pullback =
 el(
 "pullback"
@@ -2219,7 +2219,7 @@ trail
 trail.checked =
 !!p.trailSl;
 }
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 if(
 pullback
 ){
@@ -2582,7 +2582,7 @@ trailSl:
 }
 )
 );
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullback?.addEventListener(
 "change",
 ()=>{
@@ -3885,7 +3885,7 @@ st1.maxPt1Pt4Bars
 );
 }
 
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 if(
 pullbackPctInput
 ){
@@ -5087,7 +5087,7 @@ ALGO_ANALYSIS_BOT_PATTERN_12
 )
 ){
 void import(
-"./optimize-universe-background.js?v=28b3f3ba"
+"./optimize-universe-background.js?v=12f33ed4"
 ).then(
 m=>
 m.stopAlgoOptimizeUniverseJob?.()
@@ -6175,7 +6175,7 @@ v
 );
 }
 );
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackPctInput?.addEventListener(
 "change",
 ()=>{

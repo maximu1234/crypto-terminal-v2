@@ -3,7 +3,7 @@
  */
 import {
 screenerGridAxisPx
-} from "./screener-widgets.js?v=2bc44965";
+} from "./screener-widgets.js?v=fd3ab57d";
 
 import {
 createScreenerChart,
@@ -23,7 +23,7 @@ import {
 loadMarketHistory,
 getActiveExchangeId,
 getExchangeDefinition
-} from "./market-api.js?v=0f753b00";
+} from "./market-api.js?v=794d6779";
 
 import {
 calculateRSI,
@@ -33,7 +33,7 @@ alignRsiWithCandleTimes
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=d47a7084";
+} from "./market-ws.js?v=a0b26600";
 
 import {
 ensureOhlcRollover,
@@ -50,7 +50,7 @@ subscribeOhlcSecondTick
 
 import {
 fetchTickersInto
-} from "./tickers.js?v=8481c930";
+} from "./tickers.js?v=29143545";
 
 import {
 isScreenerWidgetCurrent as isWidgetCurrentGuard
@@ -65,7 +65,7 @@ getWidgetFlagHtml,
 wireWidgetFlagUi,
 updateWidgetFlagUi,
 bindWidgetFlagGlobalListeners
-} from "./widget-favorite-flag.js?v=28048254";
+} from "./widget-favorite-flag.js?v=803aa0f6";
 
 const SCRIPT_MAX_CONCURRENT_CHART_LOADS =
 4;
@@ -91,7 +91,7 @@ if(
 ){
 scriptZoomModulePromise =
 import(
-"./screener-widget-zoom.js?v=7e08af96"
+"./screener-widget-zoom.js?v=e2b33274"
 ).then(
 mod=>{
 refreshZoomFavoriteUi =
@@ -112,7 +112,7 @@ return scriptZoomModulePromise;
 import {
 PATTERN_SCAN_TF_LABELS,
 PATTERN_SCAN_SIDE_LABELS
-} from "./pattern-12-scanner.js?v=2ae8855b";
+} from "./pattern-12-scanner.js?v=bae987b1";
 
 let patternOverlayApi =
 null;

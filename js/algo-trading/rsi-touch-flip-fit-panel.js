@@ -3,7 +3,7 @@
  */
 import {
   fetchBybitKlinePage
-} from "../api.js?v=2890ac58";
+} from "../api.js?v=7dce006e";
 import {
   RSI_TOUCH_FLIP_LEN_GRID,
   listRsiTouchFlipOptimizeCombos,

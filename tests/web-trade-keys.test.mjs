@@ -16,7 +16,7 @@ test("trade keys encrypt to disk and never store plaintext secret file", async (
     setTradeKeysOwner
   } = await import("../alert-worker/lib/trade/keys-store.js");
   setTradeKeysOwner("");
-  saveTradeKeys("bybit", {
+  saveTradeKeys({
     apiKey: "abc123xyz",
     apiSecret: "super-secret",
     testnet: false
@@ -25,16 +25,16 @@ test("trade keys encrypt to disk and never store plaintext secret file", async (
   assert.deepEqual(files, ["bybit.enc"]);
   const raw = fs.readFileSync(path.join(dir, "bybit.enc"), "utf8");
   assert.equal(raw.includes("super-secret"), false);
-  const creds = loadTradeKeys("bybit");
+  const creds = loadTradeKeys();
   assert.equal(creds.apiKey, "abc123xyz");
   assert.equal(creds.apiSecret, "super-secret");
-  const status = keysStatus("bybit");
+  const status = keysStatus();
   assert.equal(status.configured, true);
   assert.equal(status.hasSecret, true);
   assert.equal(status.apiKey, "");
   assert.equal(status.apiKeyHint.endsWith("xyz"), true);
-  clearTradeKeys("bybit");
-  assert.equal(loadTradeKeys("bybit"), null);
+  clearTradeKeys();
+  assert.equal(loadTradeKeys(), null);
 });
 
 test("trade keys are namespaced by gate email", async () => {
@@ -48,7 +48,7 @@ test("trade keys are namespaced by gate email", async () => {
     clearTradeKeys
   } = await import("../alert-worker/lib/trade/keys-store.js");
   setTradeKeysOwner("alice@example.com");
-  saveTradeKeys("bybit", {
+  saveTradeKeys({
     apiKey: "alice-key",
     apiSecret: "alice-secret",
     testnet: false
@@ -56,17 +56,17 @@ test("trade keys are namespaced by gate email", async () => {
   const files = fs.readdirSync(dir);
   assert.equal(files.length, 1);
   assert.match(files[0], /^bybit-[0-9a-f]{16}\.enc$/);
-  assert.equal(loadTradeKeys("bybit")?.apiKey, "alice-key");
+  assert.equal(loadTradeKeys()?.apiKey, "alice-key");
   setTradeKeysOwner("bob@example.com");
-  assert.equal(loadTradeKeys("bybit"), null);
-  saveTradeKeys("bybit", {
+  assert.equal(loadTradeKeys(), null);
+  saveTradeKeys({
     apiKey: "bob-key",
     apiSecret: "bob-secret",
     testnet: false
   });
-  assert.equal(loadTradeKeys("bybit")?.apiKey, "bob-key");
+  assert.equal(loadTradeKeys()?.apiKey, "bob-key");
   setTradeKeysOwner("alice@example.com");
-  assert.equal(loadTradeKeys("bybit")?.apiKey, "alice-key");
-  clearTradeKeys("bybit");
-  assert.equal(loadTradeKeys("bybit"), null);
+  assert.equal(loadTradeKeys()?.apiKey, "alice-key");
+  clearTradeKeys();
+  assert.equal(loadTradeKeys(), null);
 });

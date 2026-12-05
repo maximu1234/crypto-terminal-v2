@@ -3,7 +3,7 @@
  */
 import {
 createScriptWidgetGrid
-} from "./script-page-widgets.js?v=bdd3c073";
+} from "./script-page-widgets.js?v=57fb2f31";
 
 import {
 getSharedPatternScanner,
@@ -16,7 +16,7 @@ stopActivePatternScan,
 startFullPatternScan,
 isScriptScanBackgroundRunning,
 SCRIPT_SCAN_BG_EVENT
-} from "./script-scan-background.js?v=71b61d26";
+} from "./script-scan-background.js?v=b5a8e8b0";
 
 import {
 PATTERN_SCAN_TF_LABELS,
@@ -25,18 +25,18 @@ normalizePatternScanSideFilter,
 matchesPatternScanSideFilter,
 isPatternScanHitFresh,
 normalizeScriptScanIndicatorId
-} from "./pattern-12-scanner.js?v=2ae8855b";
+} from "./pattern-12-scanner.js?v=bae987b1";
 
 import {
 loadScriptPageState,
 saveScriptPageState,
 SCRIPT_AUTO_PERIODS,
 periodMsById
-} from "./script-page-storage.js?v=20a65c56";
+} from "./script-page-storage.js?v=c8e882ac";
 
 import {
 fetchTickersInto
-} from "./tickers.js?v=8481c930";
+} from "./tickers.js?v=29143545";
 
 import {
 parseTradingViewSymbolList,
@@ -47,7 +47,7 @@ import {
 EXCHANGE_CHANGED_EVENT,
 getActiveExchangeId,
 getExchangeDefinition
-} from "./market-api.js?v=0f753b00";
+} from "./market-api.js?v=794d6779";
 
 const SCRIPT_LAYOUT_HOTKEYS =
 Object.freeze({

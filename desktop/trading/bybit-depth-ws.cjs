@@ -49,7 +49,9 @@ let targetWebContents =
 null;
 let socket =
 null;
-let symbol =
+const depthSymbols =
+new Set();
+let depthSymbolsKey =
 "";
 let urlIndex =
 0;
@@ -148,32 +150,113 @@ return null;
 
 }
 
-const depthBatch =
+const depthBatchers =
+new Map();
+
+function stopDepthBatches(){
+
+for(
+const batcher of
+depthBatchers.values()
+){
+batcher.stop();
+}
+
+depthBatchers.clear();
+
+}
+
+function depthBatchFor(
+topic
+){
+
+let batcher =
+depthBatchers.get(
+topic
+);
+
+if(
+batcher
+){
+return batcher;
+}
+
+batcher =
 createDepthBatcher(
 messages=>{
 
+const name =
+symbolFromTopic(
+topic
+);
+
 if(
-!symbol
+!depthSymbols.has(
+name
+)
 ){
 return;
 }
 
 pushToRenderer({
-topic:
-depthTopicFor(
-symbol
-),
+topic,
 messages
 });
 
 }
 );
 
+depthBatchers.set(
+topic,
+batcher
+);
+return batcher;
+
+}
+
+function currentDepthTopics(){
+
+const topics =
+[];
+
+for(
+const name of
+depthSymbols
+){
+
+const topic =
+depthTopicFor(
+name
+);
+
+if(
+!topic
+){
+continue;
+}
+
+topics.push(
+topic
+);
+topics.push(
+`publicTrade.${name}`
+);
+topics.push(
+`tickers.${name}`
+);
+
+}
+
+topics.sort();
+return topics;
+
+}
+
 function closeSocket(){
 
 intentionalClose =
 true;
-depthBatch.stop();
+stopDepthBatches();
 reconnectTimer =
 clearTimer(
 reconnectTimer
@@ -235,7 +318,8 @@ delayMs
 if(
 reconnectTimer ||
 intentionalClose ||
-!symbol
+depthSymbols.size ===
+0
 ){
 return;
 }
@@ -263,7 +347,8 @@ function connect(){
 
 if(
 intentionalClose ||
-!symbol ||
+depthSymbols.size ===
+0 ||
 socket
 ){
 return;
@@ -313,10 +398,8 @@ new Ws(
 url,
 opts
 );
-const topic =
-depthTopicFor(
-symbol
-);
+const topics =
+currentDepthTopics();
 
 socket =
 ws;
@@ -370,17 +453,29 @@ pingTimer.unref();
 }
 
 try{
+for(
+let offset =
+0;
+offset <
+topics.length;
+offset +=
+10
+){
 ws.send(
 JSON.stringify(
 {
 op:
 "subscribe",
-args:[
-topic
-]
+args:
+topics.slice(
+offset,
+offset +
+10
+)
 }
 )
 );
+}
 }catch{
 /* ignore */
 }
@@ -414,13 +509,30 @@ if(
 msg.op ===
 "pong" ||
 msg.op ===
-"ping" ||
+"ping"
+){
+return;
+}
+
+if(
 msg.op ===
 "subscribe" ||
 msg.op ===
 "unsubscribe"
 ){
+
+if(
+msg.success ===
+false
+){
+pushToRenderer({
+raw:
+msg
+});
+}
+
 return;
+
 }
 
 const nextTopic =
@@ -430,20 +542,69 @@ msg.topic ||
 );
 
 if(
-!nextTopic.startsWith(
+nextTopic.startsWith(
 "orderbook."
-) ||
+)
+){
+
+const name =
 symbolFromTopic(
 nextTopic
-) !==
-symbol
+);
+
+if(
+!depthSymbols.has(
+name
+)
 ){
 return;
 }
 
-depthBatch.push(
+depthBatchFor(
+nextTopic
+).push(
 msg
 );
+return;
+
+}
+
+if(
+nextTopic.startsWith(
+"publicTrade."
+) ||
+nextTopic.startsWith(
+"tickers."
+)
+){
+
+const name =
+nextTopic.split(
+"."
+).pop();
+
+if(
+!depthSymbols.has(
+name
+)
+){
+return;
+}
+
+pushToRenderer({
+topic:
+nextTopic,
+messages:[
+{
+type:
+msg.type,
+data:
+msg.data
+}
+]
+});
+
+}
 
 }
 );
@@ -467,7 +628,8 @@ pingTimer
 
 if(
 intentionalClose ||
-!symbol
+depthSymbols.size ===
+0
 ){
 return;
 }
@@ -532,15 +694,33 @@ ws.close();
 
 }
 
-function setDepthSymbol(
+function symbolsFromRaw(
 raw
+){
+
+const items =
+Array.isArray(
+raw
+)
+? raw
+: [
+raw
+];
+const names =
+[];
+const seen =
+new Set();
+
+for(
+const item of
+items
 ){
 
 const topic =
 depthTopicFor(
-raw
+item
 );
-const next =
+const name =
 topic
 ? topic.split(
 "."
@@ -550,8 +730,44 @@ topic
 : "";
 
 if(
-next ===
-symbol &&
+!name ||
+seen.has(
+name
+)
+){
+continue;
+}
+
+seen.add(
+name
+);
+names.push(
+name
+);
+
+}
+
+names.sort();
+return names;
+
+}
+
+function setDepthSymbols(
+raw
+){
+
+const next =
+symbolsFromRaw(
+raw
+);
+const key =
+next.join(
+"\n"
+);
+
+if(
+key ===
+depthSymbolsKey &&
 socket &&
 socket.readyState ===
 1
@@ -559,16 +775,28 @@ socket.readyState ===
 return {
 ok:
 true,
-symbol
+symbols:
+next
 };
 }
 
-symbol =
-next;
+depthSymbols.clear();
+
+for(
+const name of
+next
+){
+depthSymbols.add(
+name
+);
+}
+
+depthSymbolsKey =
+key;
 closeSocket();
 
 if(
-symbol
+depthSymbols.size
 ){
 connect();
 }
@@ -576,8 +804,23 @@ connect();
 return {
 ok:
 true,
-symbol
+symbols:
+next
 };
+
+}
+
+function setDepthSymbol(
+raw
+){
+
+return setDepthSymbols(
+raw
+? [
+raw
+]
+: []
+);
 
 }
 
@@ -592,7 +835,8 @@ null;
 if(
 !targetWebContents
 ){
-symbol =
+depthSymbols.clear();
+depthSymbolsKey =
 "";
 closeSocket();
 }
@@ -602,6 +846,18 @@ closeSocket();
 function registerBybitDepthWsIpc(
 ipcMain
 ){
+
+handleTrustedDesktopUi(
+ipcMain,
+"bybitDepth:setSymbols",
+(
+_event,
+payload
+)=>
+setDepthSymbols(
+payload?.symbols
+)
+);
 
 handleTrustedDesktopUi(
 ipcMain,

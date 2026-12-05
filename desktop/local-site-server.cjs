@@ -6,6 +6,10 @@ const http =
 require(
 "http"
 );
+const https =
+require(
+"https"
+);
 const fs =
 require(
 "fs"
@@ -38,6 +42,18 @@ dominanceHttpResult
 } =
 require(
 "./dominance-local.cjs"
+);
+const {
+getRelayHttpsAgent
+} =
+require(
+"./app-proxy-socks-relay.cjs"
+);
+const {
+getSystemProxyAgent
+} =
+require(
+"./system-proxy-agent.cjs"
 );
 
 const DEFAULT_LOCAL_SITE_PORT =
@@ -346,6 +362,144 @@ buf
 
 }
 
+function isTlsCertError(
+err
+){
+
+const code =
+String(
+err?.code ||
+""
+);
+const message =
+String(
+err?.message ||
+""
+);
+
+return code ===
+"SELF_SIGNED_CERT_IN_CHAIN" ||
+code ===
+"UNABLE_TO_VERIFY_LEAF_SIGNATURE" ||
+code ===
+"DEPTH_ZERO_SELF_SIGNED_CERT" ||
+code ===
+"ERR_TLS_CERT_ALTNAME_INVALID" ||
+code ===
+"CERT_HAS_EXPIRED" ||
+/certificate|altname/i.test(
+message
+);
+
+}
+
+function httpsGetBuffer(
+url,
+timeoutMs,
+insecure
+){
+
+return new Promise(
+(
+resolve,
+reject
+)=>{
+
+const parsed =
+new URL(
+url
+);
+const agent =
+getRelayHttpsAgent() ||
+getSystemProxyAgent();
+const req =
+https.request(
+{
+protocol:
+"https:",
+hostname:
+parsed.hostname,
+port:
+parsed.port ||
+443,
+path:
+parsed.pathname +
+parsed.search,
+method:
+"GET",
+agent:
+agent ||
+undefined,
+rejectUnauthorized:
+insecure
+? false
+: undefined,
+headers:{
+Accept:
+"application/json",
+"User-Agent":
+"Multichart-Desktop/1.0"
+}
+},
+upstream=>{
+
+const chunks =
+[];
+
+upstream.on(
+"data",
+chunk=>{
+chunks.push(
+chunk
+);
+}
+);
+
+upstream.on(
+"end",
+()=>{
+resolve({
+status:
+upstream.statusCode ||
+502,
+contentType:
+upstream.headers[
+"content-type"
+] ||
+"application/json",
+body:
+Buffer.concat(
+chunks
+)
+});
+}
+);
+
+}
+);
+
+req.setTimeout(
+timeoutMs,
+()=>{
+req.destroy(
+new Error(
+"MOEX timeout"
+)
+);
+}
+);
+
+req.on(
+"error",
+reject
+);
+req.end();
+
+}
+);
+
+}
+
 async function serveMoexProxy(
 reqUrl,
 res
@@ -382,32 +536,60 @@ msg:
 return;
 }
 
-const upstream =
-await net.fetch(
-`${MOEX_ISS_BASE}${apiPath}`,
-{
-headers:{
-Accept:
-"application/json",
-"User-Agent":
-"Multichart-Desktop/1.0"
-}
-}
-);
+const upstreamUrl =
+`${MOEX_ISS_BASE}${apiPath}`;
+let upstream;
 
-const buf =
-Buffer.from(
-await upstream.arrayBuffer()
+try{
+upstream =
+await httpsGetBuffer(
+upstreamUrl,
+20000,
+false
 );
+}catch(
+err
+){
+
+if(
+!isTlsCertError(
+err
+)
+){
+throw err;
+}
+
+upstream =
+await httpsGetBuffer(
+upstreamUrl,
+20000,
+true
+);
+const text =
+upstream.body.toString(
+"utf8"
+).trim();
+
+if(
+!text.startsWith(
+"{"
+) &&
+!text.startsWith(
+"["
+)
+){
+throw new Error(
+"MOEX ответил не JSON"
+);
+}
+
+}
 
 res.writeHead(
 upstream.status,
 {
 "Content-Type":
-upstream.headers.get(
-"content-type"
-) ||
-"application/json",
+upstream.contentType,
 "Access-Control-Allow-Origin":
 "*",
 "Cache-Control":
@@ -415,7 +597,7 @@ upstream.headers.get(
 }
 );
 res.end(
-buf
+upstream.body
 );
 
 }

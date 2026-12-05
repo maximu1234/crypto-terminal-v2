@@ -5,7 +5,7 @@
 import {
 computePattern12Scene,
 defaultPattern12Settings
-} from "./pattern-12-math.js?v=d408e1df";
+} from "./pattern-12-math.js?v=b3d87156";
 
 /**
  * @param {object|null|undefined} scene

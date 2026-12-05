@@ -32,7 +32,7 @@ export async function runTradeRpc(method, payload = {}, session = null) {
 
   switch (name) {
     case "getStatus":
-      return keysStatus("bybit");
+      return keysStatus();
     case "getRateLimitBackoffMs":
       return 0;
     case "setActiveExchange":
@@ -46,26 +46,26 @@ export async function runTradeRpc(method, payload = {}, session = null) {
       if (!apiSecret) {
         return { ok: false, message: "API secret is required" };
       }
-      saveTradeKeys("bybit", {
+      saveTradeKeys({
         apiKey,
         apiSecret,
         testnet: !!payload.testnet
       });
       const wallet = await bybit.getWalletBalance();
       if (!wallet.ok) {
-        clearTradeKeys("bybit");
+        clearTradeKeys();
         return {
           ok: false,
           message: wallet.message || "Ключи не приняты Bybit"
         };
       }
       restartTradePrivateStream();
-      return { ok: true, ...keysStatus("bybit") };
+      return { ok: true, ...keysStatus() };
     }
     case "clearKeys":
-      clearTradeKeys("bybit");
+      clearTradeKeys();
       restartTradePrivateStream();
-      return { ok: true, ...keysStatus("bybit") };
+      return { ok: true, ...keysStatus() };
     case "getWalletBalance":
       return bybit.getWalletBalance();
     case "getPositions":
@@ -145,7 +145,7 @@ export async function runTradeRpc(method, payload = {}, session = null) {
 
 export function tradeHealth() {
   return {
-    keysConfigured: !!loadTradeKeys("bybit"),
+    keysConfigured: !!loadTradeKeys(),
     keysKey: tradeKeysReady(),
     volume: volumeLooksMounted()
   };

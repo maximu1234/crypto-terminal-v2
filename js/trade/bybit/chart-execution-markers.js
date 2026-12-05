@@ -8,7 +8,7 @@ coinsState
 import {
 EXCHANGE_CHANGED_EVENT,
 getActiveExchangeId
-} from "../../market-api.js?v=0f753b00";
+} from "../../market-api.js?v=794d6779";
 
 import {
 buildMarkersForCandles,
@@ -17,7 +17,7 @@ normalizeSymbol
 
 import {
 fetchTradesForSymbol
-} from "../../trade-markers-sandbox/trade-fetch.js?v=e075bfa2";
+} from "../../trade-markers-sandbox/trade-fetch.js?v=2ea2ebe2";
 
 import {
 clearDiaryTradeDeepLinkParams

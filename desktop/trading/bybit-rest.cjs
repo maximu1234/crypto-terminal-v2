@@ -63,6 +63,199 @@ let lastGoodApiBase =
 let lastGoodApiBaseTestnet =
 "";
 
+const TIME_SYNC_MAX_AGE_MS =
+5 *
+60 *
+1000;
+
+/** serverNow - localNow, applied to signed timestamps */
+let timeOffsetMs =
+0;
+let timeSyncedAt =
+0;
+/** @type {Promise<void>|null} */
+let timeSyncInflight =
+null;
+
+function signedNowMs(){
+
+return Date.now() +
+timeOffsetMs;
+
+}
+
+function isTimestampRecvWindowError(
+data
+){
+
+if(
+!data
+){
+return false;
+}
+
+if(
+data.retCode ===
+10002
+){
+return true;
+}
+
+const msg =
+String(
+data.retMsg ||
+""
+).toLowerCase();
+
+return (
+msg.includes(
+"timestamp"
+) ||
+msg.includes(
+"recv_window"
+)
+);
+
+}
+
+async function syncBybitServerTime(
+testnet
+){
+
+await ensureProxyApiBase(
+testnet
+);
+
+const localBefore =
+Date.now();
+const bases =
+orderedApiBases(
+testnet
+);
+
+for(
+const base of bases
+){
+const url =
+`${base}/v5/market/time`;
+const isLastBase =
+base ===
+bases[
+bases.length -
+1
+];
+
+try{
+const response =
+await fetchWithTimeout(
+url,
+{
+method:
+"GET",
+timeoutMs:
+timeoutMsForApiHost(
+url,
+base,
+isLastBase
+)
+}
+);
+const localAfter =
+Date.now();
+const data =
+parseBybitBody(
+await response.text()
+);
+const serverTime =
+Number(
+data?.result?.timeSecond
+) *
+1000 ||
+Number(
+data?.result?.timeNano
+) /
+1e6 ||
+Number(
+data?.time
+);
+
+if(
+data?.retCode ===
+0 &&
+Number.isFinite(
+serverTime
+) &&
+serverTime >
+0
+){
+const localMid =
+localBefore +
+Math.floor(
+(
+localAfter -
+localBefore
+) /
+2
+);
+
+timeOffsetMs =
+Math.round(
+serverTime -
+localMid
+);
+timeSyncedAt =
+Date.now();
+rememberGoodApiBase(
+testnet,
+base
+);
+return;
+}
+
+}catch{
+/* try next base */
+}
+
+}
+
+}
+
+async function ensureBybitTimeSync(
+testnet,
+force =
+false
+){
+
+if(
+!force &&
+timeSyncedAt > 0 &&
+Date.now() -
+timeSyncedAt <
+TIME_SYNC_MAX_AGE_MS
+){
+return;
+}
+
+if(
+timeSyncInflight
+){
+return timeSyncInflight;
+}
+
+timeSyncInflight =
+syncBybitServerTime(
+testnet
+).finally(
+()=>{
+timeSyncInflight =
+null;
+}
+);
+
+return timeSyncInflight;
+
+}
+
 /** Max age of open fills relative to close for diary open/duration matching. */
 const EXEC_HISTORY_MAX_LOOKBACK_MS =
 180 *
@@ -757,7 +950,9 @@ httpStatus
 
 async function privateGet(
 path,
-query
+query,
+isRetry =
+false
 ){
 
 const creds =
@@ -774,6 +969,10 @@ message:
 };
 }
 
+await ensureBybitTimeSync(
+creds.testnet,
+isRetry
+);
 await ensureProxyApiBase(
 creds.testnet
 );
@@ -786,7 +985,7 @@ const queryString =
 params.toString();
 const timestamp =
 String(
-Date.now()
+signedNowMs()
 );
 const signBase =
 `${timestamp}${creds.apiKey}${RECV_WINDOW}${queryString}`;
@@ -910,6 +1109,19 @@ authHint(
 creds.testnet
 );
 continue;
+}
+
+if(
+!isRetry &&
+isTimestampRecvWindowError(
+data
+)
+){
+return privateGet(
+path,
+query,
+true
+);
 }
 
 return {
@@ -5159,7 +5371,9 @@ orders
 
 async function privatePost(
 path,
-body
+body,
+isRetry =
+false
 ){
 
 const creds =
@@ -5176,6 +5390,10 @@ message:
 };
 }
 
+await ensureBybitTimeSync(
+creds.testnet,
+isRetry
+);
 await ensureProxyApiBase(
 creds.testnet
 );
@@ -5187,7 +5405,7 @@ body ||
 );
 const timestamp =
 String(
-Date.now()
+signedNowMs()
 );
 const signBase =
 `${timestamp}${creds.apiKey}${RECV_WINDOW}${bodyStr}`;
@@ -5315,6 +5533,19 @@ authHint(
 creds.testnet
 );
 continue;
+}
+
+if(
+!isRetry &&
+isTimestampRecvWindowError(
+data
+)
+){
+return privatePost(
+path,
+body,
+true
+);
 }
 
 return {

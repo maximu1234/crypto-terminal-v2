@@ -29,6 +29,50 @@ return s.replace(
 }
 
 /**
+ * Ключ графика. У крипто-пар снимаются .P и дефис котировки.
+ * Бумаги Мосбиржи (VEON-RX) дефис сохраняют.
+ */
+export function canonicalChartSymbol(
+raw
+){
+
+const s =
+String(
+raw ||
+""
+).trim().toUpperCase().replace(
+/\.P$/i,
+""
+);
+
+if(
+!s
+){
+return "";
+}
+
+if(
+s.endsWith(
+"USDT"
+) ||
+s.endsWith(
+"USDC"
+) ||
+s.endsWith(
+"USD"
+)
+){
+return s.replace(
+/-/g,
+""
+);
+}
+
+return s;
+
+}
+
+/**
  * SECID Мосбиржи — дефисы значимы (VEON-RX ≠ VEONRX).
  */
 export function toMoexSymbol(

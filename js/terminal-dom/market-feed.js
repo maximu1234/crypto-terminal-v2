@@ -10,6 +10,13 @@ import {
 const REST = "https://api.bybit.com";
 const WS_URL = "wss://stream.bybit.com/v5/public/linear";
 
+function desktopDepthApi() {
+  const api = window.cryptoTerminalDesktop?.bybitDepthWs;
+  if (!api || typeof api.onPush !== "function") return null;
+  if (typeof api.setSymbols !== "function" && typeof api.setSymbol !== "function") return null;
+  return api;
+}
+
 export function createMarketHub() {
   const engines = new Map();
   const foreground = new Set();
@@ -19,6 +26,7 @@ export function createMarketHub() {
   const retriedSymbols = new Set();
   let stopped = true;
   let socket = null;
+  let desktopDepthUnsub = null;
   let publishTimer = 0;
   let snapshotTimer = 0;
   let pingTimer = 0;
@@ -68,9 +76,13 @@ export function createMarketHub() {
     const same = next.length === foreground.size && next.every((symbol) => foreground.has(symbol));
     if (same && !revived) return;
     foreground.clear();
-    for (const symbol of next) foreground.add(symbol);
+    for (const symbol of next) {
+      foreground.add(symbol);
+      getEngine(symbol);
+    }
     generation += 1;
     socket?.close();
+    syncDesktopDepth();
   }
 
   function setAccount(symbol, account) {
@@ -102,6 +114,7 @@ export function createMarketHub() {
     pingTimer = 0;
     socket?.close();
     socket = null;
+    syncDesktopDepth();
   }
 
   async function loop() {
@@ -111,6 +124,7 @@ export function createMarketHub() {
         await delay(120);
         if (stopped || generation !== gen) continue;
         status.text = "подключение";
+        syncDesktopDepth();
         await connect(gen);
       } catch (error) {
         if (stopped) break;
@@ -126,7 +140,7 @@ export function createMarketHub() {
     for (const engine of engines.values()) {
       const symbol = engine.session.symbol;
       if (!foreground.has(symbol) || rejectedSymbols.has(symbol)) continue;
-      topics.push(`orderbook.1000.${symbol}`);
+      if (!desktopDepthApi()) topics.push(`orderbook.1000.${symbol}`);
       topics.push(`publicTrade.${symbol}`);
       topics.push(`tickers.${symbol}`);
     }
@@ -134,7 +148,51 @@ export function createMarketHub() {
     return topics;
   }
 
+  function bindDesktopDepth() {
+    const api = desktopDepthApi();
+    if (!api || desktopDepthUnsub) return;
+    desktopDepthUnsub = api.onPush((payload) => {
+      if (payload?.raw) {
+        handleMessage(JSON.stringify(payload.raw));
+        return;
+      }
+      const topic = payload?.topic;
+      const messages = Array.isArray(payload?.messages) ? payload.messages : [];
+      if (!topic) return;
+      for (const row of messages) {
+        handleMessage(JSON.stringify({
+          topic,
+          type: row?.type === "snapshot" ? "snapshot" : "delta",
+          data: row?.data
+        }));
+      }
+    }) || (() => {});
+  }
+
+  function syncDesktopDepth() {
+    const api = desktopDepthApi();
+    if (!api) return;
+    bindDesktopDepth();
+    const symbols = stopped ? [] : [...foreground];
+    if (typeof api.setSymbols === "function") {
+      void api.setSymbols(symbols);
+      return;
+    }
+    void api.setSymbol(symbols.length === 1 ? symbols[0] : "");
+  }
+
   function connect(gen) {
+    if (desktopDepthApi()) {
+      status.text = foreground.size ? "загрузка стакана" : "подключение";
+      return new Promise((resolve) => {
+        const timer = setInterval(() => {
+          if (stopped || generation !== gen) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, 400);
+      });
+    }
     const topics = buildTopics();
     if (!topics.length) return delay(400);
     for (const engine of engines.values()) {
@@ -722,6 +780,15 @@ function minKey(book) {
 }
 
 async function getJson(url) {
+  const path = url.startsWith(REST) ? url.slice(REST.length) : "";
+  const fetchJson = window.cryptoTerminalDesktop?.bybitPublicWs?.fetchJson;
+  if (path.startsWith("/v5/market/") && typeof fetchJson === "function") {
+    const result = await fetchJson(path, 10000);
+    if (!result?.ok || !result.json) {
+      throw new Error(result?.message || "Bybit API недоступен");
+    }
+    return result.json;
+  }
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${response.status} ${url}`);
   return response.json();

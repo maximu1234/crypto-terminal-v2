@@ -18,9 +18,9 @@
 <link rel="stylesheet" href="/css/common.css?v=db11a742">
 <link rel="stylesheet" href="/css/chrome-motion.css?v=8789ce73">
 <link rel="stylesheet" href="/css/terminal.css?v=70dea82a">
-<link rel="stylesheet" href="/css/terminal-layout.css?v=c4d7ad81">
+<link rel="stylesheet" href="/css/terminal-layout.css?v=4cffcc7c">
 <link rel="stylesheet" href="/css/chart-indicators.css?v=32750fae">
-<link rel="stylesheet" href="/css/algo-trading.css?v=e80a520e">
+<link rel="stylesheet" href="/css/algo-trading.css?v=b5e69593">
 <link rel="stylesheet" href="/css/algo-trading-book-panel.css?v=efc7bd89">
 <link rel="stylesheet" href="/css/algo-trading-chart-overlay.css?v=7b86e7fc">
 <link rel="stylesheet" href="/css/trade-diary.css?v=5c958328">
@@ -997,7 +997,7 @@ title="Take-profit Risk/Reward: расстояние ТП = RR × |вход − 
 <label class="algo-stats-label" for="algo-sl-pct-of-x-st1">СЛ от X, %</label>
 <input type="number" id="algo-sl-pct-of-x-st1" class="algo-stats-input" min="1" max="100" step="1" value="99" inputmode="decimal" title="Стоп-лосс как % высоты отрезка pt3–pt4 (50% = середина)" />
 </div>
-<div class="algo-stats-row algo-stats-row--setting algo-stats-row--pullback-arm" data-temp-pullback-before-arm>
+<div class="algo-stats-row algo-stats-row--setting algo-stats-row--pullback-arm" data-pullback-before-arm>
 <label class="algo-stats-label" for="algo-pullback-before-arm-pct-st1" title="Временно: откат к pt3 на N% от X перед вооружением входа">Откат перед arm</label>
 <input type="number" id="algo-pullback-before-arm-pct-st1" class="algo-stats-input" min="1" max="100" step="0.1" value="38.2" inputmode="decimal" title="Временно: % от X (pt4→pt3)" />
 <span class="algo-stats-unit">%</span>
@@ -1231,7 +1231,7 @@ title="Доля позиции на ТП3, % — закрывает остато
 <label class="algo-stats-label" for="algo-sl-pct-of-x-st2">СЛ от X, %</label>
 <input type="number" id="algo-sl-pct-of-x-st2" class="algo-stats-input" min="1" max="100" step="1" value="99" inputmode="decimal" title="Стоп-лосс как % высоты отрезка pt3–pt4" />
 </div>
-<div class="algo-stats-row algo-stats-row--setting algo-stats-row--pullback-arm" data-temp-pullback-before-arm>
+<div class="algo-stats-row algo-stats-row--setting algo-stats-row--pullback-arm" data-pullback-before-arm>
 <label class="algo-stats-label" for="algo-pullback-before-arm-pct-st2">Откат перед arm</label>
 <input type="number" id="algo-pullback-before-arm-pct-st2" class="algo-stats-input" min="1" max="100" step="0.1" value="38.2" inputmode="decimal" />
 <span class="algo-stats-unit">%</span>
@@ -1453,7 +1453,7 @@ title="Доля позиции на ТП3, % — закрывает остато
 <label class="algo-stats-label" for="algo-sl-pct-of-x-st3">СЛ от X, %</label>
 <input type="number" id="algo-sl-pct-of-x-st3" class="algo-stats-input" min="1" max="100" step="1" value="99" inputmode="decimal" title="Стоп-лосс как % высоты отрезка pt3–pt4" />
 </div>
-<div class="algo-stats-row algo-stats-row--setting algo-stats-row--pullback-arm" data-temp-pullback-before-arm>
+<div class="algo-stats-row algo-stats-row--setting algo-stats-row--pullback-arm" data-pullback-before-arm>
 <label class="algo-stats-label" for="algo-pullback-before-arm-pct-st3">Откат перед arm</label>
 <input type="number" id="algo-pullback-before-arm-pct-st3" class="algo-stats-input" min="1" max="100" step="0.1" value="38.2" inputmode="decimal" />
 <span class="algo-stats-unit">%</span>
@@ -2130,7 +2130,7 @@ Vol
 
 </div>
 
-<script type="module" src="/js/algo-trading-page-boot.js?v=620e27de"></script>
+<script type="module" src="/js/algo-trading-page-boot.js?v=8657e0d5"></script>
 
 </body>
 </html>

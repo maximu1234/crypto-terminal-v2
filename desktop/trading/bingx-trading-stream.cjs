@@ -8,11 +8,26 @@ require(
 );
 
 const {
-getStreamModules,
 getActiveExchange
 } =
 require(
 "./trading-router.cjs"
+);
+const {
+getStatus
+} =
+require(
+"./exchange-credentials.cjs"
+);
+const bingxRest =
+require(
+"./bingx-rest.cjs"
+);
+const {
+connectBingxPrivateWs
+} =
+require(
+"./bingx-private-ws.cjs"
 );
 
 const {
@@ -36,19 +51,35 @@ require(
 "./bingx-stop-amend-state.cjs"
 );
 
-let streamModules =
-getStreamModules(
-getActiveExchange()
-);
-
-function refreshStreamModules(){
-
-streamModules =
-getStreamModules(
-getActiveExchange()
-);
-
-}
+const streamModules =
+{
+getStatus:()=>
+getStatus(
+"bingx"
+),
+mapPositionRow:
+bingxRest.mapPositionRow,
+mapOrderRow:
+bingxRest.mapOrderRow,
+fetchPositionListRaw:
+bingxRest.fetchPositionListRaw,
+getOpenOrders:
+bingxRest.getOpenOrders,
+getRateLimitBackoffMs:
+bingxRest.getRateLimitBackoffMs,
+fetchOpenOrderRowsCached:
+bingxRest.fetchOpenOrderRowsCached,
+getCachedOpenOrderRows:
+bingxRest.getCachedOpenOrderRows,
+invalidateOpenOrderRowsCache:
+bingxRest.invalidateOpenOrderRowsCache,
+invalidatePositionListCache:
+bingxRest.invalidatePositionListCache,
+enrichPositionsWithStopOrders:
+bingxRest.enrichPositionsWithStopOrders,
+connectPrivateWs:
+connectBingxPrivateWs
+};
 
 function getStreamStatus(){
 
@@ -3771,8 +3802,6 @@ true
 
 function startTradingStream(){
 
-refreshStreamModules();
-
 if(
 !getStreamStatus().configured
 ){
@@ -3785,7 +3814,7 @@ return;
 }
 
 const exchangeId =
-getActiveExchange();
+"bingx";
 
 if(
 socketCtl &&

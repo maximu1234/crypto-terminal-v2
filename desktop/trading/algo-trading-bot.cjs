@@ -435,7 +435,7 @@ timeoutBars:
 prefs.timeoutBars,
 maxPt1Pt4Bars:
 prefs.maxPt1Pt4Bars,
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 !!prefs.pullbackBeforeArm,
 pullbackBeforeArmPct:

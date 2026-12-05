@@ -186,7 +186,7 @@ body.terminal-page.terminal-dxball-open .charts-stack-panes{
 body.terminal-page #draw-toolbar.draw-toolbar-vertical .terminal-dxball-btn{
   margin-top:auto;
   position:sticky;
-  bottom:35px;
+  bottom:32.5px;
   z-index:2;
   background:var(--coins-panel-bg);
 }
