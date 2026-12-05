@@ -2538,7 +2538,7 @@ body.tablet-chart .widget-chart-wrap .chart-dom-crosshair-horz{
   display:grid;
   grid-template-columns:14px minmax(0,1fr) 52px 52px;
   align-items:center;
-  padding:5px 5px 5px 8px;
+  padding:3px 5px 3px 8px;
   border-bottom:1px solid #1f2937;
   font-size:12px;
   line-height:1.1;

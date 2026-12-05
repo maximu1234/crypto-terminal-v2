@@ -12,7 +12,7 @@ EXCHANGE_CHANGED_EVENT
 import {
 getAllCachedPositions,
 applyLiveMarkPrice
-} from "./trade-positions-cache.js?v=eaacd4d8";
+} from "./trade-positions-cache.js?v=86b0d2d6";
 
 const unsubBySymbol =
 new Map();

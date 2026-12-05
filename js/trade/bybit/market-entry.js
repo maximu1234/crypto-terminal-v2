@@ -37,7 +37,7 @@ getTradeConfig
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=bfcf29d0";
+} from "./chart-execution-markers.js?v=adb189dc";
 
 import {
 openSpotWindow

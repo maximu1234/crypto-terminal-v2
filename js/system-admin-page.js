@@ -1,25 +1,25 @@
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=f2c33d09";
+} from "./auth-ui.js?v=a19686d9";
 
 import {
 ensureCloudLoginResolved,
 getEffectiveCloudUserEmail
-} from "./cloud-sync.js?v=a982af9c";
+} from "./cloud-sync.js?v=e459600b";
 
 import {
 isSystemAdminUser,
 getSystemAdminEmails,
 isLoggedInEffective
-} from "./system-admin-access.js?v=b12ccb49";
+} from "./system-admin-access.js?v=b7aa9721";
 
 import {
 bindSupabaseUsagePrefsForm
-} from "./system-admin-supabase-prefs.js?v=cc8e15da";
+} from "./system-admin-supabase-prefs.js?v=80bf6fbf";
 
 import {
 bindAlertsGarbagePurge
-} from "./system-admin-alerts-purge.js?v=3141a52f";
+} from "./system-admin-alerts-purge.js?v=a95f06b2";
 import {
 bindWorkerReloadMsSettings
 } from "./system-admin-worker-reload-ms.js?v=00a5b443";
