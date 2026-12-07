@@ -57,10 +57,10 @@ alwaysApply: false
 
 ## 4. Новая метка (metka-N)
 
-Оставить `metka-N` … `metka-{N-3}`; старше удалить.
+Оставить `metka-N` … `metka-{N-2}`; старше удалить.
 
 1. `js/release-marker.js`: `METKA_NUMBER = N`
-2. `docs/MARKER_N.md`; удалить `docs/MARKER_{k}.md` для `k < N-3`
+2. `docs/MARKER_N.md`; удалить `docs/MARKER_{k}.md` для `k < N-2`
 3. Локальные теги `metka-*` так же
 
 ## 5. Desktop Mac / Windows — новые теги
