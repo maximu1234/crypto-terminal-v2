@@ -62,7 +62,7 @@ bindLiveCandleCatchup
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=ec3d4bef";
+} from "./algo-trading-list.js?v=15915781";
 
 import {
 mountAlgoTickerScanUi
@@ -81,11 +81,11 @@ mountAlgoStrategyParamOptimizeUi
 
 import {
 mountAlgoRuntimeUi
-} from "./algo-trading/runtime-ui.js?v=928b23fb";
+} from "./algo-trading/runtime-ui.js?v=03c5f878";
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=7ff681ff";
+} from "./algo-trading/bot-strategy-ui.js?v=d68e4e95";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,19 +101,19 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=9def8130";
+} from "./algo-trading/bot-session-log-server-ui.js?v=3f5064ff";
 
 import {
 syncBotStrategiesToMain
-} from "./algo-trading/bot-bridge.js?v=6a1c4801";
+} from "./algo-trading/bot-bridge.js?v=1bebfae5";
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=e9ca2fdb";
+} from "./algo-trading/trade/boot.js?v=6a4b67db";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=72214017";
+} from "./algo-trading/drawings.js?v=ba1ce8dc";
 
 import {
 mountAlgoTradingIndicators
@@ -125,7 +125,7 @@ mountAlgoPatternEntryOverlay
 
 import {
 mountRsiTouchFlipHost
-} from "./algo-trading/rsi-touch-flip-panel.js?v=5d96d395";
+} from "./algo-trading/rsi-touch-flip-panel.js?v=766b4cfa";
 
 import {
 mountMacdFlipTouchHost
@@ -134,7 +134,7 @@ mountMacdFlipTouchHost
 import {
 loadRsiTouchFlipPrefs,
 saveRsiTouchFlipPrefs
-} from "./algo-trading/rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./algo-trading/rsi-touch-flip-prefs.js?v=da36fb6c";
 import {
 loadMacdFlipTouchPrefs
 } from "./algo-trading/macd-flip-touch-prefs.js?v=e8cc13ba";

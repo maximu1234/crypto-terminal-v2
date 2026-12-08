@@ -6,14 +6,14 @@ import { getActiveExchangeId } from "../exchanges/context.js?v=16fdeacc";
 import { EXCHANGE_CHANGED_EVENT } from "../exchanges/context.js?v=16fdeacc";
 import {
   getTerminalLayoutCount
-} from "../terminal-multi-chart.js?v=1c65f3a7";
-import { createMarketHub } from "./market-feed.js?v=eff6bd84";
-import { createDomView } from "./dom-view.js?v=cd9d3022";
-import { createDomTrade } from "./dom-trade.js?v=25816deb";
+} from "../terminal-multi-chart.js?v=664a82e7";
+import { createMarketHub } from "./market-feed.js?v=555b8001";
+import { createDomView } from "./dom-view.js?v=389efbbf";
+import { createDomTrade } from "./dom-trade.js?v=bc226dda";
 import { setTerminalDomKeyHandlers } from "./keys.js?v=540d9355";
-import { normalizeSymbol } from "./price-math.js?v=40d387cb";
+import { normalizeSymbol } from "./price-math.js?v=a12a175e";
 import { getActiveTradeVolumeUsdt } from "../trade/bybit/volume-presets.js?v=7d0ef0d1";
-import { onTerminalChartLevels } from "./chart-levels.js?v=be1e0cc5";
+import { moveTerminalChartLevel, onTerminalChartLevels } from "./chart-levels.js?v=60e0b109";
 
 const ENABLED_KEY = "scalping_dom_enabled_v1";
 const LOOK_KEY = "terminal_dom_look_v1";
@@ -107,6 +107,9 @@ export function mountTerminalDom() {
         }
       },
       onLook: saveLook,
+      onChartLevelMove: (move) => {
+        moveTerminalChartLevel(move);
+      },
       frame: () => hub.get(symbol).frame
     });
     view.applyLook(readLook());

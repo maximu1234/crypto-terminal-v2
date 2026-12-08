@@ -5,10 +5,10 @@
  */
 import {
 computeWilderRsiValues
-} from "./rsi-touch-flip-engine.js?v=525cb7f2";
+} from "./rsi-touch-flip-engine.js?v=8549aab7";
 import {
 normalizeRsiTouchFlipPrefs
-} from "./rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./rsi-touch-flip-prefs.js?v=da36fb6c";
 import {
 klineGapFillEnds
 } from "../kline-history-pages.js?v=af559daa";

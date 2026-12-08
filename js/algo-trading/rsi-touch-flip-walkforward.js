@@ -5,10 +5,10 @@
  */
 import {
   rsiTouchFlipChartDays
-} from "./rsi-touch-flip-mtf.js?v=063443e2";
+} from "./rsi-touch-flip-mtf.js?v=b1aba0fa";
 import {
   RSI_TOUCH_FLIP_TF_OPTIONS
-} from "./rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./rsi-touch-flip-prefs.js?v=da36fb6c";
 
 export const RSI_TOUCH_FLIP_DEFAULT_TRAIN_PCT = 70;
 

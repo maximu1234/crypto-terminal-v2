@@ -9,16 +9,16 @@ import {
   getVolumeStateForSymbol,
   saveVolumeStateForSymbol
 } from "./trade/bybit/volume-presets.js?v=7d0ef0d1";
-import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=ceb2836f";
-import { createMarketHub } from "./terminal-dom/market-feed.js?v=eff6bd84";
+import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=11a08558";
+import { createMarketHub } from "./terminal-dom/market-feed.js?v=555b8001";
 import { startTradeStreamBridge } from "./trade/bybit/stream-bridge.js?v=8db46a8c";
-import { createDomView } from "./terminal-dom/dom-view.js?v=cd9d3022";
-import { createDomTrade } from "./terminal-dom/dom-trade.js?v=25816deb";
-import { normalizeSymbol } from "./terminal-dom/price-math.js?v=40d387cb";
-import { initWidgetDrawings } from "./chart-widget-host.js?v=f5c39705";
-import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=5aca15d8";
-import { loadTradeExchangeModules } from "./trade/module-router.js?v=4e327482";
-import { chartLevelsFromDrawings } from "./terminal-dom/chart-levels.js?v=be1e0cc5";
+import { createDomView } from "./terminal-dom/dom-view.js?v=389efbbf";
+import { createDomTrade } from "./terminal-dom/dom-trade.js?v=bc226dda";
+import { normalizeSymbol } from "./terminal-dom/price-math.js?v=a12a175e";
+import { initWidgetDrawings } from "./chart-widget-host.js?v=3b376ced";
+import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=2cb83d3d";
+import { loadTradeExchangeModules } from "./trade/module-router.js?v=8138cf1e";
+import { chartLevelsFromDrawings, moveChartLevelOnTools } from "./terminal-dom/chart-levels.js?v=60e0b109";
 import { mountQwertyKeyInput } from "./qwerty-key-input.js?v=7ac067d9";
 import { getTerminalBlueSymbols } from "./favorites.js?v=d5f9b002";
 
@@ -175,6 +175,9 @@ export function mountBooksPage() {
         void book.trade.handle(command, getActiveTradeVolumeUsdt(book.symbol) || 0);
       },
       onLook: scheduleSave,
+      onChartLevelMove: (move) => {
+        moveChartLevelOnTools(book.drawingTools, move);
+      },
       frame: () => hub.get(book.symbol).frame
     });
     mountChart(book);
@@ -221,7 +224,7 @@ export function mountBooksPage() {
   function armBookLines(book) {
     if (!book.disposeLines || !books.includes(book)) return;
     book.disposeLines.arm?.(book.symbol);
-    book.chart?.syncChartSize?.();
+    syncBookChartSurfaces();
   }
 
   function mountChart(book) {
@@ -760,8 +763,38 @@ export function mountBooksPage() {
       chart?.setAxisLabelPx?.(px);
       chart?.setAxisWidth?.(width);
       chart?.setAxisFitText?.(true);
-      book.chart?.syncChartSize?.();
     }
+    syncBookChartSurfaces();
+  }
+
+  let chartSurfaceFrame = 0;
+
+  function syncBookChartSurfaces() {
+    for (const book of books) {
+      book.chart?.syncChartSize?.();
+      book.drawingTools?.resize?.();
+      book.drawingTools?.forceRedraw?.();
+    }
+  }
+
+  function syncBookChartSurfacesSoon() {
+    if (chartSurfaceFrame) return;
+    chartSurfaceFrame = requestAnimationFrame(() => {
+      chartSurfaceFrame = 0;
+      syncBookChartSurfaces();
+    });
+  }
+
+  function settleBookChartSurfaces() {
+    if (chartSurfaceFrame) {
+      cancelAnimationFrame(chartSurfaceFrame);
+      chartSurfaceFrame = 0;
+    }
+    syncBookChartSurfaces();
+    requestAnimationFrame(() => {
+      syncBookChartSurfaces();
+      requestAnimationFrame(syncBookChartSurfaces);
+    });
   }
 
   function chartLevelsOf(book) {
@@ -796,16 +829,19 @@ export function mountBooksPage() {
         bookWeight = nextBookPx;
         chartWeight = height - nextBookPx;
         grid.style.gridTemplateRows = rowTemplate();
-        for (const book of books) book.chart?.syncChartSize?.();
+        syncBookChartSurfacesSoon();
       };
       const end = () => {
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", end);
+        window.removeEventListener("pointercancel", end);
+        settleBookChartSurfaces();
         scheduleSave();
       };
       split.setPointerCapture?.(event.pointerId);
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
       event.preventDefault();
     });
   }

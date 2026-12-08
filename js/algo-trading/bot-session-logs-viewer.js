@@ -7,14 +7,14 @@ fetchLanBotStatus,
 sendLanBotCommand,
 normalizeLanBotStrategyId,
 pushAuthSessionToRemoteBot
-} from "./bot-remote-client.js?v=6264980d";
+} from "./bot-remote-client.js?v=261df95e";
 import {
 formatBotStrategySettingsRows,
 loadBotStrategiesPrefs
 } from "./bot-strategy-prefs.js?v=4c158ff6";
 import {
 syncAllTickerFlagsRootToMain
-} from "./bot-bridge.js?v=6a1c4801";
+} from "./bot-bridge.js?v=1bebfae5";
 import {
 ALGO_TICKER_FLAGS_KEY
 } from "./ticker-flags.js?v=72da874e";
@@ -27,13 +27,13 @@ loadEarlyT3BotPrefs
 } from "./early-t3-bot-prefs.js?v=446bb512";
 import {
 loadRsiTouchFlipBook
-} from "./rsi-touch-flip-book.js?v=c8f7d685";
+} from "./rsi-touch-flip-book.js?v=aac0751c";
 import {
 loadRsiTouchFlipBalancePct,
 loadRsiTouchFlipLeverage,
 loadRsiTouchFlipAutoFitPeriod,
 loadRsiTouchFlipAutoFitRetry
-} from "./rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./rsi-touch-flip-prefs.js?v=da36fb6c";
 import {
 loadMacdFlipTouchBook
 } from "./macd-flip-touch-book.js?v=d4d39562";

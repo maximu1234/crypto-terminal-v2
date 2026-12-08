@@ -28,7 +28,7 @@ syncCoinListFreezeFromFlagMenus,
 getCurrentSymbols,
 getVisibleSymbolList,
 setCoinOpenPositionChecker
-} from "./algo-trading/coin-list-host.js?v=239c75c1";
+} from "./algo-trading/coin-list-host.js?v=b538a0a0";
 
 import {
 hasOpenPosition,
@@ -37,7 +37,7 @@ initAlgoOpenPositions
 
 import {
 mountCoinsListRefreshControls
-} from "./terminal-list-refresh.js?v=e82eeb09";
+} from "./terminal-list-refresh.js?v=dd258b35";
 
 import {
 ALGO_MARKET_LONG_5M,
@@ -70,7 +70,7 @@ RSI_TOUCH_FLIP_BOOK_OPEN_EVENT,
 listRsiTouchFlipBookSymbols,
 getRsiTouchFlipBookRow,
 removeRsiTouchFlipBookRow
-} from "./algo-trading/rsi-touch-flip-book.js?v=c8f7d685";
+} from "./algo-trading/rsi-touch-flip-book.js?v=aac0751c";
 
 import {
 MACD_FLIP_TOUCH_LIST_MARKET,

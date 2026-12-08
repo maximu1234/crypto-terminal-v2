@@ -26,7 +26,7 @@ rsiTouchFlipEqualShareBudget,
 loadRsiTouchFlipBook,
 replaceRsiTouchFlipBook,
 RSI_TOUCH_FLIP_BOOK_CHANGE_EVENT
-} from "./rsi-touch-flip-book.js?v=c8f7d685";
+} from "./rsi-touch-flip-book.js?v=aac0751c";
 import {
 snapshotMacdFlipTouchBook,
 macdFlipTouchShareBudgetFits,
@@ -49,7 +49,7 @@ loadRsiTouchFlipAutoFitPeriod,
 saveRsiTouchFlipAutoFitPeriod,
 loadRsiTouchFlipAutoFitRetry,
 saveRsiTouchFlipAutoFitRetry
-} from "./rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./rsi-touch-flip-prefs.js?v=da36fb6c";
 import {
 loadMacdFlipTouchBalancePct,
 saveMacdFlipTouchBalancePct,
@@ -94,7 +94,7 @@ isAlgoBotDesktop,
 fetchAlgoBotCloudLock,
 clearAlgoBotCloudLock,
 ensureAlgoBotCloudLock
-} from "./bot-bridge.js?v=6a1c4801";
+} from "./bot-bridge.js?v=1bebfae5";
 import {
 stageBotTickerBookFromPublished,
 hydrateBotTickerBookFromMain,
@@ -104,12 +104,12 @@ persistBotTickerBookToMain
 } from "./bot-ticker-book.js?v=dc48d552";
 import {
 isMultichartRemoteControlHost
-} from "./bot-remote-client.js?v=6264980d";
+} from "./bot-remote-client.js?v=261df95e";
 import {
 mountRemoteSessionLogsEntry,
 mountRemoteWatchlistsPushEntry,
 mountLocalSessionLogsEntry
-} from "./bot-session-logs-viewer.js?v=4efa863d";
+} from "./bot-session-logs-viewer.js?v=31d43223";
 import {
 rebalanceTpShares
 } from "./pattern-trade-stats-partial.js?v=68baa161";

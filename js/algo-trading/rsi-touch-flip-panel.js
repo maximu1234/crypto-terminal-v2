@@ -17,10 +17,14 @@ saveRsiTouchFlipPrefs,
 hydrateRsiTouchFlipPrefsForSymbol,
 saveRsiTouchFlipTickerPrefs,
 loadRsiTouchFlipTickerPrefs,
+saveRsiTouchFlipTickerPrefsBulk,
 normalizeRsiTouchFlipPrefs,
 shouldReloadRsiTouchFlipColumn,
 loadRsiTouchFlipBalancePct
-} from "./rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./rsi-touch-flip-prefs.js?v=da36fb6c";
+import {
+rsiTouchFlipPatchesFromScreenerExport
+} from "./rsi-touch-flip-import.js?v=5bc3c3b1";
 import {
 RSI_TOUCH_FLIP_BOOK_CHANGE_EVENT,
 RSI_TOUCH_FLIP_BOOK_OPEN_EVENT,
@@ -29,31 +33,31 @@ loadRsiTouchFlipBook,
 rsiTouchFlipShareBudgetFits,
 upsertRsiTouchFlipBookRow,
 removeRsiTouchFlipBookRow
-} from "./rsi-touch-flip-book.js?v=c8f7d685";
+} from "./rsi-touch-flip-book.js?v=aac0751c";
 import {
 getAlgoTradingWalletBalance
 } from "./runtime-bridge.js?v=8fabea4a";
 import {
 runRsiTouchFlip
-} from "./rsi-touch-flip-engine.js?v=525cb7f2";
+} from "./rsi-touch-flip-engine.js?v=8549aab7";
 import {
 resolveRsiTouchFlipChartRsi,
 rsiTouchFlipChartDays
-} from "./rsi-touch-flip-mtf.js?v=063443e2";
+} from "./rsi-touch-flip-mtf.js?v=b1aba0fa";
 import {
 mountRsiTouchFlipOverlay
 } from "./rsi-touch-flip-overlay.js?v=d9cd98da";
 import {
 mountRsiTouchFlipFit,
 loadRsiTouchFlipFitRowForSymbol
-} from "./rsi-touch-flip-fit-panel.js?v=b7c3f84e";
+} from "./rsi-touch-flip-fit-panel.js?v=02c70267";
 import {
 RSI_TOUCH_FLIP_DEFAULT_TRAIN_PCT,
 rsiTouchFlipFitPrefsForHydrate
-} from "./rsi-touch-flip-walkforward.js?v=3bf28998";
+} from "./rsi-touch-flip-walkforward.js?v=2426fd55";
 import {
 buildRsiTouchFlipEquityModel
-} from "./rsi-touch-flip-equity.js?v=20359428";
+} from "./rsi-touch-flip-equity.js?v=5a398525";
 
 function el(
 id
@@ -468,7 +472,7 @@ if(
 ){
 equityChartMod =
 await import(
-"./rsi-touch-flip-equity-chart.js?v=e96bf638"
+"./rsi-touch-flip-equity-chart.js?v=02d17a77"
 );
 }
 
@@ -1633,7 +1637,132 @@ el(
 "change",
 onTrainPctForEquity
 );
+el(
+"algo-rsi-flip-import-json"
+)?.addEventListener(
+"click",
+onImportJsonClick
+);
+el(
+"algo-rsi-flip-import-json-file"
+)?.addEventListener(
+"change",
+onImportJsonFile
+);
 syncStatsTabUi();
+
+function setImportStatus(
+text
+){
+
+const node =
+el(
+"algo-rsi-flip-import-status"
+);
+
+if(
+!node
+){
+return;
+}
+
+node.hidden =
+!text;
+node.textContent =
+text ||
+"";
+
+}
+
+function onImportJsonClick(){
+
+const input =
+el(
+"algo-rsi-flip-import-json-file"
+);
+
+if(
+!input
+){
+return;
+}
+
+input.value =
+"";
+input.click();
+
+}
+
+async function onImportJsonFile(){
+
+const input =
+el(
+"algo-rsi-flip-import-json-file"
+);
+const file =
+input?.files?.[
+0
+];
+
+if(
+!file ||
+disposed
+){
+return;
+}
+
+try{
+
+const parsed =
+JSON.parse(
+await file.text()
+);
+const result =
+rsiTouchFlipPatchesFromScreenerExport(
+parsed
+);
+
+if(
+result.error
+){
+setImportStatus(
+result.error
+);
+return;
+}
+
+const count =
+saveRsiTouchFlipTickerPrefsBulk(
+result.patches
+);
+
+hydrateForSymbol(
+currentChartSymbol(),
+{
+force:
+true
+}
+);
+prefsDirty =
+false;
+void refresh();
+
+const skipped =
+result.skipped
+? `, пропущено ${result.skipped}`
+: "";
+
+setImportStatus(
+`Загружено ${count}${skipped}`
+);
+
+}catch{
+setImportStatus(
+"Не удалось прочитать JSON"
+);
+}
+
+}
 
 function currentChartSymbol(){
 
@@ -2270,6 +2399,18 @@ el(
 )?.removeEventListener(
 "change",
 onTrainPctForEquity
+);
+el(
+"algo-rsi-flip-import-json"
+)?.removeEventListener(
+"click",
+onImportJsonClick
+);
+el(
+"algo-rsi-flip-import-json-file"
+)?.removeEventListener(
+"change",
+onImportJsonFile
 );
 
 equityChart?.destroy?.();

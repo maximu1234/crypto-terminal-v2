@@ -31,6 +31,27 @@ export function floorUnits(units, stepUnits) {
   return Math.floor(units / stepUnits) * stepUnits;
 }
 
+/**
+ * Цена стыка между рядами текущего масштаба.
+ * x1 двигает линию между тиками, x5 — между рядами этого шага.
+ * На саму строку линия не садится.
+ */
+export function bookLevelUnits(topUnits, y, rowH, stepUnits, tickUnits) {
+  const step = stepUnits > 0 ? stepUnits : tickUnits;
+  if (!(step > 0) || !(rowH > 0) || !Number.isFinite(topUnits) || !Number.isFinite(y)) return 0;
+  const raw = topUnits - ((y - 0.5) / rowH) * step;
+  if (!Number.isFinite(raw)) return 0;
+  const snapped = Math.round(raw / step) * step;
+  return snapped > 0 ? snapped : 0;
+}
+
+/** Индекс стыка, на котором линия видна между рядами, а не сквозь строку. */
+export function bookLevelRowIndex(topUnits, priceUnits, stepUnits) {
+  if (!(stepUnits > 0) || !Number.isFinite(topUnits) || !(priceUnits > 0)) return null;
+  const index = Math.round((topUnits - priceUnits) / stepUnits);
+  return Number.isFinite(index) ? index : null;
+}
+
 export function unitsToNumber(units) {
   return units / FACTOR;
 }

@@ -33,7 +33,7 @@ writePublishedBotTickerBook
 } from "./bot-ticker-book.js?v=dc48d552";
 import {
 replaceRsiTouchFlipBook
-} from "./rsi-touch-flip-book.js?v=c8f7d685";
+} from "./rsi-touch-flip-book.js?v=aac0751c";
 import {
 replaceMacdFlipTouchBook
 } from "./macd-flip-touch-book.js?v=d4d39562";
@@ -48,7 +48,7 @@ loadRsiTouchFlipAutoFitPeriod,
 saveRsiTouchFlipAutoFitPeriod,
 loadRsiTouchFlipAutoFitRetry,
 saveRsiTouchFlipAutoFitRetry
-} from "./rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./rsi-touch-flip-prefs.js?v=da36fb6c";
 import {
 saveMacdFlipTouchBalancePct,
 loadMacdFlipTouchBalancePct,

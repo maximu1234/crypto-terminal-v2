@@ -3,19 +3,21 @@
  * Геометрия и жесты повторяют DomLadder из ScalpMax.
  */
 import {
+  bookLevelRowIndex,
+  bookLevelUnits,
   compactUsd,
   floorUnits,
   formatUnits,
   groupPrice,
   parsePriceUnits,
   unitsToNumber
-} from "./price-math.js?v=40d387cb";
+} from "./price-math.js?v=a12a175e";
 import {
   clickKind,
   ladderEdges,
   protectionRole,
   strongerMark
-} from "./order-rules.js?v=fdee6824";
+} from "./order-rules.js?v=427f54f0";
 
 const SCALES = [1, 2, 5, 10, 25];
 const SCALE_KEY = "terminal_dom_scale_by_symbol_v1";
@@ -46,6 +48,7 @@ const LEVEL = "#E0B43A";
 const PCT_BG = "#C6A15A";
 const PCT_FG = "#1C160C";
 const HOVER = "rgba(186, 182, 174, 0.59)";
+const LEVEL_HIT = 4;
 
 export function createDomLadder(canvas, hooks) {
   const ctx = canvas.getContext("2d");
@@ -213,7 +216,7 @@ export function createDomLadder(canvas, hooks) {
     const edges = ladderEdges(frame.bestBid, frame.bestAsk, state.step);
     const mid = edges.same ? edges.bidLevel : Math.floor((edges.bidLevel + edges.askLevel) / 2);
     if (!state.center) state.center = mid;
-    else if (state.follow && state.rows > 0 && state.step > 0) {
+    else if (state.follow && !state.drag?.levelId && state.rows > 0 && state.step > 0) {
       const topNow = state.center + Math.floor(state.rows / 2) * state.step;
       const midRow = (topNow - mid) / state.step;
       const band = state.rows * 0.2;
@@ -390,16 +393,56 @@ export function createDomLadder(canvas, hooks) {
     }
   }
 
+  function shownLevelPrice(level) {
+    if (state.drag?.levelId === level?.id && state.drag.price > 0) return state.drag.price;
+    return level?.price;
+  }
+
+  function chartLevelY(price) {
+    const boundary = bookLevelRowIndex(state.top, parsePriceUnits(price), state.step);
+    if (boundary == null || !(state.rowH > 0)) return null;
+    return boundary * state.rowH + 0.5;
+  }
+
+  function chartLevelAt(point) {
+    if (!state.chartLevels.length || !(state.step > 0)) return null;
+    let best = null;
+    let bestDist = LEVEL_HIT + 0.01;
+    for (const level of state.chartLevels) {
+      if (level?.id == null || level.id === "") continue;
+      const y = chartLevelY(shownLevelPrice(level));
+      if (y == null) continue;
+      const dist = Math.abs(point.y - y);
+      if (dist <= LEVEL_HIT && dist < bestDist) {
+        best = level;
+        bestDist = dist;
+      }
+    }
+    return best;
+  }
+
+  function priceFromY(y) {
+    const frame = state.session?.frame;
+    if (!frame) return 0;
+    const units = bookLevelUnits(state.top, y, state.rowH, state.step, frame.tickUnits);
+    if (!(units > 0)) return 0;
+    return Number(formatUnits(units, frame.priceDecimals ?? 8));
+  }
+
+  function finishLevelDrag() {
+    const drag = state.drag;
+    if (!drag?.levelId || !drag.moved || !(drag.price > 0)) return;
+    hooks.onChartLevelMove?.({ id: drag.levelId, price: drag.price, persist: true });
+  }
+
   function paintChartLevels() {
     const levels = state.chartLevels;
     if (!levels.length || !(state.step > 0) || !(state.rowH > 0)) return;
     ctx.save();
     ctx.lineWidth = 1;
     for (const level of levels) {
-      const units = parsePriceUnits(level.price);
-      if (!(units > 0)) continue;
-      const y = Math.round((state.top - units) / state.step) * state.rowH + 0.5;
-      if (y < 0 || y > state.height) continue;
+      const y = chartLevelY(shownLevelPrice(level));
+      if (y == null || y < -1 || y > state.height + 1) continue;
       ctx.strokeStyle = level.color || "#3b82f6";
       ctx.beginPath();
       ctx.moveTo(0, y);
@@ -860,6 +903,19 @@ export function createDomLadder(canvas, hooks) {
       canvas.setPointerCapture?.(event.pointerId);
       return;
     }
+    if (event.button === 0) {
+      const level = chartLevelAt(point);
+      if (level) {
+        event.preventDefault();
+        state.drag = {
+          levelId: level.id,
+          price: Number(shownLevelPrice(level)),
+          moved: false
+        };
+        canvas.setPointerCapture?.(event.pointerId);
+        return;
+      }
+    }
     if (event.detail >= 2) {
       recenter();
       return;
@@ -877,13 +933,24 @@ export function createDomLadder(canvas, hooks) {
     const point = pointOf(event);
     const split = state.bookX > 0 && Math.abs(point.x - state.bookX) <= 12;
     if (split !== state.splitHover) state.splitHover = split;
+    const onLevel = state.drag?.levelId || chartLevelAt(point);
     canvas.style.cursor = split || state.drag?.split
       ? "ew-resize"
       : entryAt(point) || state.drag?.entry
         ? "pointer"
-        : state.drag?.ids || onBadge(point)
+        : state.drag?.ids || onBadge(point) || onLevel
           ? "ns-resize"
           : "default";
+    if (state.drag?.levelId) {
+      const price = priceFromY(point.y);
+      if (price > 0 && price !== state.drag.price) {
+        state.drag.price = price;
+        state.drag.moved = true;
+        hooks.onChartLevelMove?.({ id: state.drag.levelId, price, persist: false });
+        draw();
+      }
+      return;
+    }
     const row = rowAt(point.y);
     if (row !== state.hoverRow || ((state.stopArmed || state.protectArmed) && Math.abs(point.x - state.hoverX) > 0.5)) {
       state.hoverRow = row;
@@ -920,7 +987,9 @@ export function createDomLadder(canvas, hooks) {
 
   function onPointerUp(event) {
     const point = pointOf(event);
-    if (state.drag?.entry) {
+    if (state.drag?.levelId) {
+      finishLevelDrag();
+    } else if (state.drag?.entry) {
       const moved = state.press && Math.abs(point.y - state.press.y) > 3;
       if (!moved) post({ type: "close" });
     } else if (state.drag?.ids) {
@@ -938,7 +1007,7 @@ export function createDomLadder(canvas, hooks) {
   }
 
   function leave() {
-    if (state.drag?.split || state.drag?.scroll || state.drag?.ids || state.drag?.entry) return;
+    if (state.drag?.split || state.drag?.scroll || state.drag?.ids || state.drag?.entry || state.drag?.levelId) return;
     state.hoverRow = -1;
     state.hoverX = -1;
     state.splitHover = false;
@@ -949,6 +1018,7 @@ export function createDomLadder(canvas, hooks) {
 
   function onWheel(event) {
     event.preventDefault();
+    if (state.drag?.levelId) return;
     const point = pointOf(event);
     const delta = wheelUnits(event);
     if (Math.abs(delta) < 0.01) return;
@@ -1007,6 +1077,7 @@ export function createDomLadder(canvas, hooks) {
   canvas.addEventListener("pointermove", onPointerMove);
   canvas.addEventListener("pointerup", onPointerUp);
   canvas.addEventListener("pointercancel", () => {
+    finishLevelDrag();
     state.drag = null;
     draw();
   });

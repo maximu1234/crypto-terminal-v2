@@ -10,10 +10,10 @@
  * Формат desktop: «v0.N / vX.Y.Zf» или «v0.N / vX.Y.Zm».
  */
 export const METKA_NUMBER =
-254;
+255;
 
 export const DESKTOP_APP_VERSION =
-"1.2.32";
+"1.2.33";
 
 export const RELEASE_VERSION_LABEL =
 `v0.${METKA_NUMBER}`;

@@ -682,6 +682,79 @@ return next;
 }
 
 /**
+ * Записать параметры многих тикеров одним сохранением.
+ * Общий буфер панели не трогает — его обновляет текущая монета.
+ * @param {Record<string, object>} entries
+ * @returns {number}
+ */
+export function saveRsiTouchFlipTickerPrefsBulk(
+entries
+){
+
+const root =
+readRsiTouchFlipTickerRoot();
+let count =
+0;
+
+for(
+const [
+symbol,
+patch
+] of Object.entries(
+entries &&
+typeof entries ===
+"object"
+? entries
+: {}
+)
+){
+
+const key =
+normalizeRsiTouchFlipTickerSymbol(
+symbol
+);
+
+if(
+!key ||
+!patch ||
+typeof patch !==
+"object"
+){
+continue;
+}
+
+const prev =
+root[key]
+? normalizeRsiTouchFlipPrefs(
+root[key]
+)
+: defaultRsiTouchFlipPrefs();
+
+root[key] =
+normalizeRsiTouchFlipPrefs(
+{
+...prev,
+...patch
+}
+);
+count +=
+1;
+
+}
+
+if(
+count
+){
+writeRsiTouchFlipTickerRoot(
+root
+);
+}
+
+return count;
+
+}
+
+/**
  * Подставить сохранённые параметры тикера в общий буфер панели.
  * @param {string} symbol
  * @returns {object}

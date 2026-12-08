@@ -5,7 +5,7 @@
  */
 import {
   parsePriceUnits
-} from "./price-math.js?v=40d387cb";
+} from "./price-math.js?v=a12a175e";
 
 const REST = "https://api.bybit.com";
 const WS_URL = "wss://stream.bybit.com/v5/public/linear";

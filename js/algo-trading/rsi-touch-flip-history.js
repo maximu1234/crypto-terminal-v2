@@ -8,7 +8,7 @@ import {
 } from "./ticker-scanner.js?v=44ec3416";
 import {
   rsiTouchFlipTfPeriodSec
-} from "./rsi-touch-flip-mtf.js?v=063443e2";
+} from "./rsi-touch-flip-mtf.js?v=b1aba0fa";
 
 export const RSI_TOUCH_FLIP_HISTORY_PAGE_BARS = 1000;
 
