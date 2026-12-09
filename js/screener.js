@@ -85,7 +85,7 @@ createTickerUiBatcher
 
 import {
 mountReleaseMarker
-} from "./release-marker.js?v=54d90155";
+} from "./release-marker.js?v=b0352c8e";
 
 import {
 saveScreenerState,
@@ -104,7 +104,7 @@ FAVORITES_BY_EXCHANGE_KEY
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=ff674608";
+} from "./auth-ui.js?v=708b6b80";
 
 import {
 ensureSettled,
@@ -114,7 +114,7 @@ withTimeout
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=f11e562d";
+} from "./cloud-sync.js?v=eb4229df";
 
 import {
 attachSymbolAutocomplete,

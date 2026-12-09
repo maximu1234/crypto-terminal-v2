@@ -37,7 +37,7 @@ getTradeConfig
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=0e40ab3b";
+} from "./chart-execution-markers.js?v=eb2e9288";
 
 import {
 openSpotWindow
@@ -333,7 +333,8 @@ return hints;
  *   side: string,
  *   volumeUsdt: number,
  *   btn?: HTMLElement | null,
- *   autoStops?: { slEnabled?: boolean, slUsd?: number, tpEnabled?: boolean, tpUsd?: number } | null
+ *   autoStops?: { slEnabled?: boolean, slUsd?: number, tpEnabled?: boolean, tpUsd?: number } | null,
+ *   forceOpen?: boolean
  * }} opts
  */
 async function openMarketPositionCore(
@@ -344,7 +345,9 @@ volumeUsdt,
 btn =
 null,
 autoStops =
-null
+null,
+forceOpen =
+false
 }
 ){
 
@@ -363,7 +366,37 @@ return;
 if(
 entryBusy
 ){
+if(
+!forceOpen
+){
 return;
+}
+const waitStarted =
+Date.now();
+while(
+entryBusy &&
+Date.now() -
+waitStarted <
+3000
+){
+await new Promise(
+(
+resolve
+)=>
+setTimeout(
+resolve,
+50
+)
+);
+}
+if(
+entryBusy
+){
+window.alert(
+"Не удалось перевернуть позицию: вход уже выполняется"
+);
+return;
+}
 }
 
 if(
@@ -442,6 +475,17 @@ symbol,
 side
 )
 );
+
+/* Разворот после стопа: позиция на бирже уже ноль, кэш ещё держит старую сторону.
+ * Без этого флага Sell уходит reduce-only и Bybit отвечает
+ * «current position is zero». */
+if(
+forceOpen
+){
+openOptions.noOppositePosition =
+true;
+delete openOptions.oppositePosition;
+}
 
 const result =
 await api.openPosition(
@@ -589,7 +633,9 @@ symbol,
 side,
 volumeUsdt,
 autoSlUsd,
-autoTpUsd
+autoTpUsd,
+forceOpen =
+false
 }
 ){
 
@@ -624,6 +670,7 @@ side,
 volumeUsdt,
 btn:
 null,
+forceOpen,
 autoStops:
 hasOverride
 ? {

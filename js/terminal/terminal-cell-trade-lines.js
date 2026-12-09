@@ -4,11 +4,11 @@
  */
 import {
 listCachedPositionsForSymbol
-} from "../trade-positions-cache.js?v=c888a787";
+} from "../trade-positions-cache.js?v=fd637f1c";
 
 import {
 listCachedOpenOrders
-} from "../trade-chart-orders.js?v=5777b0b9";
+} from "../trade-chart-orders.js?v=55542a1f";
 
 import {
 formatTradePnl,
@@ -18,6 +18,16 @@ formatTradeUsdt
 import {
 maskTradeDisplay
 } from "../trade-pnl-privacy.js?v=abe7bf95";
+
+import {
+getActiveExchangeId
+} from "../exchanges/context.js?v=16fdeacc";
+
+import {
+isStopFlipArmed,
+isStopFlipAvailable,
+toggleStopFlip
+} from "../trade/bybit/stop-flip.js?v=6229c4aa";
 
 function isBuySide(
 side
@@ -553,10 +563,28 @@ badge.style.left =
 "8px";
 badge.style.top =
 `${y}px`;
+const flipOn =
+kind ===
+"sl" &&
+getActiveExchangeId() ===
+"bybit" &&
+isStopFlipAvailable() &&
+isStopFlipArmed(
+pos.symbol ||
+symbol
+);
+const flipBtn =
+kind ===
+"sl" &&
+getActiveExchangeId() ===
+"bybit" &&
+isStopFlipAvailable()
+? `<button type="button" class="seg seg-flip${flipOn ? " is-on" : ""}" data-action="stop-flip" title="Разворот по стопу" aria-label="Разворот по стопу">R</button>`
+: "";
 badge.innerHTML =
-`<span class="seg seg-tag">${tag}</span><span class="seg seg-amt">${pnlText(stopPnl(pos?.side, entry, livePrice, pos?.size))}</span><button type="button" class="seg seg-close" title="Убрать" aria-label="Убрать ${tag}">×</button>`;
+`${flipBtn}<span class="seg seg-tag">${tag}</span><span class="seg seg-amt">${pnlText(stopPnl(pos?.side, entry, livePrice, pos?.size))}</span><button type="button" class="seg seg-close" title="Убрать" aria-label="Убрать ${tag}">×</button>`;
 badge.querySelector(
-"button"
+".seg-close"
 )?.addEventListener(
 "click",
 e=>{
@@ -573,6 +601,21 @@ pos.positionSide,
 position:
 pos
 }
+);
+}
+);
+badge.querySelector(
+"[data-action='stop-flip']"
+)?.addEventListener(
+"click",
+e=>{
+e.stopPropagation();
+toggleStopFlip(
+pos.symbol ||
+symbol
+);
+renderBadges(
+symbol
 );
 }
 );

@@ -1004,6 +1004,87 @@ schedulePositionReconcileDelayed();
 
 }
 
+function noteStopLossClose(
+row,
+positionBefore
+){
+
+const stopOrderType =
+String(
+row?.stopOrderType ||
+""
+).trim();
+
+if(
+stopOrderType !==
+"StopLoss"
+){
+return;
+}
+
+const closedSize =
+Number(
+row?.closedSize ??
+row?.execQty ??
+0
+);
+
+if(
+!(
+closedSize >
+0
+)
+){
+return;
+}
+
+const execSide =
+String(
+row?.side ||
+""
+).trim();
+
+const positionSide =
+positionBefore?.side ||
+(
+execSide ===
+"Buy"
+? "Sell"
+: execSide ===
+"Sell"
+? "Buy"
+: ""
+);
+
+broadcast({
+type:
+"stop-loss-close",
+symbol:
+normalizeSymbol(
+row?.symbol
+),
+closedSize,
+closePrice:
+Number(
+row?.execPrice ||
+row?.orderPrice ||
+0
+),
+execId:
+String(
+row?.execId ||
+""
+).trim(),
+positionSide,
+execTime:
+Number(
+row?.execTime ||
+0
+)
+});
+
+}
+
 function applyExecutionRows(
 rows
 ){
@@ -1025,6 +1106,22 @@ false;
 for(
 const row of rows
 ){
+
+const sym =
+normalizeSymbol(
+row?.symbol
+);
+const positionBefore =
+sym
+? positionsBySymbol.get(
+sym
+)
+: null;
+
+noteStopLossClose(
+row,
+positionBefore
+);
 
 if(
 tryRemoveClosedPositionFromExecution(

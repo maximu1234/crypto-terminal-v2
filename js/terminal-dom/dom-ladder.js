@@ -18,10 +18,12 @@ import {
   protectionRole,
   strongerMark
 } from "./order-rules.js?v=427f54f0";
+import { getActiveExchangeId } from "../exchanges/context.js?v=16fdeacc";
+import { isStopFlipArmed, isStopFlipAvailable, toggleStopFlip } from "../trade/bybit/stop-flip.js?v=6229c4aa";
 
 const SCALES = [1, 2, 5, 10, 25];
 const SCALE_KEY = "terminal_dom_scale_by_symbol_v1";
-const ORDER_GUTTER = 46;
+const ORDER_GUTTER = 64;
 const DIGIT_FONT = 'Verdana, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
 const RIGHT_PAD = 56;
 const BG = "#0C0F14";
@@ -92,7 +94,8 @@ export function createDomLadder(canvas, hooks) {
     drag: null,
     press: null,
     splitHover: false,
-    chartLevels: []
+    chartLevels: [],
+    flipHit: null
   };
 
   const bidMap = new Map();
@@ -191,6 +194,7 @@ export function createDomLadder(canvas, hooks) {
   }
 
   function draw() {
+    state.flipHit = null;
     resize();
     const width = state.width;
     const height = state.height;
@@ -357,6 +361,7 @@ export function createDomLadder(canvas, hooks) {
     }
     if (hasOrder) {
       const badge = drawBadge(working.kind, font, y);
+      if (working.kind === "StopLoss" && isStopFlipAvailable() && getActiveExchangeId() === "bybit") drawFlipButton(badge);
       if (working.kind === "StopLoss" || working.kind === "TakeProfit") {
         const risk = stopRiskUsd(frame, working.exactUnits > 0 ? working.exactUnits : price);
         if (risk !== 0) {
@@ -690,6 +695,29 @@ export function createDomLadder(canvas, hooks) {
     return { left, top, width, height };
   }
 
+  function drawFlipButton(badge) {
+    const armed = isStopFlipArmed(state.session?.symbol);
+    const size = Math.max(10, Math.min(14, state.rowH - 2));
+    const left = Math.max(1, badge.left - size - 2);
+    const top = badge.top + Math.max(0, (badge.height - size) / 2);
+    ctx.fillStyle = armed ? "#E6B325" : "#1C2430";
+    ctx.fillRect(left, top, size, size);
+    ctx.strokeStyle = armed ? "#FFE08A" : MUTED;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(left + 0.5, top + 0.5, size - 1, size - 1);
+    const letterSize = Math.max(8, size - 4);
+    const letterW = measure("R", letterSize, true);
+    paint("R", letterSize, armed ? "#1A1400" : WHITE, true, left + (size - letterW) / 2, top + size / 2);
+    state.flipHit = { left, top, width: size, height: size };
+  }
+
+  function flipAt(point) {
+    const hit = state.flipHit;
+    if (!hit) return false;
+    return point.x >= hit.left && point.x < hit.left + hit.width
+      && point.y >= hit.top && point.y < hit.top + hit.height;
+  }
+
   function drawRiskPin(text, font, badge, color) {
     const size = clamp(font, 8, 20);
     const width = Math.max(percentPlaqueWidth(size), Math.ceil(measure(text, size, true) + 10));
@@ -864,6 +892,14 @@ export function createDomLadder(canvas, hooks) {
   function onPointerDown(event) {
     const point = pointOf(event);
     state.press = point;
+    if (flipAt(point)) {
+      if (event.button === 0) {
+        event.preventDefault();
+        toggleStopFlip(state.session?.symbol);
+        draw();
+      }
+      return;
+    }
     if (entryAt(point)) {
       event.preventDefault();
       if (event.button !== 0) {
@@ -934,7 +970,11 @@ export function createDomLadder(canvas, hooks) {
     const split = state.bookX > 0 && Math.abs(point.x - state.bookX) <= 12;
     if (split !== state.splitHover) state.splitHover = split;
     const onLevel = state.drag?.levelId || chartLevelAt(point);
-    canvas.style.cursor = split || state.drag?.split
+    const onFlip = flipAt(point);
+    canvas.title = onFlip ? "Разворот по стопу" : "";
+    canvas.style.cursor = onFlip
+      ? "pointer"
+      : split || state.drag?.split
       ? "ew-resize"
       : entryAt(point) || state.drag?.entry
         ? "pointer"

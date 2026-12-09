@@ -11,7 +11,7 @@ loadLightweightCharts
 
 import {
 jsImport
-} from "./asset-manifest.js?v=5aaf944c";
+} from "./asset-manifest.js?v=4992b567";
 
 async function boot(){
 

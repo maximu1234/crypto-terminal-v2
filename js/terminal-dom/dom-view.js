@@ -3,7 +3,7 @@
  * Объём сделки берётся из пресетов Терминала сверху, не из кнопок под стаканом.
  * Компактный режим — для страницы нескольких стаканов: крестик и узкий тикер.
  */
-import { createDomLadder } from "./dom-ladder.js?v=f35d881b";
+import { createDomLadder } from "./dom-ladder.js?v=639de690";
 import {
   compactUsd,
   percentText,

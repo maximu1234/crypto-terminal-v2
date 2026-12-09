@@ -18,6 +18,10 @@ import {
 getTradeConfig
 } from "./config.js?v=8396b3fd";
 
+import {
+ensureStopFlipWatcher
+} from "./stop-flip.js?v=6229c4aa";
+
 let unsubscribe =
 null;
 let visibilityHandler =
@@ -276,6 +280,17 @@ return;
 
 if(
 payload.type ===
+"stop-loss-close"
+){
+dispatch(
+"bybit-stop-loss-close",
+payload
+);
+return;
+}
+
+if(
+payload.type ===
 "positions"
 ){
 
@@ -444,6 +459,7 @@ return unsubscribe;
 
 bridgeStarted =
 true;
+ensureStopFlipWatcher();
 
 unsubscribe =
 api.onStream(

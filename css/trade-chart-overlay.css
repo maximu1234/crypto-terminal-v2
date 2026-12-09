@@ -112,6 +112,23 @@ body.trade-page .trade-pos-badge--tp .seg-amt{
 color:#d4d4d8;
 }
 
+body.trade-page .trade-pos-badge .seg-flip{
+appearance:none;
+border:none;
+border-right:1px solid rgba(255,255,255,.14);
+background:#1c2430;
+color:#fff;
+font:700 11px/1 system-ui,-apple-system,sans-serif;
+cursor:pointer;
+padding:3px 6px;
+min-width:18px;
+}
+
+body.trade-page .trade-pos-badge .seg-flip.is-on{
+background:#e6b325;
+color:#1a1400;
+}
+
 body.trade-page .trade-pos-badge .seg-close{
 appearance:none;
 border:none;

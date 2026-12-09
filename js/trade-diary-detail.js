@@ -17,7 +17,7 @@ renderDetailShell
 import {
 getLoadedTradeExchangeModules,
 loadTradeExchangeModules
-} from "./trade/module-router.js?v=8138cf1e";
+} from "./trade/module-router.js?v=e7a33d07";
 
 function diaryMod() {
   return getLoadedTradeExchangeModules();
