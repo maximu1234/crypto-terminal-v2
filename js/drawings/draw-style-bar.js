@@ -9,7 +9,7 @@ parseDrawColor
 
 import {
 isCoarseTouchViewport
-} from "../chart-import.js?v=783a3d94";
+} from "../chart-import.js?v=eb08df3c";
 
 import {
 STROKE,
@@ -59,13 +59,13 @@ calcPositionVolumeUsd
 
 import {
 applyPositionVolumeFromDrawing
-} from "../trade-volume-presets.js?v=b9a5d136";
+} from "../trade-volume-presets.js?v=27a332e2";
 
 import {
 stashDrawingStopsFromDrawing,
 clearDrawingStopsPending,
 hasDrawingStopsPending
-} from "../trade-auto-stops.js?v=3165b11c";
+} from "../trade-auto-stops.js?v=f3c477fd";
 
 import {
 touchShapeRevision
@@ -81,14 +81,14 @@ listTemplatesForType,
 mergeStyleSnapshot,
 saveNamedTemplate,
 deleteTemplateAtIndex
-} from "./draw-templates.js?v=ff8ac712";
+} from "./draw-templates.js?v=06464ded";
 
 import {
 isFvpType,
 copyFvpStyleToShape,
 createFvpToolDefaults,
 FVP_TOOL_DEFAULTS_VERSION
-} from "./fixed-volume-profile.js?v=b1d659ee";
+} from "./fixed-volume-profile.js?v=ae8ed8f6";
 
 import {
 fvpSettingsHtml,
@@ -96,7 +96,7 @@ fillFvpSettingsPanel,
 readFvpSettingsPanel,
 bindFvpSettingsPanel,
 closeFvpColorMenu
-} from "./fixed-volume-profile-settings.js?v=3dedc5f8";
+} from "./fixed-volume-profile-settings.js?v=e2660433";
 
 import {
 rectSettingsHtml,
@@ -149,7 +149,7 @@ syncElliottSettingsColor
 
 import {
 hasCoordSettings
-} from "./draw-coords.js?v=b7a76e30";
+} from "./draw-coords.js?v=536445cc";
 
 import {
 bindCoordSettingsPanel,
@@ -158,7 +158,7 @@ coordSettingsHtml,
 drawSettingsTabsHtml,
 fillCoordSettingsPanel,
 isCoordInputFocused
-} from "./draw-coord-settings.js?v=f8f6d810";
+} from "./draw-coord-settings.js?v=4cef11bc";
 
 import {
 fillStyleUI as fillStyleUIMoved,

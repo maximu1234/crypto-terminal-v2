@@ -1,6 +1,6 @@
 import {
 effectiveChartPriceScaleWidth
-} from "./chart-options.js?v=ccf11c66";
+} from "./chart-options.js?v=39a91135";
 
 import {
 liveBarPeriodSec

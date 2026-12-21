@@ -190,19 +190,6 @@ export function lineStyleToLw(
 lineStyle
 ){
 
-  const lw =
-globalThis.LightweightCharts?.LineStyle;
-
-if(lw){
-if(lineStyle === "dotted"){
-return lw.Dotted ?? 1;
-}
-if(lineStyle === "dashed"){
-return lw.Dashed ?? 2;
-}
-return lw.Solid ?? 0;
-}
-
 if(lineStyle === "dotted"){
 return 1;
 }

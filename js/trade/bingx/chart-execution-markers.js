@@ -17,7 +17,7 @@ normalizeSymbol
 
 import {
 fetchTradesForSymbol
-} from "../../trade-markers-sandbox/trade-fetch.js?v=4a25811e";
+} from "../../trade-markers-sandbox/trade-fetch.js?v=f5800567";
 
 import {
 clearDiaryTradeDeepLinkParams
@@ -115,22 +115,6 @@ typeof series.setMarkers ===
 "function"
 ){
 series.setMarkers(
-markers
-);
-}else if(
-typeof LightweightCharts !==
-"undefined" &&
-typeof LightweightCharts.createSeriesMarkers ===
-"function"
-){
-if(
-series.__tradeMarkersPlugin?.detach
-){
-series.__tradeMarkersPlugin.detach();
-}
-series.__tradeMarkersPlugin =
-LightweightCharts.createSeriesMarkers(
-series,
 markers
 );
 }

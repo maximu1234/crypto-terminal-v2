@@ -11,7 +11,7 @@ removeAlert,
 loadAllAlerts,
 saveAlerts,
 dispatchPriceAlertsChanged
-} from "../alerts.js?v=327c35c6";
+} from "../alerts.js?v=1cd34d41";
 
 import {
 shouldRunAlgoBackgroundJobs

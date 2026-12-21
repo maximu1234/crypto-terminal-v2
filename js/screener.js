@@ -41,7 +41,7 @@ renderScreenerPagination
 import {
 updateRsiBandLayout,
 updateRsiLevelLinesLayout
-} from "./chart-import.js?v=783a3d94";
+} from "./chart-import.js?v=eb08df3c";
 
 import {
 isIpadWebViewport
@@ -96,7 +96,7 @@ FAVORITES_BY_EXCHANGE_KEY
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=51eee506";
+} from "./auth-ui.js?v=7d49b8d0";
 
 import {
 ensureSettled,
@@ -106,7 +106,7 @@ withTimeout
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=6725b6a2";
+} from "./cloud-sync.js?v=41203d93";
 
 import {
 attachSymbolAutocomplete,
@@ -136,7 +136,7 @@ getScreenerWidgetOscillator,
 isScreenerHistogramOscillator,
 setScreenerAoData,
 setScreenerMacdData
-} from "./screener-widget-oscillator.js?v=49a969f3";
+} from "./screener-widget-oscillator.js?v=d93ce1d4";
 
 const SCREENER_MAX_CONCURRENT_CHART_LOADS =
 4;
@@ -168,7 +168,7 @@ if(
 ){
 screenerZoomMountPromise =
 import(
-"./screener-widget-zoom.js?v=2cd5d3ab"
+"./screener-widget-zoom.js?v=d14e295f"
 ).then(
 mod=>{
 refreshZoomFavoriteUi =
@@ -1441,7 +1441,7 @@ applyScreenerGridAxis,
 screenerGridAxisPx,
 observeWidgetKlineVisibility,
 updateWidgetMeta
-} from "./screener-widgets.js?v=913484ac";
+} from "./screener-widgets.js?v=3c6a8ba6";
 
 import {
 startMarketDensitySnapshot

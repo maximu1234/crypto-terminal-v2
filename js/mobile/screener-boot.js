@@ -5,24 +5,20 @@ import {
   waitForSiteCssReady
 } from "../site-css-gate.js?v=2f1bf426";
 import {
-  loadLightweightCharts
-} from "../charts-lib-boot.js?v=04885614";
-import {
   redirectNonPhoneFromMobile
-} from "./viewport.js?v=09b0598a";
+} from "./viewport.js?v=953b8029";
 import {
   mountMobileNav
-} from "./nav.js?v=05463721";
+} from "./nav.js?v=736118f0";
 import {
   mountMobileScreenerPage
-} from "./screener-page.js?v=ea6ea28d";
+} from "./screener-page.js?v=3c2e1736";
 
 async function boot() {
   if (redirectNonPhoneFromMobile("/screener.html")) {
     return;
   }
   await waitForSiteCssReady();
-  await loadLightweightCharts();
   mountMobileNav("screener");
   const root = document.getElementById("mobile-screener-root");
   if (root) {

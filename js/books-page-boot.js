@@ -6,12 +6,8 @@ waitForSiteCssReady
 } from "./site-css-gate.js?v=2f1bf426";
 
 import {
-loadLightweightCharts
-} from "./charts-lib-boot.js?v=04885614";
-
-import {
 jsImport
-} from "./asset-manifest.js?v=2c1d7858";
+} from "./asset-manifest.js?v=5f2176f2";
 
 async function boot(){
 
@@ -40,8 +36,6 @@ gate.textContent =
 }
 return;
 }
-
-await loadLightweightCharts();
 
 const {
 mountBooksPage

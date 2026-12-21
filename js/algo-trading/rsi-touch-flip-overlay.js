@@ -289,35 +289,6 @@ markers
 return series.__algoRsiFlipMarkersPlugin ||
 null;
 }
-
-if(
-typeof LightweightCharts !==
-"undefined" &&
-typeof LightweightCharts.createSeriesMarkers ===
-"function"
-){
-if(
-series.__algoRsiFlipMarkersPlugin?.setMarkers
-){
-series.__algoRsiFlipMarkersPlugin.setMarkers(
-markers
-);
-return series.__algoRsiFlipMarkersPlugin;
-}
-
-if(
-series.__algoRsiFlipMarkersPlugin?.detach
-){
-series.__algoRsiFlipMarkersPlugin.detach();
-}
-
-series.__algoRsiFlipMarkersPlugin =
-LightweightCharts.createSeriesMarkers(
-series,
-markers
-);
-return series.__algoRsiFlipMarkersPlugin;
-}
 }catch(
 err
 ){

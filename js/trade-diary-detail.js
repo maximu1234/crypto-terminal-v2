@@ -1,7 +1,7 @@
 import {
 destroyDiaryTradeChart,
 mountDiaryTradeChart
-} from "./trade-diary-chart.js?v=81513807";
+} from "./trade-diary-chart.js?v=d8770849";
 
 import {
 formatDiaryDuration,
@@ -17,7 +17,7 @@ renderDetailShell
 import {
 getLoadedTradeExchangeModules,
 loadTradeExchangeModules
-} from "./trade/module-router.js?v=509a1c93";
+} from "./trade/module-router.js?v=95990766";
 
 function diaryMod() {
   return getLoadedTradeExchangeModules();

@@ -18,8 +18,6 @@
 <link rel="stylesheet" href="/css/chrome-motion.css?v=8789ce73">
 <link rel="stylesheet" href="/css/screener.css?v=a361b823">
 
-<link rel="preload" href="/vendor/lightweight-charts.standalone.production.js" as="script">
-
 </head>
 
 <body>
@@ -190,7 +188,7 @@ try{
 const {
 redirectPhoneTo
 } =
-await import("/js/mobile/viewport.js?v=09b0598a");
+await import("/js/mobile/viewport.js?v=953b8029");
 if(
 redirectPhoneTo(
 "/m-screener.html"
@@ -215,12 +213,8 @@ dismissAppBootSplash();
 /* optional */
 }
 
-const { loadLightweightCharts } =
-await import("/js/charts-lib-boot.js?v=04885614");
-
-await loadLightweightCharts();
-await import("/js/screener.js?v=325336cd");
-import("/js/site-boot.js?v=1725690d").catch(err=>{
+await import("/js/screener.js?v=b68ef9db");
+import("/js/site-boot.js?v=e02a091a").catch(err=>{
 console.warn("site-boot:", err);
 });
 

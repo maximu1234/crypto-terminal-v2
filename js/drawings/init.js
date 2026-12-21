@@ -50,7 +50,7 @@ ensureDomChartCrosshair,
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack,
 fullCrosshairOptions
-} from "../chart-import.js?v=783a3d94";
+} from "../chart-import.js?v=eb08df3c";
 
 import {
 STROKE,
@@ -71,7 +71,7 @@ bindFvpDataSource,
 clearFvpLtfCache,
 isFvpType,
 fvpBodyDist
-} from "./fixed-volume-profile.js?v=b1d659ee";
+} from "./fixed-volume-profile.js?v=ae8ed8f6";
 
 import {
 distToSegment
@@ -118,7 +118,7 @@ getPositionHandleScreens as resolvePositionHandleScreens
 
 import {
 createDrawPrefs
-} from "./draw-prefs.js?v=21d68e36";
+} from "./draw-prefs.js?v=738e9319";
 
 import {
 createPositionDraw
@@ -130,11 +130,11 @@ pickUi
 
 import {
 createDrawHitTester
-} from "./draw-hit.js?v=796d5918";
+} from "./draw-hit.js?v=27868159";
 
 import {
 createDrawRenderer
-} from "./draw-render.js?v=eb4ae7be";
+} from "./draw-render.js?v=6e4d4d5d";
 
 import {
 snapPlotToCandleWick
@@ -152,7 +152,7 @@ updateChartRulerLabelEl
 
 import {
 mountTabletDrawInput
-} from "../drawings-tablet-input.js?v=5d6a733e";
+} from "../drawings-tablet-input.js?v=ed14868c";
 
 import {
 cloneDrawingsForUndo,
@@ -161,23 +161,23 @@ createDrawUndoStack
 
 import {
 createDrawDesktopSelection
-} from "./draw-edit-desktop.js?v=6329fae4";
+} from "./draw-edit-desktop.js?v=b0c5b821";
 
 import {
 createDrawingsPersist
-} from "./drawings-persist.js?v=d98cb211";
+} from "./drawings-persist.js?v=fd8ad225";
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=68502d8f";
+} from "./draw-style-bar.js?v=f1f32843";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=8c15cac3";
+} from "./draw-alerts-chart.js?v=ed9f091c";
 
 import {
 createDrawPlacement
-} from "./draw-placement.js?v=ae5f992e";
+} from "./draw-placement.js?v=f708ec3f";
 
 import {
 createDrawTextEditor,
@@ -206,19 +206,19 @@ createBrushPlacement
 
 import {
 createDrawEditInteraction
-} from "./draw-edit-interaction.js?v=f73676a1";
+} from "./draw-edit-interaction.js?v=7140cb98";
 
 import {
 createDrawChartInput
-} from "./draw-chart-input.js?v=1b8471d6";
+} from "./draw-chart-input.js?v=18d7e7e0";
 
 import {
 createDrawPriceScale
-} from "./draw-price-scale.js?v=e6073880";
+} from "./draw-price-scale.js?v=a64bd3d4";
 
 import {
 createDrawRedrawLoop
-} from "./draw-redraw-loop.js?v=004697d2";
+} from "./draw-redraw-loop.js?v=48ca5707";
 
 import {
 isAlgoReducedCloudClient
@@ -3592,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=675e2f68"
+"../alerts-cloud-sync.js?v=c633e195"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({

@@ -44,12 +44,12 @@ openChromeSurface
 
 import {
 resolveUrlExchangeDeepLink
-} from "./alert-deep-link-exchange.js?v=44b4c8cf";
+} from "./alert-deep-link-exchange.js?v=9f9cae8e";
 
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=df258b8a";
+} from "./indicators/rsi-pane.js?v=2cd74ab2";
 
 import {
 buildChartRsiPoints
@@ -70,18 +70,18 @@ seedWatchlistTfOnBlueFlag
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=51eee506";
+} from "./auth-ui.js?v=7d49b8d0";
 
 import {
 getActiveAlerts,
 isMacdAlert,
 isRsiAlert
-} from "./alerts.js?v=327c35c6";
+} from "./alerts.js?v=1cd34d41";
 
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=6725b6a2";
+} from "./cloud-sync.js?v=41203d93";
 
 import {
 createCandlestickChart,
@@ -112,7 +112,7 @@ appendFutureWhitespaceBars,
 applyCoinsChartViewport,
 refreshCoinsChartBarSpacing,
 tfPeriodSec
-} from "./chart-import.js?v=783a3d94";
+} from "./chart-import.js?v=eb08df3c";
 
 import {
 terminalVisibleBars,
@@ -126,7 +126,7 @@ TERMINAL_HISTORY_LAZY_BATCH_BARS
 
 import {
 mountCoinsTabletController
-} from "./terminal-tablet-controller.js?v=d9dcdb13";
+} from "./terminal-tablet-controller.js?v=a0493f50";
 
 import {
 disconnectKlineStream
@@ -136,7 +136,7 @@ import {
 syncBackgroundAlertStreams,
 onMacdSeriesUpdate,
 onRsiSeriesUpdate
-} from "./alert-monitor.js?v=31707a99";
+} from "./alert-monitor.js?v=71d4d435";
 
 import {
 createSharedDrawUndoStack
@@ -208,7 +208,7 @@ mountCoinsScaleInvertMenu
 
 import {
 mountTerminalDrawChrome
-} from "./terminal/terminal-draw-chrome.js?v=2b9b87d1";
+} from "./terminal/terminal-draw-chrome.js?v=37c50bf1";
 
 
 
@@ -219,7 +219,7 @@ stopTickerStream
 import {
 mountCoinsListRefreshControls,
 applyCoinsListRefreshInterval
-} from "./terminal-list-refresh.js?v=c2df23eb";
+} from "./terminal-list-refresh.js?v=c5ea62c8";
 
 import {
 readCoinsPrefs,
@@ -233,7 +233,7 @@ applyCoinsPrefs,
 applySortForCurrentMarket,
 readUrlParams,
 readLastViewForExchange
-} from "./terminal/terminal-prefs.js?v=0bf44eca";
+} from "./terminal/terminal-prefs.js?v=ec22533c";
 
 import {
 mountDesktopOpenChartHandler
@@ -255,7 +255,7 @@ setCoinsTableHooks,
 syncCoinListFreezeFromFlagMenus,
 getExtraCoinMarkets,
 isExtraCoinMarket
-} from "./terminal/terminal-table.js?v=329886ec";
+} from "./terminal/terminal-table.js?v=2e81e661";
 
 import {
 createCoinsChartSwitchVeil
@@ -270,7 +270,7 @@ syncCoinsChartLinkedViewports,
 resizeCharts,
 scheduleResizeCharts,
 applyDefaultZoom
-} from "./terminal/terminal-chart-layout.js?v=be6c2261";
+} from "./terminal/terminal-chart-layout.js?v=3ba34978";
 
 import {
 isTerminalReplayActive,
@@ -286,7 +286,7 @@ import {
 initTerminalMultiChart,
 syncPrimaryTfToLayout,
 isTerminalMultiChartLayout
-} from "./terminal-multi-chart.js?v=de49d764";
+} from "./terminal-multi-chart.js?v=1ccf9319";
 
 import {
 mountTerminalLayoutPicker
@@ -294,16 +294,16 @@ mountTerminalLayoutPicker
 
 import {
 mountChartDisplayStyleUi
-} from "./terminal/chart-display-style-ui.js?v=6b722378";
+} from "./terminal/chart-display-style-ui.js?v=2ac18e22";
 
 import {
 loadChartDisplayStyle,
 saveChartDisplayStyle
-} from "./chart/chart-display-style.js?v=9601d375";
+} from "./chart/chart-display-style.js?v=c418ba29";
 
 import {
 createPriceSeriesHost
-} from "./chart/price-series-host.js?v=72148a77";
+} from "./chart/price-series-host.js?v=5d14366d";
 
 import {
 CHART_PRICE_SCALE_MODE_LOGARITHMIC,
@@ -333,7 +333,7 @@ loadVisibleTerminalHistory as loadVisibleTerminalHistoryMoved,
 applyMergedTerminalCandles as applyMergedTerminalCandlesMoved,
 settleTerminalHistoryAfterPaint as settleTerminalHistoryAfterPaintMoved,
 bindTerminalHistoryLazyLoad as bindTerminalHistoryLazyLoadMoved
-} from "./terminal/terminal-history.js?v=a0c9b403";
+} from "./terminal/terminal-history.js?v=6998545e";
 import {
 allCoinsDrawTools as allCoinsDrawToolsMoved,
 scheduleCoinsDrawRedraw as scheduleCoinsDrawRedrawMoved,
@@ -434,7 +434,7 @@ syncCoinsMarketFilterOptions as syncCoinsMarketFilterOptionsMoved,
 handleExchangeChanged as handleExchangeChangedMoved,
 refreshCoinsMarketUi as refreshCoinsMarketUiMoved,
 syncTerminalAlgoEarlyT3List as syncTerminalAlgoEarlyT3ListMoved
-} from "./terminal/terminal-coins-page.js?v=58869ca2";
+} from "./terminal/terminal-coins-page.js?v=b943d7b1";
 /** @type {typeof import("./algo-trading/terminal-early-t3-list.js")|null} */
 let terminalAlgoEarlyT3ListMod =
 null;

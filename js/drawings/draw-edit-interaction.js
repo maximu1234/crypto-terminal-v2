@@ -4,7 +4,7 @@
  */
 import {
 isCoarseTouchViewport
-} from "../chart-import.js?v=783a3d94";
+} from "../chart-import.js?v=eb08df3c";
 
 import {
 uid
@@ -30,7 +30,7 @@ import {
 getFvpHandleScreens,
 moveFvpHandle,
 isFvpType
-} from "./fixed-volume-profile.js?v=b1d659ee";
+} from "./fixed-volume-profile.js?v=ae8ed8f6";
 
 import {
 isPositionType,
@@ -49,7 +49,7 @@ touchShapeRevision
 
 import {
 stripAlertFromShape
-} from "./drawings-persist.js?v=d98cb211";
+} from "./drawings-persist.js?v=fd8ad225";
 
 import {
 moveBrushHandle,

@@ -7,7 +7,7 @@ waitForSiteCssReady
 
 import {
 jsImport
-} from "./asset-manifest.js?v=2c1d7858";
+} from "./asset-manifest.js?v=5f2176f2";
 
 import {
 isAlgoBotLiteShell
@@ -64,20 +64,6 @@ jsImport(
 )
 );
 return;
-}
-
-if(
-!isAlgoBotLiteShell()
-){
-const {
-loadLightweightCharts
-} =
-await import(
-jsImport(
-"charts-lib-boot.js"
-)
-);
-await loadLightweightCharts();
 }
 
 await import(

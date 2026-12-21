@@ -46,7 +46,7 @@ rsiTouchFlipChartDays
 } from "./rsi-touch-flip-mtf.js?v=9ae3b25e";
 import {
 mountRsiTouchFlipOverlay
-} from "./rsi-touch-flip-overlay.js?v=d9cd98da";
+} from "./rsi-touch-flip-overlay.js?v=6d8c3019";
 import {
 mountRsiTouchFlipFit,
 loadRsiTouchFlipFitRowForSymbol
@@ -472,7 +472,7 @@ if(
 ){
 equityChartMod =
 await import(
-"./rsi-touch-flip-equity-chart.js?v=fd0090dc"
+"./rsi-touch-flip-equity-chart.js?v=15870dcd"
 );
 }
 

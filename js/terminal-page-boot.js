@@ -8,15 +8,11 @@ waitForSiteCssReady
 } from "./site-css-gate.js?v=2f1bf426";
 
 import {
-loadLightweightCharts
-} from "./charts-lib-boot.js?v=04885614";
-
-import {
 CHART_BUILD_ID,
 CHART_PAGE_ENTRY,
 TERMINAL_ENTRY,
 jsUrl
-} from "./asset-manifest.js?v=2c1d7858";
+} from "./asset-manifest.js?v=5f2176f2";
 
 function isDesktopTradeMode(){
 
@@ -42,7 +38,7 @@ if(
 ){
 tradeDesktopBootPromise =
 import(
-"./trade-desktop-boot.js?v=6b10235a"
+"./trade-desktop-boot.js?v=5ae76c97"
 );
 }
 
@@ -68,7 +64,7 @@ if(
 ){
 tradeWebBootPromise =
 import(
-"./trade-web/boot.js?v=b44ac858"
+"./trade-web/boot.js?v=ea865f2b"
 );
 }
 
@@ -326,7 +322,7 @@ const {
 redirectPhoneTo
 } =
 await import(
-"./mobile/viewport.js?v=09b0598a"
+"./mobile/viewport.js?v=953b8029"
 );
 if(
 redirectPhoneTo(
@@ -363,7 +359,6 @@ await import(
 );
 keys.installTerminalDomKeyGuard();
 }
-await loadLightweightCharts();
 await loadChartEntryWithRetry();
 await initTradeLayerAfterChart();
 if(
@@ -371,7 +366,7 @@ isDesktopTradeMode()
 ){
 const dom =
 await import(
-"./terminal-dom/mount.js?v=3a49cc73"
+"./terminal-dom/mount.js?v=2f84c263"
 );
 dom.mountTerminalDom();
 }

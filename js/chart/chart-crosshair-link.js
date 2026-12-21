@@ -1,6 +1,6 @@
 import {
 isTabletChartViewport
-} from "./chart-options.js?v=ccf11c66";
+} from "./chart-options.js?v=39a91135";
 
 import {
 ensureDomChartCrosshair,
@@ -14,12 +14,12 @@ positionDomChartCrosshair,
 positionDomChartCrosshairHorz,
 positionTabletProbeHorizInStack,
 hideTabletProbeHorizInStack
-} from "./chart-dom-crosshair.js?v=e5fff2c2";
+} from "./chart-dom-crosshair.js?v=3c434fb5";
 
 import {
 chartPlotMetrics,
 isClientOnChartPriceScale
-} from "./chart-factory.js?v=3be1dc15";
+} from "./chart-factory.js?v=f969d852";
 
 export function linkChartsCrosshair({
 mainChart,

@@ -42,7 +42,7 @@ macdFlipTouchChartDays
 } from "./macd-flip-touch-mtf.js?v=f7dfda1e";
 import {
 mountMacdFlipTouchOverlay
-} from "./macd-flip-touch-overlay.js?v=d943e13d";
+} from "./macd-flip-touch-overlay.js?v=a144f388";
 import {
 mountMacdFlipTouchFit,
 loadMacdFlipTouchFitRowForSymbol
@@ -468,7 +468,7 @@ if(
 ){
 equityChartMod =
 await import(
-"./macd-flip-touch-equity-chart.js?v=a1541354"
+"./macd-flip-touch-equity-chart.js?v=006676f0"
 );
 }
 

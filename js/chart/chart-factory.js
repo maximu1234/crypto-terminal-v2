@@ -13,7 +13,7 @@ isTabletChartViewport,
 bindFinePointerMedia,
 syncTabletFinePointerClass,
 getChartLayoutBgColor
-} from "./chart-options.js?v=ccf11c66";
+} from "./chart-options.js?v=39a91135";
 
 import {
 lwPriceScaleModeId
@@ -38,7 +38,7 @@ attachChartWheelDeadband
 
 import {
 createCanvasLwChart
-} from "./canvas-lw-host.js?v=e257281d";
+} from "./canvas-lw-host.js?v=e3002ee7";
 
 /* time-axis: stable ticks + crisp labels (timefix4) */
 
@@ -54,7 +54,7 @@ hideDomChartCrosshairVert,
 positionDomChartCrosshairHorz,
 positionTabletProbeHorizInStack,
 hideTabletProbeHorizInStack
-} from "./chart-dom-crosshair.js?v=e5fff2c2";
+} from "./chart-dom-crosshair.js?v=3c434fb5";
 
 const chartHostElements =
 new WeakMap();
@@ -345,12 +345,12 @@ restoreScreenerViewport,
 applyScreenerZoom,
 tfPeriodSec,
 rsiPlotTimeOffsetSec
-} from "./chart-viewport.js?v=3b41adb3";
+} from "./chart-viewport.js?v=ac069ffa";
 
 import {
 copyVisibleTimeRange,
 tfPeriodSec
-} from "./chart-viewport.js?v=3b41adb3";
+} from "./chart-viewport.js?v=ac069ffa";
 
 
 
@@ -1760,7 +1760,7 @@ lineEl.classList.remove(
 export {
 linkChartsCrosshair,
 mountWidgetStackCrosshair
-} from "./chart-crosshair-link.js?v=226e4da9";
+} from "./chart-crosshair-link.js?v=a977a26c";
 
 
 

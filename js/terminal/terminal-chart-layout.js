@@ -7,7 +7,7 @@ computeChartFutureMarginBars,
 computeCoinsChartViewportPlan,
 equalizeLinkedPanePriceScales,
 syncLinkedChartTimescales
-} from "../chart-import.js?v=783a3d94";
+} from "../chart-import.js?v=eb08df3c";
 
 import {
 terminalVisibleBars,
@@ -37,7 +37,7 @@ invalidatePreservedVisibleLogicalRange
 
 import {
 rememberMainChartPlotWidth
-} from "../chart/chart-viewport.js?v=3b41adb3";
+} from "../chart/chart-viewport.js?v=ac069ffa";
 
 let layoutCtx =
 null;

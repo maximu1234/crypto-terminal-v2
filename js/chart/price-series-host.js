@@ -31,7 +31,7 @@ mapDisplayCandlesToSeriesData,
 normalizeChartDisplayStyle,
 ohlcPriceRangeFromBars,
 seriesBarClose
-} from "./chart-display-style.js?v=9601d375";
+} from "./chart-display-style.js?v=c418ba29";
 
 import {
 mergeLiveBarIntoDisplay

@@ -6,7 +6,7 @@ klineTfToMs
 
 import {
 priceFormatForValue
-} from "../chart/chart-options.js?v=ccf11c66";
+} from "../chart/chart-options.js?v=39a91135";
 
 export const FVP_TYPE =
 "fvp";

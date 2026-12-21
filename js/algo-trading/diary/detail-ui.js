@@ -1,7 +1,7 @@
 import {
 destroyDiaryTradeChart,
 mountDiaryTradeChart
-} from "./chart.js?v=04581732";
+} from "./chart.js?v=9a692558";
 
 import {
 executionSideLabel,
