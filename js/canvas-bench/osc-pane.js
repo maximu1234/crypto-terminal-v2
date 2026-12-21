@@ -6,17 +6,17 @@
 import {
 candleX,
 visibleIndexSpan
-} from "./live-plan.js";
+} from "./live-plan.js?v=05443e6a";
 
 import {
 aoReplaceLast,
 rollAo
-} from "./ao.js";
+} from "./ao.js?v=719fff24";
 
 import {
 macdReplaceLast,
 rollMacd
-} from "./macd.js";
+} from "./macd.js?v=82073dda";
 
 import {
 APPEARANCE_EVENT,

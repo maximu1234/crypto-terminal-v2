@@ -56,7 +56,7 @@ mergeTombstoneMaps,
 mergeDrawingsPayload,
 packCloudDrawings,
 unpackCloudDrawings
-} from "./drawings-storage.js?v=c2e9af64";
+} from "./drawings-storage.js?v=3f961bf0";
 
 import {
 withTimeout
@@ -79,7 +79,7 @@ isFavoritesAutoCloudDisabled,
 isAlertsCloudDisabled,
 isAutoDevicePullDisabled,
 scaleSupabasePollMs
-} from "./supabase-usage-prefs.js?v=c6ee4494";
+} from "./supabase-usage-prefs.js?v=c8c47482";
 
 import {
 isAlgoBotLiteShell
@@ -1806,7 +1806,7 @@ readLanRemoteConn,
 isMultichartRemoteControlHost
 } =
 await import(
-"./algo-trading/bot-remote-client.js?v=9874c363"
+"./algo-trading/bot-remote-client.js?v=f7d35163"
 );
 
 if(
@@ -2532,7 +2532,7 @@ isFavoritesAutoCloudDisabled()
 return;
 }
 
-void import("./favorites-cloud-sync.js?v=023c0ef8").then(
+void import("./favorites-cloud-sync.js?v=94a7082a").then(
 m=>{
 m.applyFavoritesFromRealtimeRow(
 row
@@ -2670,7 +2670,7 @@ settingsChannel = channel;
 export async function mergeFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=023c0ef8");
+await import("./favorites-cloud-sync.js?v=94a7082a");
 
 return m.reconcileLocalFavoritesWithCloud();
 
@@ -2680,7 +2680,7 @@ return m.reconcileLocalFavoritesWithCloud();
 export async function pullFavoritesIfCloudNewer(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=023c0ef8");
+await import("./favorites-cloud-sync.js?v=94a7082a");
 
 await m.pullFavoritesFromCloudNow();
 return favoritesToCloudList(
@@ -2704,7 +2704,7 @@ return collectAllLocalDrawings();
 async function syncFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=023c0ef8");
+await import("./favorites-cloud-sync.js?v=94a7082a");
 
 await m.reconcileLocalFavoritesWithCloud();
 
@@ -2738,7 +2738,7 @@ return;
 }
 
 const m =
-await import("./favorites-cloud-sync.js?v=023c0ef8");
+await import("./favorites-cloud-sync.js?v=94a7082a");
 
 m.pushFavoritesAfterLocalEdit(
 favorites
@@ -4327,7 +4327,7 @@ try{
 const {
 clearAllTelegramChatCaches
 } =
-await import("./alerts-cloud/telegram-id.js?v=9dd49da6");
+await import("./alerts-cloud/telegram-id.js?v=4eb9e6b5");
 
 clearAllTelegramChatCaches();
 
@@ -4611,7 +4611,7 @@ return;
 try{
 
 const favoritesCloud =
-await import("./favorites-cloud-sync.js?v=023c0ef8");
+await import("./favorites-cloud-sync.js?v=94a7082a");
 
 if(
 !isFavoritesAutoCloudDisabled() &&
@@ -4625,7 +4625,7 @@ if(
 !isAlertsCloudDisabled()
 ){
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=50f3d8f9");
+await import("./alerts-cloud-sync.js?v=32d01647");
 
 await alertsCloud.hydrateAlertsAfterAuth({
 force: true
@@ -4728,9 +4728,9 @@ await ensureCloudLoginResolved(
 );
 
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=50f3d8f9");
+await import("./alerts-cloud-sync.js?v=32d01647");
 const { stripAlertFlagsNotInRegistry } =
-await import("./alerts.js?v=05d11646");
+await import("./alerts.js?v=be285b2c");
 
 const stripOpts =
 isAlertsPage()

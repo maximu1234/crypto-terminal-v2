@@ -4,10 +4,10 @@
  */
 import {
   getActiveExchangeId
-} from "../market-api.js?v=ed89620a";
+} from "../market-api.js?v=a6e17a78";
 import {
   subscribeKline
-} from "../market-ws.js?v=97307820";
+} from "../market-ws.js?v=9bc365bd";
 import {
   largestKlineGapBars
 } from "../kline-history-pages.js?v=6406aee5";

@@ -13,7 +13,7 @@ applyRsiSeriesColorMode,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 syncLinkedChartTimescales
-} from "./chart-import.js?v=8b10d162";
+} from "./chart-import.js?v=783a3d94";
 
 import {
 applyLiveSeriesUpdate,
@@ -38,12 +38,12 @@ logicalIndexShift
 
 import {
 ALGO_TICKER_SCAN_HISTORY_REQUESTS
-} from "./algo-trading/ticker-scanner.js?v=30c36994";
+} from "./algo-trading/ticker-scanner.js?v=52eb87d0";
 
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=9b7180fc";
+} from "./indicators/rsi-pane.js?v=df258b8a";
 
 import {
 buildChartRsiPoints
@@ -52,21 +52,21 @@ buildChartRsiPoints
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "./market-api.js?v=ed89620a";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=97307820";
+} from "./market-ws.js?v=9bc365bd";
 
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=30a1ad2c";
+} from "./algo-trading-list.js?v=bb8bf3aa";
 
 import {
 mountAlgoTickerScanUi
-} from "./algo-trading/ticker-scan-ui.js?v=bb4d2440";
+} from "./algo-trading/ticker-scan-ui.js?v=a0f71fce";
 
 import {
 getTickerStrategyOverlay,
@@ -85,7 +85,7 @@ mountAlgoRuntimeUi
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=d5ca67d5";
+} from "./algo-trading/bot-strategy-ui.js?v=de32321f";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,7 +101,7 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=9d0da81e";
+} from "./algo-trading/bot-session-log-server-ui.js?v=56a8148a";
 
 import {
 syncBotStrategiesToMain
@@ -109,15 +109,15 @@ syncBotStrategiesToMain
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=828142f9";
+} from "./algo-trading/trade/boot.js?v=e3cd5ccc";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=880d9ae5";
+} from "./algo-trading/drawings.js?v=4570fa24";
 
 import {
 mountAlgoTradingIndicators
-} from "./algo-trading/indicators.js?v=90d668b0";
+} from "./algo-trading/indicators.js?v=7fe6e576";
 
 import {
 mountAlgoPatternEntryOverlay
@@ -125,11 +125,11 @@ mountAlgoPatternEntryOverlay
 
 import {
 mountRsiTouchFlipHost
-} from "./algo-trading/rsi-touch-flip-panel.js?v=e0bf9793";
+} from "./algo-trading/rsi-touch-flip-panel.js?v=56df829a";
 
 import {
 mountMacdFlipTouchHost
-} from "./algo-trading/macd-flip-touch-panel.js?v=6bfe1978";
+} from "./algo-trading/macd-flip-touch-panel.js?v=17e0bfae";
 
 import {
 loadRsiTouchFlipPrefs,
@@ -259,7 +259,7 @@ syncRsiLevelDom as syncRsiLevelDomEl,
 setRsiHud as setRsiHudEl,
 lastRsiValue as lastRsiValueFromCandles,
 layoutRsiPane
-} from "./algo-trading/page-rsi.js?v=bf5443ca";
+} from "./algo-trading/page-rsi.js?v=772812a6";
 
 import {
 bindAlgoStatsPanelResize
@@ -276,7 +276,7 @@ mountAlgoBotLiteLayout
 
 import {
 loadAlgoBotLiteHistory
-} from "./algo-trading/lite-history.js?v=52c6cf54";
+} from "./algo-trading/lite-history.js?v=b3bb73e9";
 
 /** Глубина ботов / сканов / «Подобрать»: ~10 000. График сначала ~5000, затем догрузка. */
 const HISTORY_REQUESTS =

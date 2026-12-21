@@ -18,17 +18,17 @@ ensureDrawToolsVisible
 import {
 touchShapeRevision,
 recordDrawingTombstone
-} from "../drawings-storage.js?v=c2e9af64";
+} from "../drawings-storage.js?v=3f961bf0";
 
 import {
 EXCHANGE_CHANGED_EVENT,
 loadMarketHistory
-} from "../market-api.js?v=ed89620a";
+} from "../market-api.js?v=a6e17a78";
 
 import {
 registerDrawingsStoragePoller,
 touchDrawingsStorageSnap
-} from "../drawings-storage-poller.js?v=0da51745";
+} from "../drawings-storage-poller.js?v=8d93147e";
 
 import {
 layoutScaleLabelYs,
@@ -50,7 +50,7 @@ ensureDomChartCrosshair,
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack,
 fullCrosshairOptions
-} from "../chart-import.js?v=8b10d162";
+} from "../chart-import.js?v=783a3d94";
 
 import {
 STROKE,
@@ -152,7 +152,7 @@ updateChartRulerLabelEl
 
 import {
 mountTabletDrawInput
-} from "../drawings-tablet-input.js?v=6a5ef5b8";
+} from "../drawings-tablet-input.js?v=5d6a733e";
 
 import {
 cloneDrawingsForUndo,
@@ -161,23 +161,23 @@ createDrawUndoStack
 
 import {
 createDrawDesktopSelection
-} from "./draw-edit-desktop.js?v=1470b603";
+} from "./draw-edit-desktop.js?v=6329fae4";
 
 import {
 createDrawingsPersist
-} from "./drawings-persist.js?v=99eba973";
+} from "./drawings-persist.js?v=d98cb211";
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=9ad15a13";
+} from "./draw-style-bar.js?v=fe10c7b6";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=d86444c3";
+} from "./draw-alerts-chart.js?v=2f5133b9";
 
 import {
 createDrawPlacement
-} from "./draw-placement.js?v=967da25f";
+} from "./draw-placement.js?v=ae5f992e";
 
 import {
 createDrawTextEditor,
@@ -206,15 +206,15 @@ createBrushPlacement
 
 import {
 createDrawEditInteraction
-} from "./draw-edit-interaction.js?v=10c8cced";
+} from "./draw-edit-interaction.js?v=f73676a1";
 
 import {
 createDrawChartInput
-} from "./draw-chart-input.js?v=ca1770a4";
+} from "./draw-chart-input.js?v=1b8471d6";
 
 import {
 createDrawPriceScale
-} from "./draw-price-scale.js?v=8e8a5aa5";
+} from "./draw-price-scale.js?v=e6073880";
 
 import {
 createDrawRedrawLoop
@@ -1559,7 +1559,7 @@ true
 reapplyEphemeralDrawings();
 };
 
-void import("../drawings-kv.js?v=fc0e52d7").then(
+void import("../drawings-kv.js?v=50d8da18").then(
 (
 m
 )=>{
@@ -3592,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=50f3d8f9"
+"../alerts-cloud-sync.js?v=32d01647"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({

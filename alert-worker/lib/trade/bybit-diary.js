@@ -2,7 +2,13 @@
  * Web Bybit diary: closed-PnL list + execution detail.
  * Isolated from desktop bybit-rest.cjs.
  */
+import { createRequire } from "node:module";
 import { signedGet } from "./bybit-ops.js";
+
+const require = createRequire(import.meta.url);
+const { matchTradeExecutions } = require("./bybit-diary-match.cjs");
+
+export { matchTradeExecutions };
 
 const QUERY_MAX_MS = 7 * 24 * 60 * 60 * 1000;
 const EXEC_LOOKBACK_MS = 180 * 24 * 60 * 60 * 1000;
@@ -119,99 +125,6 @@ function executionKey(ex) {
     ex.execId ||
     [ex.execTimeMs, ex.side, ex.execQty, ex.execPrice, ex.orderId].join("|")
   );
-}
-
-function sumExecQty(fills) {
-  return (fills || []).reduce(
-    (sum, fill) => sum + (Number(fill.execQty) || 0),
-    0
-  );
-}
-
-function weightedAvgPrice(fills) {
-  let pq = 0;
-  let q = 0;
-  for (const fill of fills || []) {
-    const qty = Number(fill.execQty) || 0;
-    const price = Number(fill.execPrice) || 0;
-    if (qty > 0 && price > 0) {
-      pq += price * qty;
-      q += qty;
-    }
-  }
-  return q > 0 ? pq / q : 0;
-}
-
-function pickFillsByQty(candidatesNewestFirst, targetQty) {
-  let need = targetQty;
-  const selected = [];
-  if (!(need > 0)) {
-    return selected;
-  }
-  for (const fill of candidatesNewestFirst) {
-    if (need <= 1e-8) {
-      break;
-    }
-    if (!(fill.execQty > 0)) {
-      continue;
-    }
-    selected.push(fill);
-    need -= fill.execQty;
-  }
-  selected.reverse();
-  return selected;
-}
-
-export function matchTradeExecutions(trade, allExecutions) {
-  const symbol = String(trade.symbol || "").toUpperCase();
-  const qty = Number(trade.qty) || 0;
-  const closeSide = trade.side === "long" ? "Sell" : "Buy";
-  const openSide = trade.side === "long" ? "Buy" : "Sell";
-  const closeMs = Number(trade.closeTimeMs);
-  const closeOrderId = String(trade.orderId || "");
-  const pool = (allExecutions || [])
-    .filter(
-      (ex) =>
-        ex.symbol === symbol &&
-        ex.execTimeMs <= closeMs + 120000 &&
-        ex.execTimeMs >= closeMs - EXEC_LOOKBACK_MS
-    )
-    .sort((a, b) => a.execTimeMs - b.execTimeMs);
-
-  let exits = [];
-  if (closeOrderId) {
-    exits = pool.filter(
-      (ex) => ex.side === closeSide && ex.orderId === closeOrderId
-    );
-  }
-  if (!exits.length) {
-    const candidates = pool
-      .filter((ex) => ex.side === closeSide && ex.execTimeMs <= closeMs + 5000)
-      .sort((a, b) => b.execTimeMs - a.execTimeMs);
-    exits = pickFillsByQty(candidates, qty);
-  }
-
-  const exitKeys = new Set(exits.map(executionKey));
-  const targetQty = Math.max(qty, sumExecQty(exits));
-  const entryCandidates = pool
-    .filter(
-      (ex) =>
-        ex.side === openSide &&
-        !exitKeys.has(executionKey(ex)) &&
-        ex.execTimeMs <= closeMs + 2000
-    )
-    .sort((a, b) => b.execTimeMs - a.execTimeMs);
-  const entries = pickFillsByQty(entryCandidates, targetQty);
-  const executions = [...entries, ...exits].sort(
-    (a, b) => a.execTimeMs - b.execTimeMs
-  );
-  return {
-    entries,
-    exits,
-    executions,
-    avgEntryPrice: weightedAvgPrice(entries) || Number(trade.avgEntryPrice) || 0,
-    avgExitPrice: weightedAvgPrice(exits) || Number(trade.avgExitPrice) || 0
-  };
 }
 
 function closedPnlRequestLimit(options) {

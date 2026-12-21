@@ -8,16 +8,16 @@ isMacdAlert,
 isOscillatorAlert,
 isRsiAlert,
 normalizeAlertTf
-} from "./alerts.js?v=05d11646";
+} from "./alerts.js?v=be285b2c";
 
 import {
 subscribeKline
-} from "./market-ws.js?v=97307820";
+} from "./market-ws.js?v=9bc365bd";
 
 import {
 EXCHANGE_CHANGED_EVENT,
 getActiveExchangeId
-} from "./market-api.js?v=ed89620a";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 getAlertNotifyMode,
@@ -27,7 +27,7 @@ getAlertToastDurationMs
 import {
 buildAlertChartUrl,
 gateAlertExchangeNavigation
-} from "./alert-deep-link-exchange.js?v=d954aac4";
+} from "./alert-deep-link-exchange.js?v=47db976f";
 
 /* Базовая цена отдельно для каждого алерта (symbol + shapeId) */
 const lastPriceByAlert =

@@ -18,11 +18,11 @@ scaleFromCandles,
 visibleIndexSpan,
 WHEEL_ZOOM_GESTURE_MS,
 zoomOutFloorSpacing
-} from "./live-plan.js?v=timefix19";
+} from "./live-plan.js?v=05443e6a";
 
 import {
 fractionalIndexAtTime
-} from "./drawings.js";
+} from "./drawings.js?v=3d8184dc";
 
 import {
 PRICE_SCALE_LOG,
@@ -34,7 +34,7 @@ yToPrice,
 shiftPriceScale,
 zoomPriceScale,
 priceScaleDragAnchorY
-} from "./price-scale.js?v=scale-pan9";
+} from "./price-scale.js?v=c4cb3a14";
 
 import {
 APPEARANCE_EVENT,

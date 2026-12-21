@@ -362,6 +362,20 @@ if(
 found ==
 null
 ){
+const target =
+base
+? resolveAssetFile(
+base
+)
+: null;
+if(
+target
+){
+console.error(
+`manifest missing key: ${path.relative(ROOT, file)} → ${base}?v=${m[2]}`
+);
+mismatches++;
+}
 continue;
 }
 

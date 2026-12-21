@@ -19,11 +19,11 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=8b10d162";
+} from "./chart-import.js?v=783a3d94";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=afe866d6";
+} from "./terminal/terminal-prefs.js?v=b5a88004";
 
 import {
 calculateRSI,
@@ -33,7 +33,7 @@ alignRsiWithCandleTimes
 import {
 getActiveExchangeId,
 loadMarketHistory
-} from "./market-api.js?v=ed89620a";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 chartHistoryNeedsReload
@@ -43,7 +43,7 @@ import {
 subscribeKline,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=97307820";
+} from "./market-ws.js?v=9bc365bd";
 
 import {
 applyLiveOhlcBar,
@@ -63,11 +63,11 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=e2967ff5";
+} from "./chart-widget-host.js?v=9582748a";
 
 import {
 createCellLowerPanes
-} from "./terminal-cell-lower-panes.js?v=ad7b693c";
+} from "./terminal-cell-lower-panes.js?v=a2e8a66b";
 
 function buildBodyHtml(
 showRsi

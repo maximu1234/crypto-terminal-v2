@@ -9,7 +9,7 @@ isActiveAnalysisBot
 } from "./active-analysis-bot.js?v=c1b8293b";
 import {
 loadMarketHistory
-} from "../market-api.js?v=ed89620a";
+} from "../market-api.js?v=a6e17a78";
 import {
 RSI_TOUCH_FLIP_SIZE_AVERAGE,
 loadRsiTouchFlipPrefs,
@@ -50,7 +50,7 @@ mountRsiTouchFlipOverlay
 import {
 mountRsiTouchFlipFit,
 loadRsiTouchFlipFitRowForSymbol
-} from "./rsi-touch-flip-fit-panel.js?v=0681b051";
+} from "./rsi-touch-flip-fit-panel.js?v=4d8c9f09";
 import {
 RSI_TOUCH_FLIP_DEFAULT_TRAIN_PCT,
 rsiTouchFlipFitPrefsForHydrate
@@ -472,7 +472,7 @@ if(
 ){
 equityChartMod =
 await import(
-"./rsi-touch-flip-equity-chart.js?v=61de5fff"
+"./rsi-touch-flip-equity-chart.js?v=fd0090dc"
 );
 }
 

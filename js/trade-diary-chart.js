@@ -21,7 +21,7 @@ registerCandleSeries
 
 import {
 createCanvasLwChart
-} from "./chart/canvas-lw-host.js?v=ee907aef";
+} from "./chart/canvas-lw-host.js?v=e257281d";
 
 import {
 candleAlignSec,
@@ -35,7 +35,7 @@ diaryChartTfLabel,
 DIARY_CHART_TFS,
 linearSymbol,
 loadCandlesAroundTrade
-} from "./trade-diary-chart-data.js?v=1";
+} from "./trade-diary-chart-data.js?v=9547ecff";
 
 export {
 DEFAULT_DIARY_CHART_TF,

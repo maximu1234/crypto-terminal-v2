@@ -4,33 +4,33 @@
  */
 import {
   cssUrl
-} from "../asset-manifest.js?v=18051157";
+} from "../asset-manifest.js?v=59052dc7";
 import {
   isTerminalPageOnly,
   isWatchlistPage
 } from "../page-routes.js?v=1eaaaf64";
 import {
   initTradeExchangeSettings
-} from "../trade-exchange-settings.js?v=586c3021";
+} from "../trade-exchange-settings.js?v=b302d534";
 import {
   initTradeVolumePresets
-} from "../trade-volume-presets.js?v=b6f338f7";
+} from "../trade-volume-presets.js?v=b7d7ffbb";
 import {
   initTradeLeverageSettings
-} from "../trade-leverage-settings.js?v=57228711";
+} from "../trade-leverage-settings.js?v=b18ab9be";
 import {
   initTradeMarketEntry
-} from "../trade-market-entry.js?v=a0bb3040";
+} from "../trade-market-entry.js?v=57a6d1e4";
 import {
   initTradeBookPanel
-} from "../trade-book-panel.js?v=e8335624";
+} from "../trade-book-panel.js?v=d3ca6d38";
 import {
   loadTradeExchangeModules
-} from "../trade/module-router.js?v=19091e2b";
+} from "../trade/module-router.js?v=43402010";
 import {
   getActiveExchangeId,
   setActiveExchangeId
-} from "../market-api.js?v=ed89620a";
+} from "../market-api.js?v=a6e17a78";
 import {
   installWebTradingShell
 } from "./client.js?v=0026ba55";
@@ -97,7 +97,7 @@ export async function initTradeWebBeforeChart(options = {}) {
     initTradeExchangeSettings();
     await loadTradeExchangeModules("bybit");
     const { initExchangeTradingGate } = await import(
-      "../exchange-trading-gate.js?v=c229784f"
+      "../exchange-trading-gate.js?v=a74aca6c"
     );
     await initExchangeTradingGate();
     return;
@@ -113,7 +113,7 @@ export async function initTradeWebBeforeChart(options = {}) {
   initTradeLeverageSettings();
   initTradeMarketEntry();
   const { initExchangeTradingGate } = await import(
-    "../exchange-trading-gate.js?v=c229784f"
+    "../exchange-trading-gate.js?v=a74aca6c"
   );
   await initExchangeTradingGate();
   const { initTradePositionSounds } = await import(
@@ -121,11 +121,11 @@ export async function initTradeWebBeforeChart(options = {}) {
   );
   initTradePositionSounds();
   const { initTradePositionsLive } = await import(
-    "../trade-positions-live.js?v=ff977bb4"
+    "../trade-positions-live.js?v=937256b3"
   );
   initTradePositionsLive();
   const { initTradeOpenPositions } = await import(
-    "../trade-open-positions.js?v=1ab51e94"
+    "../trade-open-positions.js?v=60c7d53c"
   );
   initTradeOpenPositions();
 }
@@ -143,7 +143,7 @@ export async function initTradeWebAfterChart(options = {}) {
       return;
     }
     const { initTradePositionsCache } = await import(
-      "../trade-positions-cache.js?v=c0e9dfee"
+      "../trade-positions-cache.js?v=fdb76d9e"
     );
     initTradePositionsCache();
     window.__tradeAppReady = true;
@@ -169,15 +169,15 @@ export async function initTradeWebAfterChart(options = {}) {
     );
   });
   const { initTradeChartOverlay } = await import(
-    "../trade-chart-overlay.js?v=fae91696"
+    "../trade-chart-overlay.js?v=2bf2345d"
   );
   initTradeChartOverlay();
   const { initTradeChartOrders } = await import(
-    "../trade-chart-orders.js?v=168ecd76"
+    "../trade-chart-orders.js?v=b236873c"
   );
   initTradeChartOrders();
   const { initTradeChartExecutionMarkers } = await import(
-    "../trade-chart-execution-markers.js?v=1fc49fad"
+    "../trade-chart-execution-markers.js?v=6014aacd"
   );
   initTradeChartExecutionMarkers();
   initTradeBookPanel();

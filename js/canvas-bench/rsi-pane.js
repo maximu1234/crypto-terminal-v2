@@ -6,12 +6,12 @@
 import {
 candleX,
 visibleIndexSpan
-} from "./live-plan.js";
+} from "./live-plan.js?v=05443e6a";
 
 import {
 rollRsi,
 rsiReplaceLast
-} from "./rsi.js";
+} from "./rsi.js?v=e2722b44";
 
 import {
 APPEARANCE_EVENT,

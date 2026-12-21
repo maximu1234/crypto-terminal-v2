@@ -41,3 +41,14 @@ test("a BTC order uses the largest lot that does not exceed the requested volume
   assert.equal(qtyFromVolumeUsdt(50, 47117.2, btcRules), "0.001");
   assert.equal(qtyFromVolumeUsdt(100, 47117.2, btcRules), "0.002");
 });
+
+test("desktop and Railway use the same Bybit qty helper", async () => {
+  const fs = await import("node:fs");
+  const desktop = fs.readFileSync(new URL("../desktop/trading/bybit-qty.cjs", import.meta.url), "utf8");
+  const worker = fs.readFileSync(new URL("../alert-worker/lib/trade/bybit-qty.cjs", import.meta.url), "utf8");
+  assert.equal(worker, desktop);
+  const { qtyFromVolumeUsdt: workerQty } = require("../alert-worker/lib/trade/bybit-qty.cjs");
+  assert.equal(workerQty(5, 47117.2, btcRules), null);
+  assert.equal(workerQty(50, 47117.2, btcRules), "0.001");
+  assert.equal(workerQty(100000000, 47117.2, btcRules), null);
+});

@@ -11,7 +11,7 @@ subscribeKline as subscribeBybitKline,
 subscribeTicker as subscribeBybitTicker,
 connectKlineStream as connectBybitKlineStream,
 disconnectKlineStream as disconnectBybitKlineStream
-} from "./ws.js?v=052e6ad6";
+} from "./ws.js?v=8f406e5c";
 
 import {
 subscribeBingxKline,
@@ -24,7 +24,7 @@ shutdownBingxWs
 import {
 bindLiveCandleCatchup,
 installMarketWsResume
-} from "./market-ws-resume.js?v=b7f26f24";
+} from "./market-ws-resume.js?v=192ec0cd";
 
 import {
 subscribeMoexKline,

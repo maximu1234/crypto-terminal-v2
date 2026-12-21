@@ -7,16 +7,16 @@ import {
   applyScreenerZoom,
   SCREENER_MAX_BARS,
   SCREENER_VISIBLE_BARS
-} from "../chart-import.js?v=8b10d162";
+} from "../chart-import.js?v=783a3d94";
 import {
   loadMarketHistory
-} from "../market-api.js?v=ed89620a";
+} from "../market-api.js?v=a6e17a78";
 import {
   isDominanceSymbol
 } from "../dominance-series.js?v=bcc36c21";
 import {
   subscribeKline
-} from "../market-ws.js?v=97307820";
+} from "../market-ws.js?v=9bc365bd";
 import {
   ensureOhlcRollover,
   ingestLiveOhlcKline,

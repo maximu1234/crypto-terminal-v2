@@ -4,7 +4,7 @@
  */
 import {
 isCoarseTouchViewport
-} from "../chart-import.js?v=8b10d162";
+} from "../chart-import.js?v=783a3d94";
 
 import {
 uid
@@ -45,11 +45,11 @@ isFibExtType
 
 import {
 touchShapeRevision
-} from "../drawings-storage.js?v=c2e9af64";
+} from "../drawings-storage.js?v=3f961bf0";
 
 import {
 stripAlertFromShape
-} from "./drawings-persist.js?v=99eba973";
+} from "./drawings-persist.js?v=d98cb211";
 
 import {
 moveBrushHandle,

@@ -6,10 +6,10 @@ import {
 } from "../dominance-series.js?v=bcc36c21";
 import {
   mountMobileReadOnlyChart
-} from "./chart-lite.js?v=f2a96d34";
+} from "./chart-lite.js?v=a690e1ee";
 import {
   mountMobileTerminalCoins
-} from "./terminal-coins.js?v=8e8db385";
+} from "./terminal-coins.js?v=48fb0176";
 import {
   initMobileTradeLite,
   listCachedPositions,
@@ -21,14 +21,14 @@ import {
   placePending,
   moveStop,
   moveOrder
-} from "./trade-lite.js?v=835092aa";
+} from "./trade-lite.js?v=75d7b73e";
 import {
   initMobileAlertsLite,
   createMobilePriceAlert
-} from "./alerts-lite.js?v=d1795eed";
+} from "./alerts-lite.js?v=4d439cb0";
 import {
   openMobileAccount
-} from "./account.js?v=e6b7fa84";
+} from "./account.js?v=a8f7b7f3";
 import {
   mountMobileRsiPane
 } from "./terminal/rsi-pane.js?v=21a8d860";
@@ -530,7 +530,7 @@ export async function mountMobileTerminalPage(root) {
     }
     const chartEl = priceHost.querySelector(".mobile-chart-canvas-host") || priceHost;
     try {
-      const { initDrawings } = await import("../drawings.js?v=4a7936d5");
+      const { initDrawings } = await import("../drawings.js?v=d90c41d5");
       drawApi = initDrawings({
         chart: chartMount.chart,
         series: chartMount.series,

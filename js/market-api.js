@@ -14,7 +14,7 @@ formatExchangeDisplayLabel
 
 import {
 bybitPublicAdapter
-} from "./exchanges/bybit/public.js?v=c9646e4f";
+} from "./exchanges/bybit/public.js?v=2d55856a";
 
 import {
 bingxPublicAdapter
@@ -26,7 +26,7 @@ moexPublicAdapter
 
 import {
 peekBybitSymbolsCache
-} from "./api.js?v=50f62bab";
+} from "./api.js?v=6c13d616";
 
 import {
 isDominanceSymbol,

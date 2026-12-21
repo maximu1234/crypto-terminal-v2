@@ -21,7 +21,7 @@ registerCandleSeries
 
 import {
 createCanvasLwChart
-} from "../../chart/canvas-lw-host.js?v=ee907aef";
+} from "../../chart/canvas-lw-host.js?v=e257281d";
 
 import {
 candleAlignSec,
@@ -30,7 +30,7 @@ markerForExecutionSide
 
 import {
 diaryFetchKlineBatch
-} from "./chart-klines.js?v=ab3d36bb";
+} from "./chart-klines.js?v=5315ef67";
 
 export const DIARY_CHART_TFS =
 Object.freeze([

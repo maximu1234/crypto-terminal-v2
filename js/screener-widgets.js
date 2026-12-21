@@ -1,7 +1,7 @@
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "./market-api.js?v=ed89620a";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 peekHistoryCache,
@@ -24,7 +24,7 @@ mountWidgetStackCrosshair,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=8b10d162";
+} from "./chart-import.js?v=783a3d94";
 
 import {
 isIpadWebViewport
@@ -33,7 +33,7 @@ isIpadWebViewport
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=97307820";
+} from "./market-ws.js?v=9bc365bd";
 
 import {
 ensureOhlcRollover,
@@ -54,11 +54,11 @@ SCREENER_WIDGET_OSCILLATOR_MACD,
 createScreenerAoChart,
 createScreenerMacdChart,
 isScreenerHistogramOscillator
-} from "./screener-widget-oscillator.js?v=ffe3acbc";
+} from "./screener-widget-oscillator.js?v=49a969f3";
 
 import {
 readStoredRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=9b7180fc";
+} from "./indicators/rsi-pane.js?v=df258b8a";
 
 let deps = null;
 

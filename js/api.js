@@ -1,6 +1,6 @@
 import {
 fetchBybit
-} from "./bybit-fetch.js?v=bd195131";
+} from "./bybit-fetch.js?v=05561226";
 
 import {
 fetchTwelveTimeSeries
@@ -29,17 +29,10 @@ function sleep(ms){
 return new Promise(resolve=>setTimeout(resolve, ms));
 }
 
-const BYBIT_PUBLIC_BASES = [
-"https://api.bybit.com",
-"https://api.bytick.com"
-];
-
 async function fetchBybitJsonWithDirectFallback(
 pathQuery,
 options = {}
 ){
-
-try{
 
 const { json } =
 await fetchBybit(
@@ -48,64 +41,6 @@ options
 );
 
 return json;
-
-}catch(
-proxyErr
-){
-
-const path =
-pathQuery.startsWith("/")
-? pathQuery
-: `/${pathQuery}`;
-
-let lastErr =
-proxyErr;
-
-for(
-const base of
-BYBIT_PUBLIC_BASES
-){
-
-try{
-
-const res =
-await fetch(
-`${base}${path}`,
-{
-cache:"no-store",
-credentials:"omit"
-}
-);
-
-const json =
-await res.json();
-
-if(
-json.retCode ===
-0
-){
-return json;
-}
-
-lastErr =
-new Error(
-`Bybit ${json.retCode}: ${json.retMsg || res.status}`
-);
-
-}catch(
-err
-){
-
-lastErr =
-err;
-
-}
-
-}
-
-throw lastErr;
-
-}
 
 }
 

@@ -15,7 +15,7 @@ export {
 
 import {
   getLoadedTradeExchangeModules
-} from "./trade/module-router.js?v=19091e2b";
+} from "./trade/module-router.js?v=43402010";
 
 function mod() {
   return getLoadedTradeExchangeModules();

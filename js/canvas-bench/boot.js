@@ -6,43 +6,43 @@
 
 import {
 loadBybitHistory
-} from "../api.js?v=50f62bab";
+} from "../api.js?v=6c13d616";
 
 import {
 subscribeKline
-} from "../ws.js?v=052e6ad6";
+} from "../ws.js?v=8f406e5c";
 
 import {
 CandleBenchChart
-} from "./chart.js";
+} from "./chart.js?v=afceb307";
 
 import {
 RsiBenchPane
-} from "./rsi-pane.js";
+} from "./rsi-pane.js?v=78f7cacb";
 
 import {
 OscBenchPane
-} from "./osc-pane.js";
+} from "./osc-pane.js?v=05e15c1b";
 
 import {
 PnlTag
-} from "./pnl-tag.js";
+} from "./pnl-tag.js?v=d7ecea48";
 
 import {
 DrawLayer
-} from "./draw-layer.js";
+} from "./draw-layer.js?v=727debcc";
 
 import {
 sampleDrawings
-} from "./drawings.js";
+} from "./drawings.js?v=3d8184dc";
 
 import {
 TradeLayer
-} from "./trade-layer.js";
+} from "./trade-layer.js?v=593339b9";
 
 import {
 sampleTradeLevels
-} from "./trade-levels.js";
+} from "./trade-levels.js?v=1805cbde";
 
 const TF_LABEL = {
 "1": "1м",

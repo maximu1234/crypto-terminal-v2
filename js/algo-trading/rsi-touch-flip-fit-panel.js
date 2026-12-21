@@ -3,7 +3,7 @@
  */
 import {
   fetchBybitKlinePage
-} from "../api.js?v=50f62bab";
+} from "../api.js?v=6c13d616";
 import {
   RSI_TOUCH_FLIP_LEN_GRID,
   listRsiTouchFlipOptimizeCombos,
@@ -11,7 +11,7 @@ import {
 } from "./rsi-touch-flip-optimize.js?v=9ed322b4";
 import {
   loadRsiTouchFlipFitCandles
-} from "./rsi-touch-flip-history.js?v=00000000";
+} from "./rsi-touch-flip-history.js?v=6ee53aba";
 import {
   runRsiTouchFlip
 } from "./rsi-touch-flip-engine.js?v=8549aab7";

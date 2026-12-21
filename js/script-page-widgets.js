@@ -3,7 +3,7 @@
  */
 import {
 screenerGridAxisPx
-} from "./screener-widgets.js?v=89902fd9";
+} from "./screener-widgets.js?v=7b36a10c";
 
 import {
 createScreenerChart,
@@ -17,13 +17,13 @@ linkPairedChartTimeScales,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=8b10d162";
+} from "./chart-import.js?v=783a3d94";
 
 import {
 loadMarketHistory,
 getActiveExchangeId,
 getExchangeDefinition
-} from "./market-api.js?v=ed89620a";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 calculateRSI,
@@ -33,7 +33,7 @@ alignRsiWithCandleTimes
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=97307820";
+} from "./market-ws.js?v=9bc365bd";
 
 import {
 ensureOhlcRollover,
@@ -50,7 +50,7 @@ subscribeOhlcSecondTick
 
 import {
 fetchTickersInto
-} from "./tickers.js?v=4480d395";
+} from "./tickers.js?v=c7141190";
 
 import {
 isScreenerWidgetCurrent as isWidgetCurrentGuard
@@ -65,7 +65,7 @@ getWidgetFlagHtml,
 wireWidgetFlagUi,
 updateWidgetFlagUi,
 bindWidgetFlagGlobalListeners
-} from "./widget-favorite-flag.js?v=bf7b9e13";
+} from "./widget-favorite-flag.js?v=4986d662";
 
 const SCRIPT_MAX_CONCURRENT_CHART_LOADS =
 4;
@@ -91,7 +91,7 @@ if(
 ){
 scriptZoomModulePromise =
 import(
-"./screener-widget-zoom.js?v=e5f3490f"
+"./screener-widget-zoom.js?v=2cd5d3ab"
 ).then(
 mod=>{
 refreshZoomFavoriteUi =
@@ -112,7 +112,7 @@ return scriptZoomModulePromise;
 import {
 PATTERN_SCAN_TF_LABELS,
 PATTERN_SCAN_SIDE_LABELS
-} from "./pattern-12-scanner.js?v=7b4fbd50";
+} from "./pattern-12-scanner.js?v=c9a3a641";
 
 let patternOverlayApi =
 null;

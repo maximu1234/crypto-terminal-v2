@@ -65,3 +65,57 @@ test("matchTradeExecutions splits entry and exit fills by side", () => {
   assert.equal(matched.avgEntryPrice, 2000);
   assert.equal(matched.avgExitPrice, 2100);
 });
+
+test("web diary match keeps the Mar 3 entry instead of the later wrong Sell", async () => {
+  const fs = await import("node:fs");
+  const desktop = fs.readFileSync(new URL("../desktop/trading/bybit-diary-match.cjs", import.meta.url), "utf8");
+  const worker = fs.readFileSync(new URL("../alert-worker/lib/trade/bybit-diary-match.cjs", import.meta.url), "utf8");
+  assert.equal(worker, desktop);
+
+  const mar3 = Date.parse("2026-03-03T15:57:29+07:00");
+  const jul15Wrong = Date.parse("2026-07-15T15:00:00+07:00");
+  const jul15Close = Date.parse("2026-07-15T20:02:19+07:00");
+  const matched = matchTradeExecutions(
+    {
+      symbol: "ETHUSDT",
+      side: "short",
+      qty: 0.05,
+      openTimeMs: jul15Wrong,
+      closeTimeMs: jul15Close,
+      orderId: "close-1",
+      avgEntryPrice: 1948.21,
+      avgExitPrice: 1937.75
+    },
+    [
+      {
+        symbol: "ETHUSDT",
+        side: "Sell",
+        execQty: 0.05,
+        execPrice: 1948.21,
+        execTimeMs: mar3,
+        orderId: "open-real",
+        execId: "open-real"
+      },
+      {
+        symbol: "ETHUSDT",
+        side: "Sell",
+        execQty: 0.05,
+        execPrice: 1869.08,
+        execTimeMs: jul15Wrong,
+        orderId: "open-wrong",
+        execId: "open-wrong"
+      },
+      {
+        symbol: "ETHUSDT",
+        side: "Buy",
+        execQty: 0.05,
+        execPrice: 1937.75,
+        execTimeMs: jul15Close,
+        orderId: "close-1",
+        execId: "close-1"
+      }
+    ]
+  );
+  assert.equal(matched.entries.length, 1);
+  assert.equal(matched.entries[0].execTimeMs, mar3);
+});

@@ -1,5 +1,9 @@
 import crypto from "node:crypto";
+import { createRequire } from "node:module";
 import { loadTradeKeys } from "./keys-store.js";
+
+const require = createRequire(import.meta.url);
+const { qtyFromVolumeUsdt } = require("./bybit-qty.cjs");
 
 const RECV_WINDOW = "20000";
 const TIMEOUT_MS = 12000;
@@ -261,30 +265,6 @@ function decimalsFromStep(stepStr) {
   const s = String(stepStr || "");
   const dot = s.indexOf(".");
   return dot === -1 ? 0 : s.length - dot - 1;
-}
-
-function formatQtyValue(qty, decimals) {
-  return Number(qty).toFixed(Math.max(0, decimals));
-}
-
-function qtyFromVolumeUsdt(volumeUsdt, price, rules) {
-  const vol = Number(volumeUsdt);
-  const p = Number(price);
-  if (!Number.isFinite(vol) || vol <= 0 || !Number.isFinite(p) || p <= 0) {
-    return null;
-  }
-  const raw = vol / p;
-  const step = Number(rules?.qtyStep);
-  const minQty = Number(rules?.minOrderQty);
-  if (Number.isFinite(step) && step > 0) {
-    const min = Number.isFinite(minQty) && minQty > 0 ? minQty : step;
-    const q = Math.floor(raw / step) * step;
-    if (q + 1e-12 < min) {
-      return null;
-    }
-    return formatQtyValue(q, decimalsFromStep(String(rules.qtyStep)));
-  }
-  return String(raw);
 }
 
 function formatPrice(price, refPrice, tickSize) {

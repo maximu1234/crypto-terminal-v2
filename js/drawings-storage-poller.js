@@ -5,7 +5,7 @@
 import {
 drawingsKvGet,
 onDrawingsKvExternalChange
-} from "./drawings-kv.js?v=fc0e52d7";
+} from "./drawings-kv.js?v=50d8da18";
 
 const POLL_MS =
 400;

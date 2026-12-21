@@ -8,7 +8,7 @@
 import {
   loadMarketHistory,
   getActiveExchangeId
-} from "../market-api.js?v=ed89620a";
+} from "../market-api.js?v=a6e17a78";
 import {
   klineGapFillEnds
 } from "../kline-history-pages.js?v=6406aee5";

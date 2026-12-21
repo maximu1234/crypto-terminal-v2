@@ -49,13 +49,13 @@ normalizeElliottShape
 
 import {
 drawingsStorageKey
-} from "../drawings-exchange-key.js?v=5";
+} from "../drawings-exchange-key.js?v=5890447f";
 
 import {
 drawingsKvGet,
 drawingsKvSet,
 ensureDrawingsKvReady
-} from "../drawings-kv.js?v=fc0e52d7";
+} from "../drawings-kv.js?v=50d8da18";
 
 void ensureDrawingsKvReady();
 

@@ -94,7 +94,7 @@ async function loadScanner(){
 
 const mod =
 await import(
-"./strategy-param-optimize-scan.js?v=1bb3bb80"
+"./strategy-param-optimize-scan.js?v=c80666a4"
 );
 
 return mod.scanAlgoStrategyParamOptimizeUniverse;

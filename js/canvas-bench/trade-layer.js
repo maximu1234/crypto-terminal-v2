@@ -5,11 +5,11 @@
 
 import {
 hitTradeLevel
-} from "./trade-levels.js";
+} from "./trade-levels.js?v=1805cbde";
 
 import {
 yToPrice
-} from "./price-scale.js";
+} from "./price-scale.js?v=c4cb3a14";
 
 const COLOR = {
 long: "#22c55e",

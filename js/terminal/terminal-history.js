@@ -7,7 +7,7 @@ lastOhlcClose,
 setBtcQuoteActive,
 syncBtcQuoteLive,
 quoteCandlesToBtc
-} from "../chart/btc-quote.js?v=3d0f7e12";
+} from "../chart/btc-quote.js?v=138019fd";
 
 import {
 chartHistoryNeedsReload,
@@ -213,7 +213,7 @@ if(
 host.isTradePage
 ){
 void import(
-"../trade-volume-presets.js?v=b6f338f7"
+"../trade-volume-presets.js?v=b7d7ffbb"
 ).then(
 ({
 switchTradeVolumeSymbol
@@ -383,7 +383,7 @@ host.currentDataset
 )
 ){
 
-void import("../bybit-network-ui.js?v=29140dce").then(m=>{
+void import("../bybit-network-ui.js?v=5624dda3").then(m=>{
 m.showBybitNetworkIssue(
 new Error(
 isDominanceSymbol(

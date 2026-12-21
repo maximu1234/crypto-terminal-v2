@@ -8,15 +8,15 @@
 
 import {
 peekBybitSymbolsCache
-} from "./api.js?v=50f62bab";
+} from "./api.js?v=6c13d616";
 
 import {
 fetchBybit
-} from "./bybit-fetch.js?v=bd195131";
+} from "./bybit-fetch.js?v=05561226";
 
 import {
 peekMarketSymbolsCache
-} from "./market-api.js?v=ed89620a";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 EXCHANGE_CHANGED_EVENT

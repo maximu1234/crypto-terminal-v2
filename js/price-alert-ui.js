@@ -12,15 +12,15 @@ formatRsiAlertLevel,
 isMacdAlert,
 isOscillatorAlert,
 isRsiAlert
-} from "./alerts.js?v=05d11646";
+} from "./alerts.js?v=be285b2c";
 
 import {
 isCloudLoggedInEffective
-} from "./cloud-sync.js?v=cf4682d2";
+} from "./cloud-sync.js?v=84fd61b9";
 
 import {
 getTelegramChatId
-} from "./alerts-cloud-sync.js?v=50f3d8f9";
+} from "./alerts-cloud-sync.js?v=32d01647";
 
 import {
 formatPrice,
@@ -28,7 +28,7 @@ hideDomChartCrosshair,
 hideDomChartCrosshairHorz,
 hideDomChartCrosshairVert,
 positionDomChartCrosshair
-} from "./chart-import.js?v=8b10d162";
+} from "./chart-import.js?v=783a3d94";
 
 import {
 isFineChartPointerType

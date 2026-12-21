@@ -5,7 +5,7 @@
 import {
 hideDomChartCrosshair,
 positionTabletProbeHorizInStack
-} from "../chart-import.js?v=8b10d162";
+} from "../chart-import.js?v=783a3d94";
 
 import {
 ensureFibLevelsVisible,
@@ -31,7 +31,7 @@ snapPlotToCandleWick
 
 import {
 touchShapeRevision
-} from "../drawings-storage.js?v=c2e9af64";
+} from "../drawings-storage.js?v=3f961bf0";
 
 import {
 isHorizPriceTool

@@ -6,11 +6,11 @@
 import {
 candleIndexAt,
 candleX
-} from "./live-plan.js";
+} from "./live-plan.js?v=05443e6a";
 
 import {
 yToPrice
-} from "./price-scale.js";
+} from "./price-scale.js?v=c4cb3a14";
 
 import {
 drawingScreenPoints,
@@ -18,7 +18,7 @@ fibPrices,
 fractionalIndexAtTime,
 hitDrawing,
 timeAtFractionalIndex
-} from "./drawings.js";
+} from "./drawings.js?v=3d8184dc";
 
 const STROKE =
 "#3b82f6";

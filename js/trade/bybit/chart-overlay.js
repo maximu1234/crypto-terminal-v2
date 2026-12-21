@@ -19,16 +19,16 @@ import {
 isStopFlipArmed,
 isStopFlipAvailable,
 toggleStopFlip
-} from "./stop-flip.js?v=aa0fe538";
+} from "./stop-flip.js?v=552f3e3b";
 
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=ed89620a";
+} from "../../market-api.js?v=a6e17a78";
 
 import {
 seriesPriceToUsdt,
 usdtPriceToSeries
-} from "../../chart/btc-quote.js?v=3d0f7e12";
+} from "../../chart/btc-quote.js?v=138019fd";
 
 import {
 getTradeConfig

@@ -7,8 +7,13 @@ import {
   parsePriceUnits
 } from "./price-math.js?v=a12a175e";
 
-const REST = "https://api.bybit.com";
-const WS_URL = "wss://stream.bybit.com/v5/public/linear";
+import {
+  BYBIT_API_BASES,
+  getBybitApiBase,
+  getBybitWsUrl,
+  rotateBybitApiBase,
+  rotateBybitWsEndpoint
+} from "../bybit-fetch.js?v=05561226";
 
 function desktopDepthApi() {
   const api = window.cryptoTerminalDesktop?.bybitDepthWs;
@@ -245,7 +250,7 @@ export function createMarketHub() {
       if (foreground.has(engine.session.symbol)) engine.forceResync();
     }
     return new Promise((resolve) => {
-      const ws = new WebSocket(WS_URL);
+      const ws = new WebSocket(getBybitWsUrl());
       socket = ws;
       ws.addEventListener("open", () => {
         if (generation !== gen) {
@@ -275,6 +280,7 @@ export function createMarketHub() {
         resolve();
       });
       ws.addEventListener("error", () => {
+        rotateBybitWsEndpoint();
         ws.close();
       });
     });
@@ -433,7 +439,7 @@ export function createMarketHub() {
     const symbol = engine.session.symbol;
     if (!engine.filtersLoaded) await loadFilters(engine);
     try {
-      const ticker = await getJson(`${REST}/v5/market/tickers?category=linear&symbol=${symbol}`);
+      const ticker = await getJson(`/v5/market/tickers?category=linear&symbol=${symbol}`);
       const row = ticker?.result?.list?.[0];
       if (row) engine.onTicker(row.lastPrice, row.prevPrice24h);
     } catch (error) {
@@ -445,7 +451,7 @@ export function createMarketHub() {
 
   async function loadFilters(engine) {
     const doc = await getJson(
-      `${REST}/v5/market/instruments-info?category=linear&symbol=${engine.session.symbol}`
+      `/v5/market/instruments-info?category=linear&symbol=${engine.session.symbol}`
     );
     const info = doc?.result?.list?.[0];
     const tickText = info?.priceFilter?.tickSize || "0.01";
@@ -456,7 +462,7 @@ export function createMarketHub() {
   async function loadRecentTrades(engine) {
     try {
       const doc = await getJson(
-        `${REST}/v5/market/recent-trade?category=linear&symbol=${engine.session.symbol}&limit=1000`
+        `/v5/market/recent-trade?category=linear&symbol=${engine.session.symbol}&limit=1000`
       );
       const list = doc?.result?.list || [];
       for (const trade of list) {
@@ -838,8 +844,7 @@ function minKey(book) {
   return best;
 }
 
-async function getJson(url) {
-  const path = url.startsWith(REST) ? url.slice(REST.length) : "";
+async function getJson(path) {
   const fetchJson = window.cryptoTerminalDesktop?.bybitPublicWs?.fetchJson;
   if (path.startsWith("/v5/market/") && typeof fetchJson === "function") {
     const result = await fetchJson(path, 10000);
@@ -848,9 +853,19 @@ async function getJson(url) {
     }
     return result.json;
   }
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${response.status} ${url}`);
-  return response.json();
+  let lastError = null;
+  for (let pass = 0; pass < BYBIT_API_BASES.length; pass++) {
+    const url = `${getBybitApiBase()}${path}`;
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`${response.status} ${url}`);
+      return await response.json();
+    } catch (error) {
+      lastError = error;
+      rotateBybitApiBase();
+    }
+  }
+  throw lastError || new Error("Bybit API недоступен");
 }
 
 function delay(ms) {

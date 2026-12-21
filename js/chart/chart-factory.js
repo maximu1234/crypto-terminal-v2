@@ -38,7 +38,7 @@ attachChartWheelDeadband
 
 import {
 createCanvasLwChart
-} from "./canvas-lw-host.js?v=ee907aef";
+} from "./canvas-lw-host.js?v=e257281d";
 
 /* time-axis: stable ticks + crisp labels (timefix4) */
 
@@ -1760,7 +1760,7 @@ lineEl.classList.remove(
 export {
 linkChartsCrosshair,
 mountWidgetStackCrosshair
-} from "./chart-crosshair-link.js?v=4a9107cd";
+} from "./chart-crosshair-link.js?v=226e4da9";
 
 
 

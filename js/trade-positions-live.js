@@ -3,7 +3,7 @@
  */
 import {
 subscribeMarketTicker
-} from "./market-ws.js?v=97307820";
+} from "./market-ws.js?v=9bc365bd";
 
 import {
 EXCHANGE_CHANGED_EVENT
@@ -12,7 +12,7 @@ EXCHANGE_CHANGED_EVENT
 import {
 getAllCachedPositions,
 applyLiveMarkPrice
-} from "./trade-positions-cache.js?v=c0e9dfee";
+} from "./trade-positions-cache.js?v=fdb76d9e";
 
 const unsubBySymbol =
 new Map();

@@ -9,7 +9,7 @@ import {
   alertPriceForDisplay,
   getActiveAlerts,
   isOscillatorAlert
-} from "../alerts.js?v=05d11646";
+} from "../alerts.js?v=be285b2c";
 const bound = new WeakSet();
 const listeners = new Set();
 let tools = null;
