@@ -19,7 +19,7 @@ import {
   strongerMark
 } from "./order-rules.js?v=427f54f0";
 import { getActiveExchangeId } from "../exchanges/context.js?v=16fdeacc";
-import { isStopFlipArmed, isStopFlipAvailable, toggleStopFlip } from "../trade/bybit/stop-flip.js?v=5dd1228f";
+import { isStopFlipArmed, isStopFlipAvailable, toggleStopFlip } from "../trade/bybit/stop-flip.js?v=4d03d5bf";
 
 const SCALES = [1, 2, 5, 10, 25];
 const SCALE_KEY = "terminal_dom_scale_by_symbol_v1";

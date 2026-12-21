@@ -16,7 +16,7 @@ stopAlgoTradeStreamBridge
 
 import {
 initAlgoTradeBookPanel
-} from "./book-panel.js?v=3a143582";
+} from "./book-panel.js?v=385b1ca2";
 
 import {
 createTradeChartOverlay

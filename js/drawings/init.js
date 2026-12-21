@@ -148,7 +148,7 @@ ensureChartRulerLabelEl,
 hideChartRulerLabelEl,
 isChartRulerGoingDown,
 updateChartRulerLabelEl
-} from "./chart-ruler.js?v=45402471";
+} from "./chart-ruler.js?v=da0b911e";
 
 import {
 mountTabletDrawInput
@@ -169,11 +169,11 @@ createDrawingsPersist
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=f1f32843";
+} from "./draw-style-bar.js?v=2b156415";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=ed9f091c";
+} from "./draw-alerts-chart.js?v=11584814";
 
 import {
 createDrawPlacement
@@ -3592,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=c633e195"
+"../alerts-cloud-sync.js?v=14a6f57a"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({

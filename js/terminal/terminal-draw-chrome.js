@@ -19,8 +19,12 @@ quoteCandlesToBtc
 } from "../chart/btc-quote.js?v=138019fd";
 
 import {
+stripTerminalSymbol
+} from "./terminal-symbol.js?v=8aaa0830";
+
+import {
 isTerminalPrimaryCellActive
-} from "../terminal-multi-chart.js?v=1ccf9319";
+} from "../terminal-multi-chart.js?v=13cd7dc5";
 
 import {
 mountChartSymbolFullName
@@ -37,7 +41,7 @@ isTradePage
 
 import {
 attachTerminalChartDrawings
-} from "../terminal-dom/chart-levels.js?v=78917809";
+} from "../terminal-dom/chart-levels.js?v=bc2c7339";
 
 import {
 buildChartDisplayCandles,
@@ -68,7 +72,7 @@ const {
 initWidgetDrawings
 } =
 await import(
-"../chart-widget-host.js?v=36198fe2"
+"../chart-widget-host.js?v=8fe12dea"
 );
 const {
 initChartIndicators
@@ -227,7 +231,7 @@ deps.drawingTools?.getTool?.() ??
 );
 
 void import(
-"../price-alert-ui.js?v=e7752ee7"
+"../price-alert-ui.js?v=8f2e72aa"
 ).then(
 ({
 mountPriceAlertUi
@@ -979,13 +983,9 @@ document.getElementById(
 "chart"
 ),
 getSymbol(){
-return String(
-deps.currentSymbol ||
-""
-).replace(
-/\.P$/i,
-""
-).trim().toUpperCase();
+return stripTerminalSymbol(
+deps.currentSymbol
+);
 },
 getDrawingTools:()=>
 deps.drawingTools
@@ -1094,7 +1094,7 @@ const {
 createTradePlusMenuHandler
 } =
 await import(
-"../trade-order-plus-ui.js?v=f4195b70"
+"../trade-order-plus-ui.js?v=182a6d50"
 );
 
 tradePlusHandler =
@@ -1125,7 +1125,7 @@ const {
 mountPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=e7752ee7"
+"../price-alert-ui.js?v=8f2e72aa"
 );
 
 let disposeAlertUi =
@@ -1185,7 +1185,7 @@ const {
 mountPriceAlertUi: mountRsiPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=e7752ee7"
+"../price-alert-ui.js?v=8f2e72aa"
 );
 
 mountRsiPriceAlertUi(

@@ -4,33 +4,37 @@
  * Котировки и счёт общие. Рисунки монеты одни на биржу.
  */
 import {
+stripTerminalSymbol
+} from "./terminal/terminal-symbol.js?v=8aaa0830";
+
+import {
 createTerminalScreenerChartPane
-} from "./terminal-screener-chart-pane.js?v=c1f57781";
+} from "./terminal-screener-chart-pane.js?v=865ce6d4";
 
 import {
 initWidgetDrawings
-} from "./chart-widget-host.js?v=36198fe2";
+} from "./chart-widget-host.js?v=8fe12dea";
 
 import {
 mountPriceAlertUi
-} from "./price-alert-ui.js?v=e7752ee7";
+} from "./price-alert-ui.js?v=8f2e72aa";
 
 import {
 createTradePlusMenuHandler
-} from "./trade-order-plus-ui.js?v=f4195b70";
+} from "./trade-order-plus-ui.js?v=182a6d50";
 
 import {
 openWidgetMarketPosition
-} from "./trade-market-entry.js?v=6da97003";
+} from "./trade-market-entry.js?v=154ce1ef";
 
 import {
 getActiveTradeVolumeUsdt,
 switchTradeVolumeSymbol
-} from "./trade-volume-presets.js?v=27a332e2";
+} from "./trade-volume-presets.js?v=65a5eb60";
 
 import {
 mountCellTradeLines
-} from "./terminal/terminal-cell-trade-lines.js?v=f9a27050";
+} from "./terminal/terminal-cell-trade-lines.js?v=7ff2b617";
 
 const STORAGE_LAYOUT =
 "terminal_chart_layout_id_v2";
@@ -281,13 +285,9 @@ function normalizeSymbol(
 symbol
 ){
 
-return String(
-symbol ||
-""
-).replace(
-/\.P$/i,
-""
-).trim().toUpperCase();
+return stripTerminalSymbol(
+symbol
+);
 
 }
 

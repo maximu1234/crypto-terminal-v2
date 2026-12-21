@@ -23,7 +23,11 @@ linkChartsCrosshair
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=ec22533c";
+} from "./terminal/terminal-prefs.js?v=f27c37b4";
+
+import {
+stripTerminalSymbol
+} from "./terminal/terminal-symbol.js?v=8aaa0830";
 
 import {
 calculateRSI,
@@ -63,7 +67,7 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=36198fe2";
+} from "./chart-widget-host.js?v=8fe12dea";
 
 import {
 createCellLowerPanes
@@ -1299,21 +1303,13 @@ return;
 }
 
 const incoming =
-String(
-event?.detail?.symbol ||
-""
-).replace(
-/\.P$/i,
-""
-).trim().toUpperCase();
+stripTerminalSymbol(
+event?.detail?.symbol
+);
 const mine =
-String(
-symbol ||
-""
-).replace(
-/\.P$/i,
-""
-).trim().toUpperCase();
+stripTerminalSymbol(
+symbol
+);
 
 if(
 !incoming ||

@@ -5,7 +5,7 @@ import {
 getTelegramChatId,
 saveTelegramChatId,
 clearTelegramChatId
-} from "./alerts-cloud-sync.js?v=c633e195";
+} from "./alerts-cloud-sync.js?v=14a6f57a";
 
 import {
 TELEGRAM_BOT_USERNAME,
@@ -16,7 +16,7 @@ import {
 isCloudLoggedIn,
 getCloudUserEmail,
 onCloudSyncChange
-} from "./cloud-sync.js?v=41203d93";
+} from "./cloud-sync.js?v=c667a7cd";
 
 function setStatus(
 el,

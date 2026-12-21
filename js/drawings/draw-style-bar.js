@@ -59,13 +59,13 @@ calcPositionVolumeUsd
 
 import {
 applyPositionVolumeFromDrawing
-} from "../trade-volume-presets.js?v=27a332e2";
+} from "../trade-volume-presets.js?v=65a5eb60";
 
 import {
 stashDrawingStopsFromDrawing,
 clearDrawingStopsPending,
 hasDrawingStopsPending
-} from "../trade-auto-stops.js?v=f3c477fd";
+} from "../trade-auto-stops.js?v=f8ea29bd";
 
 import {
 touchShapeRevision
@@ -149,7 +149,7 @@ syncElliottSettingsColor
 
 import {
 hasCoordSettings
-} from "./draw-coords.js?v=536445cc";
+} from "./draw-coords.js?v=12eb21f3";
 
 import {
 bindCoordSettingsPanel,
@@ -158,7 +158,7 @@ coordSettingsHtml,
 drawSettingsTabsHtml,
 fillCoordSettingsPanel,
 isCoordInputFocused
-} from "./draw-coord-settings.js?v=4cef11bc";
+} from "./draw-coord-settings.js?v=6a49fe81";
 
 import {
 fillStyleUI as fillStyleUIMoved,

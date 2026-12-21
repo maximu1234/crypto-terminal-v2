@@ -5,7 +5,7 @@
 import {
 candleIndexAtOrBefore,
 tfPeriodSec
-} from "./chart-ruler.js?v=45402471";
+} from "./chart-ruler.js?v=da0b911e";
 
 import {
 isPositionType,

@@ -65,6 +65,11 @@ run(
 );
 
 run(
+"node scripts/sync-bybit-api-bases.cjs --check",
+"Bybit API bases"
+);
+
+run(
 "node scripts/check-desktop-bundle.cjs",
 "Desktop bundle"
 );

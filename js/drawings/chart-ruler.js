@@ -46,26 +46,9 @@ half
 
 }
 
-export function tfPeriodSec(
-tf
-){
-
-const map = {
-"1":60,
-"5":300,
-"15":900,
-"60":3600,
-"240":14400,
-"D":86400,
-"W":604800
-};
-
-return map[
-tf
-] ||
-900;
-
-}
+export {
+liveBarPeriodSec as tfPeriodSec
+} from "../chart/live-bar-roll.js?v=fa7fb451";
 
 export function candleIndexAtOrBefore(
 candles,

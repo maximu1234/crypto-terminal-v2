@@ -13,7 +13,7 @@ withTimeout
 import {
 pauseRegistryCloudSync,
 scheduleRemoteRegistrySync
-} from "./alerts-cloud-sync.js?v=c633e195";
+} from "./alerts-cloud-sync.js?v=14a6f57a";
 
 import {
 drawingsStorageKey as exchangeDrawingsStorageKey,
@@ -150,7 +150,7 @@ return job;
 
 function queueAlertsCloud(fn){
 
-import("./alerts-cloud-sync.js?v=c633e195")
+import("./alerts-cloud-sync.js?v=14a6f57a")
 .then(m=>fn(m))
 .catch(err=>{
 console.warn("alerts cloud:", err);
@@ -158,18 +158,9 @@ console.warn("alerts cloud:", err);
 
 }
 
-export function normalizeAlertTf(tf){
-
-if(
-tf == null ||
-tf === ""
-){
-return "60";
-}
-
-return String(tf);
-
-}
+export {
+normalizeAlertTf
+} from "./alert-tf.js?v=feca5c55";
 
 export const ALERT_LINE_COLOR = "#facc15";
 
@@ -1454,7 +1445,7 @@ opts =
 ){
 
 const { isCloudLoggedIn } =
-await import("./cloud-sync.js?v=41203d93");
+await import("./cloud-sync.js?v=c667a7cd");
 
 if(
 !isCloudLoggedIn()
@@ -1463,7 +1454,7 @@ return null;
 }
 
 const { getTelegramChatId } =
-await import("./alerts-cloud-sync.js?v=c633e195");
+await import("./alerts-cloud-sync.js?v=14a6f57a");
 
 if(
 await getTelegramChatId() == null
@@ -1551,12 +1542,12 @@ sym
 );
 
 const { ensureCloudReady } =
-await import("./auth-ui.js?v=7d49b8d0");
+await import("./auth-ui.js?v=3bb2163d");
 
 await ensureCloudReady();
 
 const m =
-await import("./alerts-cloud-sync.js?v=c633e195");
+await import("./alerts-cloud-sync.js?v=14a6f57a");
 
 const pushed =
 await m.pushOneAlertRow(
@@ -1648,14 +1639,14 @@ list.push(row);
 saveAlerts(list);
 
 const { ensureCloudReady } =
-await import("./auth-ui.js?v=7d49b8d0");
+await import("./auth-ui.js?v=3bb2163d");
 
 await ensureCloudReady();
 
 mergeRegistryFromChartDrawings();
 
 const m =
-await import("./alerts-cloud-sync.js?v=c633e195");
+await import("./alerts-cloud-sync.js?v=14a6f57a");
 
 const pushed =
 await m.pushOneAlertRow(
@@ -1793,7 +1784,7 @@ dispatchPriceAlertsChanged(
 sym
 );
 
-void import("./alerts-cloud-sync.js?v=c633e195").then(async m=>{
+void import("./alerts-cloud-sync.js?v=14a6f57a").then(async m=>{
 
 const ok =
 await m.flushAlertCloudPush(
@@ -1824,7 +1815,7 @@ pauseRegistryCloudSync(
 );
 });
 
-void import("./alert-monitor.js?v=71d4d435").then(m=>{
+void import("./alert-monitor.js?v=1e15a1d2").then(m=>{
 m.armAlertQuietAfterDrag(
 sym,
 sid
@@ -2614,7 +2605,7 @@ sym
 );
 
 if(existing){
-void import("./alert-monitor.js?v=71d4d435").then(m=>{
+void import("./alert-monitor.js?v=1e15a1d2").then(m=>{
 m.notifyAlertTriggered({
 symbol: sym,
 shapeId: sid,
@@ -2885,7 +2876,7 @@ dispatchPriceAlertsChanged(
 sym
 );
 
-void import("./alert-monitor.js?v=71d4d435").then(m=>{
+void import("./alert-monitor.js?v=1e15a1d2").then(m=>{
 m.notifyAlertTriggered({
 symbol: sym,
 shapeId: sid,
@@ -2895,7 +2886,7 @@ source: existing?.source
 });
 });
 
-void import("./alerts-cloud-sync.js?v=c633e195").then(m=>{
+void import("./alerts-cloud-sync.js?v=14a6f57a").then(m=>{
 m.fireAlertCloudTrigger(
 sym,
 sid,
@@ -2989,7 +2980,7 @@ remaining
 );
 stripAlertFlagsNotInRegistry();
 
-void import("./alerts-cloud-sync.js?v=c633e195").then(m=>{
+void import("./alerts-cloud-sync.js?v=14a6f57a").then(m=>{
 m.runCloudOp(()=>
 m.removeAllAlertsEverywhere()
 ).then(ok=>{
