@@ -13,7 +13,7 @@ completeAuthFromCallbackUrl,
 hasAuthCallbackInUrl,
 exportAuthSessionTransferString,
 importAuthSessionTransferString
-} from "./cloud-sync.js?v=9d709c2a";
+} from "./cloud-sync.js?v=b6f1dbde";
 
 import {
 isSupabaseConfigured
@@ -31,7 +31,7 @@ import {
 initAppSettingsWindow,
 refreshAppSettingsAdminNav,
 openAppSettingsWindow
-} from "./app-settings-window.js?v=f4df8ba4";
+} from "./app-settings-window.js?v=56412000";
 
 import {
 ensureHeaderSettingsShell
@@ -44,7 +44,7 @@ closeChromeSurface
 
 import {
 ensureCloudReady
-} from "./cloud-ready.js?v=398ea896";
+} from "./cloud-ready.js?v=dfd2e671";
 
 import {
 isAlgoBotLiteShell
@@ -1724,7 +1724,7 @@ const {
 getTelegramChatId
 } =
 await import(
-"./alerts-cloud/telegram-id.js?v=4d0e9b2f"
+"./alerts-cloud/telegram-id.js?v=c4bc3038"
 );
 const chatId =
 await getTelegramChatId();

@@ -104,12 +104,12 @@ persistBotTickerBookToMain
 } from "./bot-ticker-book.js?v=dc48d552";
 import {
 isMultichartRemoteControlHost
-} from "./bot-remote-client.js?v=02ca1158";
+} from "./bot-remote-client.js?v=83abb122";
 import {
 mountRemoteSessionLogsEntry,
 mountRemoteWatchlistsPushEntry,
 mountLocalSessionLogsEntry
-} from "./bot-session-logs-viewer.js?v=99e6ccef";
+} from "./bot-session-logs-viewer.js?v=bc0332c2";
 import {
 rebalanceTpShares
 } from "./pattern-trade-stats-partial.js?v=68baa161";

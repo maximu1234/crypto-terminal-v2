@@ -43,7 +43,7 @@ getAlertsSorted,
 getAlertsHistorySorted,
 removeAlert,
 removeAlertHistoryEntry
-} from "../../alerts.js?v=b39aaee0";
+} from "../../alerts.js?v=50d9f30e";
 
 const SHARE_ICON_V =
 2;

@@ -19,7 +19,7 @@ import {
 isStopFlipArmed,
 isStopFlipAvailable,
 toggleStopFlip
-} from "./stop-flip.js?v=8e74f9fd";
+} from "./stop-flip.js?v=f5657ab2";
 
 import {
 isExchangeTradingEnabled

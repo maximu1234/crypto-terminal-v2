@@ -23,7 +23,7 @@ linkChartsCrosshair
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=750074ef";
+} from "./terminal/terminal-prefs.js?v=59c98bd4";
 
 import {
 stripTerminalSymbol
@@ -67,7 +67,7 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=7df35251";
+} from "./chart-widget-host.js?v=b74b9fcd";
 
 import {
 createCellLowerPanes

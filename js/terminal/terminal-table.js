@@ -17,7 +17,7 @@ dominanceSymbolOrder
 
 import {
 consumeTerminalGridCoin
-} from "../terminal-multi-chart.js?v=389c5f97";
+} from "../terminal-multi-chart.js?v=5d7e6c4c";
 
 import {
 isTerminalReplayActive
@@ -51,7 +51,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=b99e999b";
+} from "../alert-monitor.js?v=8ceeb673";
 
 import {
 getFavoriteGroup,
@@ -114,7 +114,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=e0b4577d"
+"../trade-open-positions.js?v=3d2cde30"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;

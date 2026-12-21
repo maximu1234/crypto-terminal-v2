@@ -4,7 +4,7 @@
  */
 import {
 isCloudLoggedIn
-} from "./cloud-sync.js?v=9d709c2a";
+} from "./cloud-sync.js?v=b6f1dbde";
 
 import {
 readAlertTokenSync
@@ -21,7 +21,7 @@ if(
 initPromise =
 Promise.race([
 import(
-"./auth-ui.js?v=f08cfd97"
+"./auth-ui.js?v=d5cd6481"
 ).then(
 m=>
 m.startAuthUiInit()

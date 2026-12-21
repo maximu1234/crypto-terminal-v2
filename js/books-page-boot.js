@@ -7,7 +7,7 @@ waitForSiteCssReady
 
 import {
 jsImport
-} from "./asset-manifest.js?v=ec7cf481";
+} from "./asset-manifest.js?v=d0d4cc80";
 
 async function boot(){
 

@@ -3,4 +3,4 @@
  */
 export {
 initDrawings
-} from "./init-impl.js?v=24e2ffeb";
+} from "./init-impl.js?v=85b2cf0a";
