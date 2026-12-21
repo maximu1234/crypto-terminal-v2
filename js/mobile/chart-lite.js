@@ -1,5 +1,5 @@
 /**
- * Tiny read-only kline chart for mobile pages (no drawings / tablet gestures).
+ * Tiny kline chart helper for mobile pages. Drawings live on the mobile terminal page.
  */
 import {
   createScreenerChart,

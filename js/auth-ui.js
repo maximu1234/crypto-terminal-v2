@@ -13,7 +13,7 @@ completeAuthFromCallbackUrl,
 hasAuthCallbackInUrl,
 exportAuthSessionTransferString,
 importAuthSessionTransferString
-} from "./cloud-sync.js?v=38b284f5";
+} from "./cloud-sync.js?v=59113971";
 
 import {
 isSupabaseConfigured
@@ -31,7 +31,7 @@ import {
 initAppSettingsWindow,
 refreshAppSettingsAdminNav,
 openAppSettingsWindow
-} from "./app-settings-window.js?v=9d8a1850";
+} from "./app-settings-window.js?v=cee07cda";
 
 import {
 ensureHeaderSettingsShell
@@ -44,7 +44,11 @@ closeChromeSurface
 
 import {
 ensureCloudReady
-} from "./cloud-ready.js?v=edeefeed";
+} from "./cloud-ready.js?v=39e1c2e2";
+
+import {
+isAlgoBotLiteShell
+} from "./page-routes.js?v=1eaaaf64";
 
 export {
 ensureCloudReady
@@ -68,39 +72,7 @@ if(
 return false;
 }
 
-if(
-document.body?.classList?.contains(
-"algo-bot-lite-layout"
-)
-){
-return true;
-}
-
-if(
-/\bbotLite=1\b/i.test(
-location.search ||
-""
-)
-){
-return true;
-}
-
-const desktop =
-window.cryptoTerminalDesktop;
-
-if(
-/algo-bot/i.test(
-String(
-desktop?.appId ||
-desktop?.productName ||
-""
-)
-)
-){
-return true;
-}
-
-return false;
+return isAlgoBotLiteShell();
 
 }
 
@@ -1752,7 +1724,7 @@ const {
 getTelegramChatId
 } =
 await import(
-"./alerts-cloud/telegram-id.js?v=31918cbe"
+"./alerts-cloud/telegram-id.js?v=7e945b9a"
 );
 const chatId =
 await getTelegramChatId();

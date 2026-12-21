@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = ROOT / "assets/bybit-pnl-template-negative.png"
 REFERENCE = ROOT / "assets/Share (1).png"
 OUT = ROOT / "assets/bybit-pnl-compose-blend.png"

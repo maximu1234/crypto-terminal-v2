@@ -384,7 +384,7 @@ url ||
 ""
 )
 ).pathname ===
-"/canvas-bench.html";
+"/docs/canvas-bench.html";
 }catch{
 return false;
 }

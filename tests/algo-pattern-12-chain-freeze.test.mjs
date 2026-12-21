@@ -7,9 +7,6 @@ scanLngChainsAfterPt12ForTest as scanAlgo
 import {
 scanLngChainsAfterPt12ForTest as scanOriginal
 } from "../js/indicators/pattern-12-math.js";
-import {
-scanLngChainsAfterPt12ForTest as scanPack
-} from "../Pattern-12-1-2/pattern-12-math.js";
 
 function flatCandles(
 n,
@@ -293,8 +290,4 @@ scanAlgo,
 runFreezeCases(
 scanOriginal,
 "original indicator"
-);
-runFreezeCases(
-scanPack,
-"Pattern-12-1-2 pack"
 );

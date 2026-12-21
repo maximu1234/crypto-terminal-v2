@@ -169,11 +169,11 @@ createDrawingsPersist
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=18b061f2";
+} from "./draw-style-bar.js?v=51c0023a";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=2155176d";
+} from "./draw-alerts-chart.js?v=205dac00";
 
 import {
 createDrawPlacement
@@ -3592,7 +3592,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=b750c964"
+"../alerts-cloud-sync.js?v=7b2a0cbb"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({

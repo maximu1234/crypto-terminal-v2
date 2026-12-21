@@ -79,7 +79,7 @@ isFavoritesAutoCloudDisabled,
 isAlertsCloudDisabled,
 isAutoDevicePullDisabled,
 scaleSupabasePollMs
-} from "./supabase-usage-prefs.js?v=b3e12fad";
+} from "./supabase-usage-prefs.js?v=bc2ea7ac";
 
 import {
 isAlgoBotLiteShell
@@ -2200,7 +2200,7 @@ isFavoritesAutoCloudDisabled()
 return;
 }
 
-void import("./favorites-cloud-sync.js?v=621bb1ce").then(
+void import("./favorites-cloud-sync.js?v=18bbd479").then(
 m=>{
 m.applyFavoritesFromRealtimeRow(
 row
@@ -2338,7 +2338,7 @@ settingsChannel = channel;
 export async function mergeFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=621bb1ce");
+await import("./favorites-cloud-sync.js?v=18bbd479");
 
 return m.reconcileLocalFavoritesWithCloud();
 
@@ -2348,7 +2348,7 @@ return m.reconcileLocalFavoritesWithCloud();
 export async function pullFavoritesIfCloudNewer(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=621bb1ce");
+await import("./favorites-cloud-sync.js?v=18bbd479");
 
 await m.pullFavoritesFromCloudNow();
 return favoritesToCloudList(
@@ -2372,7 +2372,7 @@ return collectAllLocalDrawings();
 async function syncFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=621bb1ce");
+await import("./favorites-cloud-sync.js?v=18bbd479");
 
 await m.reconcileLocalFavoritesWithCloud();
 
@@ -2406,7 +2406,7 @@ return;
 }
 
 const m =
-await import("./favorites-cloud-sync.js?v=621bb1ce");
+await import("./favorites-cloud-sync.js?v=18bbd479");
 
 m.pushFavoritesAfterLocalEdit(
 favorites
@@ -3997,7 +3997,7 @@ try{
 const {
 clearAllTelegramChatCaches
 } =
-await import("./alerts-cloud/telegram-id.js?v=31918cbe");
+await import("./alerts-cloud/telegram-id.js?v=7e945b9a");
 
 clearAllTelegramChatCaches();
 
@@ -4281,7 +4281,7 @@ return;
 try{
 
 const favoritesCloud =
-await import("./favorites-cloud-sync.js?v=621bb1ce");
+await import("./favorites-cloud-sync.js?v=18bbd479");
 
 if(
 !isFavoritesAutoCloudDisabled() &&
@@ -4295,7 +4295,7 @@ if(
 !isAlertsCloudDisabled()
 ){
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=b750c964");
+await import("./alerts-cloud-sync.js?v=7b2a0cbb");
 
 await alertsCloud.hydrateAlertsAfterAuth({
 force: true
@@ -4398,9 +4398,9 @@ await ensureCloudLoginResolved(
 );
 
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=b750c964");
+await import("./alerts-cloud-sync.js?v=7b2a0cbb");
 const { stripAlertFlagsNotInRegistry } =
-await import("./alerts.js?v=685029a0");
+await import("./alerts.js?v=9623ec1e");
 
 const stripOpts =
 isAlertsPage()

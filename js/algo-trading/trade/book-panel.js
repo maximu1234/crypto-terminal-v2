@@ -17,13 +17,13 @@ loadAllAlerts,
 removeAlert,
 formatAlertDate,
 formatAlertTicker
-} from "../../alerts.js?v=685029a0";
+} from "../../alerts.js?v=9623ec1e";
 
 import {
 isAlgoBotAlertRow,
 rememberBotAlertShapeId,
 retagKnownAlgoBotAlerts
-} from "../bot-alert-bridge.js?v=c8ebeec8";
+} from "../bot-alert-bridge.js?v=3ff206f8";
 
 import {
 fetchAlgoBotStatus,

@@ -4,7 +4,7 @@
  * Стоп и тейк ставят автонастройки, не цены закрытой сделки.
  * Bybit, только .app. BingX этот модуль не читает.
  */
-import { openWidgetMarketPosition } from "./market-entry.js?v=1107f36a";
+import { openWidgetMarketPosition } from "./market-entry.js?v=7c2e1397";
 import { getCachedPosition } from "./positions-cache.js?v=4622e53a";
 import {
   stopFlipAddFill,

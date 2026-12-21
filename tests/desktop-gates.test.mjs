@@ -250,6 +250,7 @@ test("algo bot shell UI requires desktop", () => {
     source.indexOf("const ALGO_BOT_SYNC_OK_KEY")
   );
   assert.match(fn, /!isDesktopShell\(\)/);
+  assert.match(fn, /isAlgoBotLiteShell\(\)/);
 });
 
 test("bundled UI fallback clears local origin and prefers remote getAppOrigin", () => {

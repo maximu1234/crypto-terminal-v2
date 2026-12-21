@@ -96,7 +96,7 @@ FAVORITES_BY_EXCHANGE_KEY
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=b5e28a86";
+} from "./auth-ui.js?v=57bbbb9c";
 
 import {
 ensureSettled,
@@ -106,7 +106,7 @@ withTimeout
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=38b284f5";
+} from "./cloud-sync.js?v=59113971";
 
 import {
 attachSymbolAutocomplete,

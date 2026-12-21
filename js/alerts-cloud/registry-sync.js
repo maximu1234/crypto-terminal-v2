@@ -1,6 +1,6 @@
 import {
 ensureCloudReady
-} from "../cloud-ready.js?v=edeefeed";
+} from "../cloud-ready.js?v=39e1c2e2";
 
 import {
 markAlertCloudSynced,
@@ -20,7 +20,7 @@ mergeAlertHistoryFromCloudEvents
 import {
 isCloudLoggedInEffective,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=38b284f5";
+} from "../cloud-sync.js?v=59113971";
 
 import {
 resolveAlertAuthFast,
@@ -49,7 +49,7 @@ markAlertsPullSuccess,
 warnAlertsPullThrottled,
 isAlertsPullInBackoff,
 broadcastAlertsRegistrySync
-} from "./debug.js?v=dee533c2";
+} from "./debug.js?v=5034eb05";
 
 import {
 runCloudOp,
@@ -65,11 +65,11 @@ clearAllAlertsFromCloud,
 fetchWithTimeout,
 softDeleteAlertViaRest,
 hintWorkerReloadAlerts
-} from "./worker-client.js?v=df446388";
+} from "./worker-client.js?v=13a7856f";
 
 import {
 isAlertsCloudDisabled
-} from "../supabase-usage-prefs.js?v=b3e12fad";
+} from "../supabase-usage-prefs.js?v=bc2ea7ac";
 
 function resolveAlertExchangeId(
 entry
@@ -2163,7 +2163,7 @@ return 0;
 
 try{
 const { ensureCloudLoginResolved } =
-await import("../cloud-sync.js?v=38b284f5");
+await import("../cloud-sync.js?v=59113971");
 
 await ensureCloudLoginResolved(
 8000

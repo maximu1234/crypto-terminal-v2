@@ -6,7 +6,7 @@ import struct
 import zlib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 ICON_DIR = ROOT / "assets" / "draw-toolbar-icons"
 SOURCE_DIR = ROOT / "icons"
 NAMES = ("arrow", "rectangle")
