@@ -19,7 +19,7 @@ applyTabletRsiChartOptions,
 SCREENER_PAGE_VISIBLE_BARS,
 SCREENER_PAGE_MAX_BARS,
 SCREENER_PAGE_HISTORY_REQUESTS
-} from "./chart-import.js?v=07a54463";
+} from "./chart-import.js?v=8b10d162";
 
 import {
 isIpadWebViewport
@@ -27,7 +27,7 @@ isIpadWebViewport
 
 import {
 loadMarketHistory
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
 
 import {
 calculateRSI,
@@ -36,12 +36,12 @@ alignRsiWithCandleTimes
 
 import {
 readStoredRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=d7ad43e7";
+} from "./indicators/rsi-pane.js?v=9b7180fc";
 
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=a0b26600";
+} from "./market-ws.js?v=97307820";
 
 import {
 ensureOhlcRollover,
@@ -50,7 +50,7 @@ lastOhlcBar,
 liveBarPeriodSec,
 paintCatchupLiveSeries,
 paintLiveOhlcSeries
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 subscribeOhlcSecondTick
@@ -65,7 +65,7 @@ createScreenerMacdChart,
 isScreenerHistogramOscillator,
 setScreenerAoData,
 setScreenerMacdData
-} from "./screener-widget-oscillator.js?v=b189da16";
+} from "./screener-widget-oscillator.js?v=ffe3acbc";
 
 import {
 shouldIgnoreTypingHotkey
@@ -1181,7 +1181,7 @@ const {
 mountWidgetTabletChart
 } =
 await import(
-"./tablet-widget-chart.js?v=25e417ee"
+"./tablet-widget-chart.js?v=564d5fbc"
 );
 
 if(

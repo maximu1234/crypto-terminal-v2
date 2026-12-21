@@ -13,11 +13,11 @@ FAVORITES_BY_EXCHANGE_KEY
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=eb4229df";
+} from "./cloud-sync.js?v=cf4682d2";
 
 import {
 EXCHANGE_CHANGED_EVENT
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
 
 import {
 seedWatchlistTfOnBlueFlag

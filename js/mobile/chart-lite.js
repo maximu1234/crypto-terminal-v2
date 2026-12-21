@@ -7,22 +7,22 @@ import {
   applyScreenerZoom,
   SCREENER_MAX_BARS,
   SCREENER_VISIBLE_BARS
-} from "../chart-import.js?v=07a54463";
+} from "../chart-import.js?v=8b10d162";
 import {
   loadMarketHistory
-} from "../market-api.js?v=794d6779";
+} from "../market-api.js?v=ed89620a";
 import {
   isDominanceSymbol
 } from "../dominance-series.js?v=bcc36c21";
 import {
   subscribeKline
-} from "../market-ws.js?v=a0b26600";
+} from "../market-ws.js?v=97307820";
 import {
   ensureOhlcRollover,
   ingestLiveOhlcKline,
   liveBarPeriodSec,
   paintLiveOhlcSeries
-} from "../chart/live-bar-roll.js?v=b31f3797";
+} from "../chart/live-bar-roll.js?v=fa7fb451";
 
 function waitFrames(n = 2) {
   return new Promise((resolve) => {

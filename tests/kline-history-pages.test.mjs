@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+chartHistoryNeedsReload,
+chartHistoryPriceSplit,
 klineGapFillEnds,
 klineHistoryPageEnds,
 klineTfToMs,
@@ -50,6 +52,40 @@ test("shouldFetchKlinePagesInParallel only for long history with gap 0", () => {
   assert.equal(shouldFetchKlinePagesInParallel(2, 0), false);
   assert.equal(shouldFetchKlinePagesInParallel(10, 0), true);
   assert.equal(shouldFetchKlinePagesInParallel(10, 80), false);
+});
+
+test("a hole or a price-scale tear asks for another history load", () => {
+  const start = 1_700_000_000;
+  const tight = Array.from({ length: 40 }, (_, i) => ({
+    time: start + i * 60,
+    open: 100,
+    high: 101,
+    low: 99,
+    close: 100 + (i % 3),
+    volume: 1
+  }));
+  assert.equal(chartHistoryNeedsReload(tight, "1"), false);
+
+  const holed = tight.map((row, i) => (
+    i < 20 ? row : { ...row, time: row.time + 60 * 40 }
+  ));
+  assert.equal(chartHistoryNeedsReload(holed, "1"), true);
+  assert.equal(chartHistoryNeedsReload(holed, "1", { gaps: false }), false);
+
+  const torn = tight.map((row, i) => (
+    i < 20
+      ? row
+      : { ...row, open: 0.04, high: 0.05, low: 0.03, close: 0.04 }
+  ));
+  assert.equal(chartHistoryPriceSplit(torn), true);
+  assert.equal(chartHistoryNeedsReload(torn, "1"), true);
+
+  const spike = tight.map((row, i) => (
+    i === 20
+      ? { ...row, open: 100, high: 400, low: 100, close: 380 }
+      : row
+  ));
+  assert.equal(chartHistoryPriceSplit(spike), false);
 });
 
 test("klineGapFillEnds ignores a tight series and names a hole", () => {

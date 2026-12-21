@@ -6,10 +6,10 @@ import {
   loadMarketSymbols,
   peekMarketSymbolsCache,
   buildMarketLists
-} from "../market-api.js?v=794d6779";
+} from "../market-api.js?v=ed89620a";
 import {
   fetchTickersInto
-} from "../tickers.js?v=29143545";
+} from "../tickers.js?v=4480d395";
 import {
   filterSymbolsByMinVolume,
   normalizeMinVolume,

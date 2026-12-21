@@ -19,11 +19,11 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=07a54463";
+} from "./chart-import.js?v=8b10d162";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=3a87593d";
+} from "./terminal/terminal-prefs.js?v=afe866d6";
 
 import {
 calculateRSI,
@@ -31,14 +31,19 @@ alignRsiWithCandleTimes
 } from "./indicators.js?v=85e28ecc";
 
 import {
+getActiveExchangeId,
 loadMarketHistory
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
+
+import {
+chartHistoryNeedsReload
+} from "./kline-history-pages.js?v=6406aee5";
 
 import {
 subscribeKline,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=a0b26600";
+} from "./market-ws.js?v=97307820";
 
 import {
 applyLiveOhlcBar,
@@ -46,7 +51,7 @@ applyLiveSeriesUpdate,
 ensureOhlcRollover,
 liveBarPeriodSec,
 paintCatchupLiveSeries
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 subscribeOhlcSecondTick
@@ -58,11 +63,11 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=e6b392e2";
+} from "./chart-widget-host.js?v=e2967ff5";
 
 import {
 createCellLowerPanes
-} from "./terminal-cell-lower-panes.js?v=a90885fe";
+} from "./terminal-cell-lower-panes.js?v=ad7b693c";
 
 function buildBodyHtml(
 showRsi
@@ -1632,12 +1637,67 @@ loadSeq
 return;
 }
 
-const loaded =
+let loaded =
 Array.isArray(
 raw
 )
 ? raw
 : [];
+
+const historyGaps =
+String(
+getActiveExchangeId() ||
+""
+).toLowerCase() !==
+"moex" &&
+!String(
+symbol
+).toUpperCase().endsWith(
+".D"
+);
+
+if(
+chartHistoryNeedsReload(
+loaded,
+tf,
+{
+gaps:
+historyGaps
+}
+)
+){
+const again =
+await loadMarketHistory(
+symbol,
+tf,
+historyRequests,
+{
+parallel:
+true,
+batchGapMs:
+viewportMode ===
+"coins"
+? 0
+: undefined
+}
+);
+if(
+!alive ||
+seq !==
+loadSeq
+){
+return;
+}
+if(
+Array.isArray(
+again
+) &&
+again.length
+){
+loaded =
+again;
+}
+}
 
 candles =
 loaded.length >

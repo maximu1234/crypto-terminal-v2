@@ -398,7 +398,9 @@ state =
 loadStateForSymbol(
 sym
 );
-refreshVolumeUi();
+refreshVolumeUi(
+true
+);
 dispatchChange();
 
 }
@@ -447,9 +449,135 @@ currentSymbolNorm
 
 }
 
+function commitPendingTradeVolume(
+symbol
+){
+
+const requested =
+normalizeSymbol(
+symbol
+);
+
+if(
+requested &&
+currentSymbolNorm &&
+requested !==
+currentSymbolNorm
+){
+return;
+}
+
+if(
+!ui
+){
+return;
+}
+
+const label =
+ui.labelEl;
+
+if(
+label instanceof HTMLInputElement &&
+!label.readOnly &&
+document.activeElement ===
+label
+){
+const next =
+normalizeSlotValue(
+label.value
+);
+if(
+next !==
+(
+state.slots[
+state.activeIndex
+] ??
+0
+)
+){
+state.slots[
+state.activeIndex
+] =
+next;
+persistCurrentSymbolState();
+dispatchChange();
+}
+}
+
+const focused =
+document.activeElement;
+
+if(
+!(
+focused instanceof HTMLInputElement
+) ||
+focused.type !==
+"number" ||
+!ui.dropdown?.contains(
+focused
+)
+){
+return;
+}
+
+const row =
+focused.closest(
+"[data-volume-slot]"
+);
+const index =
+Number(
+row?.dataset.volumeSlot
+);
+
+if(
+!Number.isInteger(
+index
+) ||
+index <
+0 ||
+index >=
+SLOT_COUNT
+){
+return;
+}
+
+const next =
+normalizeSlotValue(
+focused.value
+);
+
+if(
+next ===
+(
+state.slots[
+index
+] ??
+0
+) &&
+state.activeIndex ===
+index
+){
+return;
+}
+
+state.slots[
+index
+] =
+next;
+state.activeIndex =
+index;
+persistCurrentSymbolState();
+dispatchChange();
+
+}
+
 export function getActiveTradeVolumeUsdt(
 symbol
 ){
+
+commitPendingTradeVolume(
+symbol
+);
 
 if(
 symbol
@@ -724,7 +852,9 @@ volumeUsdt
 installPositionVolumeApplyListener();
 
 function renderTriggerLabel(
-labelEl
+labelEl,
+force =
+false
 ){
 
 if(
@@ -755,8 +885,14 @@ labelEl instanceof HTMLInputElement
 ){
 labelEl.readOnly =
 pnlHidden;
+if(
+force ||
+document.activeElement !==
+labelEl
+){
 labelEl.value =
 display;
+}
 return;
 }
 
@@ -829,7 +965,10 @@ input.blur();
 
 }
 
-function refreshVolumeUi(){
+function refreshVolumeUi(
+force =
+false
+){
 
 if(
 !ui
@@ -838,7 +977,8 @@ return;
 }
 
 renderTriggerLabel(
-ui.labelEl
+ui.labelEl,
+force
 );
 
 const rows =
@@ -872,6 +1012,11 @@ index
 return;
 }
 
+if(
+force ||
+document.activeElement !==
+input
+){
 input.value =
 String(
 state.slots[
@@ -879,6 +1024,7 @@ index
 ] ??
 0
 );
+}
 radio.checked =
 state.activeIndex ===
 index;

@@ -8,7 +8,7 @@ import {
 loadMarketHistory,
 loadMarketSymbols,
 buildMarketLists
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
 
 import {
 packCandles
@@ -780,7 +780,7 @@ try{
 scanWorker =
 new Worker(
 new URL(
-"./pattern-12-scan-worker.js?v=83b16ae7",
+"./pattern-12-scan-worker.js?v=f2f4507d",
 import.meta.url
 ),
 {

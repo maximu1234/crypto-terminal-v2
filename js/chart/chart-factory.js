@@ -26,7 +26,7 @@ registerCandleSeries
 
 import {
 liveBarPeriodSec
-} from "./live-bar-roll.js?v=b31f3797";
+} from "./live-bar-roll.js?v=fa7fb451";
 
 import {
 withChartLocalTime
@@ -345,12 +345,12 @@ restoreScreenerViewport,
 applyScreenerZoom,
 tfPeriodSec,
 rsiPlotTimeOffsetSec
-} from "./chart-viewport.js?v=1a014b72";
+} from "./chart-viewport.js?v=3b41adb3";
 
 import {
 copyVisibleTimeRange,
 tfPeriodSec
-} from "./chart-viewport.js?v=1a014b72";
+} from "./chart-viewport.js?v=3b41adb3";
 
 
 
@@ -1760,7 +1760,7 @@ lineEl.classList.remove(
 export {
 linkChartsCrosshair,
 mountWidgetStackCrosshair
-} from "./chart-crosshair-link.js?v=82f8b113";
+} from "./chart-crosshair-link.js?v=4a9107cd";
 
 
 

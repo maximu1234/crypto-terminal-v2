@@ -1,13 +1,13 @@
 import {
 getBybitWsUrl,
 rotateBybitWsEndpoint
-} from "./bybit-fetch.js?v=66362fec";
+} from "./bybit-fetch.js?v=bd195131";
 
 import {
 collectKlineRows,
 queueKlineByTime,
 takeQueuedKlinesSorted
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 planPublicTopicLiveness

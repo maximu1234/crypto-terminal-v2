@@ -4,10 +4,13 @@
  */
 import {
   getActiveExchangeId
-} from "../market-api.js?v=794d6779";
+} from "../market-api.js?v=ed89620a";
 import {
   subscribeKline
-} from "../market-ws.js?v=a0b26600";
+} from "../market-ws.js?v=97307820";
+import {
+  largestKlineGapBars
+} from "../kline-history-pages.js?v=6406aee5";
 
 let active = false;
 let cacheKey = "";
@@ -213,13 +216,44 @@ export function lastOhlcClose(candles) {
   return null;
 }
 
-export async function ensureBtcQuoteCandles(host) {
+export function forgetBtcQuoteCandles() {
+  cacheKey = "";
+  btcCandles = [];
+  btcByTime = new Map();
+}
+
+/** BTC-ряд покрывает самую старую свечу монеты и сам без широкой дыры. */
+export function btcQuoteCoversCandles(candles, tf) {
+  if (!btcCandles.length || !Array.isArray(candles) || !candles.length) {
+    return false;
+  }
+  let first = Infinity;
+  for (const bar of candles) {
+    const time = Number(bar?.time);
+    if (Number.isFinite(time) && time < first) {
+      first = time;
+    }
+  }
+  if (!Number.isFinite(first) || btcCandles[0].time > first) {
+    return false;
+  }
+  return largestKlineGapBars(btcCandles, tf) <= 3;
+}
+
+export async function ensureBtcQuoteCandles(host, options = {}) {
   const tf = String(host?.currentTF || "60");
   const ex = String(
     host?.getActiveExchangeId?.() || getActiveExchangeId() || "bybit"
   ).toLowerCase();
   const key = `${ex}|${tf}`;
-  if (cacheKey === key && btcCandles.length) {
+  const coverFrom = Number(options.coverFrom);
+  const cacheOk =
+    options.force !== true &&
+    cacheKey === key &&
+    btcCandles.length &&
+    largestKlineGapBars(btcCandles, tf) <= 3 &&
+    (!Number.isFinite(coverFrom) || btcCandles[0].time <= coverFrom);
+  if (cacheOk) {
     return true;
   }
   const requests = Math.max(
@@ -235,11 +269,53 @@ export async function ensureBtcQuoteCandles(host) {
   } catch {
     rows = [];
   }
+  if (
+    Array.isArray(rows) &&
+    rows.some(isOhlc) &&
+    largestKlineGapBars(rows, tf) > 3
+  ) {
+    try {
+      const again = await host.loadMarketHistory("BTCUSDT", tf, requests, {
+        parallel: true,
+        batchGapMs: 0
+      });
+      if (Array.isArray(again) && again.some(isOhlc)) {
+        rows = again;
+      }
+    } catch {
+      /* оставляем первый ряд */
+    }
+  }
+  if (
+    Number.isFinite(coverFrom) &&
+    Array.isArray(rows) &&
+    rows.length &&
+    Number(rows[0]?.time) > coverFrom
+  ) {
+    try {
+      const older = await host.loadMarketHistory("BTCUSDT", tf, requests, {
+        parallel: true,
+        batchGapMs: 0,
+        endMs: Number(rows[0].time) * 1000 - 1
+      });
+      if (Array.isArray(older) && older.length) {
+        rows = older.concat(rows);
+      }
+    } catch {
+      /* покрытие доберём при следующей проверке */
+    }
+  }
   if (!Array.isArray(rows) || !rows.some(isOhlc)) {
     return false;
   }
+  const byTime = new Map();
+  for (const bar of rows) {
+    if (isOhlc(bar)) {
+      byTime.set(bar.time, bar);
+    }
+  }
   cacheKey = key;
-  indexBtc(rows);
+  indexBtc(Array.from(byTime.values()));
   return true;
 }
 

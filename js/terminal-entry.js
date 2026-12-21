@@ -7,7 +7,7 @@
  */
 import {
 jsUrl
-} from "./asset-manifest.js?v=4992b567";
+} from "./asset-manifest.js?v=18051157";
 
 await import(
 jsUrl(

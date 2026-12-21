@@ -30,7 +30,7 @@ markerForExecutionSide
 
 import {
 diaryFetchKlineBatch
-} from "./chart-klines.js?v=65b8f9fe";
+} from "./chart-klines.js?v=ab3d36bb";
 
 export const DIARY_CHART_TFS =
 Object.freeze([

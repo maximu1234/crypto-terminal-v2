@@ -11,6 +11,7 @@ import {
 } from "../js/terminal-dom/order-rules.js";
 import {
   applyChartLevelPrice,
+  chartLevelsFromAlerts,
   chartLevelsFromDrawings,
   moveChartLevelOnTools
 } from "../js/terminal-dom/chart-levels.js";
@@ -127,6 +128,15 @@ test("book drag snaps to the row boundary of the current scale and writes that p
   const drawings = [line, other, { id: "trend", type: "trendline", price: 80 }];
   assert.deepEqual(chartLevelsFromDrawings(drawings, true), []);
   assert.deepEqual(chartLevelsFromDrawings(drawings, false).map((level) => level.id), ["line", "other"]);
+  assert.deepEqual(
+    chartLevelsFromAlerts([
+      { id: "a1", symbol: "BTCUSDT.P", price: 101 },
+      { id: "a2", symbol: "ETHUSDT.P", price: 50 },
+      { id: "rsi", symbol: "BTCUSDT.P", price: 70, source: "rsi" },
+      { id: "bad", symbol: "BTCUSDT.P", price: 0 }
+    ], "btcusdt").map((level) => [level.id, level.price, level.locked, level.dash]),
+    [["alert:a1", 101, true, true]]
+  );
 
   const price = Number(formatUnits(units, 2));
   const applied = applyChartLevelPrice(drawings, "line", price);

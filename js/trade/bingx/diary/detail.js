@@ -3,7 +3,7 @@
  */
 import {
   getActiveExchangeId
-} from "../../../market-api.js?v=794d6779";
+} from "../../../market-api.js?v=ed89620a";
 
 import {
   dayKeyFromMs,

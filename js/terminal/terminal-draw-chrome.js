@@ -1,13 +1,13 @@
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "../market-api.js?v=794d6779";
+} from "../market-api.js?v=ed89620a";
 
 import {
 positionTabletProbeCrosshair,
 hideTabletProbeCrosshair,
 isTabletChartViewport
-} from "../chart-import.js?v=07a54463";
+} from "../chart-import.js?v=8b10d162";
 
 import {
 TERMINAL_VISIBLE_BARS,
@@ -16,15 +16,15 @@ terminalHistoryInitialRequests
 
 import {
 quoteCandlesToBtc
-} from "../chart/btc-quote.js?v=acf98365";
+} from "../chart/btc-quote.js?v=3d0f7e12";
 
 import {
 isTerminalPrimaryCellActive
-} from "../terminal-multi-chart.js?v=94aa1b9d";
+} from "../terminal-multi-chart.js?v=e57536d3";
 
 import {
 mountChartSymbolFullName
-} from "../symbol-display-name.js?v=09b56eeb";
+} from "../symbol-display-name.js?v=062caf70";
 
 import {
 perfMark,
@@ -37,13 +37,13 @@ isTradePage
 
 import {
 attachTerminalChartDrawings
-} from "../terminal-dom/chart-levels.js?v=60e0b109";
+} from "../terminal-dom/chart-levels.js?v=beb0bda2";
 
 import {
 buildChartDisplayCandles,
 settleCoinsChartViewport,
 scheduleResizeCharts
-} from "./terminal-chart-layout.js?v=35aac32e";
+} from "./terminal-chart-layout.js?v=44765c23";
 
 import {
 suppressTerminalHistoryLazyLoad
@@ -68,13 +68,13 @@ const {
 initWidgetDrawings
 } =
 await import(
-"../chart-widget-host.js?v=e6b392e2"
+"../chart-widget-host.js?v=e2967ff5"
 );
 const {
 initChartIndicators
 } =
 await import(
-"../chart-indicators.js?v=6178607b"
+"../chart-indicators.js?v=9fcedcb4"
 );
 const {
 createPattern12EarlyT3Indicator
@@ -227,7 +227,7 @@ deps.drawingTools?.getTool?.() ??
 );
 
 void import(
-"../price-alert-ui.js?v=4e82c930"
+"../price-alert-ui.js?v=5197c8be"
 ).then(
 ({
 mountPriceAlertUi
@@ -1094,7 +1094,7 @@ const {
 createTradePlusMenuHandler
 } =
 await import(
-"../trade-order-plus-ui.js?v=44c23072"
+"../trade-order-plus-ui.js?v=c4729321"
 );
 
 tradePlusHandler =
@@ -1125,7 +1125,7 @@ const {
 mountPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=4e82c930"
+"../price-alert-ui.js?v=5197c8be"
 );
 
 let disposeAlertUi =
@@ -1185,7 +1185,7 @@ const {
 mountPriceAlertUi: mountRsiPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=4e82c930"
+"../price-alert-ui.js?v=5197c8be"
 );
 
 mountRsiPriceAlertUi(

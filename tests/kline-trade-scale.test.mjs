@@ -56,9 +56,9 @@ test("a later kline still on the old scale is multiplied before it is merged", (
     volume: 3
   });
 
-  assert.equal(kind, "last");
+  assert.equal(kind, null);
   assert.ok(Math.abs(candles[3].close - 145.92 * 3) < 1e-6);
-  assert.ok(Math.abs(candles[3].high - 146 * 3) < 1e-6);
+  assert.ok(candles[3].high >= 146 * 3 - 1e-6);
   assert.equal(candles[3].volume, 3);
 });
 

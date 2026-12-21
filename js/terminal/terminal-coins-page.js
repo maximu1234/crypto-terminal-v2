@@ -6,7 +6,7 @@ isTerminalReplayActive
 import {
 activeGridStyleDelegate,
 pickToolOnActiveCell
-} from "../terminal-multi-chart.js?v=94aa1b9d";
+} from "../terminal-multi-chart.js?v=e57536d3";
 
 import {
 btcQuoteButtonLabel,
@@ -16,7 +16,7 @@ lastOhlcClose,
 quoteCandlesToBtc,
 setBtcQuoteActive,
 syncBtcQuoteLive
-} from "../chart/btc-quote.js?v=acf98365";
+} from "../chart/btc-quote.js?v=3d0f7e12";
 
 /**
  * Closure slice. `host` is the surrounding function's bindings.
@@ -4488,7 +4488,7 @@ if(
 ){
 host.terminalAlgoEarlyT3ListMod =
 await import(
-"../algo-trading/terminal-early-t3-list.js?v=d230192d"
+"../algo-trading/terminal-early-t3-list.js?v=bbf741a2"
 );
 }
 host.terminalAlgoEarlyT3ListMod.mountTerminalAlgoEarlyT3List();

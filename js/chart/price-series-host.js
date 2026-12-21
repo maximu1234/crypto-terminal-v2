@@ -35,7 +35,7 @@ seriesBarClose
 
 import {
 mergeLiveBarIntoDisplay
-} from "./live-bar-roll.js?v=b31f3797";
+} from "./live-bar-roll.js?v=fa7fb451";
 
 import {
 runWithPreservedVisibleLogicalRange

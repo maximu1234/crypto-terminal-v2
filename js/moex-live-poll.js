@@ -7,7 +7,7 @@ toMoexSymbol
 
 import {
 liveBarPeriodSec
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 export const MOEX_POLL_MS =
 8000;

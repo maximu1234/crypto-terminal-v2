@@ -8,14 +8,14 @@ import {
   removeAlert,
   formatAlertTicker,
   formatTfLabel
-} from "../alerts.js?v=3f0f1a2c";
+} from "../alerts.js?v=05d11646";
 import {
   initAlertsCloudSync,
   getTelegramChatId
-} from "../alerts-cloud-sync.js?v=c2cb5fab";
+} from "../alerts-cloud-sync.js?v=50f3d8f9";
 import {
   isCloudLoggedIn
-} from "../cloud-sync.js?v=eb4229df";
+} from "../cloud-sync.js?v=cf4682d2";
 
 export async function initMobileAlertsLite() {
   initAlertsCloudSync();

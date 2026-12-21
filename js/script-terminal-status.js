@@ -6,11 +6,11 @@ import {
 getScriptScanNextRunAt,
 isScriptScanBackgroundRunning,
 SCRIPT_SCAN_BG_EVENT
-} from "./script-scan-background.js?v=b5a8e8b0";
+} from "./script-scan-background.js?v=29e6c530";
 
 import {
 loadScriptPageState
-} from "./script-page-storage.js?v=c8e882ac";
+} from "./script-page-storage.js?v=f35c45ac";
 
 import {
 isTerminalPage

@@ -10,7 +10,7 @@ upsertTradePositionInCache
 
 import {
 getActiveTradeVolumeUsdt
-} from "./volume-presets.js?v=8ef98341";
+} from "./volume-presets.js?v=df2d1a48";
 
 import {
 applyAutoStopsAfterEntry,
@@ -39,7 +39,7 @@ getTradeConfig
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=0cda0290";
+} from "./chart-execution-markers.js?v=8ceb45ac";
 
 const REFRESH_MS =
 1500;

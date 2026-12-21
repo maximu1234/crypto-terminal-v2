@@ -31,6 +31,9 @@ export function createMarketHub() {
   let snapshotTimer = 0;
   let pingTimer = 0;
   let connectPromise = null;
+  let depthResyncAt = 0;
+  let browserResyncAt = 0;
+  let depthHold = false;
   const status = { text: "старт" };
 
   function normalize(symbol) {
@@ -171,7 +174,7 @@ export function createMarketHub() {
 
   function syncDesktopDepth() {
     const api = desktopDepthApi();
-    if (!api) return;
+    if (!api || depthHold) return;
     bindDesktopDepth();
     const symbols = stopped ? [] : [...foreground];
     if (typeof api.setSymbols === "function") {
@@ -179,6 +182,49 @@ export function createMarketHub() {
       return;
     }
     void api.setSymbol(symbols.length === 1 ? symbols[0] : "");
+  }
+
+  async function resyncDesktopDepth() {
+    const api = desktopDepthApi();
+    if (!api || stopped || depthHold) return;
+    const now = Date.now();
+    if (now - depthResyncAt < 4000) return;
+    depthResyncAt = now;
+    depthHold = true;
+    try {
+      if (typeof api.setSymbols === "function") {
+        await api.setSymbols([]);
+      } else {
+        await api.setSymbol("");
+      }
+    } catch (error) {
+      console.warn("[terminal-dom]", error?.message || error);
+    } finally {
+      depthHold = false;
+      if (!stopped) syncDesktopDepth();
+    }
+  }
+
+  function resyncBrowserBooks(symbols) {
+    if (!socket || socket.readyState !== WebSocket.OPEN) return;
+    const now = Date.now();
+    if (now - browserResyncAt < 1500) return;
+    browserResyncAt = now;
+    for (const symbol of symbols) {
+      const topic = `orderbook.1000.${symbol}`;
+      sendOp(socket, "unsubscribe", [topic]);
+      sendOp(socket, "subscribe", [topic]);
+    }
+  }
+
+  function requestBookResync(symbols) {
+    const names = [...new Set((symbols || []).filter(Boolean))];
+    if (!names.length || stopped) return;
+    if (desktopDepthApi()) {
+      void resyncDesktopDepth();
+      return;
+    }
+    resyncBrowserBooks(names);
   }
 
   function connect(gen) {
@@ -300,6 +346,7 @@ export function createMarketHub() {
       const snapshot = root.type === "snapshot";
       if (snapshot) engine.applyBookSnapshot(updateId, bids, asks);
       else engine.applyBookDelta(updateId, bids, asks);
+      if (!engine.bookReady) engine.askBookRefresh();
       return;
     }
 
@@ -345,13 +392,21 @@ export function createMarketHub() {
         ready += 1;
       }
     }
-    if (socket && socket.readyState === WebSocket.OPEN) {
-      for (const symbol of refresh) {
-        const topic = `orderbook.1000.${symbol}`;
-        sendOp(socket, "unsubscribe", [topic]);
-        sendOp(socket, "subscribe", [topic]);
+    const waiting = [];
+    const now = Date.now();
+    for (const engine of engines.values()) {
+      if (!foreground.has(engine.session.symbol)) continue;
+      const frame = engine.session.frame;
+      if (frame?.missing) continue;
+      if (frame?.bookReady) {
+        engine.notReadySince = 0;
+        continue;
       }
+      if (!engine.notReadySince) engine.notReadySince = now;
+      if (now - engine.notReadySince >= 2500) waiting.push(engine.session.symbol);
     }
+    if (refresh.length) requestBookResync(refresh);
+    else if (waiting.length) requestBookResync(waiting);
     if (ready > 0) status.text = "Bybit · онлайн";
   }
 
@@ -463,6 +518,7 @@ function createEngine(symbol) {
     snapshotInFlight: false,
     filtersLoaded: false,
     bookReady: false,
+    notReadySince: 0,
     account: emptyAccount(),
     needsHistory() {
       return !filtersLoaded;
@@ -534,7 +590,10 @@ function createEngine(symbol) {
       dirty = true;
     },
     applyBookDelta(updateId, bidRows, askRows) {
-      if (!bookReady) return;
+      if (!bookReady) {
+        engine.askBookRefresh();
+        return;
+      }
       if (syncedU !== 0 && updateId !== syncedU + 1) {
         engine.askBookRefresh();
         return;

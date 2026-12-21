@@ -7,12 +7,12 @@ cacheStorageKey,
 getStatsJobState,
 startStatsBackgroundRefresh,
 resumeStatsBackgroundJob
-} from "./statistics-background.js?v=68e53ab8";
+} from "./statistics-background.js?v=872879df";
 
 import {
 getActiveExchangeDefinition,
 EXCHANGE_CHANGED_EVENT
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
 
 const statusEl =
 document.getElementById(

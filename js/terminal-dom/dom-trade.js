@@ -2,14 +2,14 @@
  * Жест и вид заявки — из стакана. На Bybit уходит тот же путь,
  * что у графика Терминала: placeOrder, openPosition, trading-stop.
  */
-import { openWidgetMarketPosition } from "../trade/bybit/market-entry.js?v=a3b0db0a";
+import { openWidgetMarketPosition } from "../trade/bybit/market-entry.js?v=56ef9e1d";
 import {
   getCachedPosition,
   listCachedPositionsForSymbol,
   removeTradePositionFromCache,
   upsertTradePositionInCache
 } from "../trade/bybit/positions-cache.js?v=bb80aa1a";
-import { listCachedOpenOrders } from "../trade/bybit/chart-orders.js?v=3780a142";
+import { listCachedOpenOrders } from "../trade/bybit/chart-orders.js?v=9ff58b88";
 import {
   formatUnits,
   parsePriceUnits,

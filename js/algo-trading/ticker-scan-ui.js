@@ -5,7 +5,7 @@ import {
 scanAlgoTickersByWinRate,
 normalizeAlgoScanTf,
 ALGO_TICKER_SCAN_TF
-} from "./ticker-scanner.js?v=44ec3416";
+} from "./ticker-scanner.js?v=30c36994";
 
 import {
 ALGO_FLAG_LONG_5M,
@@ -17,11 +17,11 @@ replaceAlgoTickerFlagList
 
 import {
 mountAlgoStrategyUniverseUi
-} from "./strategy-universe-ui.js?v=7ddb4482";
+} from "./strategy-universe-ui.js?v=1fe0af20";
 
 import {
 mountAlgoStrategyParamOptimizeUniverseUi
-} from "./strategy-param-optimize-universe-ui.js?v=7918a0da";
+} from "./strategy-param-optimize-universe-ui.js?v=970fc43a";
 
 /**
  * @param {{

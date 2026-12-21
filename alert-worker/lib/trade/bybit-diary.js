@@ -214,13 +214,23 @@ export function matchTradeExecutions(trade, allExecutions) {
   };
 }
 
-async function fetchClosedPnlPaged(startTime, endTime, symbolFilter) {
+function closedPnlRequestLimit(options) {
+  const raw = Number(options?.limit);
+  if (!Number.isFinite(raw) || raw <= 0) {
+    return 0;
+  }
+  return Math.min(100, Math.floor(raw));
+}
+
+async function fetchClosedPnlPaged(startTime, endTime, symbolFilter, limit = 0) {
   const trades = [];
   let cursor = "";
+  const requestLimit = closedPnlRequestLimit({ limit });
+  const pageLimit = requestLimit || 100;
   for (let page = 0; page < PAGE_LIMIT; page += 1) {
     const query = {
       category: "linear",
-      limit: "100"
+      limit: String(pageLimit)
     };
     if (startTime != null) {
       query.startTime = String(startTime);
@@ -250,13 +260,56 @@ async function fetchClosedPnlPaged(startTime, endTime, symbolFilter) {
         }
       }
     }
+    if (requestLimit && trades.length >= requestLimit) {
+      break;
+    }
     const next = result.data?.result?.nextPageCursor;
     if (!next || next === cursor) {
       break;
     }
     cursor = next;
   }
-  return { ok: true, trades };
+  return {
+    ok: true,
+    trades: requestLimit ? trades.slice(0, requestLimit) : trades
+  };
+}
+
+async function fetchRecentClosedPnl(limit, endTime, symbolFilter) {
+  const endMs = endTime != null ? Number(endTime) : Date.now();
+  const lookbackMs = 90 * 24 * 60 * 60 * 1000;
+  const oldest = Math.max(0, endMs - lookbackMs);
+  const merged = [];
+  const seen = new Set();
+  let cursorEnd = endMs;
+
+  while (merged.length < limit && cursorEnd > oldest) {
+    const cursorStart = Math.max(oldest, cursorEnd - QUERY_MAX_MS);
+    const result = await fetchClosedPnlPaged(
+      cursorStart,
+      cursorEnd,
+      symbolFilter,
+      limit
+    );
+    if (!result.ok) {
+      if (merged.length) {
+        break;
+      }
+      return result;
+    }
+    for (const trade of result.trades || []) {
+      const key = tradeKey(trade);
+      if (seen.has(key)) {
+        continue;
+      }
+      seen.add(key);
+      merged.push(trade);
+    }
+    cursorEnd = cursorStart;
+  }
+
+  merged.sort((a, b) => b.closeTimeMs - a.closeTimeMs);
+  return { ok: true, trades: merged.slice(0, limit) };
 }
 
 async function mapPool(items, concurrency, mapper) {
@@ -278,15 +331,27 @@ export async function getClosedPnlHistory(options = {}) {
   const startTime = options.startTime != null ? Number(options.startTime) : null;
   const endTime = options.endTime != null ? Number(options.endTime) : null;
   const symbolFilter = stripSymbol(options.symbol) || "";
+  const requestLimit = closedPnlRequestLimit(options);
   const paged = (from, to) =>
-    fetchClosedPnlPaged(from, to, symbolFilter || null);
+    fetchClosedPnlPaged(from, to, symbolFilter || null, requestLimit);
+
+  if (requestLimit && startTime == null) {
+    return fetchRecentClosedPnl(requestLimit, endTime, symbolFilter || null);
+  }
 
   if (
     startTime == null ||
     endTime == null ||
     endTime - startTime <= QUERY_MAX_MS
   ) {
-    return paged(startTime, endTime);
+    const page = await paged(startTime, endTime);
+    if (!page.ok || !requestLimit) {
+      return page;
+    }
+    return {
+      ...page,
+      trades: (page.trades || []).slice(0, requestLimit)
+    };
   }
 
   const chunks = chunkTimeRange(startTime, endTime);

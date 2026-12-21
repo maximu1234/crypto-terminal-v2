@@ -5,7 +5,7 @@
  */
 import {
   rsiTouchFlipChartDays
-} from "./rsi-touch-flip-mtf.js?v=b1aba0fa";
+} from "./rsi-touch-flip-mtf.js?v=9ae3b25e";
 import {
   RSI_TOUCH_FLIP_TF_OPTIONS
 } from "./rsi-touch-flip-prefs.js?v=da36fb6c";

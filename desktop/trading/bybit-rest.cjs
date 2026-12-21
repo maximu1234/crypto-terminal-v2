@@ -2655,6 +2655,34 @@ const BYBIT_QUERY_MAX_MS =
 60 *
 1000;
 
+function closedPnlRequestLimit(
+options
+){
+
+const raw =
+Number(
+options?.limit
+);
+
+if(
+!Number.isFinite(
+raw
+) ||
+raw <=
+0
+){
+return 0;
+}
+
+return Math.min(
+100,
+Math.floor(
+raw
+)
+);
+
+}
+
 function chunkTimeRange(
 startMs,
 endMs,
@@ -2965,6 +2993,13 @@ const symbolFilter =
 stripSymbolSuffix(
 pagedOptions.symbol
 );
+const requestLimit =
+closedPnlRequestLimit(
+pagedOptions
+);
+const pageLimit =
+requestLimit ||
+100;
 
 for(
 let page =
@@ -2979,7 +3014,9 @@ const query =
 category:
 "linear",
 limit:
-"100"
+String(
+pageLimit
+)
 };
 
 if(
@@ -3072,6 +3109,14 @@ mapped
 
 }
 
+if(
+requestLimit &&
+trades.length >=
+requestLimit
+){
+break;
+}
+
 const next =
 result.data?.result?.nextPageCursor;
 
@@ -3091,7 +3136,138 @@ next;
 return {
 ok:
 true,
-trades
+trades:
+requestLimit
+? trades.slice(
+0,
+requestLimit
+)
+: trades
+};
+
+}
+
+async function fetchRecentClosedPnl(
+limit,
+endTime,
+executions,
+pagedOpts
+){
+
+const endMs =
+endTime !=
+null
+? Number(
+endTime
+)
+: Date.now();
+const lookbackMs =
+90 *
+24 *
+60 *
+60 *
+1000;
+const oldest =
+Math.max(
+0,
+endMs -
+lookbackMs
+);
+const merged =
+[];
+const seen =
+new Set();
+let cursorEnd =
+endMs;
+
+while(
+merged.length <
+limit &&
+cursorEnd >
+oldest
+){
+
+const cursorStart =
+Math.max(
+oldest,
+cursorEnd -
+BYBIT_QUERY_MAX_MS
+);
+const result =
+await fetchClosedPnlPaged(
+cursorStart,
+cursorEnd,
+executions,
+{
+...pagedOpts,
+limit
+}
+);
+
+if(
+!result.ok
+){
+
+if(
+merged.length
+){
+break;
+}
+
+return result;
+
+}
+
+for(
+const trade of
+result.trades ||
+[]
+){
+
+const key =
+tradeHistoryKey(
+trade
+);
+
+if(
+seen.has(
+key
+)
+){
+continue;
+}
+
+seen.add(
+key
+);
+merged.push(
+trade
+);
+
+}
+
+cursorEnd =
+cursorStart;
+
+}
+
+merged.sort(
+(
+a,
+b
+)=>
+b.closeTimeMs -
+a.closeTimeMs
+);
+
+return {
+ok:
+true,
+trades:
+merged.slice(
+0,
+limit
+)
 };
 
 }
@@ -3253,13 +3429,29 @@ const symbolFilter =
 stripSymbolSuffix(
 options.symbol
 );
+const requestLimit =
+closedPnlRequestLimit(
+options
+);
 const pagedOpts =
+{
+...(
 symbolFilter
 ? {
 symbol:
 symbolFilter
 }
-: {};
+: {}
+),
+...(
+requestLimit
+? {
+limit:
+requestLimit
+}
+: {}
+)
+};
 
 const execLookbackMs =
 EXEC_HISTORY_MAX_LOOKBACK_MS;
@@ -3307,6 +3499,19 @@ execResult.executions
 : [];
 
 if(
+requestLimit &&
+startTime ==
+null
+){
+return fetchRecentClosedPnl(
+requestLimit,
+endTime,
+executions,
+pagedOpts
+);
+}
+
+if(
 startTime ==
 null ||
 endTime ==
@@ -3315,12 +3520,32 @@ endTime -
 startTime <=
 BYBIT_QUERY_MAX_MS
 ){
-return fetchClosedPnlPaged(
+const page =
+await fetchClosedPnlPaged(
 startTime,
 endTime,
 executions,
 pagedOpts
 );
+
+if(
+!page.ok ||
+!requestLimit
+){
+return page;
+}
+
+return {
+...page,
+trades:
+(
+page.trades ||
+[]
+).slice(
+0,
+requestLimit
+)
+};
 
 }
 
@@ -3850,67 +4075,35 @@ const decimals =
 decimalsFromStep(
 rules.qtyStep
 );
-const stepsFloor =
+const floorQty =
 Math.floor(
-raw /
+(
+raw +
+1e-12
+) /
 step
-);
-const stepsCeil =
-Math.ceil(
-raw /
-step
-);
-const candidates =
-[];
-
-if(
-stepsFloor >
-0
-){
-candidates.push(
-stepsFloor *
-step
-);
-}
-
-if(
-stepsCeil >
-0
-){
-candidates.push(
-stepsCeil *
-step
-);
-}
-
-if(
-min >
-0
-){
-candidates.push(
-min
-);
-}
-
-let bestQty =
-0;
-let bestDiff =
-Infinity;
-
-for(
-const qty of candidates
-){
-if(
-qty <
-min
-){
-continue;
-}
-
+) *
+step;
 const maxQty =
 Number(
 rules?.maxOrderQty
 );
+const minNotional =
+Number(
+rules?.minNotionalValue
+);
+
+if(
+!(
+floorQty >
+0
+) ||
+floorQty +
+1e-12 <
+min
+){
+return null;
+}
 
 if(
 Number.isFinite(
@@ -3918,42 +4111,28 @@ maxQty
 ) &&
 maxQty >
 0 &&
-qty >
+floorQty >
 maxQty
 ){
-continue;
-}
-
-const notional =
-qty *
-p;
-const diff =
-Math.abs(
-notional -
-vol
-);
-
-if(
-diff <
-bestDiff
-){
-bestDiff =
-diff;
-bestQty =
-qty;
-}
-
+return null;
 }
 
 if(
-bestQty <=
-0
+Number.isFinite(
+minNotional
+) &&
+minNotional >
+0 &&
+floorQty *
+p +
+1e-9 <
+minNotional
 ){
 return null;
 }
 
 return formatQtyValue(
-bestQty,
+floorQty,
 decimals
 );
 }
@@ -3997,6 +4176,100 @@ return raw.toFixed(
 return raw.toFixed(
 6
 );
+}
+
+function minimumOrderUsdt(
+price,
+rules
+){
+
+const p =
+Number(
+price
+);
+const step =
+Number(
+rules?.qtyStep
+);
+const minQty =
+Number(
+rules?.minOrderQty
+);
+let qty =
+Number.isFinite(
+minQty
+) &&
+minQty >
+0
+? minQty
+: step;
+const minNotional =
+Number(
+rules?.minNotionalValue
+);
+
+if(
+!(
+p >
+0
+) ||
+!(
+qty >
+0
+)
+){
+return 0;
+}
+
+if(
+Number.isFinite(
+minNotional
+) &&
+minNotional >
+0 &&
+qty *
+p <
+minNotional &&
+step >
+0
+){
+qty =
+Math.ceil(
+(
+minNotional /
+p
+) /
+step -
+1e-12
+) *
+step;
+}
+
+return qty *
+p;
+
+}
+
+function volumeTooSmallMessage(
+symbol,
+price,
+rules
+){
+
+const minUsdt =
+minimumOrderUsdt(
+price,
+rules
+);
+
+if(
+minUsdt >
+0
+){
+return `Минимальный объём для ${symbol} сейчас ${minUsdt.toFixed(2)} USDT`;
+}
+
+return "Объём меньше минимального для этой монеты";
 
 }
 
@@ -4161,6 +4434,9 @@ minOrderQty:
 lot.minOrderQty ||
 lot.qtyStep ||
 "0.001",
+minNotionalValue:
+lot.minNotionalValue ||
+null,
 maxOrderQty:
 lot.maxOrderQty,
 maxLeverage:
@@ -4474,7 +4750,11 @@ return {
 ok:
 false,
 message:
-"Volume too small"
+volumeTooSmallMessage(
+sym,
+price,
+rules
+)
 };
 }
 
@@ -6679,7 +6959,11 @@ return {
 ok:
 false,
 message:
-"Volume too small"
+volumeTooSmallMessage(
+sym,
+refPrice,
+rules
+)
 };
 }
 
@@ -7870,5 +8154,6 @@ getSymbolPositionSettings,
 applySymbolPositionSettings,
 getSpotHolding,
 placeSpotMarketOrder,
-spotHoldingFromCoin
+spotHoldingFromCoin,
+qtyFromVolumeUsdt
 };

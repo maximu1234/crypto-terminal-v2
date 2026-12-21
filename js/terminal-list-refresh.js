@@ -5,11 +5,11 @@ import {
 readCoinsPrefs,
 writeCoinsPrefs,
 normalizeListRefreshMs
-} from "./terminal/terminal-prefs.js?v=3a87593d";
+} from "./terminal/terminal-prefs.js?v=afe866d6";
 
 import {
 setTickerPollInterval
-} from "./tickers.js?v=29143545";
+} from "./tickers.js?v=4480d395";
 
 export const COINS_LIST_REFRESH_OPTIONS =
 [

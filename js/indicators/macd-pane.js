@@ -8,7 +8,7 @@ linkPairedChartTimeScales,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars
-} from "../chart-import.js?v=07a54463";
+} from "../chart-import.js?v=8b10d162";
 
 import {
 calculateMacd,
@@ -41,7 +41,7 @@ isCoinsPaneHeightDrag
 
 import {
 syncPaneViewportAfterData
-} from "./indicator-pane-viewport.js?v=62dad403";
+} from "./indicator-pane-viewport.js?v=c5c1b1d4";
 
 export const MACD_PANE_ID =
 "macd";

@@ -6,7 +6,7 @@
  */
 import {
 quoteLiveBar
-} from "./chart/btc-quote.js?v=acf98365";
+} from "./chart/btc-quote.js?v=3d0f7e12";
 
 import {
 loadMarketHistory,
@@ -20,7 +20,7 @@ getActiveExchangeMarkets,
 getActiveExchangeId,
 getActiveExchangeDefinition,
 EXCHANGE_CHANGED_EVENT
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
 
 import {
 peekHistoryCache,
@@ -36,7 +36,7 @@ slowHistoryPageLimit
 
 import {
 clearBybitNetworkIssue
-} from "./bybit-network-ui.js?v=11df538e";
+} from "./bybit-network-ui.js?v=29140dce";
 
 import {
 openChromeSurface
@@ -44,12 +44,12 @@ openChromeSurface
 
 import {
 resolveUrlExchangeDeepLink
-} from "./alert-deep-link-exchange.js?v=fa8fe289";
+} from "./alert-deep-link-exchange.js?v=d954aac4";
 
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=d7ad43e7";
+} from "./indicators/rsi-pane.js?v=9b7180fc";
 
 import {
 buildChartRsiPoints
@@ -70,18 +70,18 @@ seedWatchlistTfOnBlueFlag
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=708b6b80";
+} from "./auth-ui.js?v=9273203a";
 
 import {
 getActiveAlerts,
 isMacdAlert,
 isRsiAlert
-} from "./alerts.js?v=3f0f1a2c";
+} from "./alerts.js?v=05d11646";
 
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=eb4229df";
+} from "./cloud-sync.js?v=cf4682d2";
 
 import {
 createCandlestickChart,
@@ -112,7 +112,7 @@ appendFutureWhitespaceBars,
 applyCoinsChartViewport,
 refreshCoinsChartBarSpacing,
 tfPeriodSec
-} from "./chart-import.js?v=07a54463";
+} from "./chart-import.js?v=8b10d162";
 
 import {
 terminalVisibleBars,
@@ -126,17 +126,17 @@ TERMINAL_HISTORY_LAZY_BATCH_BARS
 
 import {
 mountCoinsTabletController
-} from "./terminal-tablet-controller.js?v=bb9c6bf8";
+} from "./terminal-tablet-controller.js?v=db1b8eae";
 
 import {
 disconnectKlineStream
-} from "./market-ws.js?v=a0b26600";
+} from "./market-ws.js?v=97307820";
 
 import {
 syncBackgroundAlertStreams,
 onMacdSeriesUpdate,
 onRsiSeriesUpdate
-} from "./alert-monitor.js?v=d34f2ff7";
+} from "./alert-monitor.js?v=b1ee1646";
 
 import {
 createSharedDrawUndoStack
@@ -160,7 +160,7 @@ mountChartSnapshot
 
 import {
 mountChartSymbolFullName
-} from "./symbol-display-name.js?v=09b56eeb";
+} from "./symbol-display-name.js?v=062caf70";
 
 import {
 perfMark,
@@ -208,18 +208,18 @@ mountCoinsScaleInvertMenu
 
 import {
 mountTerminalDrawChrome
-} from "./terminal/terminal-draw-chrome.js?v=50aba5d4";
+} from "./terminal/terminal-draw-chrome.js?v=80b84855";
 
 
 
 import {
 stopTickerStream
-} from "./tickers.js?v=29143545";
+} from "./tickers.js?v=4480d395";
 
 import {
 mountCoinsListRefreshControls,
 applyCoinsListRefreshInterval
-} from "./terminal-list-refresh.js?v=1534008a";
+} from "./terminal-list-refresh.js?v=88454a1a";
 
 import {
 readCoinsPrefs,
@@ -233,11 +233,11 @@ applyCoinsPrefs,
 applySortForCurrentMarket,
 readUrlParams,
 readLastViewForExchange
-} from "./terminal/terminal-prefs.js?v=3a87593d";
+} from "./terminal/terminal-prefs.js?v=afe866d6";
 
 import {
 mountDesktopOpenChartHandler
-} from "./desktop-open-chart.js?v=00f518aa";
+} from "./desktop-open-chart.js?v=44c202e8";
 
 import {
 getCurrentSymbols,
@@ -255,7 +255,7 @@ setCoinsTableHooks,
 syncCoinListFreezeFromFlagMenus,
 getExtraCoinMarkets,
 isExtraCoinMarket
-} from "./terminal/terminal-table.js?v=f9c6f4b8";
+} from "./terminal/terminal-table.js?v=e6fff7e3";
 
 import {
 createCoinsChartSwitchVeil
@@ -270,7 +270,7 @@ syncCoinsChartLinkedViewports,
 resizeCharts,
 scheduleResizeCharts,
 applyDefaultZoom
-} from "./terminal/terminal-chart-layout.js?v=35aac32e";
+} from "./terminal/terminal-chart-layout.js?v=44765c23";
 
 import {
 isTerminalReplayActive,
@@ -286,7 +286,7 @@ import {
 initTerminalMultiChart,
 syncPrimaryTfToLayout,
 isTerminalMultiChartLayout
-} from "./terminal-multi-chart.js?v=94aa1b9d";
+} from "./terminal-multi-chart.js?v=e57536d3";
 
 import {
 mountTerminalLayoutPicker
@@ -303,7 +303,7 @@ saveChartDisplayStyle
 
 import {
 createPriceSeriesHost
-} from "./chart/price-series-host.js?v=5c797d32";
+} from "./chart/price-series-host.js?v=72148a77";
 
 import {
 CHART_PRICE_SCALE_MODE_LOGARITHMIC,
@@ -334,7 +334,7 @@ loadVisibleTerminalHistory as loadVisibleTerminalHistoryMoved,
 applyMergedTerminalCandles as applyMergedTerminalCandlesMoved,
 settleTerminalHistoryAfterPaint as settleTerminalHistoryAfterPaintMoved,
 bindTerminalHistoryLazyLoad as bindTerminalHistoryLazyLoadMoved
-} from "./terminal/terminal-history.js?v=979694e5";
+} from "./terminal/terminal-history.js?v=cb79e4ca";
 import {
 allCoinsDrawTools as allCoinsDrawToolsMoved,
 scheduleCoinsDrawRedraw as scheduleCoinsDrawRedrawMoved,
@@ -435,7 +435,7 @@ syncCoinsMarketFilterOptions as syncCoinsMarketFilterOptionsMoved,
 handleExchangeChanged as handleExchangeChangedMoved,
 refreshCoinsMarketUi as refreshCoinsMarketUiMoved,
 syncTerminalAlgoEarlyT3List as syncTerminalAlgoEarlyT3ListMoved
-} from "./terminal/terminal-coins-page.js?v=c212920b";
+} from "./terminal/terminal-coins-page.js?v=b0d4b12f";
 let terminalAlgoEarlyT3ListMod =
 null;
 
@@ -3271,7 +3271,7 @@ window.cryptoTerminalDesktop?.isDesktop ||
 window.cryptoTerminalDesktop?.webTrading
 ){
 void import(
-"./script-terminal-status.js?v=4009a22d"
+"./script-terminal-status.js?v=ed6db2c0"
 ).then(
 m=>
 m.mountScriptTerminalStatus?.()
@@ -3289,7 +3289,7 @@ if(
 shouldRunScriptBackgroundJobs()
 ){
 void import(
-"./script-scan-background.js?v=b5a8e8b0"
+"./script-scan-background.js?v=29e6c530"
 ).then(
 m=>
 m.resumeScriptScanBackgroundJob?.()

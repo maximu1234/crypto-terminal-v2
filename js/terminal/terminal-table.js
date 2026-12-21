@@ -17,7 +17,7 @@ dominanceSymbolOrder
 
 import {
 consumeTerminalGridCoin
-} from "../terminal-multi-chart.js?v=94aa1b9d";
+} from "../terminal-multi-chart.js?v=e57536d3";
 
 import {
 isTerminalReplayActive
@@ -32,18 +32,18 @@ import {
 isActiveRealtimeMarketDataset,
 isExchangeTradingEnabled,
 peekMarketQuote
-} from "../market-api.js?v=794d6779";
+} from "../market-api.js?v=ed89620a";
 
 import {
 connectKlineStream,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "../market-ws.js?v=a0b26600";
+} from "../market-ws.js?v=97307820";
 
 import {
 connectTickerStream,
 fetchTickersInto
-} from "../tickers.js?v=29143545";
+} from "../tickers.js?v=4480d395";
 
 import {
 createTickerUiBatcher
@@ -51,7 +51,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=d34f2ff7";
+} from "../alert-monitor.js?v=b1ee1646";
 
 import {
 getFavoriteGroup,
@@ -68,7 +68,7 @@ applyLiveOhlcBar,
 ensureOhlcRollover,
 liveBarPeriodSec,
 paintCatchupLiveSeries
-} from "../chart/live-bar-roll.js?v=b31f3797";
+} from "../chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 alignCandlesToTradePrice
@@ -114,7 +114,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=c4feaa59"
+"../trade-open-positions.js?v=1ab51e94"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;

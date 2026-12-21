@@ -412,12 +412,17 @@ return "last";
 }
 
 if(time === last.time){
+const merged =
+mergeSameBarOhlc(
+last,
+next
+);
 const sameOhlc =
-last.open === next.open &&
-last.high === next.high &&
-last.low === next.low &&
-last.close === next.close;
-candles[candles.length - 1] = next;
+last.open === merged.open &&
+last.high === merged.high &&
+last.low === merged.low &&
+last.close === merged.close;
+candles[candles.length - 1] = merged;
 return sameOhlc ? null : "last";
 }
 
@@ -439,7 +444,10 @@ return "new";
 
 for(let i = candles.length - 2; i >= 0; i--){
 if(candles[i].time === time){
-candles[i] = next;
+candles[i] = mergeSameBarOhlc(
+candles[i],
+next
+);
 return "hist";
 }
 
@@ -600,6 +608,109 @@ return data ? [data] : [];
 
 }
 
+function finiteBarNumber(
+value
+){
+
+const n =
+Number(
+value
+);
+
+return Number.isFinite(
+n
+)
+? n
+: null;
+
+}
+
+/**
+ * A newer last-price tick can print a high or low before the kline
+ * snapshot catches up. A later snapshot of the same bar must not
+ * shrink that wick: the trade already happened.
+ */
+export function mergeSameBarOhlc(
+prev,
+next
+){
+
+if(
+!prev
+){
+return next;
+}
+
+const prevHigh =
+finiteBarNumber(
+prev.high
+);
+const nextHigh =
+finiteBarNumber(
+next?.high
+);
+const prevLow =
+finiteBarNumber(
+prev.low
+);
+const nextLow =
+finiteBarNumber(
+next?.low
+);
+let high =
+nextHigh;
+if(
+prevHigh !=
+null &&
+nextHigh !=
+null
+){
+high =
+Math.max(
+prevHigh,
+nextHigh
+);
+}else if(
+prevHigh !=
+null
+){
+high =
+prevHigh;
+}
+
+let low =
+nextLow;
+if(
+prevLow !=
+null &&
+nextLow !=
+null
+){
+low =
+Math.min(
+prevLow,
+nextLow
+);
+}else if(
+prevLow !=
+null
+){
+low =
+prevLow;
+}
+
+return {
+...next,
+high:
+high ??
+next?.high,
+low:
+low ??
+next?.low
+};
+
+}
+
 export function queueKlineByTime(
 pendingByTopic,
 topic,
@@ -620,10 +731,22 @@ byTime = new Map();
 pendingByTopic.set(topic, byTime);
 }
 
-byTime.set(time, {
+const prev =
+byTime.get(time);
+const incoming = {
 ...candle,
 time
-});
+};
+
+byTime.set(
+time,
+prev
+? mergeSameBarOhlc(
+prev,
+incoming
+)
+: incoming
+);
 
 }
 
@@ -662,7 +785,10 @@ const last = candles[candles.length - 1];
 const lastTime = Number(last.time);
 
 if(time === lastTime){
-candles[candles.length - 1] = next;
+candles[candles.length - 1] = mergeSameBarOhlc(
+last,
+next
+);
 return "last";
 }
 
@@ -680,7 +806,10 @@ for(let i = candles.length - 2; i >= 0; i--){
 const t = Number(candles[i].time);
 
 if(t === time){
-candles[i] = next;
+candles[i] = mergeSameBarOhlc(
+candles[i],
+next
+);
 return "hist";
 }
 

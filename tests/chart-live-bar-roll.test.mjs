@@ -308,6 +308,48 @@ test("mergeCatchupOhlcBars keeps older history and drops a disconnected suffix",
   assert.equal(candles.length, 3);
 });
 
+test("applyLiveOhlcBar keeps a wick when a later snapshot of the same bar is shorter", () => {
+  const candles = [
+    { time: 1000, open: 10, high: 14, low: 9, close: 13, volume: 4 }
+  ];
+  const kind = applyLiveOhlcBar(
+    candles,
+    { time: 1000, open: 10, high: 12, low: 11, close: 12, volume: 5 },
+    0,
+    60
+  );
+  assert.equal(kind, "last");
+  assert.equal(candles[0].high, 14);
+  assert.equal(candles[0].low, 9);
+  assert.equal(candles[0].close, 12);
+  assert.equal(candles[0].volume, 5);
+});
+
+test("kline queue keeps the wider wick when two snapshots of one bar arrive together", () => {
+  const pending = new Map();
+  queueKlineByTime(pending, "kline.1.BTCUSDT", {
+    time: 1000,
+    open: 10,
+    high: 14,
+    low: 9,
+    close: 13,
+    volume: 4
+  });
+  queueKlineByTime(pending, "kline.1.BTCUSDT", {
+    time: 1000,
+    open: 10,
+    high: 12,
+    low: 11,
+    close: 12,
+    volume: 5
+  });
+  const [batch] = takeQueuedKlinesSorted(pending);
+  assert.equal(batch.candles.length, 1);
+  assert.equal(batch.candles[0].high, 14);
+  assert.equal(batch.candles[0].low, 9);
+  assert.equal(batch.candles[0].close, 12);
+});
+
 test("applyLiveOhlcBar ignores an identical OHLC tick but keeps volume", () => {
   const candles = [
     { time: 1000, open: 10, high: 12, low: 9, close: 11, volume: 4 }

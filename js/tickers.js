@@ -2,11 +2,11 @@ import {
 getActiveExchangeId,
 EXCHANGE_CHANGED_EVENT,
 loadMarketTickers
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
 
 import {
 fetchBybit
-} from "./bybit-fetch.js?v=66362fec";
+} from "./bybit-fetch.js?v=bd195131";
 
 import {
 toCanonicalSymbol

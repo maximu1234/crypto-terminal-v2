@@ -12,10 +12,10 @@ import {
 } from "./viewport.js?v=09b0598a";
 import {
   mountMobileNav
-} from "./nav.js?v=bfa9a8c8";
+} from "./nav.js?v=11f29317";
 import {
   mountMobileScreenerPage
-} from "./screener-page.js?v=be9bc24b";
+} from "./screener-page.js?v=04b128d7";
 
 async function boot() {
   if (redirectNonPhoneFromMobile("/screener.html")) {

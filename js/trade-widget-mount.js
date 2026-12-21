@@ -3,15 +3,15 @@
  */
 import {
 createTradeChartOverlay
-} from "./trade-chart-overlay.js?v=f288a214";
+} from "./trade-chart-overlay.js?v=fae91696";
 
 import {
 createTradeChartOrders
-} from "./trade-chart-orders.js?v=55542a1f";
+} from "./trade-chart-orders.js?v=168ecd76";
 
 import {
 createTradePlusMenuHandler
-} from "./trade-order-plus-ui.js?v=44c23072";
+} from "./trade-order-plus-ui.js?v=c4729321";
 
 import {
 TRADE_VOLUME_SLOT_COUNT,
@@ -20,7 +20,7 @@ focusActiveVolumePresetInput,
 getVolumeStateForSymbol,
 saveVolumeStateForSymbol,
 getActiveTradeVolumeUsdt
-} from "./trade-volume-presets.js?v=6c24fbe8";
+} from "./trade-volume-presets.js?v=b6f338f7";
 
 import {
 marketMap
@@ -28,11 +28,11 @@ marketMap
 
 import {
 getLoadedTradeExchangeModules
-} from "./trade/module-router.js?v=e7a33d07";
+} from "./trade/module-router.js?v=19091e2b";
 
 import {
 mountTradeLeverageControl
-} from "./trade-leverage-settings.js?v=e5e6f77b";
+} from "./trade-leverage-settings.js?v=57228711";
 
 function normalizeSymbol(
 symbol
@@ -597,10 +597,27 @@ onTradeVolumeChange
 );
 
 return {
-getVolumeUsdt:()=>
-getActiveTradeVolumeUsdt(
+getVolumeUsdt:()=>{
+
+if(
+labelEl instanceof HTMLInputElement &&
+document.activeElement ===
+labelEl
+){
+volumeState.slots[
+volumeState.activeIndex
+] =
+normalizeSlotValue(
+labelEl.value
+);
+persist();
+}
+
+return getActiveTradeVolumeUsdt(
 sym
-),
+);
+
+},
 destroy:()=>{
 window.removeEventListener(
 "trade-apply-position-volume",

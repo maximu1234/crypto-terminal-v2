@@ -8,7 +8,7 @@ import {
 buildFvpScene,
 formatFvpVolume,
 isFvpType
-} from "./fixed-volume-profile.js?v=427f4fff";
+} from "./fixed-volume-profile.js?v=b1d659ee";
 
 function yForPrice(
 toXY,

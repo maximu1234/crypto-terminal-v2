@@ -4,19 +4,19 @@
 import {
 isSystemAdminUser,
 getSystemAdminEmails
-} from "./system-admin-access.js?v=50ab1c00";
+} from "./system-admin-access.js?v=e1379972";
 
 import {
 getEffectiveCloudUserEmail
-} from "./cloud-sync.js?v=eb4229df";
+} from "./cloud-sync.js?v=cf4682d2";
 
 import {
 bindSupabaseUsagePrefsForm
-} from "./system-admin-supabase-prefs.js?v=1f6fd5cb";
+} from "./system-admin-supabase-prefs.js?v=414132cb";
 
 import {
 bindAlertsGarbagePurge
-} from "./system-admin-alerts-purge.js?v=33438855";
+} from "./system-admin-alerts-purge.js?v=508a15e9";
 
 import {
 bindWorkerReloadMsSettings

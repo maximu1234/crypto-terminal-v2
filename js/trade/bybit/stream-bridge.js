@@ -12,7 +12,7 @@ isTradePositionSoundBaselineReady
 
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=794d6779";
+} from "../../market-api.js?v=ed89620a";
 
 import {
 getTradeConfig
@@ -20,7 +20,7 @@ getTradeConfig
 
 import {
 ensureStopFlipWatcher
-} from "./stop-flip.js?v=6229c4aa";
+} from "./stop-flip.js?v=aa0fe538";
 
 let unsubscribe =
 null;

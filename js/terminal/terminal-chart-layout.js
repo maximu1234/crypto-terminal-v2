@@ -7,7 +7,7 @@ computeChartFutureMarginBars,
 computeCoinsChartViewportPlan,
 equalizeLinkedPanePriceScales,
 syncLinkedChartTimescales
-} from "../chart-import.js?v=07a54463";
+} from "../chart-import.js?v=8b10d162";
 
 import {
 terminalVisibleBars,
@@ -16,7 +16,7 @@ TERMINAL_VISIBLE_BARS
 
 import {
 quoteCandlesToBtc
-} from "../chart/btc-quote.js?v=acf98365";
+} from "../chart/btc-quote.js?v=3d0f7e12";
 
 import {
 isChartLayoutReady,
@@ -37,7 +37,7 @@ invalidatePreservedVisibleLogicalRange
 
 import {
 rememberMainChartPlotWidth
-} from "../chart/chart-viewport.js?v=1a014b72";
+} from "../chart/chart-viewport.js?v=3b41adb3";
 
 let layoutCtx =
 null;

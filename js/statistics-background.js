@@ -4,13 +4,13 @@
  */
 import {
 fetchTickersInto
-} from "./tickers.js?v=29143545";
+} from "./tickers.js?v=4480d395";
 
 import {
 getActiveExchangeId,
 getActiveExchangeDefinition,
 fetchMarketDailyCandles
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
 
 export const STATS_JOB_UPDATE_EVENT =
 "stats-job-update";

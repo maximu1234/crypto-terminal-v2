@@ -4,7 +4,7 @@
  */
 import {
   getActiveTradeVolumeUsdt
-} from "./volume-presets.js?v=7d0ef0d1";
+} from "./volume-presets.js?v=3784b66c";
 
 let overlay = null;
 

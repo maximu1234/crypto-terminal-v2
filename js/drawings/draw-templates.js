@@ -27,7 +27,7 @@ isFvpType,
 extractFvpStyleSnapshot,
 copyFvpStyleToShape,
 createFvpToolDefaults
-} from "./fixed-volume-profile.js?v=427f4fff";
+} from "./fixed-volume-profile.js?v=b1d659ee";
 
 import {
 isPositionType

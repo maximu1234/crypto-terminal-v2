@@ -8,17 +8,17 @@ import {
   getActiveTradeVolumeUsdt,
   getVolumeStateForSymbol,
   saveVolumeStateForSymbol
-} from "./trade/bybit/volume-presets.js?v=7d0ef0d1";
-import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=6e46943c";
-import { createMarketHub } from "./terminal-dom/market-feed.js?v=555b8001";
-import { startTradeStreamBridge } from "./trade/bybit/stream-bridge.js?v=836a91c9";
-import { createDomView } from "./terminal-dom/dom-view.js?v=5bdf0ef4";
-import { createDomTrade } from "./terminal-dom/dom-trade.js?v=7108dde6";
+} from "./trade/bybit/volume-presets.js?v=3784b66c";
+import { createTerminalScreenerChartPane } from "./terminal-screener-chart-pane.js?v=d8d1d20a";
+import { createMarketHub } from "./terminal-dom/market-feed.js?v=5a1c9512";
+import { startTradeStreamBridge } from "./trade/bybit/stream-bridge.js?v=f13c8cff";
+import { createDomView } from "./terminal-dom/dom-view.js?v=0e1dd27f";
+import { createDomTrade } from "./terminal-dom/dom-trade.js?v=ede9da28";
 import { normalizeSymbol } from "./terminal-dom/price-math.js?v=a12a175e";
-import { initWidgetDrawings } from "./chart-widget-host.js?v=e6b392e2";
-import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=1a4a236a";
-import { loadTradeExchangeModules } from "./trade/module-router.js?v=e7a33d07";
-import { chartLevelsFromDrawings, moveChartLevelOnTools } from "./terminal-dom/chart-levels.js?v=60e0b109";
+import { initWidgetDrawings } from "./chart-widget-host.js?v=e2967ff5";
+import { mountCellTradeLines } from "./terminal/terminal-cell-trade-lines.js?v=20851d73";
+import { loadTradeExchangeModules } from "./trade/module-router.js?v=19091e2b";
+import { chartLevelsFromDrawings, moveChartLevelOnTools, withAlertLevels } from "./terminal-dom/chart-levels.js?v=beb0bda2";
 import { mountQwertyKeyInput } from "./qwerty-key-input.js?v=7ac067d9";
 import { getTerminalBlueSymbols } from "./favorites.js?v=d5f9b002";
 
@@ -92,6 +92,9 @@ export function mountBooksPage() {
   window.addEventListener("keyup", onKeyUp, true);
   window.addEventListener("blur", releaseMods);
   window.addEventListener(EXCHANGE_CHANGED_EVENT, syncFeed);
+  window.addEventListener("price-alerts-changed", () => {
+    for (const book of books) syncChartLevels(book);
+  });
   window.addEventListener("resize", () => applyChartScale());
   window.addEventListener("pagehide", saveNow);
   window.addEventListener("trade-apply-position-volume", (event) => {
@@ -623,8 +626,26 @@ export function mountBooksPage() {
     }
   }
 
+  function commitVolumeMenu() {
+    if (!volumeMenu) return;
+    const book = volumeMenu.book;
+    const next = getVolumeStateForSymbol(book.symbol);
+    const rows = volumeMenu.menu.querySelectorAll(".books-volume-row");
+    rows.forEach((row, index) => {
+      const field = row.querySelector('input[type="number"]');
+      const radio = row.querySelector('input[type="radio"]');
+      if (!field) return;
+      const parsed = Number(String(field.value).replace(",", "."));
+      next.slots[index] = Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+      if (radio?.checked) next.activeIndex = index;
+    });
+    saveVolumeStateForSymbol(book.symbol, next);
+    refreshVolumes(book.symbol);
+  }
+
   function closeVolumeMenu() {
     if (!volumeMenu) return;
+    commitVolumeMenu();
     document.removeEventListener("pointerdown", volumeMenu.onPointer, true);
     document.removeEventListener("keydown", volumeMenu.onKey, true);
     volumeMenu.anchor.classList.remove("is-open");
@@ -798,9 +819,12 @@ export function mountBooksPage() {
   }
 
   function chartLevelsOf(book) {
-    return chartLevelsFromDrawings(
-      book.drawingTools?.getStyleBarDelegate?.().getDrawings?.(),
-      book.drawingTools?.getDrawingsHidden?.()
+    return withAlertLevels(
+      chartLevelsFromDrawings(
+        book.drawingTools?.getStyleBarDelegate?.().getDrawings?.(),
+        book.drawingTools?.getDrawingsHidden?.()
+      ),
+      book.symbol
     );
   }
 

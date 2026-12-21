@@ -6,14 +6,14 @@ import { getActiveExchangeId } from "../exchanges/context.js?v=16fdeacc";
 import { EXCHANGE_CHANGED_EVENT } from "../exchanges/context.js?v=16fdeacc";
 import {
   getTerminalLayoutCount
-} from "../terminal-multi-chart.js?v=94aa1b9d";
-import { createMarketHub } from "./market-feed.js?v=555b8001";
-import { createDomView } from "./dom-view.js?v=5bdf0ef4";
-import { createDomTrade } from "./dom-trade.js?v=7108dde6";
+} from "../terminal-multi-chart.js?v=e57536d3";
+import { createMarketHub } from "./market-feed.js?v=5a1c9512";
+import { createDomView } from "./dom-view.js?v=0e1dd27f";
+import { createDomTrade } from "./dom-trade.js?v=ede9da28";
 import { setTerminalDomKeyHandlers } from "./keys.js?v=540d9355";
 import { normalizeSymbol } from "./price-math.js?v=a12a175e";
-import { getActiveTradeVolumeUsdt } from "../trade/bybit/volume-presets.js?v=7d0ef0d1";
-import { moveTerminalChartLevel, onTerminalChartLevels } from "./chart-levels.js?v=60e0b109";
+import { getActiveTradeVolumeUsdt } from "../trade/bybit/volume-presets.js?v=3784b66c";
+import { moveTerminalChartLevel, onTerminalChartLevels, withAlertLevels } from "./chart-levels.js?v=beb0bda2";
 
 const ENABLED_KEY = "scalping_dom_enabled_v1";
 const LOOK_KEY = "terminal_dom_look_v1";
@@ -35,6 +35,7 @@ export function mountTerminalDom() {
   let resizeDrag = null;
   let resizeObserver = null;
   let chartLevels = [];
+  let drawingLevels = [];
 
   const trade = createDomTrade(() => symbol);
 
@@ -169,6 +170,12 @@ export function mountTerminalDom() {
     view?.applyLook(look);
     hub.setForeground([symbol]);
     accountKey = "";
+    paintChartLevels();
+  }
+
+  function paintChartLevels() {
+    chartLevels = withAlertLevels(drawingLevels, symbol);
+    view?.setChartLevels(chartLevels);
   }
 
   function tick() {
@@ -323,9 +330,10 @@ export function mountTerminalDom() {
   });
 
   onTerminalChartLevels((levels) => {
-    chartLevels = levels;
-    view?.setChartLevels(levels);
+    drawingLevels = levels;
+    paintChartLevels();
   });
+  window.addEventListener("price-alerts-changed", paintChartLevels);
   apply();
 }
 

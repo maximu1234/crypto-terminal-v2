@@ -104,12 +104,12 @@ persistBotTickerBookToMain
 } from "./bot-ticker-book.js?v=dc48d552";
 import {
 isMultichartRemoteControlHost
-} from "./bot-remote-client.js?v=3f0ffd1f";
+} from "./bot-remote-client.js?v=9874c363";
 import {
 mountRemoteSessionLogsEntry,
 mountRemoteWatchlistsPushEntry,
 mountLocalSessionLogsEntry
-} from "./bot-session-logs-viewer.js?v=c6963ca0";
+} from "./bot-session-logs-viewer.js?v=a04a9bd0";
 import {
 rebalanceTpShares
 } from "./pattern-trade-stats-partial.js?v=68baa161";
@@ -1058,7 +1058,7 @@ applyRunBtn();
 );
 
 void import(
-"./optimize-universe-background.js?v=12f33ed4"
+"./optimize-universe-background.js?v=ef3d8c66"
 ).then(
 m=>
 m.stopAlgoOptimizeUniverseJob?.()
@@ -5087,7 +5087,7 @@ ALGO_ANALYSIS_BOT_PATTERN_12
 )
 ){
 void import(
-"./optimize-universe-background.js?v=12f33ed4"
+"./optimize-universe-background.js?v=ef3d8c66"
 ).then(
 m=>
 m.stopAlgoOptimizeUniverseJob?.()

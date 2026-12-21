@@ -8,7 +8,7 @@ noteAlgoChartViewportReady
 } from "./chart-pane-settle.js?v=61f1376b";
 import {
 klineGapFillEnds
-} from "../kline-history-pages.js?v=af559daa";
+} from "../kline-history-pages.js?v=6406aee5";
 
 function algoRsiPaneWaiting(host){
 

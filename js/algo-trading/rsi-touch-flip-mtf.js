@@ -11,7 +11,7 @@ normalizeRsiTouchFlipPrefs
 } from "./rsi-touch-flip-prefs.js?v=da36fb6c";
 import {
 klineGapFillEnds
-} from "../kline-history-pages.js?v=af559daa";
+} from "../kline-history-pages.js?v=6406aee5";
 
 const KLINE_PAGE =
 1000;

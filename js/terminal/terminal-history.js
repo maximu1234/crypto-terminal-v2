@@ -1,10 +1,18 @@
 import {
+btcQuoteCoversCandles,
 ensureBtcQuoteCandles,
+forgetBtcQuoteCandles,
 isBtcQuoteActive,
 lastOhlcClose,
 setBtcQuoteActive,
-syncBtcQuoteLive
-} from "../chart/btc-quote.js?v=acf98365";
+syncBtcQuoteLive,
+quoteCandlesToBtc
+} from "../chart/btc-quote.js?v=3d0f7e12";
+
+import {
+chartHistoryNeedsReload,
+chartHistoryPriceSplit
+} from "../kline-history-pages.js?v=6406aee5";
 
 import {
 isDominanceSymbol
@@ -205,7 +213,7 @@ if(
 host.isTradePage
 ){
 void import(
-"../trade-volume-presets.js?v=6c24fbe8"
+"../trade-volume-presets.js?v=b6f338f7"
 ).then(
 ({
 switchTradeVolumeSymbol
@@ -247,6 +255,11 @@ cached &&
 cached.candles.length >=
 host.TERMINAL_VISIBLE_BARS ||
 cached.coversVisible
+) &&
+!terminalHistoryBroken(
+host,
+cached.candles,
+host.currentTF
 )
 ){
 nextCandles =
@@ -272,6 +285,35 @@ return;
 
 }
 
+if(
+terminalHistoryBroken(
+host,
+nextCandles,
+host.currentTF
+)
+){
+const fresh =
+await loadVisibleTerminalHistory(host, 
+symbol,
+host.currentTF,
+loadSeq
+);
+if(
+loadSeq !==
+host.symbolLoadSeq
+){
+return;
+}
+if(
+fresh?.length
+){
+nextCandles =
+fresh;
+fromCache =
+false;
+}
+}
+
 host.candles = nextCandles;
 alignCandlesToTradePrice(
 host.candles,
@@ -289,7 +331,11 @@ symbol
 ){
 const btcOk =
 await ensureBtcQuoteCandles(
-host
+host,
+{
+coverFrom:
+host.candles[0]?.time
+}
 );
 if(
 loadSeq !==
@@ -337,7 +383,7 @@ host.currentDataset
 )
 ){
 
-void import("../bybit-network-ui.js?v=11df538e").then(m=>{
+void import("../bybit-network-ui.js?v=29140dce").then(m=>{
 m.showBybitNetworkIssue(
 new Error(
 isDominanceSymbol(
@@ -488,6 +534,12 @@ host.persistCoinsPrefs();
 const historyTask =
 settleTerminalHistoryAfterPaint(host, 
 loadSeq
+).then(
+()=>
+repairTerminalHistoryIfBroken(
+host,
+loadSeq
+)
 );
 const deepenHistory =
 !host.historyExhausted &&
@@ -1159,6 +1211,325 @@ host.rememberTerminalHistory(
 host.currentSymbol,
 host.currentTF
 );
+}
+
+}
+
+function terminalHistoryBroken(
+host,
+candles,
+tf
+){
+
+const exchange =
+String(
+host.getActiveExchangeId?.() ||
+""
+).trim().toLowerCase();
+const gaps =
+exchange !==
+"moex" &&
+!isDominanceSymbol(
+host.currentSymbol
+);
+
+return chartHistoryNeedsReload(
+candles,
+tf,
+{
+gaps
+}
+);
+
+}
+
+function terminalDisplayTorn(
+host
+){
+
+const display =
+quoteCandlesToBtc(
+host.candles
+);
+return chartHistoryPriceSplit(
+display
+);
+
+}
+
+function repaintTerminalHistory(
+host
+){
+
+host.chartIndicators?.clearMainChartOverlays?.();
+
+const displayCandles =
+host.buildChartDisplayCandles();
+const refPrice =
+lastOhlcClose(
+displayCandles
+) ??
+host.candles[host.candles.length - 1]?.close ??
+1;
+
+host.applyChartPriceFormat(
+host.candleSeries,
+refPrice
+);
+host.replaceCoinsChartCandles(
+host.candleSeries,
+displayCandles
+);
+host.resetCoinsChartPriceScale();
+host.rebuildRsiFromCandles();
+host.applyDefaultZoom({
+scheduleDrawingRedraw:
+false,
+skipViewportSettle:
+true
+});
+host.chartIndicators?.notifyMainChartOverlaysSync?.();
+host.scheduleCoinsDrawRedraw();
+
+}
+
+async function reloadTerminalHistoryFresh(
+host,
+loadSeq,
+want
+){
+
+let rows =
+await loadVisibleTerminalHistory(
+host,
+host.currentSymbol,
+host.currentTF,
+loadSeq
+);
+
+if(
+rows ==
+null ||
+loadSeq !==
+host.symbolLoadSeq
+){
+return null;
+}
+
+let guard =
+0;
+
+while(
+rows.length <
+want &&
+rows.length &&
+guard <
+12
+){
+
+guard++;
+const older =
+await host.loadMarketHistory(
+host.currentSymbol,
+host.currentTF,
+1,
+{
+parallel:
+true,
+batchGapMs:
+0,
+endMs:
+rows[0].time *
+1000 -
+1
+}
+);
+
+if(
+loadSeq !==
+host.symbolLoadSeq
+){
+return null;
+}
+
+if(
+!older?.length
+){
+break;
+}
+
+const before =
+rows.length;
+rows =
+host.mergeCandleRows(
+rows,
+older
+);
+
+if(
+rows.length <=
+before
+){
+break;
+}
+
+}
+
+return rows;
+
+}
+
+async function repairTerminalHistoryIfBroken(
+host,
+loadSeq
+){
+
+if(
+loadSeq !==
+host.symbolLoadSeq ||
+!host.candles.length ||
+host.historyRepairing
+){
+return;
+}
+
+const tf =
+host.currentTF;
+const storedBroken =
+terminalHistoryBroken(
+host,
+host.candles,
+tf
+);
+const btcShort =
+isBtcQuoteActive() &&
+!isDominanceSymbol(
+host.currentSymbol
+) &&
+!btcQuoteCoversCandles(
+host.candles,
+tf
+);
+const displayTorn =
+terminalDisplayTorn(
+host
+);
+
+if(
+!storedBroken &&
+!btcShort &&
+!displayTorn
+){
+return;
+}
+
+host.historyRepairing =
+true;
+
+try{
+
+if(
+btcShort ||
+(
+displayTorn &&
+isBtcQuoteActive()
+)
+){
+forgetBtcQuoteCandles();
+const btcOk =
+await ensureBtcQuoteCandles(
+host,
+{
+force:
+true,
+coverFrom:
+host.candles[0]?.time
+}
+);
+if(
+loadSeq !==
+host.symbolLoadSeq
+){
+return;
+}
+if(
+btcOk &&
+!terminalHistoryBroken(
+host,
+host.candles,
+tf
+) &&
+!terminalDisplayTorn(
+host
+)
+){
+repaintTerminalHistory(
+host
+);
+return;
+}
+}
+
+const want =
+host.candles.length;
+const fresh =
+await reloadTerminalHistoryFresh(
+host,
+loadSeq,
+want
+);
+
+if(
+loadSeq !==
+host.symbolLoadSeq ||
+!fresh?.length
+){
+return;
+}
+
+host.candles =
+fresh;
+alignCandlesToTradePrice(
+host.candles,
+listedTradePrice(
+host.currentSymbol
+)
+);
+
+if(
+isBtcQuoteActive() &&
+!isDominanceSymbol(
+host.currentSymbol
+)
+){
+await ensureBtcQuoteCandles(
+host,
+{
+coverFrom:
+host.candles[0]?.time
+}
+);
+if(
+loadSeq !==
+host.symbolLoadSeq
+){
+return;
+}
+}
+
+host.coinsState().chartCandlesSymbol =
+host.currentSymbol;
+repaintTerminalHistory(
+host
+);
+host.rememberTerminalHistory(
+host.currentSymbol,
+host.currentTF
+);
+
+}finally{
+host.historyRepairing =
+false;
 }
 
 }

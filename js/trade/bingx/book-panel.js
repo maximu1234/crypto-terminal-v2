@@ -43,7 +43,7 @@ getAlertsSorted,
 getAlertsHistorySorted,
 removeAlert,
 removeAlertHistoryEntry
-} from "../../alerts.js?v=3f0f1a2c";
+} from "../../alerts.js?v=05d11646";
 
 const SHARE_ICON_V =
 2;
@@ -1144,9 +1144,10 @@ panel.className =
 panel.innerHTML =
 `
 <div class="trade-book-head">
-<select class="trade-book-mode" aria-label="Позиции, ордера или алерты">
+<select class="trade-book-mode" aria-label="Позиции, ордера, история или алерты">
 <option value="positions">Позиции</option>
 <option value="orders">Ордера</option>
+<option value="history">История</option>
 <option value="alerts-active">Активные алерты</option>
 <option value="alerts-history">Исполненные алерты</option>
 </select>
@@ -2194,6 +2195,84 @@ mode ===
 
 }
 
+function isHistoryMode(){
+
+return mode ===
+"history";
+
+}
+
+function historyChartSymbol(
+symbol
+){
+
+const raw =
+normalizeBookSymbol(
+symbol
+);
+
+if(
+!raw
+){
+return "";
+}
+
+if(
+raw.endsWith(
+"USDT"
+)
+){
+return `${raw}.P`;
+}
+
+return raw;
+
+}
+
+const HISTORY_TRADE_LIMIT =
+10;
+
+function recentClosedHistorySymbols(
+trades
+){
+
+return (
+Array.isArray(
+trades
+)
+? trades
+: []
+).slice().sort(
+(
+a,
+b
+)=>
+(
+Number(
+b?.closeTimeMs
+) ||
+0
+) -
+(
+Number(
+a?.closeTimeMs
+) ||
+0
+)
+).slice(
+0,
+HISTORY_TRADE_LIMIT
+).map(
+trade=>
+historyChartSymbol(
+trade?.symbol
+)
+).filter(
+Boolean
+);
+
+}
+
 function wireAlertRowOpen(
 el,
 symbol
@@ -2384,6 +2463,185 @@ renderAlertsActive();
 
 }
 
+function purgeHistoryRows(){
+
+if(
+!rowsEl
+){
+return;
+}
+
+rowsEl.querySelectorAll(
+".trade-book-row--history"
+).forEach(
+el=>{
+el.remove();
+}
+);
+
+}
+
+function renderHistorySymbols(
+symbols
+){
+
+hidePositionsTotal();
+purgePositionRows();
+purgeOrderRows();
+purgeAlertRows();
+purgeHistoryRows();
+
+if(
+!symbols.length
+){
+renderEmpty(
+"Нет закрытых сделок"
+);
+return;
+}
+
+const emptyEl =
+rowsEl.querySelector(
+".trade-book-empty"
+);
+
+if(
+emptyEl
+){
+emptyEl.remove();
+}
+
+rowsEl.innerHTML =
+symbols.map(
+symbol=>{
+
+const active =
+normalizeBookSymbol(
+symbol
+) ===
+normalizeBookSymbol(
+activeChartSymbol
+);
+
+return `
+<div class="trade-book-row trade-book-row--history${active ? " is-active" : ""}" data-symbol="${escapeHtml(symbol)}">
+<span class="col-ticker">
+<span class="trade-book-ticker-text">${escapeHtml(symbol)}</span>
+</span>
+</div>
+`;
+
+}
+).join(
+""
+);
+
+rowsEl.querySelectorAll(
+".trade-book-row--history"
+).forEach(
+row=>{
+
+row.addEventListener(
+"pointerup",
+event=>{
+
+if(
+event.button !==
+0 ||
+!isHistoryMode()
+){
+return;
+}
+
+requestOpenSymbol(
+normalizeBookSymbol(
+row.dataset.symbol
+)
+);
+
+}
+);
+
+}
+);
+
+updateCloseAllBtnState();
+
+}
+
+async function refreshHistory(){
+
+if(
+!api?.getClosedPnl
+){
+renderTableHead();
+renderEmpty(
+"Только в desktop .app"
+);
+return;
+}
+
+const status =
+await api.getStatus?.();
+
+if(
+!status?.configured
+){
+renderTableHead();
+renderEmpty(
+getTradeConfig().emptyCredentialsHint
+);
+return;
+}
+
+try{
+
+const result =
+await api.getClosedPnl({
+limit:
+HISTORY_TRADE_LIMIT,
+skipEnrich:
+true,
+exchangeId:
+"bingx"
+});
+
+if(
+!isHistoryMode()
+){
+return;
+}
+
+if(
+!result?.ok
+){
+renderEmpty(
+result?.message ||
+"Не удалось загрузить историю"
+);
+return;
+}
+
+renderHistorySymbols(
+recentClosedHistorySymbols(
+result.trades
+)
+);
+setStatus(
+""
+);
+
+}catch(
+err
+){
+renderEmpty(
+err?.message ||
+"Не удалось загрузить историю"
+);
+}
+
+}
+
 function renderAlertsHistory(){
 
 renderAlertsTable(
@@ -2415,7 +2673,42 @@ function renderTableHead(){
 tableHead.classList.remove(
 "trade-book-table-head--positions",
 "trade-book-table-head--orders",
-"trade-book-table-head--alerts"
+"trade-book-table-head--alerts",
+"trade-book-table-head--history"
+);
+
+if(
+isHistoryMode()
+){
+panel.classList.remove(
+"trade-book-panel--alerts"
+);
+panel.classList.add(
+"trade-book-panel--history"
+);
+positionsTableEl?.classList.remove(
+"trade-book-positions-table--grid",
+"trade-book-orders-table--grid",
+"trade-book-alerts-table--grid"
+);
+positionsTableEl?.classList.add(
+"trade-book-history-table--grid"
+);
+tableHead.classList.add(
+"trade-book-table-head--history"
+);
+tableHead.innerHTML =
+`
+<span class="col-ticker">Тикер</span>
+`;
+return;
+}
+
+panel.classList.remove(
+"trade-book-panel--history"
+);
+positionsTableEl?.classList.remove(
+"trade-book-history-table--grid"
 );
 
 if(
@@ -2783,6 +3076,13 @@ function renderPositions(
 rows
 ){
 
+if(
+mode !==
+"positions"
+){
+return;
+}
+
 lastPositionRows =
 Array.isArray(
 rows
@@ -2955,6 +3255,13 @@ positionRowNodes.clear();
 function renderOrders(
 rows
 ){
+
+if(
+mode !==
+"orders"
+){
+return;
+}
 
 hidePositionsTotal();
 
@@ -3339,6 +3646,15 @@ return;
 }
 
 if(
+isHistoryMode()
+){
+renderTableHead();
+await refreshHistory();
+updateCloseAllBtnState();
+return;
+}
+
+if(
 !api
 ){
 renderTableHead();
@@ -3429,6 +3745,13 @@ return;
 
 const syncResult =
 await syncTradePositionsCache();
+
+if(
+mode !==
+"positions"
+){
+return;
+}
 
 if(
 !syncResult?.ok
@@ -3527,6 +3850,7 @@ new Set(
 [
 "positions",
 "orders",
+"history",
 "alerts-active",
 "alerts-history"
 ]
@@ -3545,16 +3869,27 @@ mode ===
 ){
 purgeOrderRows();
 purgeAlertRows();
+purgeHistoryRows();
 }else if(
 mode ===
 "orders"
 ){
 purgePositionRows();
 purgeAlertRows();
+purgeHistoryRows();
+hidePositionsTotal();
+}else if(
+mode ===
+"history"
+){
+purgePositionRows();
+purgeOrderRows();
+purgeAlertRows();
 hidePositionsTotal();
 }else{
 purgePositionRows();
 purgeOrderRows();
+purgeHistoryRows();
 hidePositionsTotal();
 }
 
@@ -3751,6 +4086,14 @@ event.detail?.positions ||
 
 lastPositionRows =
 positions;
+
+if(
+mode ===
+"history"
+){
+void refreshHistory();
+return;
+}
 
 if(
 mode !==
@@ -4075,7 +4418,7 @@ sym
 );
 
 rowsEl.querySelectorAll(
-".trade-book-row--position, .trade-book-row--order, .trade-book-row--alert"
+".trade-book-row--position, .trade-book-row--order, .trade-book-row--alert, .trade-book-row--history"
 ).forEach(
 row=>{
 const rowSym =

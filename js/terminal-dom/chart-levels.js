@@ -1,8 +1,15 @@
 /**
- * Горизонтальные линии и лучи с графика — уровни стакана.
+ * Горизонтальные линии, лучи и ценовые алерты с графика — уровни стакана.
  * Тяга линии в стакане пишет цену в тот же рисунок.
+ * Алерт в стакане только рисуется: его двигают на графике.
  * Страница «Стаканы» читает свои графики сама.
  */
+import {
+  ALERT_LINE_COLOR,
+  alertPriceForDisplay,
+  getActiveAlerts,
+  isOscillatorAlert
+} from "../alerts.js?v=05d11646";
 const bound = new WeakSet();
 const listeners = new Set();
 let tools = null;
@@ -37,6 +44,40 @@ export function chartLevelsFromDrawings(drawings, hidden) {
     });
   }
   return levels;
+}
+
+function symbolKey(symbol) {
+  return String(symbol || "")
+    .replace(/\.P$/i, "")
+    .replace(/[\s/]/g, "")
+    .toUpperCase();
+}
+
+export function chartLevelsFromAlerts(alerts, symbol) {
+  const key = symbolKey(symbol);
+  if (!key) return [];
+  const levels = [];
+  for (const alert of alerts || []) {
+    if (!alert || isOscillatorAlert(alert)) continue;
+    if (symbolKey(alert.symbol) !== key) continue;
+    const price = Number(alertPriceForDisplay(alert));
+    if (!Number.isFinite(price) || price <= 0) continue;
+    const id = String(alert.shapeId || alert.id || "").trim();
+    if (!id) continue;
+    levels.push({
+      id: `alert:${id}`,
+      price,
+      color: ALERT_LINE_COLOR,
+      dash: true,
+      locked: true
+    });
+  }
+  return levels;
+}
+
+export function withAlertLevels(levels, symbol) {
+  const base = Array.isArray(levels) ? levels : [];
+  return base.concat(chartLevelsFromAlerts(getActiveAlerts(), symbol));
 }
 
 export function applyChartLevelPrice(drawings, id, price) {

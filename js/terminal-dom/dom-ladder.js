@@ -19,7 +19,7 @@ import {
   strongerMark
 } from "./order-rules.js?v=427f54f0";
 import { getActiveExchangeId } from "../exchanges/context.js?v=16fdeacc";
-import { isStopFlipArmed, isStopFlipAvailable, toggleStopFlip } from "../trade/bybit/stop-flip.js?v=6229c4aa";
+import { isStopFlipArmed, isStopFlipAvailable, toggleStopFlip } from "../trade/bybit/stop-flip.js?v=aa0fe538";
 
 const SCALES = [1, 2, 5, 10, 25];
 const SCALE_KEY = "terminal_dom_scale_by_symbol_v1";
@@ -414,7 +414,7 @@ export function createDomLadder(canvas, hooks) {
     let best = null;
     let bestDist = LEVEL_HIT + 0.01;
     for (const level of state.chartLevels) {
-      if (level?.id == null || level.id === "") continue;
+      if (level?.locked || level?.id == null || level.id === "") continue;
       const y = chartLevelY(shownLevelPrice(level));
       if (y == null) continue;
       const dist = Math.abs(point.y - y);
@@ -449,11 +449,13 @@ export function createDomLadder(canvas, hooks) {
       const y = chartLevelY(shownLevelPrice(level));
       if (y == null || y < -1 || y > state.height + 1) continue;
       ctx.strokeStyle = level.color || "#3b82f6";
+      ctx.setLineDash(level.dash ? [8, 6] : []);
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(state.width, y);
       ctx.stroke();
     }
+    ctx.setLineDash([]);
     ctx.restore();
   }
 

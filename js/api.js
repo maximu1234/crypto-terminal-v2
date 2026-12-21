@@ -1,6 +1,6 @@
 import {
 fetchBybit
-} from "./bybit-fetch.js?v=66362fec";
+} from "./bybit-fetch.js?v=bd195131";
 
 import {
 fetchTwelveTimeSeries
@@ -12,7 +12,7 @@ klineGapFillEnds,
 KLINE_PAGE_CONCURRENCY,
 mapWithConcurrency,
 shouldFetchKlinePagesInParallel
-} from "./kline-history-pages.js?v=af559daa";
+} from "./kline-history-pages.js?v=6406aee5";
 
 import {
 clampHistoryPageLimit,

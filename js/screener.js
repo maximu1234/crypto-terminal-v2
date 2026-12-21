@@ -1,6 +1,6 @@
 import {
 symbolListSignature
-} from "./api.js?v=7dce006e";
+} from "./api.js?v=50f62bab";
 
 import {
 loadMarketHistory,
@@ -10,7 +10,7 @@ peekMarketSymbolsCache,
 getActiveExchangeDefinition,
 getActiveExchangeId,
 EXCHANGE_CHANGED_EVENT
-} from "./market-api.js?v=794d6779";
+} from "./market-api.js?v=ed89620a";
 
 import {
 peekHistoryCache,
@@ -49,7 +49,7 @@ updateRsiLevelLinesLayout,
 linkPairedChartTimeScales,
 SCREENER_VISIBLE_BARS,
 SCREENER_MAX_BARS
-} from "./chart-import.js?v=07a54463";
+} from "./chart-import.js?v=8b10d162";
 
 import {
 isIpadWebViewport
@@ -63,7 +63,7 @@ alignRsiWithCandleTimes
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=a0b26600";
+} from "./market-ws.js?v=97307820";
 
 import {
 ensureOhlcRollover,
@@ -72,12 +72,12 @@ lastOhlcBar,
 liveBarPeriodSec,
 paintCatchupLiveSeries,
 paintLiveOhlcSeries
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 connectTickerStream,
 fetchTickersInto
-} from "./tickers.js?v=29143545";
+} from "./tickers.js?v=4480d395";
 
 import {
 createTickerUiBatcher
@@ -85,7 +85,7 @@ createTickerUiBatcher
 
 import {
 mountReleaseMarker
-} from "./release-marker.js?v=b0352c8e";
+} from "./release-marker.js?v=eeaf2e10";
 
 import {
 saveScreenerState,
@@ -104,7 +104,7 @@ FAVORITES_BY_EXCHANGE_KEY
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=708b6b80";
+} from "./auth-ui.js?v=9273203a";
 
 import {
 ensureSettled,
@@ -114,12 +114,12 @@ withTimeout
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=eb4229df";
+} from "./cloud-sync.js?v=cf4682d2";
 
 import {
 attachSymbolAutocomplete,
 preloadTradingSymbols
-} from "./symbol-autocomplete.js?v=56bbd5c5";
+} from "./symbol-autocomplete.js?v=bfbf5380";
 
 import {
 mountQwertyKeyInput,
@@ -144,7 +144,7 @@ getScreenerWidgetOscillator,
 isScreenerHistogramOscillator,
 setScreenerAoData,
 setScreenerMacdData
-} from "./screener-widget-oscillator.js?v=b189da16";
+} from "./screener-widget-oscillator.js?v=ffe3acbc";
 
 const SCREENER_MAX_CONCURRENT_CHART_LOADS =
 4;
@@ -176,7 +176,7 @@ if(
 ){
 screenerZoomMountPromise =
 import(
-"./screener-widget-zoom.js?v=e2b33274"
+"./screener-widget-zoom.js?v=e5f3490f"
 ).then(
 mod=>{
 refreshZoomFavoriteUi =
@@ -1449,7 +1449,7 @@ applyScreenerGridAxis,
 screenerGridAxisPx,
 observeWidgetKlineVisibility,
 updateWidgetMeta
-} from "./screener-widgets.js?v=fd3ab57d";
+} from "./screener-widgets.js?v=89902fd9";
 
 import {
 startMarketDensitySnapshot
@@ -2640,7 +2640,7 @@ setStatus(
 true
 );
 
-void import("./bybit-network-ui.js?v=11df538e").then(m=>{
+void import("./bybit-network-ui.js?v=29140dce").then(m=>{
 m.showBybitNetworkIssue(err);
 });
 
@@ -2823,7 +2823,7 @@ err
 screenerMarketLoadFailed = true;
 allSymbols = [];
 
-void import("./bybit-network-ui.js?v=11df538e").then(m=>{
+void import("./bybit-network-ui.js?v=29140dce").then(m=>{
 m.showBybitNetworkIssue(err);
 });
 
