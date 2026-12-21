@@ -28,7 +28,7 @@ isCoarseTouchViewport,
 effectiveChartPriceScaleWidth,
 effectiveChartScaleFontSize,
 isTabletChartViewport
-} from "./chart/chart-options.js?v=ccf11c66";
+} from "./chart/chart-options.js?v=39a91135";
 
 export {
 ensureDomChartCrosshair,
@@ -44,12 +44,12 @@ hideTabletProbeHorizInStack,
 hideTabletProbeCrosshair,
 formatCrosshairTimeLabel,
 isUserCrosshairEvent
-} from "./chart/chart-dom-crosshair.js?v=e5fff2c2";
+} from "./chart/chart-dom-crosshair.js?v=3c434fb5";
 
 import {
 TABLET_LW_NATIVE_PRICE_SCALE,
 clearTabletProbeCrosshairForChart
-} from "./chart/chart-factory.js?v=42be1f01";
+} from "./chart/chart-factory.js?v=b058c68a";
 
 import {
 shouldHandleTabletPriceScalePointer
@@ -99,7 +99,7 @@ coinsTfVisibleBars,
 applyCoinsChartViewport,
 computeCoinsChartViewportPlan,
 refreshCoinsChartBarSpacing
-} from "./chart/chart-factory.js?v=42be1f01";
+} from "./chart/chart-factory.js?v=b058c68a";
 
 /* Tablet gestures: import ./chart-tablet-gestures.js only from tablet paths
    (tablet-widget-chart / terminal-tablet-controller) — never re-export here. */
@@ -108,7 +108,7 @@ import {
 effectiveChartPriceScaleWidth,
 CHART_TIME_SCALE_HEIGHT,
 isTabletChartViewport
-} from "./chart/chart-options.js?v=ccf11c66";
+} from "./chart/chart-options.js?v=39a91135";
 
 export {
 CHART_PRICE_SCALE_MODE_LOGARITHMIC,

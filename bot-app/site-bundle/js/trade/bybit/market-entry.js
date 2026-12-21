@@ -6,16 +6,16 @@ getCachedPosition,
 listCachedPositionsForSymbol,
 removeTradePositionFromCache,
 upsertTradePositionInCache
-} from "./positions-cache.js?v=bb80aa1a";
+} from "./positions-cache.js?v=4622e53a";
 
 import {
 getActiveTradeVolumeUsdt
-} from "./volume-presets.js?v=7d0ef0d1";
+} from "./volume-presets.js?v=3784b66c";
 
 import {
 applyAutoStopsAfterEntry,
 getAutoStopSettings
-} from "./auto-stops.js?v=e9ae48ec";
+} from "./auto-stops.js?v=65ce828f";
 
 import {
 peekDrawingStopsPendingForSide,
@@ -28,12 +28,20 @@ marketMap
 } from "../../terminal/terminal-state.js?v=4747a92f";
 
 import {
+isDominanceSymbol
+} from "../../dominance-series.js?v=bcc36c21";
+
+import {
 getTradeConfig
-} from "./config.js?v=8396b3fd";
+} from "./config.js?v=a3ae74b7";
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=aa4dbffb";
+} from "./chart-execution-markers.js?v=a1dfed7d";
+
+import {
+openSpotWindow
+} from "./spot-window.js?v=ce87528a";
 
 const REFRESH_MS =
 1500;
@@ -325,7 +333,8 @@ return hints;
  *   side: string,
  *   volumeUsdt: number,
  *   btn?: HTMLElement | null,
- *   autoStops?: { slEnabled?: boolean, slUsd?: number, tpEnabled?: boolean, tpUsd?: number } | null
+ *   autoStops?: { slEnabled?: boolean, slUsd?: number, tpEnabled?: boolean, tpUsd?: number } | null,
+ *   forceOpen?: boolean
  * }} opts
  */
 async function openMarketPositionCore(
@@ -336,7 +345,9 @@ volumeUsdt,
 btn =
 null,
 autoStops =
-null
+null,
+forceOpen =
+false
 }
 ){
 
@@ -355,7 +366,37 @@ return;
 if(
 entryBusy
 ){
+if(
+!forceOpen
+){
 return;
+}
+const waitStarted =
+Date.now();
+while(
+entryBusy &&
+Date.now() -
+waitStarted <
+3000
+){
+await new Promise(
+(
+resolve
+)=>
+setTimeout(
+resolve,
+50
+)
+);
+}
+if(
+entryBusy
+){
+window.alert(
+"Не удалось перевернуть позицию: вход уже выполняется"
+);
+return;
+}
 }
 
 if(
@@ -377,6 +418,14 @@ if(
 window.alert(
 "Символ не выбран."
 );
+return;
+}
+
+if(
+isDominanceSymbol(
+symbol
+)
+){
 return;
 }
 
@@ -426,6 +475,17 @@ symbol,
 side
 )
 );
+
+/* Разворот после стопа: позиция на бирже уже ноль, кэш ещё держит старую сторону.
+ * Без этого флага Sell уходит reduce-only и Bybit отвечает
+ * «current position is zero». */
+if(
+forceOpen
+){
+openOptions.noOppositePosition =
+true;
+delete openOptions.oppositePosition;
+}
 
 const result =
 await api.openPosition(
@@ -573,7 +633,9 @@ symbol,
 side,
 volumeUsdt,
 autoSlUsd,
-autoTpUsd
+autoTpUsd,
+forceOpen =
+false
 }
 ){
 
@@ -608,6 +670,7 @@ side,
 volumeUsdt,
 btn:
 null,
+forceOpen,
 autoStops:
 hasOverride
 ? {
@@ -713,6 +776,14 @@ if(
 window.alert(
 "Символ не выбран."
 );
+return;
+}
+
+if(
+isDominanceSymbol(
+symbol
+)
+){
 return;
 }
 
@@ -834,6 +905,14 @@ event.isComposing
 return;
 }
 
+if(
+isDominanceSymbol(
+getCurrentSymbol()
+)
+){
+return;
+}
+
 /*
   Option+D (Mac) и Alt+D (Windows/Linux) — закрыть позицию на активном графике.
 */
@@ -945,6 +1024,35 @@ entry,
 volumeWrap
 );
 
+const spotBtn =
+document.createElement(
+"button"
+);
+spotBtn.type =
+"button";
+spotBtn.className =
+"trade-spot-open";
+spotBtn.textContent =
+"Спот";
+spotBtn.title =
+"Купить или продать эту монету на споте";
+entry.after(
+spotBtn
+);
+spotBtn.addEventListener(
+"click",
+()=>{
+openSpotWindow({
+getSymbol:
+getCurrentSymbol,
+getVolumeUsdt:()=>
+getActiveTradeVolumeUsdt(
+getCurrentSymbol()
+)
+});
+}
+);
+
 mountTradeChartMarkersToggle(
 actions,
 entry
@@ -1015,6 +1123,22 @@ true
 );
 
 function refreshPrices(){
+
+const chartOnly =
+isDominanceSymbol(
+getCurrentSymbol()
+);
+
+entry.hidden =
+chartOnly;
+spotBtn.hidden =
+chartOnly;
+
+if(
+chartOnly
+){
+return;
+}
 
 const tick =
 marketMap.get(

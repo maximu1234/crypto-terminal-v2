@@ -3,23 +3,23 @@
  */
 import {
 defaultPattern12Settings
-} from "./pattern-12-math.js?v=d408e1df";
+} from "./pattern-12-math.js?v=b3d87156";
 
 import {
 getOrComputeAlgoPattern12Scene,
 setAlgoPattern12PaintEntryFilter,
 clearAlgoPattern12PaintEntryFilter
-} from "./pattern-12-scene-cache.js?v=ab20cc1a";
+} from "./pattern-12-scene-cache.js?v=50be7f06";
 
 import {
 detectPatternEntryEventsFromSetups,
 resolvePatternSetupEvent
-} from "./pattern-entry-logic.js?v=516b2a3a";
+} from "./pattern-entry-logic.js?v=7037b25d";
 
 import {
 countPattern12SetupsFromScene,
 renderAlgoPatternCounts
-} from "./pattern-stats.js?v=dc1bf6db";
+} from "./pattern-stats.js?v=e4a733cd";
 
 import {
 computeAlgoTradeStats,
@@ -415,7 +415,7 @@ timeoutBars:
 opts.timeoutBars,
 maxPt1Pt4Bars:
 opts.maxPt1Pt4Bars,
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 gate.pullbackBeforeArm,
 pullbackBeforeArmPct:

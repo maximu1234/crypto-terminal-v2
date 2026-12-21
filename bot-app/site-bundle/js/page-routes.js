@@ -200,6 +200,14 @@ return pathMatches(
 
 }
 
+export function isBooksPage(){
+
+return pathMatches(
+/\/books(\.html)?\/?$/i
+);
+
+}
+
 export function isMobileScreenerPage(){
 
 return pathMatches(

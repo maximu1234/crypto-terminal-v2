@@ -4,7 +4,7 @@
 import {
 getActiveExchangeDefinition,
 getActiveExchangeId
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=a6e17a78";
 
 let bannerEl = null;
 let messageEl = null;
@@ -43,7 +43,7 @@ retryBtn.addEventListener(
 ()=>{
 
 void import(
-"./bybit-fetch.js?v=b74a9d79"
+"./bybit-fetch.js?v=05561226"
 ).then(
 m=>{
 m.resetBybitEndpoints?.();
@@ -56,7 +56,7 @@ getActiveExchangeId() ===
 ){
 
 void import(
-"./exchanges/bingx/ws.js?v=7e674a03"
+"./exchanges/bingx/ws.js?v=bb53c7ab"
 ).then(
 m=>{
 m.resetBingxWs?.();

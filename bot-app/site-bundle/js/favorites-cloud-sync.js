@@ -9,13 +9,13 @@ isCloudApiUsable,
 isCloudAuthError,
 reportCloudAuthFailure,
 tryCloudAuthRecovery
-} from "./cloud-sync.js?v=0b238f60";
+} from "./cloud-sync.js?v=7cba0aff";
 
 import {
 isFavoritesCloudDisabled,
 isFavoritesAutoCloudDisabled,
 isSupabaseRealtimeDisabled
-} from "./supabase-usage-prefs.js?v=cc2dc7f1";
+} from "./supabase-usage-prefs.js?v=e787c025";
 
 import {
 getActiveExchangeId
@@ -41,11 +41,11 @@ markFavoritesCloudDirty
 import {
 readAlertTokenSync,
 resolveAlertAuthFast
-} from "./alert-auth-cache.js?v=8f63cc55";
+} from "./alert-auth-cache.js?v=5e90d574";
 
 import {
 createPullCoalescer
-} from "./cloud-sync-throttle.js?v=9c6598be";
+} from "./cloud-sync-throttle.js?v=84ac968b";
 
 const coalesceFavoritesPull =
 createPullCoalescer({

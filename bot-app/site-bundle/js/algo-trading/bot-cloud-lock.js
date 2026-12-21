@@ -14,13 +14,13 @@
 import {
 ensureSupabaseSdk,
 isSupabaseConfigured
-} from "../supabase-client.js?v=79a67314";
+} from "../supabase-client.js?v=b450c426";
 import {
 readPersistedAuthSession
-} from "../alert-auth-cache.js?v=8f63cc55";
+} from "../alert-auth-cache.js?v=5e90d574";
 import {
 isAlgoBotLiteShell
-} from "../page-routes.js?v=e66023a9";
+} from "../page-routes.js?v=1eaaaf64";
 
 const INSTANCE_KEY =
 "algo_bot_lock_instance_id";

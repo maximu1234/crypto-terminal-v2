@@ -250,6 +250,8 @@ export function createWebTradingApi() {
     setPositionStop: (symbol, target, price, options = {}) =>
       rpc("setPositionStop", { symbol, target, price, ...options }),
     placeOrder: (payload) => rpc("placeOrder", payload),
+    getSpotHolding: (symbol) => rpc("getSpotHolding", { symbol }),
+    placeSpotMarketOrder: (payload) => rpc("placeSpotMarketOrder", payload),
     cancelOrder: (symbol, orderId) =>
       rpc("cancelOrder", { symbol, orderId }),
     amendOrder: (payload) => rpc("amendOrder", payload),

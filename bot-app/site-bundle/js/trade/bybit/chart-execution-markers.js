@@ -8,7 +8,7 @@ coinsState
 import {
 EXCHANGE_CHANGED_EVENT,
 getActiveExchangeId
-} from "../../market-api.js?v=e0ff532c";
+} from "../../market-api.js?v=a6e17a78";
 
 import {
 buildMarkersForCandles,
@@ -17,7 +17,7 @@ normalizeSymbol
 
 import {
 fetchTradesForSymbol
-} from "../../trade-markers-sandbox/trade-fetch.js?v=ac8ea0b7";
+} from "../../trade-markers-sandbox/trade-fetch.js?v=b4dc73ae";
 
 import {
 clearDiaryTradeDeepLinkParams
@@ -115,22 +115,6 @@ typeof series.setMarkers ===
 "function"
 ){
 series.setMarkers(
-markers
-);
-}else if(
-typeof LightweightCharts !==
-"undefined" &&
-typeof LightweightCharts.createSeriesMarkers ===
-"function"
-){
-if(
-series.__tradeMarkersPlugin?.detach
-){
-series.__tradeMarkersPlugin.detach();
-}
-series.__tradeMarkersPlugin =
-LightweightCharts.createSeriesMarkers(
-series,
 markers
 );
 }

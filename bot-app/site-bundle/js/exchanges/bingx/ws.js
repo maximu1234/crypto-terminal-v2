@@ -7,7 +7,7 @@ getBingxWsUrl
 
 import {
 toBingxSymbol
-} from "../symbol.js?v=b2916b67";
+} from "../symbol.js?v=8c599f1d";
 
 import {
 tfToBingxInterval
@@ -16,7 +16,7 @@ tfToBingxInterval
 import {
 queueKlineByTime,
 takeQueuedKlinesSorted
-} from "../../chart/live-bar-roll.js?v=b31f3797";
+} from "../../chart/live-bar-roll.js?v=fa7fb451";
 
 let socket =
 null;

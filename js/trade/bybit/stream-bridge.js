@@ -20,7 +20,7 @@ getTradeConfig
 
 import {
 ensureStopFlipWatcher
-} from "./stop-flip.js?v=bfd5f0b5";
+} from "./stop-flip.js?v=4629fdf0";
 
 let unsubscribe =
 null;

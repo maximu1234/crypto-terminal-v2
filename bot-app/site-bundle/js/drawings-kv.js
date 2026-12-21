@@ -12,7 +12,7 @@ isDrawingsStorageKey,
 isDrawingsMetaStorageKey,
 migrateLegacyDrawingsStorage,
 parseDrawingsStorageKey
-} from "./drawings-exchange-key.js?v=5";
+} from "./drawings-exchange-key.js?v=5890447f";
 
 import {
 drawingsIdbAvailable,

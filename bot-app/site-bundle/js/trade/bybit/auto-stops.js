@@ -3,11 +3,11 @@
  */
 import {
 getTradeConfig
-} from "./config.js?v=8396b3fd";
+} from "./config.js?v=a3ae74b7";
 
 import {
 getCachedPosition
-} from "./positions-cache.js?v=bb80aa1a";
+} from "./positions-cache.js?v=4622e53a";
 
 const STORAGE_KEY =
 "trade_auto_stops_bybit_v1";

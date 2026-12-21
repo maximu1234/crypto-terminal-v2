@@ -9,10 +9,10 @@ import {
 } from "./viewport.js?v=953b8029";
 import {
   mountMobileNav
-} from "./nav.js?v=053266af";
+} from "./nav.js?v=0095fee5";
 import {
   mountMobileTerminalPage
-} from "./terminal-page.js?v=7e9034a9";
+} from "./terminal-page.js?v=ff848ef3";
 
 async function boot() {
   if (redirectNonPhoneFromMobile("/terminal.html")) {

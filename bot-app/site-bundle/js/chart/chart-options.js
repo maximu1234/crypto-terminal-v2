@@ -377,7 +377,7 @@ labelVisible = true
 ){
 
 const Dashed =
-LightweightCharts.LineStyle?.Dashed ?? 2;
+2;
 
 return {
 color:TV_CROSSHAIR_COLOR,
@@ -392,7 +392,7 @@ labelBackgroundColor:TV_CROSSHAIR_LABEL_BG
 function rsiCrosshairOptions(){
 
 const Hidden =
-LightweightCharts.CrosshairMode?.Hidden ?? 2;
+2;
 
 return {
 mode:Hidden
@@ -409,7 +409,7 @@ return rsiCrosshairOptions();
 export function normalCrosshairOptions(){
 
 const Normal =
-LightweightCharts.CrosshairMode?.Normal ?? 0;
+0;
 
 /* Вертикаль — только DOM #linked-crosshair-vert (иначе двойная линия при смене свечи). */
 return {
@@ -430,7 +430,7 @@ horzLine:crosshairLineOptions(true)
 export function mainChartCrosshairOptions(){
 
 const Normal =
-LightweightCharts.CrosshairMode?.Normal ?? 0;
+0;
 
 return {
 mode:Normal,
@@ -450,7 +450,7 @@ labelVisible:false
 export function fullCrosshairOptions(){
 
 const Normal =
-LightweightCharts.CrosshairMode?.Normal ?? 0;
+0;
 
 return {
 mode:Normal,
@@ -467,7 +467,7 @@ true
 export function tabletProbeCrosshairOptions(){
 
 const Normal =
-LightweightCharts.CrosshairMode?.Normal ?? 0;
+0;
 
 /* iPad probe: обе линии только DOM (#linked-crosshair-vert + .chart-dom-crosshair-horz) */
 return {

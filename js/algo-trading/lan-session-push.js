@@ -67,7 +67,7 @@ readLanRemoteConn,
 isMultichartRemoteControlHost
 } =
 await import(
-"./bot-remote-client.js?v=4d802bf0"
+"./bot-remote-client.js?v=05b868be"
 );
 
 if(

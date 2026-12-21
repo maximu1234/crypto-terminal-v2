@@ -11,7 +11,7 @@ parseCoordBar,
 parseCoordNumber,
 priceStepFor,
 readShapeCoordPoint
-} from "./draw-coords.js?v=b7a76e30";
+} from "./draw-coords.js?v=12eb21f3";
 
 function spinButtonsHtml(
 kind

@@ -373,24 +373,6 @@ process.env.DESKTOP_START_URL ||
 
 }
 
-function isCanvasBenchUrl(
-url
-){
-
-try{
-return new URL(
-String(
-url ||
-""
-)
-).pathname ===
-"/docs/canvas-bench.html";
-}catch{
-return false;
-}
-
-}
-
 function isBundledUiUrl(
 url
 ){
@@ -1235,9 +1217,6 @@ USE_BUNDLE &&
 !bundleLoadFallback &&
 isBundledUiUrl(
 failedUrl
-) &&
-!isCanvasBenchUrl(
-failedUrl
 )
 ){
 fallbackToRemoteUi(
@@ -1420,8 +1399,6 @@ mainWindow &&
 ){
 
 try{
-const loadedUrl =
-mainWindow.webContents.getURL();
 const ok =
 await mainWindow.webContents.executeJavaScript(
 `(() => {
@@ -1432,10 +1409,7 @@ true
 );
 
 if(
-!ok &&
-!isCanvasBenchUrl(
-loadedUrl
-)
+!ok
 ){
 fallbackToRemoteUi(
 "empty DOM after load"
@@ -1450,15 +1424,9 @@ log.warn(
 err
 );
 
-if(
-!isCanvasBenchUrl(
-mainWindow?.webContents?.getURL()
-)
-){
 fallbackToRemoteUi(
 "DOM check error"
 );
-}
 
 }
 

@@ -5,7 +5,7 @@
 import {
 candleIndexAtOrBefore,
 tfPeriodSec
-} from "./chart-ruler.js?v=45402471";
+} from "./chart-ruler.js?v=da0b911e";
 
 import {
 isPositionType,
@@ -14,7 +14,7 @@ positionEntryPrice
 
 import {
 priceDecimalPlaces
-} from "../format-price.js?v=10c2a6c4";
+} from "../format-price.js?v=b6560898";
 
 const TWO_POINT_TYPES = Object.freeze([
 "trendline",

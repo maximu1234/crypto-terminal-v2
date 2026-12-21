@@ -7,12 +7,12 @@ isBingxRateLimitError
 import {
 buildBingxMarketLists,
 classifyBingxContract
-} from "./markets.js?v=24fc7cb6";
+} from "./markets.js?v=6145c226";
 
 import {
 toBingxSymbol,
 toCanonicalSymbol
-} from "../symbol.js?v=b2916b67";
+} from "../symbol.js?v=8c599f1d";
 
 import {
 tfToBingxInterval
@@ -24,7 +24,7 @@ klineHistoryPageEnds,
 KLINE_PAGE_CONCURRENCY,
 mapWithConcurrency,
 shouldFetchKlinePagesInParallel
-} from "../../kline-history-pages.js?v=af559daa";
+} from "../../kline-history-pages.js?v=6406aee5";
 
 import {
 clampHistoryPageLimit,

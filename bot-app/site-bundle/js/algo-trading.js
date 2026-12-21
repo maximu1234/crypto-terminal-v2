@@ -13,14 +13,14 @@ applyRsiSeriesColorMode,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 syncLinkedChartTimescales
-} from "./chart-import.js?v=07a54463";
+} from "./chart-import.js?v=7dc02ddf";
 
 import {
 applyLiveSeriesUpdate,
 ensureOhlcRollover,
 liveBarPeriodSec,
 paintCatchupLiveSeries
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 terminalVisibleBars,
@@ -38,12 +38,12 @@ logicalIndexShift
 
 import {
 ALGO_TICKER_SCAN_HISTORY_REQUESTS
-} from "./algo-trading/ticker-scanner.js?v=b22dca16";
+} from "./algo-trading/ticker-scanner.js?v=52eb87d0";
 
 import {
 defaultRsiPaneSettings,
 normalizeRsiPaneSettings
-} from "./indicators/rsi-pane.js?v=d7ad43e7";
+} from "./indicators/rsi-pane.js?v=f56fc0a4";
 
 import {
 buildChartRsiPoints
@@ -52,21 +52,21 @@ buildChartRsiPoints
 import {
 loadMarketHistory,
 getActiveExchangeId
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 subscribeKline,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=48fca60e";
+} from "./market-ws.js?v=9bc365bd";
 
 import {
 mountAlgoTradingCoinList,
 refreshAlgoMarketListFromFlags
-} from "./algo-trading-list.js?v=219f3ee3";
+} from "./algo-trading-list.js?v=29acff86";
 
 import {
 mountAlgoTickerScanUi
-} from "./algo-trading/ticker-scan-ui.js?v=38c354cc";
+} from "./algo-trading/ticker-scan-ui.js?v=a0f71fce";
 
 import {
 getTickerStrategyOverlay,
@@ -77,15 +77,15 @@ writeTickerStrategyOverlays
 
 import {
 mountAlgoStrategyParamOptimizeUi
-} from "./algo-trading/strategy-param-optimize-ui.js?v=2b532005";
+} from "./algo-trading/strategy-param-optimize-ui.js?v=20e10e0d";
 
 import {
 mountAlgoRuntimeUi
-} from "./algo-trading/runtime-ui.js?v=b612c8d5";
+} from "./algo-trading/runtime-ui.js?v=03c5f878";
 
 import {
 mountAlgoBotStrategyUi
-} from "./algo-trading/bot-strategy-ui.js?v=69ea2d0b";
+} from "./algo-trading/bot-strategy-ui.js?v=9be5c546";
 
 import {
 ALGO_ANALYSIS_BOT_CHANGE_EVENT,
@@ -101,40 +101,40 @@ setActiveAnalysisBotId
 
 import {
 mountSessionLogServerSettings
-} from "./algo-trading/bot-session-log-server-ui.js?v=124b9945";
+} from "./algo-trading/bot-session-log-server-ui.js?v=f3fde656";
 
 import {
 syncBotStrategiesToMain
-} from "./algo-trading/bot-bridge.js?v=8eddd983";
+} from "./algo-trading/bot-bridge.js?v=1bebfae5";
 
 import {
 mountAlgoTradeUi
-} from "./algo-trading/trade/boot.js?v=6c704847";
+} from "./algo-trading/trade/boot.js?v=0ef82956";
 
 import {
 mountAlgoTradingDrawings
-} from "./algo-trading/drawings.js?v=9ae25367";
+} from "./algo-trading/drawings.js?v=6b6afab5";
 
 import {
 mountAlgoTradingIndicators
-} from "./algo-trading/indicators.js?v=0c0ce9f8";
+} from "./algo-trading/indicators.js?v=b43ecbba";
 
 import {
 mountAlgoPatternEntryOverlay
-} from "./algo-trading/pattern-entry-overlay.js?v=62a1e5d6";
+} from "./algo-trading/pattern-entry-overlay.js?v=11e8f673";
 
 import {
 mountRsiTouchFlipHost
-} from "./algo-trading/rsi-touch-flip-panel.js?v=781896da";
+} from "./algo-trading/rsi-touch-flip-panel.js?v=71ca07af";
 
 import {
 mountMacdFlipTouchHost
-} from "./algo-trading/macd-flip-touch-panel.js?v=f502d11e";
+} from "./algo-trading/macd-flip-touch-panel.js?v=5df46dd9";
 
 import {
 loadRsiTouchFlipPrefs,
 saveRsiTouchFlipPrefs
-} from "./algo-trading/rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./algo-trading/rsi-touch-flip-prefs.js?v=da36fb6c";
 import {
 loadMacdFlipTouchPrefs
 } from "./algo-trading/macd-flip-touch-prefs.js?v=e8cc13ba";
@@ -142,12 +142,12 @@ loadMacdFlipTouchPrefs
 import {
 clearAlgoPatternAnalysisUi,
 refreshAlgoPatternAnalysis
-} from "./algo-trading/pattern-analysis.js?v=672a37b2";
+} from "./algo-trading/pattern-analysis.js?v=e4c6ba3f";
 
 import {
 invalidateAlgoPattern12SceneCache,
 clearAlgoPattern12PaintEntryFilter
-} from "./algo-trading/pattern-12-scene-cache.js?v=ab20cc1a";
+} from "./algo-trading/pattern-12-scene-cache.js?v=50be7f06";
 
 import {
 clampSlPctOfX,
@@ -169,13 +169,13 @@ DEFAULT_PARTIAL_TP3_X
 import {
 clampEntryTimeoutBars,
 clampMaxPt1Pt4Bars
-} from "./algo-trading/pattern-entry-logic.js?v=516b2a3a";
+} from "./algo-trading/pattern-entry-logic.js?v=7037b25d";
 
-/* TEMP_PULLBACK_BEFORE_ARM — remove with temp-pullback-before-arm.js */
+/* PULLBACK_BEFORE_ARM */
 import {
 clampPullbackBeforeArmPct,
 normalizePullbackBeforeArmEnabled
-} from "./algo-trading/temp-pullback-before-arm.js?v=f6ddff7a";
+} from "./algo-trading/pullback-before-arm.js?v=3af7ff79";
 
 import {
 normalizeAlgoSupertrendTf,
@@ -193,7 +193,7 @@ normalizeAlgoStatsMode
 
 import {
 readAlgoPattern12Settings
-} from "./algo-trading/pattern-12-settings.js?v=cd75d3d2";
+} from "./algo-trading/pattern-12-settings.js?v=5d63f490";
 
 import {
 setChartLayoutReady,
@@ -221,11 +221,11 @@ writePrefs,
 clampScanMinWinRate,
 normalizeAlgoScanTfPref,
 resolveInitialSymbol
-} from "./algo-trading/page-prefs.js?v=ae93d0d7";
+} from "./algo-trading/page-prefs.js?v=61ca1457";
 
 import {
 mergeLiveCandle
-} from "./algo-trading/live-candle.js?v=da5fd43d";
+} from "./algo-trading/live-candle.js?v=1e83d28c";
 
 import {
 formatTurnover24Label
@@ -251,7 +251,7 @@ applyStrategyPatchToMemory as applyStrategyPatchToMemoryFromMemory,
 syncStrategyDomFromMemory as syncStrategyDomFromMemoryFromMemory,
 restoreStrategyMemoryFromPrefs as restoreStrategyMemoryFromPrefsFromMemory,
 buildAlgoPrefsSnapshot
-} from "./algo-trading/page-strategy-state.js?v=fed1354c";
+} from "./algo-trading/page-strategy-state.js?v=0b23f855";
 
 import {
 syncRsiHudPeriod as syncRsiHudPeriodEl,
@@ -259,7 +259,7 @@ syncRsiLevelDom as syncRsiLevelDomEl,
 setRsiHud as setRsiHudEl,
 lastRsiValue as lastRsiValueFromCandles,
 layoutRsiPane
-} from "./algo-trading/page-rsi.js?v=bd0b9398";
+} from "./algo-trading/page-rsi.js?v=9a66ffd4";
 
 import {
 bindAlgoStatsPanelResize
@@ -267,7 +267,7 @@ bindAlgoStatsPanelResize
 
 import {
 mountCoinsLayoutResize
-} from "./terminal-layout-resize.js?v=81735e58";
+} from "./terminal-layout-resize.js?v=51077153";
 
 import {
 isAlgoBotLiteMode,
@@ -276,7 +276,7 @@ mountAlgoBotLiteLayout
 
 import {
 loadAlgoBotLiteHistory
-} from "./algo-trading/lite-history.js?v=263de071";
+} from "./algo-trading/lite-history.js?v=b3bb73e9";
 
 /** Глубина ботов / сканов / «Подобрать»: ~10 000. График сначала ~5000, затем догрузка. */
 const HISTORY_REQUESTS =
@@ -316,7 +316,7 @@ bindAlgoChartPaneSettle
 } from "./algo-trading/chart-pane-settle.js?v=61f1376b";
 import {
 loadSymbol as loadSymbolMoved
-} from "./algo-trading/chart-load-symbol.js?v=8749d8bc";
+} from "./algo-trading/chart-load-symbol.js?v=6df7ab32";
 import {
 applyRsiData as applyRsiDataMoved,
 deepenAlgoHistoryIfNeeded as deepenAlgoHistoryIfNeededMoved,
@@ -327,7 +327,7 @@ resizeAlgoCharts as resizeAlgoChartsMoved,
 fitViewport as fitViewportMoved,
 mergeOlderAlgoCandles as mergeOlderAlgoCandlesMoved,
 applyLiveCandleTick as applyLiveCandleTickMoved
-} from "./algo-trading/chart-data.js?v=5888b559";
+} from "./algo-trading/chart-data.js?v=3b0e0509";
 import {
 rsiPaneSettingsFromFlipPrefs as rsiPaneSettingsFromFlipPrefsMoved,
 readFlipPanePatchFromDom as readFlipPanePatchFromDomMoved,

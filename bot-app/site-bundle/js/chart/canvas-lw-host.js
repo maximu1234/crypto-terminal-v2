@@ -6,7 +6,7 @@
 
 import {
 CandleBenchChart
-} from "../canvas-bench/chart.js?v=timefix19";
+} from "../canvas-bench/chart.js?v=afceb307";
 
 import {
 candleIndexAt,
@@ -14,18 +14,18 @@ candleOpenAtIndex,
 candleX,
 clampPan,
 panForAnchor
-} from "../canvas-bench/live-plan.js?v=timefix19";
+} from "../canvas-bench/live-plan.js?v=05443e6a";
 
 import {
 PRICE_SCALE_LOG,
 PRICE_SCALE_REGULAR,
 yToPrice
-} from "../canvas-bench/price-scale.js";
+} from "../canvas-bench/price-scale.js?v=c4cb3a14";
 
 import {
 formatChartPrice,
 scaleLabelTextColorForBackground
-} from "./chart-options.js?v=ccf11c66";
+} from "./chart-options.js?v=39a91135";
 
 import {
 formatCanvasAxisTime
@@ -34,7 +34,7 @@ formatCanvasAxisTime
 import {
 fractionalIndexAtTime,
 timeAtFractionalIndex
-} from "../canvas-bench/drawings.js";
+} from "../canvas-bench/drawings.js?v=3d8184dc";
 
 function applyPaneFormat(host, options){
 

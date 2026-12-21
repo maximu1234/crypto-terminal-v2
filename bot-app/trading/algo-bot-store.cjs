@@ -52,7 +52,7 @@ timeoutBars:
 200,
 maxPt1Pt4Bars:
 null,
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 false,
 pullbackBeforeArmPct:
@@ -869,7 +869,7 @@ n
 }
 )()
 : DEFAULT_ST1.maxPt1Pt4Bars,
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 src.pullbackBeforeArm ===
 true ||

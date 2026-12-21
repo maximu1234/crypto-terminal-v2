@@ -1,7 +1,7 @@
 import {
 getSupabase,
 isSupabaseConfigured
-} from "./supabase-client.js?v=79a67314";
+} from "./supabase-client.js?v=b450c426";
 
 import {
 SUPABASE_AUTH_STORAGE_KEY,
@@ -56,7 +56,7 @@ mergeTombstoneMaps,
 mergeDrawingsPayload,
 packCloudDrawings,
 unpackCloudDrawings
-} from "./drawings-storage.js?v=c2e9af64";
+} from "./drawings-storage.js?v=3f961bf0";
 
 import {
 withTimeout
@@ -65,12 +65,12 @@ withTimeout
 import {
 readAlertTokenSync,
 readPersistedAuthSession
-} from "./alert-auth-cache.js?v=8f63cc55";
+} from "./alert-auth-cache.js?v=5e90d574";
 
 import {
 createNotifyDebouncer,
 isAlertsPage
-} from "./cloud-sync-throttle.js?v=9c6598be";
+} from "./cloud-sync-throttle.js?v=84ac968b";
 
 import {
 isSupabaseRealtimeDisabled,
@@ -79,11 +79,27 @@ isFavoritesAutoCloudDisabled,
 isAlertsCloudDisabled,
 isAutoDevicePullDisabled,
 scaleSupabasePollMs
-} from "./supabase-usage-prefs.js?v=cc2dc7f1";
+} from "./supabase-usage-prefs.js?v=e787c025";
 
 import {
 isAlgoBotLiteShell
-} from "./page-routes.js?v=e66023a9";
+} from "./page-routes.js?v=1eaaaf64";
+
+import {
+getCloudAuthProblem,
+clearCloudAuthProblem,
+mountCloudAuthProblemBanner,
+publishCloudAuthProblem,
+getAuthRateLimitStrikes,
+setAuthRateLimitStrikes,
+bindCloudAuthProblemUi
+} from "./cloud-sync-auth-problem.js?v=180513e8";
+
+export {
+getCloudAuthProblem,
+clearCloudAuthProblem,
+mountCloudAuthProblemBanner
+};
 
 const DRAWINGS_LOCAL_TS_KEY =
 "drawings_local_updated_at";
@@ -121,301 +137,8 @@ const ALGO_BOT_LITE_REFRESH_SKEW_MS =
 60 *
 1000;
 
-const AUTH_PROBLEM_KEY =
-"ct_cloud_auth_problem_v1";
-
-let cloudAuthProblem =
-null;
-
-let authRateLimitStrikes =
-0;
-
 let algoBotLiteAuthWatchBound =
 false;
-
-let cloudAuthProblemBannerBound =
-false;
-
-function readStoredAuthProblem(){
-
-try{
-
-const raw =
-sessionStorage.getItem(
-AUTH_PROBLEM_KEY
-);
-
-if(
-!raw
-){
-return null;
-}
-
-const data =
-JSON.parse(
-raw
-);
-
-if(
-!data?.message
-){
-return null;
-}
-
-return {
-code:
-String(
-data.code ||
-"auth"
-),
-message:
-String(
-data.message
-),
-at:
-Number(
-data.at
-) ||
-Date.now()
-};
-
-}catch{
-return null;
-}
-
-}
-
-cloudAuthProblem =
-readStoredAuthProblem();
-
-function writeStoredAuthProblem(
-problem
-){
-
-try{
-
-if(
-!problem?.message
-){
-sessionStorage.removeItem(
-AUTH_PROBLEM_KEY
-);
-return;
-}
-
-sessionStorage.setItem(
-AUTH_PROBLEM_KEY,
-JSON.stringify(
-{
-code:
-problem.code ||
-"auth",
-message:
-problem.message,
-at:
-problem.at ||
-Date.now()
-}
-)
-);
-
-}catch{
-/* ignore */
-}
-
-}
-
-function publishCloudAuthProblem(
-code,
-message
-){
-
-const next =
-message
-? {
-code:
-String(
-code ||
-"auth"
-),
-message:
-String(
-message
-),
-at:
-Date.now()
-}
-: null;
-
-cloudAuthProblem =
-next;
-writeStoredAuthProblem(
-next
-);
-
-try{
-window.dispatchEvent(
-new CustomEvent(
-"cloud-auth-problem",
-{
-detail:
-next
-}
-)
-);
-}catch{
-/* ignore */
-}
-
-notifyAuth();
-
-}
-
-export function getCloudAuthProblem(){
-
-return cloudAuthProblem;
-
-}
-
-export function clearCloudAuthProblem(){
-
-if(
-!cloudAuthProblem
-){
-return;
-}
-
-publishCloudAuthProblem(
-"",
-""
-);
-
-}
-
-function paintCloudAuthProblemBanner(){
-
-const el =
-document.getElementById(
-"cloud-auth-problem-banner"
-);
-
-if(
-!el
-){
-return;
-}
-
-const problem =
-getCloudAuthProblem();
-
-if(
-!problem?.message
-){
-el.classList.add(
-"hidden"
-);
-el.textContent =
-"";
-return;
-}
-
-el.classList.remove(
-"hidden"
-);
-el.textContent =
-problem.message;
-
-}
-
-export function mountCloudAuthProblemBanner(){
-
-/* Red strip is Algo Bot only — Multichart users without remote bot must not see it. */
-if(
-!isAlgoBotLiteShell()
-){
-try{
-document.getElementById(
-"cloud-auth-problem-banner"
-)?.remove();
-}catch{
-/* ignore */
-}
-return;
-}
-
-if(
-typeof document ===
-"undefined"
-){
-return;
-}
-
-let el =
-document.getElementById(
-"cloud-auth-problem-banner"
-);
-
-if(
-!el
-){
-
-el =
-document.createElement(
-"div"
-);
-el.id =
-"cloud-auth-problem-banner";
-el.className =
-"cloud-auth-problem-banner hidden";
-el.setAttribute(
-"role",
-"alert"
-);
-
-const header =
-document.querySelector(
-"#header.app-page-header"
-) ||
-document.getElementById(
-"header"
-);
-
-if(
-header?.parentNode
-){
-header.parentNode.insertBefore(
-el,
-header.nextSibling
-);
-}else{
-document.body.prepend(
-el
-);
-}
-
-}
-
-paintCloudAuthProblemBanner();
-
-if(
-!cloudAuthProblemBannerBound
-){
-cloudAuthProblemBannerBound =
-true;
-window.addEventListener(
-"cloud-auth-problem",
-()=>{
-paintCloudAuthProblemBanner();
-}
-);
-onCloudSyncChange(
-()=>{
-paintCloudAuthProblemBanner();
-}
-);
-}
-
-}
 
 /**
  * Algo Bot lite: JWT refresh is owned by Multichart only.
@@ -563,11 +286,11 @@ return;
 }
 
 if(
-cloudAuthProblem?.code ===
+getCloudAuthProblem()?.code ===
 "missing" ||
-cloudAuthProblem?.code ===
+getCloudAuthProblem()?.code ===
 "expired" ||
-cloudAuthProblem?.code ===
+getCloudAuthProblem()?.code ===
 "near_expiry"
 ){
 clearCloudAuthProblem();
@@ -631,13 +354,16 @@ true;
 if(
 rateLimited
 ){
-authRateLimitStrikes +=
-1;
+setAuthRateLimitStrikes(
+getAuthRateLimitStrikes() +
+1
+);
 }else if(
 fatal
 ){
-authRateLimitStrikes =
-0;
+setAuthRateLimitStrikes(
+0
+);
 }
 
 const softMs =
@@ -654,7 +380,7 @@ Math.max(
 1,
 Math.pow(
 2,
-authRateLimitStrikes -
+getAuthRateLimitStrikes() -
 1
 )
 )
@@ -1541,8 +1267,9 @@ return null;
 }else if(
 data?.session
 ){
-authRateLimitStrikes =
-0;
+setAuthRateLimitStrikes(
+0
+);
 clearCloudAuthProblem();
 return data.session;
 }
@@ -1581,8 +1308,9 @@ error
 return null;
 }
 
-authRateLimitStrikes =
-0;
+setAuthRateLimitStrikes(
+0
+);
 clearCloudAuthProblem();
 return data?.session ?? null;
 }catch(
@@ -1749,11 +1477,21 @@ return false;
 await applySession(
 data.session
 );
-authRateLimitStrikes =
-0;
+setAuthRateLimitStrikes(
+0
+);
 clearCloudAuthProblem();
 syncCloudLoginFromStorage();
-void maybeAutoPushSessionToLanBot();
+if(
+typeof window !==
+"undefined"
+){
+window.dispatchEvent(
+new Event(
+"multichart-auth-session-refreshed"
+)
+);
+}
 return true;
 }catch(
 err
@@ -1775,76 +1513,6 @@ false
 );
 return false;
 
-}
-
-}
-
-/**
- * After Multichart rotates JWT, push fresh session to LAN Algo Bot so the
- * bot does not need its own Auth refresh (shared refresh_token).
- */
-async function maybeAutoPushSessionToLanBot(){
-
-if(
-isAlgoBotLiteShell()
-){
-return;
-}
-
-if(
-typeof window ===
-"undefined" ||
-!window.cryptoTerminalDesktop?.isDesktop
-){
-return;
-}
-
-try{
-const {
-pushAuthSessionToRemoteBot,
-readLanRemoteConn,
-isMultichartRemoteControlHost
-} =
-await import(
-"./algo-trading/bot-remote-client.js?v=3f9dab5e"
-);
-
-if(
-!isMultichartRemoteControlHost()
-){
-return;
-}
-
-const lan =
-readLanRemoteConn();
-
-if(
-!lan?.host ||
-!lan?.token
-){
-return;
-}
-
-const res =
-await pushAuthSessionToRemoteBot(
-lan
-);
-
-if(
-res?.ok
-){
-warnAuthOnce(
-"lan-session-auto",
-"[auth] Session auto-pushed to LAN Algo Bot after refresh"
-);
-}
-}catch(
-err
-){
-warnAuthOnce(
-"lan-session-auto-fail",
-`[auth] LAN session auto-push skipped: ${err?.message || err}`
-);
 }
 
 }
@@ -2532,7 +2200,7 @@ isFavoritesAutoCloudDisabled()
 return;
 }
 
-void import("./favorites-cloud-sync.js?v=709b2be0").then(
+void import("./favorites-cloud-sync.js?v=b6b9c293").then(
 m=>{
 m.applyFavoritesFromRealtimeRow(
 row
@@ -2670,7 +2338,7 @@ settingsChannel = channel;
 export async function mergeFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=709b2be0");
+await import("./favorites-cloud-sync.js?v=b6b9c293");
 
 return m.reconcileLocalFavoritesWithCloud();
 
@@ -2680,7 +2348,7 @@ return m.reconcileLocalFavoritesWithCloud();
 export async function pullFavoritesIfCloudNewer(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=709b2be0");
+await import("./favorites-cloud-sync.js?v=b6b9c293");
 
 await m.pullFavoritesFromCloudNow();
 return favoritesToCloudList(
@@ -2704,7 +2372,7 @@ return collectAllLocalDrawings();
 async function syncFavoritesWithCloud(){
 
 const m =
-await import("./favorites-cloud-sync.js?v=709b2be0");
+await import("./favorites-cloud-sync.js?v=b6b9c293");
 
 await m.reconcileLocalFavoritesWithCloud();
 
@@ -2738,7 +2406,7 @@ return;
 }
 
 const m =
-await import("./favorites-cloud-sync.js?v=709b2be0");
+await import("./favorites-cloud-sync.js?v=b6b9c293");
 
 m.pushFavoritesAfterLocalEdit(
 favorites
@@ -3802,8 +3470,9 @@ throw new Error(
 await applySession(
 data.session
 );
-authRateLimitStrikes =
-0;
+setAuthRateLimitStrikes(
+0
+);
 clearCloudAuthProblem();
 }catch(
 err
@@ -3962,7 +3631,7 @@ const {
 warmAlertAuthCache
 } =
 await import(
-"./alert-auth-cache.js?v=8f63cc55"
+"./alert-auth-cache.js?v=5e90d574"
 );
 
 warmAlertAuthCache(
@@ -4059,8 +3728,9 @@ err?.message ||
 clearAuthRefreshBlock();
 authRefreshBlockedUntil =
 0;
-authRateLimitStrikes =
-0;
+setAuthRateLimitStrikes(
+0
+);
 clearCloudAuthProblem();
 clearExplicitAuthSignOut();
 resumeCloudApi();
@@ -4327,7 +3997,7 @@ try{
 const {
 clearAllTelegramChatCaches
 } =
-await import("./alerts-cloud/telegram-id.js?v=52f1a88c");
+await import("./alerts-cloud/telegram-id.js?v=2b872a64");
 
 clearAllTelegramChatCaches();
 
@@ -4340,7 +4010,7 @@ clearAllTelegramChatCaches();
 }
 
 const { clearAlertAuthCache } =
-await import("./alert-auth-cache.js?v=8f63cc55");
+await import("./alert-auth-cache.js?v=5e90d574");
 
 clearAlertAuthCache();
 
@@ -4547,7 +4217,7 @@ session?.access_token
 ){
 
 const { warmAlertAuthCache } =
-await import("./alert-auth-cache.js?v=8f63cc55");
+await import("./alert-auth-cache.js?v=5e90d574");
 
 warmAlertAuthCache(
 {
@@ -4611,7 +4281,7 @@ return;
 try{
 
 const favoritesCloud =
-await import("./favorites-cloud-sync.js?v=709b2be0");
+await import("./favorites-cloud-sync.js?v=b6b9c293");
 
 if(
 !isFavoritesAutoCloudDisabled() &&
@@ -4625,7 +4295,7 @@ if(
 !isAlertsCloudDisabled()
 ){
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=07f0feeb");
+await import("./alerts-cloud-sync.js?v=1585c794");
 
 await alertsCloud.hydrateAlertsAfterAuth({
 force: true
@@ -4728,9 +4398,9 @@ await ensureCloudLoginResolved(
 );
 
 const alertsCloud =
-await import("./alerts-cloud-sync.js?v=07f0feeb");
+await import("./alerts-cloud-sync.js?v=1585c794");
 const { stripAlertFlagsNotInRegistry } =
-await import("./alerts.js?v=832c1bea");
+await import("./alerts.js?v=3f923ae8");
 
 const stripOpts =
 isAlertsPage()
@@ -5121,7 +4791,7 @@ userEmail = "";
 stopCloudSyncHelpers();
 
 const { clearAlertAuthCache } =
-await import("./alert-auth-cache.js?v=8f63cc55");
+await import("./alert-auth-cache.js?v=5e90d574");
 
 clearAlertAuthCache();
 
@@ -5134,3 +4804,8 @@ notifyAuth();
 bindAuthSessionKeepalive();
 
 }
+
+bindCloudAuthProblemUi({
+notifyAuth,
+onCloudSyncChange
+});

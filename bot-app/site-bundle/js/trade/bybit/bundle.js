@@ -13,24 +13,24 @@ export {
   getTradePositionsCacheSyncError,
   syncTradePositionsCache,
   initTradePositionsCache
-} from "./positions-cache.js?v=bb80aa1a";
+} from "./positions-cache.js?v=4622e53a";
 
 export {
   stopTradeStreamBridge,
   startTradeStreamBridge,
   initTradeStreamBridge
-} from "./stream-bridge.js?v=993d438b";
+} from "./stream-bridge.js?v=b80e0a19";
 
 export {
   createTradeChartOverlay,
   initTradeChartOverlay
-} from "./chart-overlay.js?v=2fa56346";
+} from "./chart-overlay.js?v=5754983c";
 
 export {
   createTradeChartOrders,
   initTradeChartOrders,
   listCachedOpenOrders
-} from "./chart-orders.js?v=c9dada0f";
+} from "./chart-orders.js?v=b988481f";
 
 
 export {
@@ -44,7 +44,7 @@ export {
   applyAutoStopsAfterEntry,
   maybeApplyAutoStopsForNewPosition,
   wireAutoStopSettings
-} from "./auto-stops.js?v=e9ae48ec";
+} from "./auto-stops.js?v=65ce828f";
 
 export {
   stashDrawingStopsFromDrawing,
@@ -59,15 +59,19 @@ export {
 export {
   initTradeMarketEntry,
   openWidgetMarketPosition
-} from "./market-entry.js?v=450cc4cc";
+} from "./market-entry.js?v=6d73c0b8";
+
+export {
+  openSpotWindow
+} from "./spot-window.js?v=ce87528a";
 
 export {
   initTradeBookPanel
-} from "./book-panel.js?v=84eff9fe";
+} from "./book-panel.js?v=1133ee1b";
 
 export {
   getTradeConfig
-} from "./config.js?v=8396b3fd";
+} from "./config.js?v=a3ae74b7";
 
 export {
   diarySanitizeTrade,
@@ -80,12 +84,12 @@ export {
   diaryApplyDetailToTrade,
   diaryAfterDetailSuccess,
   diaryFetchKlineBatch
-} from "./diary/index.js?v=559f6a1b";
+} from "./diary/index.js?v=fedfd02c";
 
 
 export {
   bootTradeDiaryPage
-} from "./diary/page.js?v=27b120a9";
+} from "./diary/page.js?v=c153bac0";
 
 export {
   mountTradeDiaryPeriodPicker
@@ -106,7 +110,7 @@ export {
   focusActiveVolumePresetInput,
   wireTradeVolumeDefaultsSettings,
   initTradeVolumePresets
-} from "./volume-presets.js?v=7d0ef0d1";
+} from "./volume-presets.js?v=3784b66c";
 
 export {
   mountTradeLeverageControl,
@@ -137,8 +141,8 @@ export {
   mountTradeChartMarkersToggle,
   initTradeChartExecutionMarkers,
   applyDiaryTradeDeepLink
-} from "./chart-execution-markers.js?v=aa4dbffb";
+} from "./chart-execution-markers.js?v=a1dfed7d";
 
 export {
   fetchTradeHistoryForSymbol
-} from "./history/index.js?v=da77b1db";
+} from "./history/index.js?v=c1cd6cf8";

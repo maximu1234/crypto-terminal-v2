@@ -1,6 +1,6 @@
 import {
 toCanonicalSymbol
-} from "../symbol.js?v=b2916b67";
+} from "../symbol.js?v=8c599f1d";
 
 export const BINGX_NEW_LISTING_WINDOW_MS =
 30 *

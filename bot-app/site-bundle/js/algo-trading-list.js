@@ -7,7 +7,7 @@ buildMarketLists,
 getActiveExchangeId,
 EXCHANGE_CHANGED_EVENT,
 isActiveRealtimeMarketDataset
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 coinsState,
@@ -28,7 +28,7 @@ syncCoinListFreezeFromFlagMenus,
 getCurrentSymbols,
 getVisibleSymbolList,
 setCoinOpenPositionChecker
-} from "./algo-trading/coin-list-host.js?v=097faad3";
+} from "./algo-trading/coin-list-host.js?v=b7aa5748";
 
 import {
 hasOpenPosition,
@@ -37,7 +37,7 @@ initAlgoOpenPositions
 
 import {
 mountCoinsListRefreshControls
-} from "./terminal-list-refresh.js?v=732daffa";
+} from "./terminal-list-refresh.js?v=4e0117a5";
 
 import {
 ALGO_MARKET_LONG_5M,
@@ -70,7 +70,7 @@ RSI_TOUCH_FLIP_BOOK_OPEN_EVENT,
 listRsiTouchFlipBookSymbols,
 getRsiTouchFlipBookRow,
 removeRsiTouchFlipBookRow
-} from "./algo-trading/rsi-touch-flip-book.js?v=c8f7d685";
+} from "./algo-trading/rsi-touch-flip-book.js?v=aac0751c";
 
 import {
 MACD_FLIP_TOUCH_LIST_MARKET,

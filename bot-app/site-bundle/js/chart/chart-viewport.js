@@ -1,10 +1,10 @@
 import {
 effectiveChartPriceScaleWidth
-} from "./chart-options.js?v=ccf11c66";
+} from "./chart-options.js?v=39a91135";
 
 import {
 liveBarPeriodSec
-} from "./live-bar-roll.js?v=b31f3797";
+} from "./live-bar-roll.js?v=fa7fb451";
 
 /** Свечей в видимой области (плотный обзор). */
 export const SCREENER_VISIBLE_BARS = 1500;

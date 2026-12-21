@@ -4,7 +4,7 @@
  */
 import {
   pickRsiTouchFlipLaunchPrefs
-} from "./rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./rsi-touch-flip-prefs.js?v=da36fb6c";
 
 export const RSI_TOUCH_FLIP_BOOK_KEY =
   "algo_trading_rsi_touch_flip_book_v1";

@@ -173,7 +173,7 @@ try{
 const {
 ensureCloudLoginResolved
 } =
-await import("./cloud-sync.js?v=0b238f60");
+await import("./cloud-sync.js?v=7cba0aff");
 
 const ctx =
 await ensureCloudLoginResolved(
@@ -194,7 +194,7 @@ return;
 const {
 getSupabase
 } =
-await import("./supabase-client.js?v=79a67314");
+await import("./supabase-client.js?v=b450c426");
 
 const sb =
 await getSupabase();

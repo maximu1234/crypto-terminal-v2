@@ -163,3 +163,107 @@ export function klineGapFillEnds(candles, tf, pageBars = 1000){
   }
   return ends;
 }
+
+/** Дыра шире нескольких баров после загрузки — повод скачать ряд ещё раз. */
+export const KLINE_RELOAD_GAP_BARS =
+3;
+
+function candleTimeSec(row){
+  const time = Number(row?.time);
+  if(!Number.isFinite(time)){
+    return NaN;
+  }
+  return time > 1e12 ? time / 1000 : time;
+}
+
+function medianClose(rows, from, to){
+  const closes = [];
+  for(let i = from; i < to; i++){
+    const close = Number(rows[i]?.close);
+    if(close > 0){
+      closes.push(close);
+    }
+  }
+  if(!closes.length){
+    return 0;
+  }
+  closes.sort((a, b)=>a - b);
+  return closes[Math.floor(closes.length / 2)];
+}
+
+/**
+ * Ряд нельзя рисовать как есть: битые свечи, порядок времени,
+ * устойчивый скачок цены между соседними кусками или дыра в середине.
+ * У сессий вроде MOEX дыры между днями нормальны — их отключают через gaps:false.
+ */
+export function chartHistoryNeedsReload(candles, tf, options = {}){
+  const rows = Array.isArray(candles) ? candles : [];
+  if(rows.length < 2){
+    return false;
+  }
+
+  let prevTime = null;
+  for(const row of rows){
+    const time = candleTimeSec(row);
+    const open = Number(row?.open);
+    const high = Number(row?.high);
+    const low = Number(row?.low);
+    const close = Number(row?.close);
+    if(
+      !Number.isFinite(time) ||
+      !(open > 0) ||
+      !(high > 0) ||
+      !(low > 0) ||
+      !(close > 0) ||
+      high < low
+    ){
+      return true;
+    }
+    if(prevTime != null && !(time > prevTime)){
+      return true;
+    }
+    prevTime = time;
+  }
+
+  if(
+    options.gaps !== false &&
+    largestKlineGapBars(rows, tf) > KLINE_RELOAD_GAP_BARS
+  ){
+    return true;
+  }
+
+  return chartHistoryPriceSplit(rows);
+}
+
+/** Соседние куски стоят на разных уровнях цены, а не одна свеча выстрелила. */
+export function chartHistoryPriceSplit(candles){
+  const rows = (Array.isArray(candles) ? candles : []).filter(row=>Number(row?.close) > 0);
+  const n = rows.length;
+  const win = 8;
+  if(n < win * 3){
+    return false;
+  }
+
+  for(let i = win; i <= n - win; i++){
+    const prev = Number(rows[i - 1]?.close);
+    const next = Number(rows[i]?.close);
+    if(!(prev > 0 && next > 0)){
+      return true;
+    }
+    const jump = prev > next ? prev / next : next / prev;
+    if(jump < 3){
+      continue;
+    }
+    const left = medianClose(rows, i - win, i);
+    const right = medianClose(rows, i, i + win);
+    if(!(left > 0 && right > 0)){
+      continue;
+    }
+    const level = left > right ? left / right : right / left;
+    if(level >= 3){
+      return true;
+    }
+  }
+
+  return false;
+}

@@ -8,7 +8,7 @@ import {
 klineGapFillEnds,
 KLINE_PAGE_CONCURRENCY,
 mapWithConcurrency
-} from "../kline-history-pages.js?v=af559daa";
+} from "../kline-history-pages.js?v=6406aee5";
 
 export function applyRsiData(host, 
 {

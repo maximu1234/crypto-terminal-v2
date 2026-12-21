@@ -5,7 +5,7 @@
  */
 import {
 applyLiveOhlcBar
-} from "../chart/live-bar-roll.js?v=b31f3797";
+} from "../chart/live-bar-roll.js?v=fa7fb451";
 
 export function mergeLiveCandle(
 candles,

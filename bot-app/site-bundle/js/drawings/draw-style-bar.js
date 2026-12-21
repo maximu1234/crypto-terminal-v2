@@ -9,7 +9,7 @@ parseDrawColor
 
 import {
 isCoarseTouchViewport
-} from "../chart-import.js?v=07a54463";
+} from "../chart-import.js?v=7dc02ddf";
 
 import {
 STROKE,
@@ -59,17 +59,17 @@ calcPositionVolumeUsd
 
 import {
 applyPositionVolumeFromDrawing
-} from "../trade-volume-presets.js?v=548724e3";
+} from "../trade-volume-presets.js?v=dc0d26d6";
 
 import {
 stashDrawingStopsFromDrawing,
 clearDrawingStopsPending,
 hasDrawingStopsPending
-} from "../trade-auto-stops.js?v=620a107d";
+} from "../trade-auto-stops.js?v=59fa1473";
 
 import {
 touchShapeRevision
-} from "../drawings-storage.js?v=c2e9af64";
+} from "../drawings-storage.js?v=3f961bf0";
 
 import {
 applyStyleSnapshotToShape,
@@ -81,14 +81,14 @@ listTemplatesForType,
 mergeStyleSnapshot,
 saveNamedTemplate,
 deleteTemplateAtIndex
-} from "./draw-templates.js?v=8452cb3f";
+} from "./draw-templates.js?v=06464ded";
 
 import {
 isFvpType,
 copyFvpStyleToShape,
 createFvpToolDefaults,
 FVP_TOOL_DEFAULTS_VERSION
-} from "./fixed-volume-profile.js?v=427f4fff";
+} from "./fixed-volume-profile.js?v=ae8ed8f6";
 
 import {
 fvpSettingsHtml,
@@ -96,7 +96,7 @@ fillFvpSettingsPanel,
 readFvpSettingsPanel,
 bindFvpSettingsPanel,
 closeFvpColorMenu
-} from "./fixed-volume-profile-settings.js?v=92088a81";
+} from "./fixed-volume-profile-settings.js?v=e2660433";
 
 import {
 rectSettingsHtml,
@@ -149,7 +149,7 @@ syncElliottSettingsColor
 
 import {
 hasCoordSettings
-} from "./draw-coords.js?v=b7a76e30";
+} from "./draw-coords.js?v=12eb21f3";
 
 import {
 bindCoordSettingsPanel,
@@ -158,119 +158,119 @@ coordSettingsHtml,
 drawSettingsTabsHtml,
 fillCoordSettingsPanel,
 isCoordInputFocused
-} from "./draw-coord-settings.js?v=f8f6d810";
+} from "./draw-coord-settings.js?v=6a49fe81";
 
 import {
-fillStyleUI as fillStyleUIMoved,
-updateStyleBar as updateStyleBarMoved,
-applyStyleFromUI as applyStyleFromUIMoved,
-persistStyleSnapshotToTarget as persistStyleSnapshotToTargetMoved
+fillStyleUI,
+updateStyleBar,
+applyStyleFromUI,
+persistStyleSnapshotToTarget
 } from "./draw-style-fill.js?v=d5843536";
 import {
-applyElliottSettingsFromPanel as applyElliottSettingsFromPanelMoved,
-commitFibPanelToShape as commitFibPanelToShapeMoved,
-ensureFibSettingsPanel as ensureFibSettingsPanelMoved,
-flushFibPanelForType as flushFibPanelForTypeMoved,
-commitChannelPanelToShape as commitChannelPanelToShapeMoved,
-applyRectSettingsFromPanel as applyRectSettingsFromPanelMoved,
-ensureChannelSettingsPanel as ensureChannelSettingsPanelMoved,
-ensureRectSettingsPanel as ensureRectSettingsPanelMoved,
-ensureElliottSettingsPanel as ensureElliottSettingsPanelMoved,
-openRectColorMenu as openRectColorMenuMoved,
-openElliottChannelColorMenu as openElliottChannelColorMenuMoved,
-openChannelColorMenu as openChannelColorMenuMoved
+applyElliottSettingsFromPanel,
+commitFibPanelToShape,
+ensureFibSettingsPanel,
+flushFibPanelForType,
+commitChannelPanelToShape,
+applyRectSettingsFromPanel,
+ensureChannelSettingsPanel,
+ensureRectSettingsPanel,
+ensureElliottSettingsPanel,
+openRectColorMenu,
+openElliottChannelColorMenu,
+openChannelColorMenu
 } from "./draw-style-panels.js?v=2e6e7cc6";
 import {
-styleCtx as styleCtxMoved,
-isStyleBarContextActive as isStyleBarContextActiveMoved,
-isTradeVolumeUiActive as isTradeVolumeUiActiveMoved,
-ensureChromePortal as ensureChromePortalMoved,
-portalDrawChrome as portalDrawChromeMoved,
-syncDrawChromeLayout as syncDrawChromeLayoutMoved,
-activeFibType as activeFibTypeMoved,
-fibDefaultsVersionFor as fibDefaultsVersionForMoved,
-migrateActiveFibDefaults as migrateActiveFibDefaultsMoved,
-getFibEditShape as getFibEditShapeMoved,
-resolveFibStyleTarget as resolveFibStyleTargetMoved,
-rememberFibSettingsTarget as rememberFibSettingsTargetMoved,
-isFibContext as isFibContextMoved,
-isRectContext as isRectContextMoved,
-isFvpContext as isFvpContextMoved,
-isChannelContext as isChannelContextMoved,
-isElliottContext as isElliottContextMoved,
-candlesForCoords as candlesForCoordsMoved,
-tfForCoords as tfForCoordsMoved,
-getCoordEditShape as getCoordEditShapeMoved,
-isCoordContext as isCoordContextMoved,
-isCoordSettingsOpen as isCoordSettingsOpenMoved,
-canApplyCoordPanel as canApplyCoordPanelMoved,
-persistCoordChange as persistCoordChangeMoved,
-syncCoordSettingsIfIdle as syncCoordSettingsIfIdleMoved,
-composeSettingsHtml as composeSettingsHtmlMoved,
-attachCoordUi as attachCoordUiMoved,
-pinCoordSettingsShape as pinCoordSettingsShapeMoved,
-typeShowsSettingsBtn as typeShowsSettingsBtnMoved,
-settingsOpenMatchesType as settingsOpenMatchesTypeMoved,
-ensureCoordSettingsPanel as ensureCoordSettingsPanelMoved,
-resetSettingsPanelListeners as resetSettingsPanelListenersMoved,
-settingsPopoverHasPanel as settingsPopoverHasPanelMoved,
-isFibSettingsOpen as isFibSettingsOpenMoved,
-isRectSettingsOpen as isRectSettingsOpenMoved,
-isFvpSettingsOpen as isFvpSettingsOpenMoved,
-isChannelSettingsOpen as isChannelSettingsOpenMoved,
-isElliottSettingsOpen as isElliottSettingsOpenMoved,
-getFvpEditShape as getFvpEditShapeMoved,
-getRectEditShape as getRectEditShapeMoved,
-fillRectSettingsPanel as fillRectSettingsPanelMoved,
-readRectPanelFromDOM as readRectPanelFromDOMMoved,
-canApplyRectPanel as canApplyRectPanelMoved,
-canApplyFvpPanel as canApplyFvpPanelMoved,
-ensureFvpSettingsPanel as ensureFvpSettingsPanelMoved,
-fillFvpSettingsFromContext as fillFvpSettingsFromContextMoved,
-applyFvpSettingsFromPanel as applyFvpSettingsFromPanelMoved,
-getChannelEditShape as getChannelEditShapeMoved,
-canApplyChannelPanel as canApplyChannelPanelMoved,
-fillChannelSettingsPanel as fillChannelSettingsPanelMoved,
-readChannelPanelFromDOM as readChannelPanelFromDOMMoved,
-scheduleChannelApplyImmediate as scheduleChannelApplyImmediateMoved,
-scheduleChannelApplyDebounced as scheduleChannelApplyDebouncedMoved,
-getElliottEditType as getElliottEditTypeMoved,
-getElliottEditShape as getElliottEditShapeMoved,
-canApplyElliottPanel as canApplyElliottPanelMoved,
-fillElliottSettingsFromContext as fillElliottSettingsFromContextMoved,
-canApplyFibPanel as canApplyFibPanelMoved,
-readFibDefaultsForStyle as readFibDefaultsForStyleMoved,
-getStyleTargetType as getStyleTargetTypeMoved,
-applyFibSettingsFromPanel as applyFibSettingsFromPanelMoved,
-closeFibColorMenu as closeFibColorMenuMoved,
-openFibColorMenu as openFibColorMenuMoved,
-ensureFibColorMenuPortal as ensureFibColorMenuPortalMoved,
-scheduleFibApplyImmediate as scheduleFibApplyImmediateMoved,
-scheduleFibApplyDebounced as scheduleFibApplyDebouncedMoved,
-readFibPanelFromDOM as readFibPanelFromDOMMoved,
-applyFibGlobalColorFromToolbar as applyFibGlobalColorFromToolbarMoved,
-applyFibGlobalWidthFromToolbar as applyFibGlobalWidthFromToolbarMoved,
-fillFibSettingsPanel as fillFibSettingsPanelMoved,
-readStyleFromUI as readStyleFromUIMoved,
-updateColorStripe as updateColorStripeMoved,
-setActiveWidth as setActiveWidthMoved,
-setActiveTextSize as setActiveTextSizeMoved,
-resolvePositionRiskTarget as resolvePositionRiskTargetMoved,
-getPositionEntryVolumeUsd as getPositionEntryVolumeUsdMoved,
-applyPositionRiskUsd as applyPositionRiskUsdMoved,
-submitPositionVolumeApply as submitPositionVolumeApplyMoved,
-validatePositionDrawingStops as validatePositionDrawingStopsMoved,
-resolveTradeSymbol as resolveTradeSymbolMoved,
-syncPositionApplyStopsArmed as syncPositionApplyStopsArmedMoved,
-submitPositionVolumeApplyWithStops as submitPositionVolumeApplyWithStopsMoved,
-isUnrelatedFormFieldFocused as isUnrelatedFormFieldFocusedMoved,
-isEnterKey as isEnterKeyMoved,
-isPositionApplyEnterHotkey as isPositionApplyEnterHotkeyMoved,
-onPositionApplyEnterHotkey as onPositionApplyEnterHotkeyMoved,
-isPositionRiskInputFocused as isPositionRiskInputFocusedMoved,
-captureCurrentStyleSnapshot as captureCurrentStyleSnapshotMoved,
-applyDefaultStyleToTarget as applyDefaultStyleToTargetMoved,
-applyNamedTemplate as applyNamedTemplateMoved
+styleCtx,
+isStyleBarContextActive,
+isTradeVolumeUiActive,
+ensureChromePortal,
+portalDrawChrome,
+syncDrawChromeLayout,
+activeFibType,
+fibDefaultsVersionFor,
+migrateActiveFibDefaults,
+getFibEditShape,
+resolveFibStyleTarget,
+rememberFibSettingsTarget,
+isFibContext,
+isRectContext,
+isFvpContext,
+isChannelContext,
+isElliottContext,
+candlesForCoords,
+tfForCoords,
+getCoordEditShape,
+isCoordContext,
+isCoordSettingsOpen,
+canApplyCoordPanel,
+persistCoordChange,
+syncCoordSettingsIfIdle,
+composeSettingsHtml,
+attachCoordUi,
+pinCoordSettingsShape,
+typeShowsSettingsBtn,
+settingsOpenMatchesType,
+ensureCoordSettingsPanel,
+resetSettingsPanelListeners,
+settingsPopoverHasPanel,
+isFibSettingsOpen,
+isRectSettingsOpen,
+isFvpSettingsOpen,
+isChannelSettingsOpen,
+isElliottSettingsOpen,
+getFvpEditShape,
+getRectEditShape,
+fillRectSettingsPanel,
+readRectPanelFromDOM,
+canApplyRectPanel,
+canApplyFvpPanel,
+ensureFvpSettingsPanel,
+fillFvpSettingsFromContext,
+applyFvpSettingsFromPanel,
+getChannelEditShape,
+canApplyChannelPanel,
+fillChannelSettingsPanel,
+readChannelPanelFromDOM,
+scheduleChannelApplyImmediate,
+scheduleChannelApplyDebounced,
+getElliottEditType,
+getElliottEditShape,
+canApplyElliottPanel,
+fillElliottSettingsFromContext,
+canApplyFibPanel,
+readFibDefaultsForStyle,
+getStyleTargetType,
+applyFibSettingsFromPanel,
+closeFibColorMenu,
+openFibColorMenu,
+ensureFibColorMenuPortal,
+scheduleFibApplyImmediate,
+scheduleFibApplyDebounced,
+readFibPanelFromDOM,
+applyFibGlobalColorFromToolbar,
+applyFibGlobalWidthFromToolbar,
+fillFibSettingsPanel,
+readStyleFromUI,
+updateColorStripe,
+setActiveWidth,
+setActiveTextSize,
+resolvePositionRiskTarget,
+getPositionEntryVolumeUsd,
+applyPositionRiskUsd,
+submitPositionVolumeApply,
+validatePositionDrawingStops,
+resolveTradeSymbol,
+syncPositionApplyStopsArmed,
+submitPositionVolumeApplyWithStops,
+isUnrelatedFormFieldFocused,
+isEnterKey,
+isPositionApplyEnterHotkey,
+onPositionApplyEnterHotkey,
+isPositionRiskInputFocused,
+captureCurrentStyleSnapshot,
+applyDefaultStyleToTarget,
+applyNamedTemplate
 } from "./draw-style-controls.js?v=5a7e81f8";
 export function createDrawStyleBar(
 deps
@@ -338,1182 +338,449 @@ getStyleDelegate = null
 } =
 deps;
 
-function styleControlsHost(){
-if(!styleControlsHost.current){
-styleControlsHost.current = {
-get CHANNEL_DEFAULT_COLOR(){ return CHANNEL_DEFAULT_COLOR; },
-get ELLIOTT_TOOL_DEFAULTS_VERSION(){ return ELLIOTT_TOOL_DEFAULTS_VERSION; },
-get FIB_EXT_TOOL_DEFAULTS_VERSION(){ return FIB_EXT_TOOL_DEFAULTS_VERSION; },
-get FIB_TOOL_DEFAULTS_VERSION(){ return FIB_TOOL_DEFAULTS_VERSION; },
-get FVP_TOOL_DEFAULTS_VERSION(){ return FVP_TOOL_DEFAULTS_VERSION; },
-get STROKE(){ return STROKE; },
-get TEXT_DEFAULT_SIZE(){ return TEXT_DEFAULT_SIZE; },
-get activeColor(){ return activeColor; },
-set activeColor(value){ activeColor = value; },
-get applyPositionVolumeFromDrawing(){ return applyPositionVolumeFromDrawing; },
-get barOffset(){ return barOffset; },
-get baseDefaultStyle(){ return baseDefaultStyle; },
-get bindCoordSettingsPanel(){ return bindCoordSettingsPanel; },
-get bindDrawSettingsTabs(){ return bindDrawSettingsTabs; },
-get bindFvpSettingsPanel(){ return bindFvpSettingsPanel; },
-get buildFactoryDefaultSnapshot(){ return buildFactoryDefaultSnapshot; },
-get calcPositionVolumeUsd(){ return calcPositionVolumeUsd; },
-get channelApplyTimer(){ return channelApplyTimer; },
-set channelApplyTimer(value){ channelApplyTimer = value; },
-get channelPanelBuilt(){ return channelPanelBuilt; },
-set channelPanelBuilt(value){ channelPanelBuilt = value; },
-get channelPanelSyncing(){ return channelPanelSyncing; },
-set channelPanelSyncing(value){ channelPanelSyncing = value; },
-get channelSettingsShapeId(){ return channelSettingsShapeId; },
-get chromePortal(){ return chromePortal; },
-set chromePortal(value){ chromePortal = value; },
-get clampTextFontSize(){ return clampTextFontSize; },
-get clearDrawingStopsPending(){ return clearDrawingStopsPending; },
-get colorPopover(){ return colorPopover; },
-get colorStripe(){ return colorStripe; },
-get commitChannelPanelToShape(){ return commitChannelPanelToShape; },
-get commitFibPanelToShape(){ return commitFibPanelToShape; },
-get coordPanelSyncing(){ return coordPanelSyncing; },
-set coordPanelSyncing(value){ coordPanelSyncing = value; },
-get coordSettingsHtml(){ return coordSettingsHtml; },
-get coordSettingsShapeId(){ return coordSettingsShapeId; },
-set coordSettingsShapeId(value){ coordSettingsShapeId = value; },
-get coordSettingsType(){ return coordSettingsType; },
-set coordSettingsType(value){ coordSettingsType = value; },
-get coordsOnlyPanelBuilt(){ return coordsOnlyPanelBuilt; },
-set coordsOnlyPanelBuilt(value){ coordsOnlyPanelBuilt = value; },
-get copyFvpStyleToShape(){ return copyFvpStyleToShape; },
-get createFvpToolDefaults(){ return createFvpToolDefaults; },
-get deleteSelected(){ return deleteSelected; },
-get drawSettingsTabsHtml(){ return drawSettingsTabsHtml; },
-get elliottPanelBuilt(){ return elliottPanelBuilt; },
-set elliottPanelBuilt(value){ elliottPanelBuilt = value; },
-get elliottPanelSyncing(){ return elliottPanelSyncing; },
-set elliottPanelSyncing(value){ elliottPanelSyncing = value; },
-get elliottSettingsShapeId(){ return elliottSettingsShapeId; },
-get ensureChannelSettingsPanel(){ return ensureChannelSettingsPanel; },
-get ensureElliottSettingsPanel(){ return ensureElliottSettingsPanel; },
-get ensureFibLevelsVisible(){ return ensureFibLevelsVisible; },
-get ensureFibSettingsPanel(){ return ensureFibSettingsPanel; },
-get ensureRectSettingsPanel(){ return ensureRectSettingsPanel; },
-get extractStyleSnapshot(){ return extractStyleSnapshot; },
-get fibApplyTimer(){ return fibApplyTimer; },
-set fibApplyTimer(value){ fibApplyTimer = value; },
-get fibColorMenuAnchor(){ return fibColorMenuAnchor; },
-set fibColorMenuAnchor(value){ fibColorMenuAnchor = value; },
-get fibColorMenuPortal(){ return fibColorMenuPortal; },
-set fibColorMenuPortal(value){ fibColorMenuPortal = value; },
-get fibPanelBuilt(){ return fibPanelBuilt; },
-set fibPanelBuilt(value){ fibPanelBuilt = value; },
-get fibPanelSyncing(){ return fibPanelSyncing; },
-set fibPanelSyncing(value){ fibPanelSyncing = value; },
-get fibSettingsShapeId(){ return fibSettingsShapeId; },
-set fibSettingsShapeId(value){ fibSettingsShapeId = value; },
-get fillChannelSettingsPanelDom(){ return fillChannelSettingsPanelDom; },
-get fillCoordSettingsPanel(){ return fillCoordSettingsPanel; },
-get fillElliottSettingsPanelDom(){ return fillElliottSettingsPanelDom; },
-get fillFibSettingsPanelDom(){ return fillFibSettingsPanelDom; },
-get fillFvpSettingsPanel(){ return fillFvpSettingsPanel; },
-get fillRectSettingsPanelDom(){ return fillRectSettingsPanelDom; },
-get fvpPanelBuilt(){ return fvpPanelBuilt; },
-set fvpPanelBuilt(value){ fvpPanelBuilt = value; },
-get fvpPanelSyncing(){ return fvpPanelSyncing; },
-set fvpPanelSyncing(value){ fvpPanelSyncing = value; },
-get fvpSettingsHtml(){ return fvpSettingsHtml; },
-get fvpSettingsShapeId(){ return fvpSettingsShapeId; },
-get getAlive(){ return getAlive; },
-get getCandles(){ return getCandles; },
-get getDesktopEdit(){ return getDesktopEdit; },
-get getDrawings(){ return getDrawings; },
-get getPlacement(){ return getPlacement; },
-get getSelected(){ return getSelected; },
-get getSelectedId(){ return getSelectedId; },
-get getSelectedIds(){ return getSelectedIds; },
-get getStyleDelegate(){ return getStyleDelegate; },
-get getSymbol(){ return getSymbol; },
-get getTf(){ return getTf; },
-get getTool(){ return getTool; },
-get getToolDefaults(){ return getToolDefaults; },
-get hasCoordSettings(){ return hasCoordSettings; },
-get hasDrawingStopsPending(){ return hasDrawingStopsPending; },
-get isActive(){ return isActive; },
-get isCoordInputFocused(){ return isCoordInputFocused; },
-get isElliottType(){ return isElliottType; },
-get isFibExtType(){ return isFibExtType; },
-get isFibType(){ return isFibType; },
-get isFvpType(){ return isFvpType; },
-get isPositionType(){ return isPositionType; },
-get isTemplateEligibleType(){ return isTemplateEligibleType; },
-get listTemplatesForType(){ return listTemplatesForType; },
-get loadUserPrefs(){ return loadUserPrefs; },
-get mergeFibLevelsAfterGlobalChange(){ return mergeFibLevelsAfterGlobalChange; },
-get mergeStyleSnapshot(){ return mergeStyleSnapshot; },
-get migrateFibExtToolDefaults(){ return migrateFibExtToolDefaults; },
-get migrateFibToolDefaults(){ return migrateFibToolDefaults; },
-get mountTvColorPicker(){ return mountTvColorPicker; },
-get parseDrawColor(){ return parseDrawColor; },
-get parseMoneyInput(){ return parseMoneyInput; },
-get persistStyleSnapshotToTarget(){ return persistStyleSnapshotToTarget; },
-get positionApplyBtn(){ return positionApplyBtn; },
-get positionApplyStopsBtn(){ return positionApplyStopsBtn; },
-get positionEntryPrice(){ return positionEntryPrice; },
-get positionPopover(){ return positionPopover; },
-get positionRiskEditing(){ return positionRiskEditing; },
-get positionRiskInput(){ return positionRiskInput; },
-get positionRiskShapeId(){ return positionRiskShapeId; },
-get positionRiskWrap(){ return positionRiskWrap; },
-get readChannelSettingsPanel(){ return readChannelSettingsPanel; },
-get readElliottSettingsPanel(){ return readElliottSettingsPanel; },
-get readFibSettingsPanel(){ return readFibSettingsPanel; },
-get readFvpSettingsPanel(){ return readFvpSettingsPanel; },
-get readRectSettingsPanel(){ return readRectSettingsPanel; },
-get rectPanelBuilt(){ return rectPanelBuilt; },
-set rectPanelBuilt(value){ rectPanelBuilt = value; },
-get rectPanelSyncing(){ return rectPanelSyncing; },
-set rectPanelSyncing(value){ rectPanelSyncing = value; },
-get rectSettingsShapeId(){ return rectSettingsShapeId; },
-get redraw(){ return redraw; },
-get resolveFibTrendLineColor(){ return resolveFibTrendLineColor; },
-get saveDrawings(){ return saveDrawings; },
-get saveGlobalStyle(){ return saveGlobalStyle; },
-get saveToolDefaults(){ return saveToolDefaults; },
-get saveUserPrefs(){ return saveUserPrefs; },
-get setFibLevelColorButton(){ return setFibLevelColorButton; },
-get settingsPanelAbort(){ return settingsPanelAbort; },
-set settingsPanelAbort(value){ settingsPanelAbort = value; },
-get settingsPopover(){ return settingsPopover; },
-get stashDrawingStopsFromDrawing(){ return stashDrawingStopsFromDrawing; },
-get styleBar(){ return styleBar; },
-get templateMenu(){ return templateMenu; },
-get templateSaveModal(){ return templateSaveModal; },
-get textSizeLabel(){ return textSizeLabel; },
-get textSizePopover(){ return textSizePopover; },
-get touchShapeRevisionFn(){ return touchShapeRevisionFn; },
-get widthLabel(){ return widthLabel; },
-get widthPopover(){ return widthPopover; },
-get widthPreview(){ return widthPreview; },
-get wrapEl(){ return wrapEl; }
-};
-}
-return styleControlsHost.current;
-}
+const styleHost = {};
 
-function styleCtx(){
-return styleCtxMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isStyleBarContextActive(){
-return isStyleBarContextActiveMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isTradeVolumeUiActive(){
-return isTradeVolumeUiActiveMoved(
-styleControlsHost(),
-...arguments
-);
-}
+styleHost.activeFibType = (...args) => activeFibType(styleHost, ...args);
+styleHost.applyDefaultStyleToTarget = (...args) => applyDefaultStyleToTarget(styleHost, ...args);
+styleHost.applyElliottSettingsFromPanel = (...args) => applyElliottSettingsFromPanel(styleHost, ...args);
+styleHost.applyFibGlobalColorFromToolbar = (...args) => applyFibGlobalColorFromToolbar(styleHost, ...args);
+styleHost.applyFibGlobalWidthFromToolbar = (...args) => applyFibGlobalWidthFromToolbar(styleHost, ...args);
+styleHost.applyFibSettingsFromPanel = (...args) => applyFibSettingsFromPanel(styleHost, ...args);
+styleHost.applyFvpSettingsFromPanel = (...args) => applyFvpSettingsFromPanel(styleHost, ...args);
+styleHost.applyNamedTemplate = (...args) => applyNamedTemplate(styleHost, ...args);
+styleHost.applyPositionRiskUsd = (...args) => applyPositionRiskUsd(styleHost, ...args);
+styleHost.applyRectSettingsFromPanel = (...args) => applyRectSettingsFromPanel(styleHost, ...args);
+styleHost.applyStyleFromUI = (...args) => applyStyleFromUI(styleHost, ...args);
+styleHost.attachCoordUi = (...args) => attachCoordUi(styleHost, ...args);
+styleHost.canApplyChannelPanel = (...args) => canApplyChannelPanel(styleHost, ...args);
+styleHost.canApplyCoordPanel = (...args) => canApplyCoordPanel(styleHost, ...args);
+styleHost.canApplyElliottPanel = (...args) => canApplyElliottPanel(styleHost, ...args);
+styleHost.canApplyFibPanel = (...args) => canApplyFibPanel(styleHost, ...args);
+styleHost.canApplyFvpPanel = (...args) => canApplyFvpPanel(styleHost, ...args);
+styleHost.canApplyRectPanel = (...args) => canApplyRectPanel(styleHost, ...args);
+styleHost.candlesForCoords = (...args) => candlesForCoords(styleHost, ...args);
+styleHost.captureCurrentStyleSnapshot = (...args) => captureCurrentStyleSnapshot(styleHost, ...args);
+styleHost.closeFibColorMenu = (...args) => closeFibColorMenu(styleHost, ...args);
+styleHost.commitChannelPanelToShape = (...args) => commitChannelPanelToShape(styleHost, ...args);
+styleHost.commitFibPanelToShape = (...args) => commitFibPanelToShape(styleHost, ...args);
+styleHost.composeSettingsHtml = (...args) => composeSettingsHtml(styleHost, ...args);
+styleHost.ensureChannelSettingsPanel = (...args) => ensureChannelSettingsPanel(styleHost, ...args);
+styleHost.ensureChromePortal = (...args) => ensureChromePortal(styleHost, ...args);
+styleHost.ensureCoordSettingsPanel = (...args) => ensureCoordSettingsPanel(styleHost, ...args);
+styleHost.ensureElliottSettingsPanel = (...args) => ensureElliottSettingsPanel(styleHost, ...args);
+styleHost.ensureFibColorMenuPortal = (...args) => ensureFibColorMenuPortal(styleHost, ...args);
+styleHost.ensureFibSettingsPanel = (...args) => ensureFibSettingsPanel(styleHost, ...args);
+styleHost.ensureFvpSettingsPanel = (...args) => ensureFvpSettingsPanel(styleHost, ...args);
+styleHost.ensureRectSettingsPanel = (...args) => ensureRectSettingsPanel(styleHost, ...args);
+styleHost.fibDefaultsVersionFor = (...args) => fibDefaultsVersionFor(styleHost, ...args);
+styleHost.fillChannelSettingsPanel = (...args) => fillChannelSettingsPanel(styleHost, ...args);
+styleHost.fillElliottSettingsFromContext = (...args) => fillElliottSettingsFromContext(styleHost, ...args);
+styleHost.fillFibSettingsPanel = (...args) => fillFibSettingsPanel(styleHost, ...args);
+styleHost.fillFvpSettingsFromContext = (...args) => fillFvpSettingsFromContext(styleHost, ...args);
+styleHost.fillRectSettingsPanel = (...args) => fillRectSettingsPanel(styleHost, ...args);
+styleHost.fillStyleUI = (...args) => fillStyleUI(styleHost, ...args);
+styleHost.flushFibPanelForType = (...args) => flushFibPanelForType(styleHost, ...args);
+styleHost.getChannelEditShape = (...args) => getChannelEditShape(styleHost, ...args);
+styleHost.getCoordEditShape = (...args) => getCoordEditShape(styleHost, ...args);
+styleHost.getElliottEditShape = (...args) => getElliottEditShape(styleHost, ...args);
+styleHost.getElliottEditType = (...args) => getElliottEditType(styleHost, ...args);
+styleHost.getFibEditShape = (...args) => getFibEditShape(styleHost, ...args);
+styleHost.getFvpEditShape = (...args) => getFvpEditShape(styleHost, ...args);
+styleHost.getPositionEntryVolumeUsd = (...args) => getPositionEntryVolumeUsd(styleHost, ...args);
+styleHost.getRectEditShape = (...args) => getRectEditShape(styleHost, ...args);
+styleHost.getStyleTargetType = (...args) => getStyleTargetType(styleHost, ...args);
+styleHost.isChannelContext = (...args) => isChannelContext(styleHost, ...args);
+styleHost.isChannelSettingsOpen = (...args) => isChannelSettingsOpen(styleHost, ...args);
+styleHost.isCoordContext = (...args) => isCoordContext(styleHost, ...args);
+styleHost.isCoordSettingsOpen = (...args) => isCoordSettingsOpen(styleHost, ...args);
+styleHost.isElliottContext = (...args) => isElliottContext(styleHost, ...args);
+styleHost.isElliottSettingsOpen = (...args) => isElliottSettingsOpen(styleHost, ...args);
+styleHost.isEnterKey = (...args) => isEnterKey(styleHost, ...args);
+styleHost.isFibContext = (...args) => isFibContext(styleHost, ...args);
+styleHost.isFibSettingsOpen = (...args) => isFibSettingsOpen(styleHost, ...args);
+styleHost.isFvpContext = (...args) => isFvpContext(styleHost, ...args);
+styleHost.isFvpSettingsOpen = (...args) => isFvpSettingsOpen(styleHost, ...args);
+styleHost.isPositionApplyEnterHotkey = (...args) => isPositionApplyEnterHotkey(styleHost, ...args);
+styleHost.isPositionRiskInputFocused = (...args) => isPositionRiskInputFocused(styleHost, ...args);
+styleHost.isRectContext = (...args) => isRectContext(styleHost, ...args);
+styleHost.isRectSettingsOpen = (...args) => isRectSettingsOpen(styleHost, ...args);
+styleHost.isStyleBarContextActive = (...args) => isStyleBarContextActive(styleHost, ...args);
+styleHost.isTradeVolumeUiActive = (...args) => isTradeVolumeUiActive(styleHost, ...args);
+styleHost.isUnrelatedFormFieldFocused = (...args) => isUnrelatedFormFieldFocused(styleHost, ...args);
+styleHost.migrateActiveFibDefaults = (...args) => migrateActiveFibDefaults(styleHost, ...args);
+styleHost.onPositionApplyEnterHotkey = (...args) => onPositionApplyEnterHotkey(styleHost, ...args);
+styleHost.openChannelColorMenu = (...args) => openChannelColorMenu(styleHost, ...args);
+styleHost.openElliottChannelColorMenu = (...args) => openElliottChannelColorMenu(styleHost, ...args);
+styleHost.openFibColorMenu = (...args) => openFibColorMenu(styleHost, ...args);
+styleHost.openRectColorMenu = (...args) => openRectColorMenu(styleHost, ...args);
+styleHost.persistCoordChange = (...args) => persistCoordChange(styleHost, ...args);
+styleHost.persistStyleSnapshotToTarget = (...args) => persistStyleSnapshotToTarget(styleHost, ...args);
+styleHost.pinCoordSettingsShape = (...args) => pinCoordSettingsShape(styleHost, ...args);
+styleHost.portalDrawChrome = (...args) => portalDrawChrome(styleHost, ...args);
+styleHost.readChannelPanelFromDOM = (...args) => readChannelPanelFromDOM(styleHost, ...args);
+styleHost.readFibDefaultsForStyle = (...args) => readFibDefaultsForStyle(styleHost, ...args);
+styleHost.readFibPanelFromDOM = (...args) => readFibPanelFromDOM(styleHost, ...args);
+styleHost.readRectPanelFromDOM = (...args) => readRectPanelFromDOM(styleHost, ...args);
+styleHost.readStyleFromUI = (...args) => readStyleFromUI(styleHost, ...args);
+styleHost.rememberFibSettingsTarget = (...args) => rememberFibSettingsTarget(styleHost, ...args);
+styleHost.resetSettingsPanelListeners = (...args) => resetSettingsPanelListeners(styleHost, ...args);
+styleHost.resolveFibStyleTarget = (...args) => resolveFibStyleTarget(styleHost, ...args);
+styleHost.resolvePositionRiskTarget = (...args) => resolvePositionRiskTarget(styleHost, ...args);
+styleHost.resolveTradeSymbol = (...args) => resolveTradeSymbol(styleHost, ...args);
+styleHost.scheduleChannelApplyDebounced = (...args) => scheduleChannelApplyDebounced(styleHost, ...args);
+styleHost.scheduleChannelApplyImmediate = (...args) => scheduleChannelApplyImmediate(styleHost, ...args);
+styleHost.scheduleFibApplyDebounced = (...args) => scheduleFibApplyDebounced(styleHost, ...args);
+styleHost.scheduleFibApplyImmediate = (...args) => scheduleFibApplyImmediate(styleHost, ...args);
+styleHost.setActiveTextSize = (...args) => setActiveTextSize(styleHost, ...args);
+styleHost.setActiveWidth = (...args) => setActiveWidth(styleHost, ...args);
+styleHost.settingsOpenMatchesType = (...args) => settingsOpenMatchesType(styleHost, ...args);
+styleHost.settingsPopoverHasPanel = (...args) => settingsPopoverHasPanel(styleHost, ...args);
+styleHost.styleCtx = (...args) => styleCtx(styleHost, ...args);
+styleHost.submitPositionVolumeApply = (...args) => submitPositionVolumeApply(styleHost, ...args);
+styleHost.submitPositionVolumeApplyWithStops = (...args) => submitPositionVolumeApplyWithStops(styleHost, ...args);
+styleHost.syncCoordSettingsIfIdle = (...args) => syncCoordSettingsIfIdle(styleHost, ...args);
+styleHost.syncDrawChromeLayout = (...args) => syncDrawChromeLayout(styleHost, ...args);
+styleHost.syncPositionApplyStopsArmed = (...args) => syncPositionApplyStopsArmed(styleHost, ...args);
+styleHost.tfForCoords = (...args) => tfForCoords(styleHost, ...args);
+styleHost.typeShowsSettingsBtn = (...args) => typeShowsSettingsBtn(styleHost, ...args);
+styleHost.updateColorStripe = (...args) => updateColorStripe(styleHost, ...args);
+styleHost.updateStyleBar = (...args) => updateStyleBar(styleHost, ...args);
+styleHost.validatePositionDrawingStops = (...args) => validatePositionDrawingStops(styleHost, ...args);
+Object.defineProperty(styleHost, "CHANNEL_DEFAULT_COLOR", {enumerable:true, configurable:true, get(){ return CHANNEL_DEFAULT_COLOR; }});
+Object.defineProperty(styleHost, "CHANNEL_TOOL_DEFAULTS_VERSION", {enumerable:true, configurable:true, get(){ return CHANNEL_TOOL_DEFAULTS_VERSION; }});
+Object.defineProperty(styleHost, "ELLIOTT_TOOL_DEFAULTS_VERSION", {enumerable:true, configurable:true, get(){ return ELLIOTT_TOOL_DEFAULTS_VERSION; }});
+Object.defineProperty(styleHost, "FIB_EXT_TOOL_DEFAULTS_VERSION", {enumerable:true, configurable:true, get(){ return FIB_EXT_TOOL_DEFAULTS_VERSION; }});
+Object.defineProperty(styleHost, "FIB_TOOL_DEFAULTS_VERSION", {enumerable:true, configurable:true, get(){ return FIB_TOOL_DEFAULTS_VERSION; }});
+Object.defineProperty(styleHost, "FVP_TOOL_DEFAULTS_VERSION", {enumerable:true, configurable:true, get(){ return FVP_TOOL_DEFAULTS_VERSION; }});
+Object.defineProperty(styleHost, "RECT_DEFAULT_FILL_OPACITY", {enumerable:true, configurable:true, get(){ return RECT_DEFAULT_FILL_OPACITY; }});
+Object.defineProperty(styleHost, "RECT_TOOL_DEFAULTS_VERSION", {enumerable:true, configurable:true, get(){ return RECT_TOOL_DEFAULTS_VERSION; }});
+Object.defineProperty(styleHost, "STROKE", {enumerable:true, configurable:true, get(){ return STROKE; }});
+Object.defineProperty(styleHost, "TEXT_DEFAULT_SIZE", {enumerable:true, configurable:true, get(){ return TEXT_DEFAULT_SIZE; }});
+Object.defineProperty(styleHost, "applyPositionVolumeFromDrawing", {enumerable:true, configurable:true, get(){ return applyPositionVolumeFromDrawing; }});
+Object.defineProperty(styleHost, "applyStyleSnapshotToShape", {enumerable:true, configurable:true, get(){ return applyStyleSnapshotToShape; }});
+Object.defineProperty(styleHost, "baseDefaultStyle", {enumerable:true, configurable:true, get(){ return baseDefaultStyle; }});
+Object.defineProperty(styleHost, "bindChannelSettingsPanel", {enumerable:true, configurable:true, get(){ return bindChannelSettingsPanel; }});
+Object.defineProperty(styleHost, "bindCoordSettingsPanel", {enumerable:true, configurable:true, get(){ return bindCoordSettingsPanel; }});
+Object.defineProperty(styleHost, "bindDrawSettingsTabs", {enumerable:true, configurable:true, get(){ return bindDrawSettingsTabs; }});
+Object.defineProperty(styleHost, "bindElliottSettingsPanel", {enumerable:true, configurable:true, get(){ return bindElliottSettingsPanel; }});
+Object.defineProperty(styleHost, "bindFibSettingsPanel", {enumerable:true, configurable:true, get(){ return bindFibSettingsPanel; }});
+Object.defineProperty(styleHost, "bindFvpSettingsPanel", {enumerable:true, configurable:true, get(){ return bindFvpSettingsPanel; }});
+Object.defineProperty(styleHost, "bindRectSettingsPanel", {enumerable:true, configurable:true, get(){ return bindRectSettingsPanel; }});
+Object.defineProperty(styleHost, "buildFactoryDefaultSnapshot", {enumerable:true, configurable:true, get(){ return buildFactoryDefaultSnapshot; }});
+Object.defineProperty(styleHost, "calcPositionVolumeUsd", {enumerable:true, configurable:true, get(){ return calcPositionVolumeUsd; }});
+Object.defineProperty(styleHost, "channelSettingsHtml", {enumerable:true, configurable:true, get(){ return channelSettingsHtml; }});
+Object.defineProperty(styleHost, "clampTextFontSize", {enumerable:true, configurable:true, get(){ return clampTextFontSize; }});
+Object.defineProperty(styleHost, "clearDrawingStopsPending", {enumerable:true, configurable:true, get(){ return clearDrawingStopsPending; }});
+Object.defineProperty(styleHost, "closePopovers", {enumerable:true, configurable:true, get(){ return closePopovers; }});
+Object.defineProperty(styleHost, "collectTemplateApplyTargets", {enumerable:true, configurable:true, get(){ return collectTemplateApplyTargets; }});
+Object.defineProperty(styleHost, "colorBtn", {enumerable:true, configurable:true, get(){ return colorBtn; }});
+Object.defineProperty(styleHost, "colorPopover", {enumerable:true, configurable:true, get(){ return colorPopover; }});
+Object.defineProperty(styleHost, "colorStripe", {enumerable:true, configurable:true, get(){ return colorStripe; }});
+Object.defineProperty(styleHost, "coordSettingsHtml", {enumerable:true, configurable:true, get(){ return coordSettingsHtml; }});
+Object.defineProperty(styleHost, "copyFvpStyleToShape", {enumerable:true, configurable:true, get(){ return copyFvpStyleToShape; }});
+Object.defineProperty(styleHost, "createElliottToolDefaults", {enumerable:true, configurable:true, get(){ return createElliottToolDefaults; }});
+Object.defineProperty(styleHost, "createFvpToolDefaults", {enumerable:true, configurable:true, get(){ return createFvpToolDefaults; }});
+Object.defineProperty(styleHost, "deleteOneBtn", {enumerable:true, configurable:true, get(){ return deleteOneBtn; }});
+Object.defineProperty(styleHost, "deleteSelected", {enumerable:true, configurable:true, get(){ return deleteSelected; }});
+Object.defineProperty(styleHost, "drawSettingsTabsHtml", {enumerable:true, configurable:true, get(){ return drawSettingsTabsHtml; }});
+Object.defineProperty(styleHost, "elliottSettingsHtml", {enumerable:true, configurable:true, get(){ return elliottSettingsHtml; }});
+Object.defineProperty(styleHost, "ensureChannelLevelsVisible", {enumerable:true, configurable:true, get(){ return ensureChannelLevelsVisible; }});
+Object.defineProperty(styleHost, "ensureFibLevelsVisible", {enumerable:true, configurable:true, get(){ return ensureFibLevelsVisible; }});
+Object.defineProperty(styleHost, "extractStyleSnapshot", {enumerable:true, configurable:true, get(){ return extractStyleSnapshot; }});
+Object.defineProperty(styleHost, "fibSettingsHtml", {enumerable:true, configurable:true, get(){ return fibSettingsHtml; }});
+Object.defineProperty(styleHost, "fillChannelSettingsPanelDom", {enumerable:true, configurable:true, get(){ return fillChannelSettingsPanelDom; }});
+Object.defineProperty(styleHost, "fillCoordSettingsPanel", {enumerable:true, configurable:true, get(){ return fillCoordSettingsPanel; }});
+Object.defineProperty(styleHost, "fillElliottSettingsPanelDom", {enumerable:true, configurable:true, get(){ return fillElliottSettingsPanelDom; }});
+Object.defineProperty(styleHost, "fillFibSettingsPanelDom", {enumerable:true, configurable:true, get(){ return fillFibSettingsPanelDom; }});
+Object.defineProperty(styleHost, "fillFvpSettingsPanel", {enumerable:true, configurable:true, get(){ return fillFvpSettingsPanel; }});
+Object.defineProperty(styleHost, "fillRectSettingsPanelDom", {enumerable:true, configurable:true, get(){ return fillRectSettingsPanelDom; }});
+Object.defineProperty(styleHost, "fvpSettingsHtml", {enumerable:true, configurable:true, get(){ return fvpSettingsHtml; }});
+Object.defineProperty(styleHost, "getAlive", {enumerable:true, configurable:true, get(){ return getAlive; }});
+Object.defineProperty(styleHost, "getCandles", {enumerable:true, configurable:true, get(){ return getCandles; }});
+Object.defineProperty(styleHost, "getDesktopEdit", {enumerable:true, configurable:true, get(){ return getDesktopEdit; }});
+Object.defineProperty(styleHost, "getDrawings", {enumerable:true, configurable:true, get(){ return getDrawings; }});
+Object.defineProperty(styleHost, "getFibRows", {enumerable:true, configurable:true, get(){ return getFibRows; }});
+Object.defineProperty(styleHost, "getPlacement", {enumerable:true, configurable:true, get(){ return getPlacement; }});
+Object.defineProperty(styleHost, "getSelected", {enumerable:true, configurable:true, get(){ return getSelected; }});
+Object.defineProperty(styleHost, "getSelectedId", {enumerable:true, configurable:true, get(){ return getSelectedId; }});
+Object.defineProperty(styleHost, "getSelectedIds", {enumerable:true, configurable:true, get(){ return getSelectedIds; }});
+Object.defineProperty(styleHost, "getStyleDelegate", {enumerable:true, configurable:true, get(){ return getStyleDelegate; }});
+Object.defineProperty(styleHost, "getSymbol", {enumerable:true, configurable:true, get(){ return getSymbol; }});
+Object.defineProperty(styleHost, "getTf", {enumerable:true, configurable:true, get(){ return getTf; }});
+Object.defineProperty(styleHost, "getTool", {enumerable:true, configurable:true, get(){ return getTool; }});
+Object.defineProperty(styleHost, "getToolDefaults", {enumerable:true, configurable:true, get(){ return getToolDefaults; }});
+Object.defineProperty(styleHost, "hasCoordSettings", {enumerable:true, configurable:true, get(){ return hasCoordSettings; }});
+Object.defineProperty(styleHost, "hasDrawingStopsPending", {enumerable:true, configurable:true, get(){ return hasDrawingStopsPending; }});
+Object.defineProperty(styleHost, "isActive", {enumerable:true, configurable:true, get(){ return isActive; }});
+Object.defineProperty(styleHost, "isCoarseTouchViewport", {enumerable:true, configurable:true, get(){ return isCoarseTouchViewport; }});
+Object.defineProperty(styleHost, "isCoordInputFocused", {enumerable:true, configurable:true, get(){ return isCoordInputFocused; }});
+Object.defineProperty(styleHost, "isElliottType", {enumerable:true, configurable:true, get(){ return isElliottType; }});
+Object.defineProperty(styleHost, "isFibExtType", {enumerable:true, configurable:true, get(){ return isFibExtType; }});
+Object.defineProperty(styleHost, "isFibType", {enumerable:true, configurable:true, get(){ return isFibType; }});
+Object.defineProperty(styleHost, "isFvpType", {enumerable:true, configurable:true, get(){ return isFvpType; }});
+Object.defineProperty(styleHost, "isPattern12Draw", {enumerable:true, configurable:true, get(){ return isPattern12Draw; }});
+Object.defineProperty(styleHost, "isPositionType", {enumerable:true, configurable:true, get(){ return isPositionType; }});
+Object.defineProperty(styleHost, "isTemplateEligibleType", {enumerable:true, configurable:true, get(){ return isTemplateEligibleType; }});
+Object.defineProperty(styleHost, "isTextTool", {enumerable:true, configurable:true, get(){ return isTextTool; }});
+Object.defineProperty(styleHost, "listTemplatesForType", {enumerable:true, configurable:true, get(){ return listTemplatesForType; }});
+Object.defineProperty(styleHost, "loadUserPrefs", {enumerable:true, configurable:true, get(){ return loadUserPrefs; }});
+Object.defineProperty(styleHost, "lockBtn", {enumerable:true, configurable:true, get(){ return lockBtn; }});
+Object.defineProperty(styleHost, "mergeFibLevelsAfterGlobalChange", {enumerable:true, configurable:true, get(){ return mergeFibLevelsAfterGlobalChange; }});
+Object.defineProperty(styleHost, "mergeStyleSnapshot", {enumerable:true, configurable:true, get(){ return mergeStyleSnapshot; }});
+Object.defineProperty(styleHost, "migrateElliottToolDefaults", {enumerable:true, configurable:true, get(){ return migrateElliottToolDefaults; }});
+Object.defineProperty(styleHost, "migrateFibExtToolDefaults", {enumerable:true, configurable:true, get(){ return migrateFibExtToolDefaults; }});
+Object.defineProperty(styleHost, "migrateFibToolDefaults", {enumerable:true, configurable:true, get(){ return migrateFibToolDefaults; }});
+Object.defineProperty(styleHost, "mountChannelLevelRows", {enumerable:true, configurable:true, get(){ return mountChannelLevelRows; }});
+Object.defineProperty(styleHost, "mountFibLevelRows", {enumerable:true, configurable:true, get(){ return mountFibLevelRows; }});
+Object.defineProperty(styleHost, "mountTvColorPicker", {enumerable:true, configurable:true, get(){ return mountTvColorPicker; }});
+Object.defineProperty(styleHost, "normalizePattern12TpFlags", {enumerable:true, configurable:true, get(){ return normalizePattern12TpFlags; }});
+Object.defineProperty(styleHost, "normalizePattern12TpLevels", {enumerable:true, configurable:true, get(){ return normalizePattern12TpLevels; }});
+Object.defineProperty(styleHost, "parseDrawColor", {enumerable:true, configurable:true, get(){ return parseDrawColor; }});
+Object.defineProperty(styleHost, "parseMoneyInput", {enumerable:true, configurable:true, get(){ return parseMoneyInput; }});
+Object.defineProperty(styleHost, "positionEntryPrice", {enumerable:true, configurable:true, get(){ return positionEntryPrice; }});
+Object.defineProperty(styleHost, "positionPopover", {enumerable:true, configurable:true, get(){ return positionPopover; }});
+Object.defineProperty(styleHost, "positionRiskInput", {enumerable:true, configurable:true, get(){ return positionRiskInput; }});
+Object.defineProperty(styleHost, "positionRiskWrap", {enumerable:true, configurable:true, get(){ return positionRiskWrap; }});
+Object.defineProperty(styleHost, "readChannelSettingsPanel", {enumerable:true, configurable:true, get(){ return readChannelSettingsPanel; }});
+Object.defineProperty(styleHost, "readElliottSettingsPanel", {enumerable:true, configurable:true, get(){ return readElliottSettingsPanel; }});
+Object.defineProperty(styleHost, "readFibSettingsPanel", {enumerable:true, configurable:true, get(){ return readFibSettingsPanel; }});
+Object.defineProperty(styleHost, "readFvpSettingsPanel", {enumerable:true, configurable:true, get(){ return readFvpSettingsPanel; }});
+Object.defineProperty(styleHost, "readRectSettingsPanel", {enumerable:true, configurable:true, get(){ return readRectSettingsPanel; }});
+Object.defineProperty(styleHost, "rectSettingsHtml", {enumerable:true, configurable:true, get(){ return rectSettingsHtml; }});
+Object.defineProperty(styleHost, "redraw", {enumerable:true, configurable:true, get(){ return redraw; }});
+Object.defineProperty(styleHost, "resolveFibTrendLineColor", {enumerable:true, configurable:true, get(){ return resolveFibTrendLineColor; }});
+Object.defineProperty(styleHost, "saveDrawings", {enumerable:true, configurable:true, get(){ return saveDrawings; }});
+Object.defineProperty(styleHost, "saveGlobalStyle", {enumerable:true, configurable:true, get(){ return saveGlobalStyle; }});
+Object.defineProperty(styleHost, "saveToolDefaults", {enumerable:true, configurable:true, get(){ return saveToolDefaults; }});
+Object.defineProperty(styleHost, "saveUserPrefs", {enumerable:true, configurable:true, get(){ return saveUserPrefs; }});
+Object.defineProperty(styleHost, "setFibLevelColorButton", {enumerable:true, configurable:true, get(){ return setFibLevelColorButton; }});
+Object.defineProperty(styleHost, "settingsBtn", {enumerable:true, configurable:true, get(){ return settingsBtn; }});
+Object.defineProperty(styleHost, "settingsPopover", {enumerable:true, configurable:true, get(){ return settingsPopover; }});
+Object.defineProperty(styleHost, "stashDrawingStopsFromDrawing", {enumerable:true, configurable:true, get(){ return stashDrawingStopsFromDrawing; }});
+Object.defineProperty(styleHost, "styleBar", {enumerable:true, configurable:true, get(){ return styleBar; }});
+Object.defineProperty(styleHost, "syncChartTouchPan", {enumerable:true, configurable:true, get(){ return syncChartTouchPan; }});
+Object.defineProperty(styleHost, "syncElliottSettingsColor", {enumerable:true, configurable:true, get(){ return syncElliottSettingsColor; }});
+Object.defineProperty(styleHost, "templateBtn", {enumerable:true, configurable:true, get(){ return templateBtn; }});
+Object.defineProperty(styleHost, "templateMenu", {enumerable:true, configurable:true, get(){ return templateMenu; }});
+Object.defineProperty(styleHost, "textSizeBtn", {enumerable:true, configurable:true, get(){ return textSizeBtn; }});
+Object.defineProperty(styleHost, "textSizeLabel", {enumerable:true, configurable:true, get(){ return textSizeLabel; }});
+Object.defineProperty(styleHost, "textSizePopover", {enumerable:true, configurable:true, get(){ return textSizePopover; }});
+Object.defineProperty(styleHost, "touchShapeRevisionFn", {enumerable:true, configurable:true, get(){ return touchShapeRevisionFn; }});
+Object.defineProperty(styleHost, "widthBtn", {enumerable:true, configurable:true, get(){ return widthBtn; }});
+Object.defineProperty(styleHost, "widthLabel", {enumerable:true, configurable:true, get(){ return widthLabel; }});
+Object.defineProperty(styleHost, "widthPopover", {enumerable:true, configurable:true, get(){ return widthPopover; }});
+Object.defineProperty(styleHost, "widthPreview", {enumerable:true, configurable:true, get(){ return widthPreview; }});
+Object.defineProperty(styleHost, "wrapEl", {enumerable:true, configurable:true, get(){ return wrapEl; }});
 
 const touchShapeRevisionFn =
 touchShapeRevisionDep ||
 touchShapeRevision;
 
-let fibPanelBuilt = false;
-let fibPanelCoordType = "fib";
-let fibPanelSyncing = false;
-let fibApplyTimer = null;
-let fibSettingsShapeId = null;
-let fibColorMenuPortal = null;
-let fibColorMenuAnchor = null;
-let rectPanelBuilt = false;
-let rectPanelSyncing = false;
-let rectSettingsShapeId = null;
-let fvpPanelBuilt = false;
-let fvpPanelSyncing = false;
-let fvpSettingsShapeId = null;
-let channelPanelBuilt = false;
-let channelPanelSyncing = false;
-let channelApplyTimer = null;
-let channelSettingsShapeId = null;
-let elliottPanelBuilt = false;
-let elliottPanelSyncing = false;
-let elliottSettingsShapeId = null;
-let coordsOnlyPanelBuilt = false;
-let coordPanelSyncing = false;
-let coordSettingsShapeId = null;
-let coordSettingsType = null;
-let settingsPanelAbort = null;
-let activeColor = STROKE;
-let chromePortal = null;
-let barOffset = { x: 8, y: 8 };
+styleHost.fibPanelBuilt = false;
+styleHost.fibPanelCoordType = "fib";
+styleHost.fibPanelSyncing = false;
+styleHost.fibApplyTimer = null;
+styleHost.fibSettingsShapeId = null;
+styleHost.fibColorMenuPortal = null;
+styleHost.fibColorMenuAnchor = null;
+styleHost.rectPanelBuilt = false;
+styleHost.rectPanelSyncing = false;
+styleHost.rectSettingsShapeId = null;
+styleHost.fvpPanelBuilt = false;
+styleHost.fvpPanelSyncing = false;
+styleHost.fvpSettingsShapeId = null;
+styleHost.channelPanelBuilt = false;
+styleHost.channelPanelSyncing = false;
+styleHost.channelApplyTimer = null;
+styleHost.channelSettingsShapeId = null;
+styleHost.elliottPanelBuilt = false;
+styleHost.elliottPanelSyncing = false;
+styleHost.elliottSettingsShapeId = null;
+styleHost.coordsOnlyPanelBuilt = false;
+styleHost.coordPanelSyncing = false;
+styleHost.coordSettingsShapeId = null;
+styleHost.coordSettingsType = null;
+styleHost.settingsPanelAbort = null;
+styleHost.activeColor = STROKE;
+styleHost.chromePortal = null;
+styleHost.barOffset = { x: 8, y: 8 };
 let chromeLayoutObserver = null;
-let positionRiskEditing =
+styleHost.positionRiskEditing =
 false;
-let positionRiskShapeId =
+styleHost.positionRiskShapeId =
 null;
-let positionApplyBtn =
+styleHost.positionApplyBtn =
 null;
-let positionApplyStopsBtn =
+styleHost.positionApplyStopsBtn =
 null;
-let templateSaveModal =
+styleHost.templateSaveModal =
 null;
 let templateNameInput =
 null;
 
-function ensureChromePortal(){
-return ensureChromePortalMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function portalDrawChrome(){
-return portalDrawChromeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function syncDrawChromeLayout(){
-return syncDrawChromeLayoutMoved(
-styleControlsHost(),
-...arguments
-);
-}
-function activeFibType(){
-return activeFibTypeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function fibDefaultsVersionFor(type){
-return fibDefaultsVersionForMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function migrateActiveFibDefaults(type,
-saved){
-return migrateActiveFibDefaultsMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function getFibEditShape(){
-return getFibEditShapeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function resolveFibStyleTarget(){
-return resolveFibStyleTargetMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function rememberFibSettingsTarget(){
-return rememberFibSettingsTargetMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isFibContext(){
-return isFibContextMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isRectContext(){
-return isRectContextMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isFvpContext(){
-return isFvpContextMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isChannelContext(){
-return isChannelContextMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isElliottContext(){
-return isElliottContextMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function candlesForCoords(){
-return candlesForCoordsMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function tfForCoords(){
-return tfForCoordsMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function getCoordEditShape(){
-return getCoordEditShapeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isCoordContext(){
-return isCoordContextMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isCoordSettingsOpen(){
-return isCoordSettingsOpenMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function canApplyCoordPanel(){
-return canApplyCoordPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function persistCoordChange(){
-return persistCoordChangeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function syncCoordSettingsIfIdle(){
-return syncCoordSettingsIfIdleMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function composeSettingsHtml(type,
-styleHtml){
-return composeSettingsHtmlMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function attachCoordUi(type,
-signal){
-return attachCoordUiMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function pinCoordSettingsShape(){
-return pinCoordSettingsShapeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function typeShowsSettingsBtn(type){
-return typeShowsSettingsBtnMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function settingsOpenMatchesType(type){
-return settingsOpenMatchesTypeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function ensureCoordSettingsPanel(type){
-return ensureCoordSettingsPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function resetSettingsPanelListeners(){
-return resetSettingsPanelListenersMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function settingsPopoverHasPanel(kind){
-return settingsPopoverHasPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isFibSettingsOpen(){
-return isFibSettingsOpenMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isRectSettingsOpen(){
-return isRectSettingsOpenMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isFvpSettingsOpen(){
-return isFvpSettingsOpenMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isChannelSettingsOpen(){
-return isChannelSettingsOpenMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function isElliottSettingsOpen(){
-return isElliottSettingsOpenMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function getFvpEditShape(){
-return getFvpEditShapeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function getRectEditShape(){
-return getRectEditShapeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function stylePanelHost(){
-if(!stylePanelHost.current){
-stylePanelHost.current = {
-get CHANNEL_DEFAULT_COLOR(){ return CHANNEL_DEFAULT_COLOR; },
-get CHANNEL_TOOL_DEFAULTS_VERSION(){ return CHANNEL_TOOL_DEFAULTS_VERSION; },
-get ELLIOTT_TOOL_DEFAULTS_VERSION(){ return ELLIOTT_TOOL_DEFAULTS_VERSION; },
-get RECT_DEFAULT_FILL_OPACITY(){ return RECT_DEFAULT_FILL_OPACITY; },
-get RECT_TOOL_DEFAULTS_VERSION(){ return RECT_TOOL_DEFAULTS_VERSION; },
-get STROKE(){ return STROKE; },
-get activeColor(){ return activeColor; },
-get activeFibType(){ return activeFibType; },
-get attachCoordUi(){ return attachCoordUi; },
-get bindChannelSettingsPanel(){ return bindChannelSettingsPanel; },
-get bindElliottSettingsPanel(){ return bindElliottSettingsPanel; },
-get bindFibSettingsPanel(){ return bindFibSettingsPanel; },
-get bindRectSettingsPanel(){ return bindRectSettingsPanel; },
-get canApplyChannelPanel(){ return canApplyChannelPanel; },
-get canApplyElliottPanel(){ return canApplyElliottPanel; },
-get canApplyFibPanel(){ return canApplyFibPanel; },
-get canApplyRectPanel(){ return canApplyRectPanel; },
-get channelPanelBuilt(){ return channelPanelBuilt; },
-set channelPanelBuilt(value){ channelPanelBuilt = value; },
-get channelPanelSyncing(){ return channelPanelSyncing; },
-get channelSettingsHtml(){ return channelSettingsHtml; },
-get closeFibColorMenu(){ return closeFibColorMenu; },
-get composeSettingsHtml(){ return composeSettingsHtml; },
-get coordsOnlyPanelBuilt(){ return coordsOnlyPanelBuilt; },
-set coordsOnlyPanelBuilt(value){ coordsOnlyPanelBuilt = value; },
-get createElliottToolDefaults(){ return createElliottToolDefaults; },
-get elliottPanelBuilt(){ return elliottPanelBuilt; },
-set elliottPanelBuilt(value){ elliottPanelBuilt = value; },
-get elliottSettingsHtml(){ return elliottSettingsHtml; },
-get ensureChannelLevelsVisible(){ return ensureChannelLevelsVisible; },
-get ensureFibColorMenuPortal(){ return ensureFibColorMenuPortal; },
-get fibColorMenuAnchor(){ return fibColorMenuAnchor; },
-set fibColorMenuAnchor(value){ fibColorMenuAnchor = value; },
-get fibDefaultsVersionFor(){ return fibDefaultsVersionFor; },
-get fibPanelBuilt(){ return fibPanelBuilt; },
-set fibPanelBuilt(value){ fibPanelBuilt = value; },
-get fibPanelCoordType(){ return fibPanelCoordType; },
-set fibPanelCoordType(value){ fibPanelCoordType = value; },
-get fibPanelSyncing(){ return fibPanelSyncing; },
-get fibSettingsHtml(){ return fibSettingsHtml; },
-get fibSettingsShapeId(){ return fibSettingsShapeId; },
-get fvpPanelBuilt(){ return fvpPanelBuilt; },
-set fvpPanelBuilt(value){ fvpPanelBuilt = value; },
-get getAlive(){ return getAlive; },
-get getChannelEditShape(){ return getChannelEditShape; },
-get getDrawings(){ return getDrawings; },
-get getElliottEditShape(){ return getElliottEditShape; },
-get getElliottEditType(){ return getElliottEditType; },
-get getFibEditShape(){ return getFibEditShape; },
-get getRectEditShape(){ return getRectEditShape; },
-get getToolDefaults(){ return getToolDefaults; },
-get isChannelSettingsOpen(){ return isChannelSettingsOpen; },
-get isFibSettingsOpen(){ return isFibSettingsOpen; },
-get isFibType(){ return isFibType; },
-get isPattern12Draw(){ return isPattern12Draw; },
-get migrateElliottToolDefaults(){ return migrateElliottToolDefaults; },
-get mountChannelLevelRows(){ return mountChannelLevelRows; },
-get mountFibLevelRows(){ return mountFibLevelRows; },
-get mountTvColorPicker(){ return mountTvColorPicker; },
-get normalizePattern12TpFlags(){ return normalizePattern12TpFlags; },
-get normalizePattern12TpLevels(){ return normalizePattern12TpLevels; },
-get openFibColorMenu(){ return openFibColorMenu; },
-get readChannelPanelFromDOM(){ return readChannelPanelFromDOM; },
-get readElliottSettingsPanel(){ return readElliottSettingsPanel; },
-get readFibPanelFromDOM(){ return readFibPanelFromDOM; },
-get readFibSettingsPanel(){ return readFibSettingsPanel; },
-get readRectPanelFromDOM(){ return readRectPanelFromDOM; },
-get readStyleFromUI(){ return readStyleFromUI; },
-get rectPanelBuilt(){ return rectPanelBuilt; },
-set rectPanelBuilt(value){ rectPanelBuilt = value; },
-get rectSettingsHtml(){ return rectSettingsHtml; },
-get redraw(){ return redraw; },
-get resetSettingsPanelListeners(){ return resetSettingsPanelListeners; },
-get resolveFibStyleTarget(){ return resolveFibStyleTarget; },
-get resolveFibTrendLineColor(){ return resolveFibTrendLineColor; },
-get saveDrawings(){ return saveDrawings; },
-get saveToolDefaults(){ return saveToolDefaults; },
-get scheduleChannelApplyDebounced(){ return scheduleChannelApplyDebounced; },
-get scheduleChannelApplyImmediate(){ return scheduleChannelApplyImmediate; },
-get scheduleFibApplyDebounced(){ return scheduleFibApplyDebounced; },
-get scheduleFibApplyImmediate(){ return scheduleFibApplyImmediate; },
-get setFibLevelColorButton(){ return setFibLevelColorButton; },
-get settingsPopover(){ return settingsPopover; },
-get settingsPopoverHasPanel(){ return settingsPopoverHasPanel; },
-get touchShapeRevisionFn(){ return touchShapeRevisionFn; }
-};
-}
-return stylePanelHost.current;
-}
-
-function ensureRectSettingsPanel(){
-return ensureRectSettingsPanelMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function fillRectSettingsPanel(shape){
-return fillRectSettingsPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function readRectPanelFromDOM(){
-return readRectPanelFromDOMMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function canApplyRectPanel(){
-return canApplyRectPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function applyRectSettingsFromPanel(){
-return applyRectSettingsFromPanelMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function canApplyFvpPanel(){
-return canApplyFvpPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function ensureFvpSettingsPanel(){
-return ensureFvpSettingsPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function fillFvpSettingsFromContext(){
-return fillFvpSettingsFromContextMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function applyFvpSettingsFromPanel(){
-return applyFvpSettingsFromPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function getChannelEditShape(){
-return getChannelEditShapeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function canApplyChannelPanel(){
-return canApplyChannelPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function ensureChannelSettingsPanel(){
-return ensureChannelSettingsPanelMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function fillChannelSettingsPanel(shape){
-return fillChannelSettingsPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function readChannelPanelFromDOM(){
-return readChannelPanelFromDOMMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function commitChannelPanelToShape(){
-return commitChannelPanelToShapeMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function scheduleChannelApplyImmediate(){
-return scheduleChannelApplyImmediateMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function scheduleChannelApplyDebounced(){
-return scheduleChannelApplyDebouncedMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function getElliottEditType(){
-return getElliottEditTypeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function getElliottEditShape(){
-return getElliottEditShapeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function canApplyElliottPanel(){
-return canApplyElliottPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function ensureElliottSettingsPanel(){
-return ensureElliottSettingsPanelMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function fillElliottSettingsFromContext(){
-return fillElliottSettingsFromContextMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function applyElliottSettingsFromPanel(){
-return applyElliottSettingsFromPanelMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function canApplyFibPanel(){
-return canApplyFibPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function readFibDefaultsForStyle(){
-return readFibDefaultsForStyleMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function getStyleTargetType(){
-return getStyleTargetTypeMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function ensureFibSettingsPanel(){
-return ensureFibSettingsPanelMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function flushFibPanelForType(type){
-return flushFibPanelForTypeMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function commitFibPanelToShape(){
-return commitFibPanelToShapeMoved(
-stylePanelHost(),
-...arguments
-);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 setFibPanelCommitHook(()=>{
 
 if(
-isElliottSettingsOpen()
+isElliottSettingsOpen(styleHost)
 ){
-applyElliottSettingsFromPanel();
+applyElliottSettingsFromPanel(styleHost);
 return;
 }
 
 if(
-isRectSettingsOpen()
+isRectSettingsOpen(styleHost)
 ){
-applyRectSettingsFromPanel();
+applyRectSettingsFromPanel(styleHost);
 return;
 }
 
 if(
-isFvpSettingsOpen()
+isFvpSettingsOpen(styleHost)
 ){
-applyFvpSettingsFromPanel();
+applyFvpSettingsFromPanel(styleHost);
 return;
 }
 
-rememberFibSettingsTarget();
-commitFibPanelToShape();
+rememberFibSettingsTarget(styleHost);
+commitFibPanelToShape(styleHost);
 
 });
 
-function applyFibSettingsFromPanel(){
-return applyFibSettingsFromPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-
-function closeFibColorMenu(){
-return closeFibColorMenuMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function openRectColorMenu(anchorBtn,
-fallbackColor){
-return openRectColorMenuMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function openFibColorMenu(anchorBtn, fallbackColor){
-return openFibColorMenuMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function openElliottChannelColorMenu(anchorBtn,
-fallbackColor){
-return openElliottChannelColorMenuMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function openChannelColorMenu(anchorBtn,
-fallbackColor){
-return openChannelColorMenuMoved(
-stylePanelHost(),
-...arguments
-);
-}
-
-function ensureFibColorMenuPortal(){
-return ensureFibColorMenuPortalMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function scheduleFibApplyImmediate(){
-return scheduleFibApplyImmediateMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function scheduleFibApplyDebounced(){
-return scheduleFibApplyDebouncedMoved(
-styleControlsHost(),
-...arguments
-);
-}
-
-function readFibPanelFromDOM(){
-return readFibPanelFromDOMMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
 
 
-function applyFibGlobalColorFromToolbar(shape, color){
-return applyFibGlobalColorFromToolbarMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function applyFibGlobalWidthFromToolbar(shape, lineWidth){
-return applyFibGlobalWidthFromToolbarMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function fillFibSettingsPanel(fibLevels,
-fibShowTrendLine,
-fallbackColor,
-fallbackWidth,
-fibTrendLineColor,
-fibShowLabels = true){
-return fillFibSettingsPanelMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function readStyleFromUI(){
-return readStyleFromUIMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function updateColorStripe(color){
-return updateColorStripeMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function setActiveWidth(lineWidth){
-return setActiveWidthMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function setActiveTextSize(fontSize){
-return setActiveTextSizeMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function resolvePositionRiskTarget(){
-return resolvePositionRiskTargetMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function getPositionEntryVolumeUsd(shape){
-return getPositionEntryVolumeUsdMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function applyPositionRiskUsd(){
-return applyPositionRiskUsdMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function submitPositionVolumeApply(){
-return submitPositionVolumeApplyMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function validatePositionDrawingStops(shape){
-return validatePositionDrawingStopsMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function resolveTradeSymbol(){
-return resolveTradeSymbolMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function syncPositionApplyStopsArmed(){
-return syncPositionApplyStopsArmedMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function submitPositionVolumeApplyWithStops(){
-return submitPositionVolumeApplyWithStopsMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function isUnrelatedFormFieldFocused(active){
-return isUnrelatedFormFieldFocusedMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function isEnterKey(event){
-return isEnterKeyMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function isPositionApplyEnterHotkey(event){
-return isPositionApplyEnterHotkeyMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function onPositionApplyEnterHotkey(event){
-return onPositionApplyEnterHotkeyMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function isPositionRiskInputFocused(){
-return isPositionRiskInputFocusedMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function styleFillHost(){
-if(!styleFillHost.current){
-styleFillHost.current = {
-get CHANNEL_TOOL_DEFAULTS_VERSION(){ return CHANNEL_TOOL_DEFAULTS_VERSION; },
-get ELLIOTT_TOOL_DEFAULTS_VERSION(){ return ELLIOTT_TOOL_DEFAULTS_VERSION; },
-get applyFibGlobalColorFromToolbar(){ return applyFibGlobalColorFromToolbar; },
-get applyFibGlobalWidthFromToolbar(){ return applyFibGlobalWidthFromToolbar; },
-get applyStyleSnapshotToShape(){ return applyStyleSnapshotToShape; },
-get baseDefaultStyle(){ return baseDefaultStyle; },
-get clampTextFontSize(){ return clampTextFontSize; },
-get closePopovers(){ return closePopovers; },
-get collectTemplateApplyTargets(){ return collectTemplateApplyTargets; },
-get colorBtn(){ return colorBtn; },
-get deleteOneBtn(){ return deleteOneBtn; },
-get elliottPanelSyncing(){ return elliottPanelSyncing; },
-set elliottPanelSyncing(value){ elliottPanelSyncing = value; },
-get ensureChannelLevelsVisible(){ return ensureChannelLevelsVisible; },
-get ensureElliottSettingsPanel(){ return ensureElliottSettingsPanel; },
-get extractStyleSnapshot(){ return extractStyleSnapshot; },
-get fibDefaultsVersionFor(){ return fibDefaultsVersionFor; },
-get fibPanelCoordType(){ return fibPanelCoordType; },
-get fillChannelSettingsPanel(){ return fillChannelSettingsPanel; },
-get fillElliottSettingsPanelDom(){ return fillElliottSettingsPanelDom; },
-get fillFibSettingsPanel(){ return fillFibSettingsPanel; },
-get fillRectSettingsPanel(){ return fillRectSettingsPanel; },
-get getChannelEditShape(){ return getChannelEditShape; },
-get getDrawings(){ return getDrawings; },
-get getFibEditShape(){ return getFibEditShape; },
-get getFibRows(){ return getFibRows; },
-get getPlacement(){ return getPlacement; },
-get getRectEditShape(){ return getRectEditShape; },
-get getSelected(){ return getSelected; },
-get getSelectedIds(){ return getSelectedIds; },
-get getStyleDelegate(){ return getStyleDelegate; },
-get getStyleTargetType(){ return getStyleTargetType; },
-get getToolDefaults(){ return getToolDefaults; },
-get isChannelSettingsOpen(){ return isChannelSettingsOpen; },
-get isCoarseTouchViewport(){ return isCoarseTouchViewport; },
-get isElliottSettingsOpen(){ return isElliottSettingsOpen; },
-get isElliottType(){ return isElliottType; },
-get isFibExtType(){ return isFibExtType; },
-get isFibSettingsOpen(){ return isFibSettingsOpen; },
-get isFibType(){ return isFibType; },
-get isFvpSettingsOpen(){ return isFvpSettingsOpen; },
-get isPattern12Draw(){ return isPattern12Draw; },
-get isPositionRiskInputFocused(){ return isPositionRiskInputFocused; },
-get isPositionType(){ return isPositionType; },
-get isRectSettingsOpen(){ return isRectSettingsOpen; },
-get isTemplateEligibleType(){ return isTemplateEligibleType; },
-get isTextTool(){ return isTextTool; },
-get isTradeVolumeUiActive(){ return isTradeVolumeUiActive; },
-get lockBtn(){ return lockBtn; },
-get migrateElliottToolDefaults(){ return migrateElliottToolDefaults; },
-get normalizePattern12TpFlags(){ return normalizePattern12TpFlags; },
-get normalizePattern12TpLevels(){ return normalizePattern12TpLevels; },
-get positionApplyBtn(){ return positionApplyBtn; },
-get positionApplyStopsBtn(){ return positionApplyStopsBtn; },
-get positionRiskInput(){ return positionRiskInput; },
-get positionRiskWrap(){ return positionRiskWrap; },
-get readChannelPanelFromDOM(){ return readChannelPanelFromDOM; },
-get readElliottSettingsPanel(){ return readElliottSettingsPanel; },
-get readFvpSettingsPanel(){ return readFvpSettingsPanel; },
-get readRectPanelFromDOM(){ return readRectPanelFromDOM; },
-get readStyleFromUI(){ return readStyleFromUI; },
-get redraw(){ return redraw; },
-get resolveFibStyleTarget(){ return resolveFibStyleTarget; },
-get resolveFibTrendLineColor(){ return resolveFibTrendLineColor; },
-get saveDrawings(){ return saveDrawings; },
-get saveGlobalStyle(){ return saveGlobalStyle; },
-get saveToolDefaults(){ return saveToolDefaults; },
-get setActiveTextSize(){ return setActiveTextSize; },
-get setActiveWidth(){ return setActiveWidth; },
-get settingsBtn(){ return settingsBtn; },
-get settingsOpenMatchesType(){ return settingsOpenMatchesType; },
-get settingsPopover(){ return settingsPopover; },
-get styleBar(){ return styleBar; },
-get styleCtx(){ return styleCtx; },
-get syncChartTouchPan(){ return syncChartTouchPan; },
-get syncCoordSettingsIfIdle(){ return syncCoordSettingsIfIdle; },
-get syncDrawChromeLayout(){ return syncDrawChromeLayout; },
-get syncElliottSettingsColor(){ return syncElliottSettingsColor; },
-get syncPositionApplyStopsArmed(){ return syncPositionApplyStopsArmed; },
-get templateBtn(){ return templateBtn; },
-get textSizeBtn(){ return textSizeBtn; },
-get touchShapeRevisionFn(){ return touchShapeRevisionFn; },
-get typeShowsSettingsBtn(){ return typeShowsSettingsBtn; },
-get updateColorStripe(){ return updateColorStripe; },
-get widthBtn(){ return widthBtn; }
-};
-}
-return styleFillHost.current;
-}
 
-function fillStyleUI(style, type){
-return fillStyleUIMoved(
-styleFillHost(),
-...arguments
-);
-}
-function updateStyleBar(){
-return updateStyleBarMoved(
-styleFillHost(),
-...arguments
-);
-}
 
-function applyStyleFromUI(scope){
-return applyStyleFromUIMoved(
-styleFillHost(),
-...arguments
-);
-}
 
-function captureCurrentStyleSnapshot(){
-return captureCurrentStyleSnapshotMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function persistStyleSnapshotToTarget(snapshot,
-{
-updateToolDefaults = true
-} = {}){
-return persistStyleSnapshotToTargetMoved(
-styleFillHost(),
-...arguments
-);
-}
 
-function applyDefaultStyleToTarget(){
-return applyDefaultStyleToTargetMoved(
-styleControlsHost(),
-...arguments
-);
-}
 
-function applyNamedTemplate(idx){
-return applyNamedTemplateMoved(
-styleControlsHost(),
-...arguments
-);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function refreshTemplateMenu(){
 
@@ -1524,7 +791,7 @@ return;
 }
 
 const type =
-getStyleTargetType();
+getStyleTargetType(styleHost);
 const saved =
 listTemplatesForType(
 type
@@ -1617,9 +884,9 @@ templateBtn?.setAttribute(
 function ensureTemplateSaveModal(){
 
 if(
-templateSaveModal
+styleHost.templateSaveModal
 ){
-return templateSaveModal;
+return styleHost.templateSaveModal;
 }
 
 const root =
@@ -1648,7 +915,7 @@ root.innerHTML =
 document.body.appendChild(
 root
 );
-templateSaveModal = root;
+styleHost.templateSaveModal = root;
 root.addEventListener(
 "keydown",
 e=>{
@@ -1714,7 +981,7 @@ return;
 }
 
 const type =
-getStyleTargetType();
+getStyleTargetType(styleHost);
 const saved =
 listTemplatesForType(
 type
@@ -1763,7 +1030,7 @@ root.addEventListener(
 e=>{
 
 if(
-templateSaveModal?.classList.contains(
+styleHost.templateSaveModal?.classList.contains(
 "hidden"
 )
 ){
@@ -1803,7 +1070,7 @@ return root;
 function refreshTemplateSaveList(){
 
 const listEl =
-templateSaveModal?.querySelector(
+styleHost.templateSaveModal?.querySelector(
 ".draw-template-save-list"
 );
 
@@ -1814,7 +1081,7 @@ return;
 }
 
 const type =
-getStyleTargetType();
+getStyleTargetType(styleHost);
 const saved =
 listTemplatesForType(
 type
@@ -1831,11 +1098,11 @@ saved.length
 function openTemplateSaveList(){
 
 const listEl =
-templateSaveModal?.querySelector(
+styleHost.templateSaveModal?.querySelector(
 ".draw-template-save-list"
 );
 const toggle =
-templateSaveModal?.querySelector(
+styleHost.templateSaveModal?.querySelector(
 ".draw-template-save-toggle"
 );
 
@@ -1855,11 +1122,11 @@ toggle &&
 function closeTemplateSaveList(){
 
 const listEl =
-templateSaveModal?.querySelector(
+styleHost.templateSaveModal?.querySelector(
 ".draw-template-save-list"
 );
 const toggle =
-templateSaveModal?.querySelector(
+styleHost.templateSaveModal?.querySelector(
 ".draw-template-save-toggle"
 );
 
@@ -1878,7 +1145,7 @@ toggle &&
 function toggleTemplateSaveList(){
 
 const listEl =
-templateSaveModal?.querySelector(
+styleHost.templateSaveModal?.querySelector(
 ".draw-template-save-list"
 );
 
@@ -1897,7 +1164,7 @@ closeTemplateSaveList();
 function openTemplateSaveModal(){
 
 const type =
-getStyleTargetType();
+getStyleTargetType(styleHost);
 
 if(
 !isTemplateEligibleType(
@@ -1912,7 +1179,7 @@ closePopovers();
 
 const modal =
 ensureTemplateSaveModal();
-portalDrawChrome();
+portalDrawChrome(styleHost);
 
 refreshTemplateSaveList();
 closeTemplateSaveList();
@@ -1939,7 +1206,7 @@ templateNameInput?.focus();
 function closeTemplateSaveModal(){
 
 closeChromeSurface(
-templateSaveModal
+styleHost.templateSaveModal
 );
 closeTemplateSaveList();
 
@@ -1948,7 +1215,7 @@ closeTemplateSaveList();
 function submitTemplateSave(){
 
 const type =
-getStyleTargetType();
+getStyleTargetType(styleHost);
 const name =
 templateNameInput?.value ||
 "";
@@ -1966,7 +1233,7 @@ return;
 }
 
 const snapshot =
-captureCurrentStyleSnapshot();
+captureCurrentStyleSnapshot(styleHost);
 
 if(
 !snapshot
@@ -1993,7 +1260,7 @@ e=>{
 e.stopPropagation();
 
 const type =
-getStyleTargetType();
+getStyleTargetType(styleHost);
 
 if(
 !isTemplateEligibleType(
@@ -2055,7 +1322,7 @@ action ===
 "apply-default"
 ){
 closeTemplateMenu();
-applyDefaultStyleToTarget();
+applyDefaultStyleToTarget(styleHost);
 return;
 }
 
@@ -2064,7 +1331,7 @@ action ===
 "apply-template"
 ){
 closeTemplateMenu();
-applyNamedTemplate(
+applyNamedTemplate(styleHost, 
 btn.dataset.templateIdx
 );
 return;
@@ -2076,7 +1343,7 @@ action ===
 ){
 e.preventDefault();
 deleteTemplateAtIndex(
-getStyleTargetType(),
+getStyleTargetType(styleHost),
 btn.dataset.templateIdx
 );
 refreshTemplateMenu();
@@ -2099,28 +1366,28 @@ opts = {}
 ){
 
 const fibSettingsWasOpen =
-isFibSettingsOpen();
+isFibSettingsOpen(styleHost);
 const fvpSettingsWasOpen =
-isFvpSettingsOpen();
+isFvpSettingsOpen(styleHost);
 const channelSettingsWasOpen =
-isChannelSettingsOpen();
+isChannelSettingsOpen(styleHost);
 
 if(
 fibSettingsWasOpen
 ){
-commitFibPanelToShape();
+commitFibPanelToShape(styleHost);
 }
 
 if(
 fvpSettingsWasOpen
 ){
-applyFvpSettingsFromPanel();
+applyFvpSettingsFromPanel(styleHost);
 }
 
 if(
 channelSettingsWasOpen
 ){
-commitChannelPanelToShape();
+commitChannelPanelToShape(styleHost);
 }
 
 colorPopover?.classList.add("hidden");
@@ -2129,7 +1396,7 @@ textSizePopover?.classList.add("hidden");
 settingsPopover?.classList.add("hidden");
 closeAllFibLineStyleMenus();
 closeAllFibLineWidthMenus();
-closeFibColorMenu();
+closeFibColorMenu(styleHost);
 closeFvpColorMenu();
 
 if(
@@ -2139,25 +1406,25 @@ closeTemplateMenu();
 }
 
 if(fibSettingsWasOpen){
-fibSettingsShapeId = null;
+styleHost.fibSettingsShapeId = null;
 flushDeferredFibSettingsSync();
 }
 
-coordSettingsShapeId =
+styleHost.coordSettingsShapeId =
 null;
 
 if(
 channelSettingsWasOpen
 ){
-channelSettingsShapeId = null;
+styleHost.channelSettingsShapeId = null;
 
 if(
-channelApplyTimer
+styleHost.channelApplyTimer
 ){
 clearTimeout(
-channelApplyTimer
+styleHost.channelApplyTimer
 );
-channelApplyTimer =
+styleHost.channelApplyTimer =
 null;
 }
 
@@ -2229,17 +1496,17 @@ if(open && colorPopover){
 mountTvColorPicker(
 colorPopover,
 {
-activeColor: activeColor || STROKE,
+activeColor: styleHost.activeColor || STROKE,
 onChange: color=>{
 
-updateColorStripe(color);
-applyStyleFromUI("color");
+updateColorStripe(styleHost, color);
+applyStyleFromUI(styleHost, "color");
 
 },
 onSelect: color=>{
 
-updateColorStripe(color);
-applyStyleFromUI("color");
+updateColorStripe(styleHost, color);
+applyStyleFromUI(styleHost, "color");
 colorPopover.classList.add("hidden");
 
 }
@@ -2341,12 +1608,12 @@ textSizePopover?.querySelectorAll(".text-size-option").forEach(btn=>{
 btn.addEventListener("click", e=>{
 
 e.stopPropagation();
-setActiveTextSize(
+setActiveTextSize(styleHost, 
 Number(
 btn.dataset.size
 )
 );
-applyStyleFromUI("fontSize");
+applyStyleFromUI(styleHost, "fontSize");
 textSizePopover.classList.add("hidden");
 
 });
@@ -2358,8 +1625,8 @@ widthPopover?.querySelectorAll(".width-option").forEach(btn=>{
 btn.addEventListener("click", e=>{
 
 e.stopPropagation();
-setActiveWidth(Number(btn.dataset.width));
-applyStyleFromUI("width");
+setActiveWidth(styleHost, Number(btn.dataset.width));
+applyStyleFromUI(styleHost, "width");
 widthPopover?.classList.add("hidden");
 
 });
@@ -2371,17 +1638,17 @@ settingsBtn?.addEventListener("click", e=>{
 e.stopPropagation();
 
 const fibCtx =
-isFibContext();
+isFibContext(styleHost);
 const rectCtx =
-isRectContext();
+isRectContext(styleHost);
 const fvpCtx =
-isFvpContext();
+isFvpContext(styleHost);
 const channelCtx =
-isChannelContext();
+isChannelContext(styleHost);
 const elliottCtx =
-isElliottContext();
+isElliottContext(styleHost);
 const coordCtx =
-isCoordContext();
+isCoordContext(styleHost);
 
 if(
 !fibCtx &&
@@ -2405,24 +1672,24 @@ if(
 fvpCtx
 ){
 
-fvpSettingsShapeId =
+styleHost.fvpSettingsShapeId =
 getSelected()?.id ||
 null;
-fillFvpSettingsFromContext();
+fillFvpSettingsFromContext(styleHost);
 
 }else if(
 rectCtx
 ){
 
-rectSettingsShapeId =
+styleHost.rectSettingsShapeId =
 getSelected()?.id ||
 null;
-pinCoordSettingsShape();
+pinCoordSettingsShape(styleHost);
 
 const rectShape =
-getRectEditShape();
+getRectEditShape(styleHost);
 
-fillRectSettingsPanel(
+fillRectSettingsPanel(styleHost, 
 rectShape ||
 baseDefaultStyle(
 "rectangle"
@@ -2433,15 +1700,15 @@ baseDefaultStyle(
 channelCtx
 ){
 
-channelSettingsShapeId =
+styleHost.channelSettingsShapeId =
 getSelected()?.id ||
 null;
-pinCoordSettingsShape();
+pinCoordSettingsShape(styleHost);
 
 const channelShape =
-getChannelEditShape();
+getChannelEditShape(styleHost);
 
-fillChannelSettingsPanel(
+fillChannelSettingsPanel(styleHost, 
 channelShape ||
 baseDefaultStyle(
 "channel"
@@ -2452,25 +1719,25 @@ baseDefaultStyle(
 elliottCtx
 ){
 
-elliottSettingsShapeId =
+styleHost.elliottSettingsShapeId =
 getSelected()?.id ||
 null;
-fillElliottSettingsFromContext();
+fillElliottSettingsFromContext(styleHost);
 
 }else if(
 fibCtx
 ){
 
-rememberFibSettingsTarget();
-pinCoordSettingsShape();
+rememberFibSettingsTarget(styleHost);
+pinCoordSettingsShape(styleHost);
 
 const fibShape =
-getFibEditShape();
+getFibEditShape(styleHost);
 
 if(
 fibShape
 ){
-fillFibSettingsPanel(
+fillFibSettingsPanel(styleHost, 
 getFibRows(
 fibShape
 ),
@@ -2484,10 +1751,10 @@ fibShape.fibShowLabels
 
 const style =
 baseDefaultStyle(
-activeFibType()
+activeFibType(styleHost)
 );
 
-fillFibSettingsPanel(
+fillFibSettingsPanel(styleHost, 
 style.fibLevels,
 style.fibShowTrendLine,
 style.color,
@@ -2502,10 +1769,10 @@ style.fibShowLabels
 coordCtx
 ){
 
-pinCoordSettingsShape();
+pinCoordSettingsShape(styleHost);
 
 const coordShape =
-styleCtx().getSelected?.() ||
+styleCtx(styleHost).getSelected?.() ||
 getSelected();
 
 if(
@@ -2514,10 +1781,10 @@ hasCoordSettings(
 coordShape.type
 )
 ){
-ensureCoordSettingsPanel(
+ensureCoordSettingsPanel(styleHost, 
 coordShape.type
 );
-syncCoordSettingsIfIdle();
+syncCoordSettingsIfIdle(styleHost);
 }
 
 }
@@ -2547,7 +1814,7 @@ return;
 
 e.preventDefault();
 e.stopPropagation();
-styleCtx().deleteSelected?.();
+styleCtx(styleHost).deleteSelected?.();
 
 });
 
@@ -2565,7 +1832,7 @@ getSelected: selectedForLock,
 getSelectedIds: selectedIdsForLock,
 getDrawings: drawingsForLock
 } =
-styleCtx();
+styleCtx(styleHost);
 
 const lockIdList =
 selectedIdsForLock?.() ||
@@ -2638,9 +1905,9 @@ shape.locked =
 nextLocked;
 }
 
-styleCtx().saveDrawings?.();
-updateStyleBar();
-styleCtx().redraw?.();
+styleCtx(styleHost).saveDrawings?.();
+updateStyleBar(styleHost);
+styleCtx(styleHost).redraw?.();
 
 });
 
@@ -2655,7 +1922,7 @@ positionRiskInput?.addEventListener(
 "focusin",
 ()=>{
 
-positionRiskEditing =
+styleHost.positionRiskEditing =
 true;
 
 const sel =
@@ -2671,7 +1938,7 @@ sel.type
 ) &&
 selId
 ){
-positionRiskShapeId =
+styleHost.positionRiskShapeId =
 selId;
 getDesktopEdit?.()?.pinDrawingSelection?.(
 selId
@@ -2686,7 +1953,7 @@ positionRiskInput?.addEventListener(
 e=>{
 
 if(
-!isEnterKey(
+!isEnterKey(styleHost, 
 e
 )
 ){
@@ -2696,7 +1963,7 @@ return;
 e.preventDefault();
 e.stopPropagation();
 
-submitPositionVolumeApply();
+submitPositionVolumeApply(styleHost);
 positionRiskInput?.blur();
 
 }
@@ -2706,10 +1973,10 @@ positionRiskInput?.addEventListener(
 "focusout",
 ()=>{
 
-applyPositionRiskUsd();
-positionRiskEditing =
+applyPositionRiskUsd(styleHost);
+styleHost.positionRiskEditing =
 false;
-positionRiskShapeId =
+styleHost.positionRiskShapeId =
 null;
 getDesktopEdit?.()?.releaseDrawingSelectionPin?.();
 
@@ -2726,14 +1993,14 @@ e.stopPropagation();
 positionRiskInput?.addEventListener(
 "input",
 ()=>{
-applyPositionRiskUsd();
+applyPositionRiskUsd(styleHost);
 }
 );
 
 positionRiskInput?.addEventListener(
 "change",
 ()=>{
-applyPositionRiskUsd();
+applyPositionRiskUsd(styleHost);
 }
 );
 
@@ -2756,7 +2023,7 @@ e=>{
 e.preventDefault();
 e.stopPropagation();
 
-submitPositionVolumeApply();
+submitPositionVolumeApply(styleHost);
 positionRiskInput?.blur();
 
 }
@@ -2764,35 +2031,35 @@ positionRiskInput?.blur();
 
 if(
 positionRiskWrap &&
-!positionApplyBtn
+!styleHost.positionApplyBtn
 ){
-positionApplyBtn =
+styleHost.positionApplyBtn =
 document.createElement("button");
-positionApplyBtn.type =
+styleHost.positionApplyBtn.type =
 "button";
-positionApplyBtn.className =
+styleHost.positionApplyBtn.className =
 "draw-position-risk-apply hidden";
-positionApplyBtn.textContent =
+styleHost.positionApplyBtn.textContent =
 "Применить";
 positionRiskWrap.appendChild(
-positionApplyBtn
+styleHost.positionApplyBtn
 );
 
-positionApplyBtn.addEventListener(
+styleHost.positionApplyBtn.addEventListener(
 "mousedown",
 e=>{
 e.stopPropagation();
 }
 );
 
-positionApplyBtn.addEventListener(
+styleHost.positionApplyBtn.addEventListener(
 "click",
 e=>{
 
 e.preventDefault();
 e.stopPropagation();
 
-submitPositionVolumeApply();
+submitPositionVolumeApply(styleHost);
 
 }
 );
@@ -2800,37 +2067,37 @@ submitPositionVolumeApply();
 
 if(
 positionRiskWrap &&
-!positionApplyStopsBtn
+!styleHost.positionApplyStopsBtn
 ){
-positionApplyStopsBtn =
+styleHost.positionApplyStopsBtn =
 document.createElement("button");
-positionApplyStopsBtn.type =
+styleHost.positionApplyStopsBtn.type =
 "button";
-positionApplyStopsBtn.className =
+styleHost.positionApplyStopsBtn.className =
 "draw-position-risk-apply draw-position-risk-apply--stops hidden";
-positionApplyStopsBtn.textContent =
+styleHost.positionApplyStopsBtn.textContent =
 "Применить + СЛ и ТП";
-positionApplyStopsBtn.title =
+styleHost.positionApplyStopsBtn.title =
 "Объём + СЛ/ТП с объекта на следующее открытие (авто-СЛ/ТП пропускаются)";
 positionRiskWrap.appendChild(
-positionApplyStopsBtn
+styleHost.positionApplyStopsBtn
 );
 
-positionApplyStopsBtn.addEventListener(
+styleHost.positionApplyStopsBtn.addEventListener(
 "mousedown",
 e=>{
 e.stopPropagation();
 }
 );
 
-positionApplyStopsBtn.addEventListener(
+styleHost.positionApplyStopsBtn.addEventListener(
 "click",
 e=>{
 
 e.preventDefault();
 e.stopPropagation();
 
-submitPositionVolumeApplyWithStops();
+submitPositionVolumeApplyWithStops(styleHost);
 
 }
 );
@@ -2839,13 +2106,13 @@ submitPositionVolumeApplyWithStops();
 window.addEventListener(
 "trade-drawing-stops-pending",
 ()=>{
-syncPositionApplyStopsArmed();
+syncPositionApplyStopsArmed(styleHost);
 }
 );
 
 document.addEventListener(
 "keydown",
-onPositionApplyEnterHotkey,
+styleHost.onPositionApplyEnterHotkey,
 true
 );
 
@@ -2882,12 +2149,12 @@ try{
 pos = JSON.parse(localStorage.getItem(key) || "") || pos;
 }catch{}
 
-barOffset = {
+styleHost.barOffset = {
 x: Number(pos.x) || 8,
 y: Number(pos.y) || 8
 };
 
-syncDrawChromeLayout();
+syncDrawChromeLayout(styleHost);
 
 if(
 typeof ResizeObserver !==
@@ -2895,7 +2162,7 @@ typeof ResizeObserver !==
 ){
 chromeLayoutObserver =
 new ResizeObserver(()=>{
-syncDrawChromeLayout();
+syncDrawChromeLayout(styleHost);
 });
 
 chromeLayoutObserver.observe(wrapEl);
@@ -2903,12 +2170,12 @@ chromeLayoutObserver.observe(wrapEl);
 
 window.addEventListener(
 "resize",
-syncDrawChromeLayout
+styleHost.syncDrawChromeLayout
 );
 
 window.addEventListener(
 "scroll",
-syncDrawChromeLayout,
+styleHost.syncDrawChromeLayout,
 true
 );
 
@@ -2991,7 +2258,7 @@ fy
 styleBar.style.left = `${fx}px`;
 styleBar.style.top = `${fy}px`;
 
-barOffset = {
+styleHost.barOffset = {
 x: fx - wrap.left,
 y: fy - wrap.top
 };
@@ -3010,14 +2277,14 @@ dragging = false;
 
 localStorage.setItem(
 key,
-JSON.stringify(barOffset)
+JSON.stringify(styleHost.barOffset)
 );
 
 };
 
 const onDocClick = e=>{
 
-if(!getAlive() || !isStyleBarContextActive()){
+if(!getAlive() || !isStyleBarContextActive(styleHost)){
 return;
 }
 
@@ -3032,7 +2299,7 @@ colorPopover?.contains(e.target) ||
 widthPopover?.contains(e.target) ||
 settingsPopover?.contains(e.target) ||
 templateMenu?.contains(e.target) ||
-templateSaveModal?.contains(e.target) ||
+styleHost.templateSaveModal?.contains(e.target) ||
 e.target.closest(".widget-draw-tools") ||
 e.target.closest(".draw-tool-clear-all") ||
 e.target.closest(".fib-line-style-menu--portal") ||
@@ -3078,7 +2345,7 @@ const teardownPositionRiskEnter =
 ()=>{
 document.removeEventListener(
 "keydown",
-onPositionApplyEnterHotkey,
+styleHost.onPositionApplyEnterHotkey,
 true
 );
 };
@@ -3097,26 +2364,26 @@ null;
 
 window.removeEventListener(
 "resize",
-syncDrawChromeLayout
+styleHost.syncDrawChromeLayout
 );
 
 window.removeEventListener(
 "scroll",
-syncDrawChromeLayout,
+styleHost.syncDrawChromeLayout,
 true
 );
 
-fibColorMenuPortal?.remove();
-fibColorMenuPortal =
+styleHost.fibColorMenuPortal?.remove();
+styleHost.fibColorMenuPortal =
 null;
 
-chromePortal?.remove();
-chromePortal =
+styleHost.chromePortal?.remove();
+styleHost.chromePortal =
 null;
 
 closeTemplateSaveModal();
-templateSaveModal?.remove();
-templateSaveModal =
+styleHost.templateSaveModal?.remove();
+styleHost.templateSaveModal =
 null;
 templateNameInput =
 null;
@@ -3127,38 +2394,38 @@ null;
 
 return {
 mount: mountStyleBar,
-portalDrawChrome,
-syncDrawChromeLayout,
-updateStyleBar,
+portalDrawChrome: (...args) => portalDrawChrome(styleHost, ...args),
+syncDrawChromeLayout: (...args) => syncDrawChromeLayout(styleHost, ...args),
+updateStyleBar: (...args) => updateStyleBar(styleHost, ...args),
 closePopovers,
-isFibSettingsOpen,
-isRectSettingsOpen,
-isPositionRiskInputFocused,
+isFibSettingsOpen: (...args) => isFibSettingsOpen(styleHost, ...args),
+isRectSettingsOpen: (...args) => isRectSettingsOpen(styleHost, ...args),
+isPositionRiskInputFocused: (...args) => isPositionRiskInputFocused(styleHost, ...args),
 isFibSettingsChromePointerEvent,
 shouldDeferExternalDrawingsSync: ()=>(
-isFibSettingsOpen() ||
-isRectSettingsOpen() ||
-isFvpSettingsOpen() ||
-isChannelSettingsOpen() ||
-isElliottSettingsOpen() ||
-isCoordSettingsOpen() ||
-isPositionRiskInputFocused() ||
+isFibSettingsOpen(styleHost) ||
+isRectSettingsOpen(styleHost) ||
+isFvpSettingsOpen(styleHost) ||
+isChannelSettingsOpen(styleHost) ||
+isElliottSettingsOpen(styleHost) ||
+isCoordSettingsOpen(styleHost) ||
+isPositionRiskInputFocused(styleHost) ||
 isCoordInputFocused(
 settingsPopover
 )
 ),
 setFibSettingsShapeId: id=>{
-fibSettingsShapeId = id;
+styleHost.fibSettingsShapeId = id;
 },
-getFibSettingsShapeId: ()=>fibSettingsShapeId,
-getChromePortal: ()=>chromePortal,
-getActiveColor: ()=>activeColor,
+getFibSettingsShapeId: ()=>styleHost.fibSettingsShapeId,
+getChromePortal: ()=>styleHost.chromePortal,
+getActiveColor: ()=>styleHost.activeColor,
 setActiveColor: color=>{
-activeColor = color;
+styleHost.activeColor = color;
 },
 positionPopover,
-fillStyleUI,
-applyStyleFromUI
+fillStyleUI: (...args) => fillStyleUI(styleHost, ...args),
+applyStyleFromUI: (...args) => applyStyleFromUI(styleHost, ...args)
 };
 
 }

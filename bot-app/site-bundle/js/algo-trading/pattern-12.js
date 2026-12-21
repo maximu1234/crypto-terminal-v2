@@ -11,12 +11,12 @@ import {
 PATTERN_12_ID,
 defaultPattern12Settings,
 normalizePattern12Settings
-} from "./pattern-12-math.js?v=d408e1df";
+} from "./pattern-12-math.js?v=b3d87156";
 
 import {
 getOrComputeAlgoPattern12Scene,
 applyAlgoPattern12PaintEntryFilter
-} from "./pattern-12-scene-cache.js?v=ab20cc1a";
+} from "./pattern-12-scene-cache.js?v=50be7f06";
 
 import {
 paintPattern12Scene
@@ -669,12 +669,12 @@ settings.reverseLogic,
 "Точки 1–4 как есть. Лонг-сетап открывает шорт, шорт-сетап — лонг."
 )}
 ${fieldCheck(
-"Confirm макро (временно)",
+"Confirm макро",
 "showMacroConfirmMarks",
 settings.showMacroConfirmMarks
 )}
 ${fieldCheckWithNumber(
-"pt4 без ожидания RSI (врем.)",
+"pt4 без ожидания RSI",
 "tempFastPt4",
 settings.tempFastPt4,
 "tempFastPt4Bars",

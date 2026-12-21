@@ -1,8 +1,8 @@
 /**
  * Pullback-before-arm filter for Algo «Данные» + bot strategies.
  *
- * Product feature (formerly TEMP_). Keep the grep marker in comments when
- * wiring so the gate stays easy to find.
+ * Product rule. The marker PULLBACK_BEFORE_ARM stays in comments so the
+ * gate is easy to find.
  *
  * Rule (long; short mirrored): after pt4 is found, do not arm until price
  * pulls back toward pt3 by N% of X (log span pt4→pt3). Entry remains the
@@ -13,8 +13,8 @@
  * pattern-loader ESM cache.
  */
 
-/** On by default; grep TEMP_PULLBACK_BEFORE_ARM for all wiring. */
-export const TEMP_PULLBACK_BEFORE_ARM =
+/** On by default; grep PULLBACK_BEFORE_ARM for all wiring. */
+export const PULLBACK_BEFORE_ARM =
 true;
 
 export const DEFAULT_PULLBACK_BEFORE_ARM_PCT =

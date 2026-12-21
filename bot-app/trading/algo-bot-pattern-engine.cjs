@@ -1662,7 +1662,7 @@ maxPt1Pt4Bars:
 clampMaxPt1Pt4Bars(
 engineConfig?.maxPt1Pt4Bars
 ),
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 !!trade.pullbackBeforeArm,
 pullbackBeforeArmPct:
@@ -2890,7 +2890,7 @@ fp
 return;
 }
 
-/* TEMP_PULLBACK_BEFORE_ARM — wait pullback / cancel if pt4 pierced first */
+/* PULLBACK_BEFORE_ARM — wait pullback / cancel if pt4 pierced first */
 if(
 patternEntry?.evaluatePullbackArmGate
 ){
@@ -5971,7 +5971,7 @@ maxPt1Pt4Bars:
 clampMaxPt1Pt4Bars(
 config?.maxPt1Pt4Bars
 ),
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 !!config?.pullbackBeforeArm,
 pullbackBeforeArmPct:
@@ -6355,7 +6355,7 @@ patch.maxPt1Pt4Bars
 );
 }
 
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 if(
 patch.pullbackBeforeArm !=
 null

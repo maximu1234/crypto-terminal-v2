@@ -3,12 +3,12 @@
  */
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=e0ff532c";
+} from "../../market-api.js?v=a6e17a78";
 
 import {
 seriesPriceToUsdt,
 usdtPriceToSeries
-} from "../../chart/btc-quote.js?v=27041f2c";
+} from "../../chart/btc-quote.js?v=138019fd";
 
 import {
 maskTradeDisplay
@@ -2185,3 +2185,178 @@ export function initTradeChartOrders(){
 return createTradeChartOrders();
 
 }
+
+let refreshInflight =
+null;
+let refreshAgain =
+false;
+let refreshQueued =
+false;
+
+function queueCachedOpenOrdersRefresh(){
+
+if(
+refreshQueued
+){
+return;
+}
+
+refreshQueued =
+true;
+queueMicrotask(
+()=>{
+refreshQueued =
+false;
+void refreshCachedOpenOrders();
+}
+);
+
+}
+
+export async function refreshCachedOpenOrders(){
+
+if(
+refreshInflight
+){
+refreshAgain =
+true;
+return refreshInflight;
+}
+
+refreshInflight =
+fetchCachedOpenOrders();
+
+try{
+return await refreshInflight;
+}finally{
+refreshInflight =
+null;
+
+if(
+refreshAgain
+){
+refreshAgain =
+false;
+return refreshCachedOpenOrders();
+}
+
+}
+
+}
+
+async function fetchCachedOpenOrders(){
+
+const api =
+tradingApi();
+
+if(
+!api?.getOpenOrders
+){
+publishOpenOrders(
+[]
+);
+return null;
+}
+
+const status =
+await api.getStatus?.();
+
+if(
+!status?.configured
+){
+publishOpenOrders(
+[]
+);
+return null;
+}
+
+try{
+const result =
+await api.getOpenOrders();
+
+if(
+!result?.ok
+){
+return result;
+}
+
+publishOpenOrders(
+result.orders
+);
+return result;
+}catch{
+return null;
+}
+
+}
+
+function installOpenOrdersCacheListener(){
+
+if(
+installOpenOrdersCacheListener.installed ||
+typeof window ===
+"undefined"
+){
+return;
+}
+
+installOpenOrdersCacheListener.installed =
+true;
+
+window.addEventListener(
+"trade-stream-orders",
+event=>{
+
+if(
+!Array.isArray(
+event.detail?.orders
+)
+){
+return;
+}
+
+publishOpenOrders(
+event.detail.orders
+);
+
+}
+);
+
+window.addEventListener(
+"trade-orders-refresh",
+event=>{
+
+if(
+Array.isArray(
+event.detail?.orders
+)
+){
+publishOpenOrders(
+event.detail.orders
+);
+return;
+}
+
+queueCachedOpenOrdersRefresh();
+
+}
+);
+
+window.addEventListener(
+"trade-book-refresh",
+event=>{
+
+if(
+event.detail?.skipChartOrdersSync
+){
+return;
+}
+
+queueCachedOpenOrdersRefresh();
+
+}
+);
+
+}
+
+installOpenOrdersCacheListener();

@@ -1,14 +1,10 @@
 import {
-loadLightweightCharts
-} from "./charts-lib-boot.js?v=04885614";
-
-import {
 applyChartPriceFormat,
 CHART_SCALE_FONT_FAMILY,
 CHART_SCALE_TEXT_COLOR,
 effectiveChartPriceScaleWidth,
 effectiveChartScaleFontSize
-} from "./chart/chart-options.js?v=ccf11c66";
+} from "./chart/chart-options.js?v=39a91135";
 
 import {
 withChartLocalTime
@@ -21,7 +17,7 @@ registerCandleSeries
 
 import {
 createCanvasLwChart
-} from "./chart/canvas-lw-host.js?v=ee907aef";
+} from "./chart/canvas-lw-host.js?v=e3002ee7";
 
 import {
 candleAlignSec,
@@ -35,7 +31,7 @@ diaryChartTfLabel,
 DIARY_CHART_TFS,
 linearSymbol,
 loadCandlesAroundTrade
-} from "./trade-diary-chart-data.js?v=1";
+} from "./trade-diary-chart-data.js?v=36e7de78";
 
 export {
 DEFAULT_DIARY_CHART_TF,
@@ -258,10 +254,7 @@ mount.textContent =
 return;
 }
 
-await loadLightweightCharts();
-
 const priceScaleMode =
-LightweightCharts.PriceScaleMode?.Normal ??
 0;
 const referencePrice =
 Number(

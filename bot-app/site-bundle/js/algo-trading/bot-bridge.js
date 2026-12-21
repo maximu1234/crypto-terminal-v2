@@ -3,16 +3,16 @@
  */
 import {
 loadBotStrategiesPrefs
-} from "./bot-strategy-prefs.js?v=ff8205fd";
+} from "./bot-strategy-prefs.js?v=4c158ff6";
 import {
 readAlgoPattern12Settings
-} from "./pattern-12-settings.js?v=cd75d3d2";
+} from "./pattern-12-settings.js?v=5d63f490";
 import {
 readAlgoPattern12EarlyT3Settings
-} from "./pattern-12-early-t3-settings.js?v=3317e6a6";
+} from "./pattern-12-early-t3-settings.js?v=6f778bb1";
 import {
 loadEarlyT3BotPrefs
-} from "./early-t3-bot-prefs.js?v=eea27f84";
+} from "./early-t3-bot-prefs.js?v=446bb512";
 import {
 loadAlgoTickerFlags,
 ALGO_TICKER_FLAGS_KEY
@@ -23,17 +23,17 @@ releaseAlgoBotLock,
 clearAlgoBotLock,
 fetchAlgoBotLock,
 ensureAlgoBotLockHeld
-} from "./bot-cloud-lock.js?v=911e460c";
+} from "./bot-cloud-lock.js?v=013f3dbc";
 import {
 freezeBotTickerBookSnapshot,
 hydrateBotTickerBookFromMain,
 loadBotTickerBook,
 loadStagedBotTickerBook,
 writePublishedBotTickerBook
-} from "./bot-ticker-book.js?v=8b12c45e";
+} from "./bot-ticker-book.js?v=dc48d552";
 import {
 replaceRsiTouchFlipBook
-} from "./rsi-touch-flip-book.js?v=c8f7d685";
+} from "./rsi-touch-flip-book.js?v=aac0751c";
 import {
 replaceMacdFlipTouchBook
 } from "./macd-flip-touch-book.js?v=d4d39562";
@@ -48,7 +48,7 @@ loadRsiTouchFlipAutoFitPeriod,
 saveRsiTouchFlipAutoFitPeriod,
 loadRsiTouchFlipAutoFitRetry,
 saveRsiTouchFlipAutoFitRetry
-} from "./rsi-touch-flip-prefs.js?v=f6c3ff87";
+} from "./rsi-touch-flip-prefs.js?v=da36fb6c";
 import {
 saveMacdFlipTouchBalancePct,
 loadMacdFlipTouchBalancePct,

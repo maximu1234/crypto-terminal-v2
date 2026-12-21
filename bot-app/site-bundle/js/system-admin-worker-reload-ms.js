@@ -1,6 +1,6 @@
 import {
 readAlertTokenSync
-} from "./alert-auth-cache.js?v=8f63cc55";
+} from "./alert-auth-cache.js?v=5e90d574";
 
 import {
 normalizeAlertWorkerBaseUrl

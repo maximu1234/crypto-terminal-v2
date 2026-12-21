@@ -3,12 +3,12 @@
  */
 import {
 getTradeConfig
-} from "./config.js?v=ddb85880";
+} from "./config.js?v=ad19dcdb";
 
 import {
 getCachedPosition,
 upsertTradePositionInCache
-} from "./positions-cache.js?v=3657a75e";
+} from "./positions-cache.js?v=35e2c8d2";
 
 const STORAGE_KEY =
 "trade_auto_stops_bingx_v1";

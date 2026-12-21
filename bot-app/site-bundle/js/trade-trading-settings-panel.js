@@ -4,19 +4,19 @@
 import {
 wireTradeVolumeDefaultsSettings,
 TRADE_VOLUME_SLOT_COUNT
-} from "./trade-volume-presets.js?v=548724e3";
+} from "./trade-volume-presets.js?v=dc0d26d6";
 
 import {
 wireAutoStopSettings
-} from "./trade-auto-stops.js?v=620a107d";
+} from "./trade-auto-stops.js?v=59fa1473";
 
 import {
 loadTradeExchangeModules
-} from "./trade/module-router.js?v=49d6b8a9";
+} from "./trade/module-router.js?v=506651d0";
 
 import {
 getActiveExchangeId
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=a6e17a78";
 
 const TRADE_VOLUME_DEFAULT_INPUT_COUNT =
 Math.max(

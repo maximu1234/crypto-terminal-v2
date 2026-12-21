@@ -4,7 +4,7 @@
 import {
 applyTradePositionsStream,
 syncTradePositionsCache
-} from "./positions-cache.js?v=bb80aa1a";
+} from "./positions-cache.js?v=4622e53a";
 
 import {
 isTradePositionSoundBaselineReady
@@ -12,11 +12,15 @@ isTradePositionSoundBaselineReady
 
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=e0ff532c";
+} from "../../market-api.js?v=a6e17a78";
 
 import {
 getTradeConfig
-} from "./config.js?v=8396b3fd";
+} from "./config.js?v=a3ae74b7";
+
+import {
+ensureStopFlipWatcher
+} from "./stop-flip.js?v=4629fdf0";
 
 let unsubscribe =
 null;
@@ -276,6 +280,17 @@ return;
 
 if(
 payload.type ===
+"stop-loss-close"
+){
+dispatch(
+"bybit-stop-loss-close",
+payload
+);
+return;
+}
+
+if(
+payload.type ===
 "positions"
 ){
 
@@ -444,6 +459,7 @@ return unsubscribe;
 
 bridgeStarted =
 true;
+ensureStopFlipWatcher();
 
 unsubscribe =
 api.onStream(

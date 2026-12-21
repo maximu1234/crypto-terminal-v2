@@ -1,11 +1,11 @@
 import {
 SUPABASE_AUTH_STORAGE_KEY
-} from "../supabase-client.js?v=79a67314";
+} from "../supabase-client.js?v=b450c426";
 
 import {
 waitForCloudAuth,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=0b238f60";
+} from "../cloud-sync.js?v=7cba0aff";
 
 import {
 getCachedAlertAuth,
@@ -13,7 +13,7 @@ setAlertAuthCache,
 resolveAlertAuthFast,
 readAlertTokenSync,
 readPersistedAuthSession
-} from "../alert-auth-cache.js?v=8f63cc55";
+} from "../alert-auth-cache.js?v=5e90d574";
 
 import {
 normalizeAlertWorkerBaseUrl
@@ -23,11 +23,19 @@ import {
 alertsDebugLog,
 broadcastAlertsRegistrySync,
 lastSeenCloudAlerts
-} from "./debug.js?v=f4fc538e";
+} from "./debug.js?v=fabcdbb5";
 
 import {
 isAlertsCloudDisabled
-} from "../supabase-usage-prefs.js?v=cc2dc7f1";
+} from "../supabase-usage-prefs.js?v=e787c025";
+
+import {
+normalizeAlertTf
+} from "../alert-tf.js?v=feca5c55";
+
+import {
+withTimeout
+} from "../async-timeout.js?v=14be549c";
 
 function alertsCloudBlocked(){
 
@@ -361,40 +369,6 @@ return getAccessTokenForUser(ctx);
 }
 
 return null;
-
-}
-
-function normalizeAlertTf(tf){
-
-if(
-tf == null ||
-tf === ""
-){
-return "60";
-}
-
-return String(tf);
-
-}
-
-function withTimeout(
-promise,
-ms,
-label
-){
-
-return Promise.race([
-promise,
-new Promise((_, reject)=>{
-setTimeout(()=>{
-reject(
-new Error(
-`${label} timeout (${ms}ms)`
-)
-);
-}, ms);
-})
-]);
 
 }
 
@@ -1079,7 +1053,7 @@ return false;
 }
 
 const { forgetAlertDeleted } =
-await import("../alerts.js?v=832c1bea");
+await import("../alerts.js?v=3f923ae8");
 
 forgetAlertDeleted(
 sym,
@@ -2371,7 +2345,7 @@ null;
 
 if(cloudId){
 const { markAlertCloudId } =
-await import("../alerts.js?v=832c1bea");
+await import("../alerts.js?v=3f923ae8");
 
 markAlertCloudId(
 symbol,

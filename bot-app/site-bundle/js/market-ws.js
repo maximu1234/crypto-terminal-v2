@@ -11,7 +11,7 @@ subscribeKline as subscribeBybitKline,
 subscribeTicker as subscribeBybitTicker,
 connectKlineStream as connectBybitKlineStream,
 disconnectKlineStream as disconnectBybitKlineStream
-} from "./ws.js?v=0bcf7091";
+} from "./ws.js?v=8f406e5c";
 
 import {
 subscribeBingxKline,
@@ -19,17 +19,17 @@ subscribeBingxTicker,
 connectBingxKlineStream,
 disconnectBingxKlineStream,
 shutdownBingxWs
-} from "./exchanges/bingx/ws.js?v=7e674a03";
+} from "./exchanges/bingx/ws.js?v=bb53c7ab";
 
 import {
 bindLiveCandleCatchup,
 installMarketWsResume
-} from "./market-ws-resume.js?v=e42bf838";
+} from "./market-ws-resume.js?v=192ec0cd";
 
 import {
 subscribeMoexKline,
 subscribeMoexTicker
-} from "./moex-live-poll.js?v=0b9b31bb";
+} from "./moex-live-poll.js?v=183274c2";
 
 let boundExchangeListener =
 false;

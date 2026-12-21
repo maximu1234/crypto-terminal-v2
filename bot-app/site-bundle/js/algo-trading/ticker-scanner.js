@@ -3,11 +3,11 @@
  */
 import {
 loadMarketHistory
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=a6e17a78";
 
 import {
 analyzeAlgoPatterns
-} from "./pattern-analysis.js?v=672a37b2";
+} from "./pattern-analysis.js?v=e4c6ba3f";
 
 import {
 normalizeAlgoStatsMode
@@ -15,12 +15,12 @@ normalizeAlgoStatsMode
 
 import {
 readAlgoPattern12Settings
-} from "./pattern-12-settings.js?v=cd75d3d2";
+} from "./pattern-12-settings.js?v=5d63f490";
 
 import {
 resolveAlgoScanSymbols,
 normalizeAlgoScanUniverse
-} from "./scan-universe.js?v=316c716d";
+} from "./scan-universe.js?v=0e668f06";
 
 /** Дефолтный ТФ скана (если не передан opts.tf). */
 export const ALGO_TICKER_SCAN_TF =

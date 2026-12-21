@@ -19,11 +19,15 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=07a54463";
+} from "./chart-import.js?v=7dc02ddf";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=79bb0198";
+} from "./terminal/terminal-prefs.js?v=00389ce1";
+
+import {
+stripTerminalSymbol
+} from "./terminal/terminal-symbol.js?v=8aaa0830";
 
 import {
 calculateRSI,
@@ -31,14 +35,19 @@ alignRsiWithCandleTimes
 } from "./indicators.js?v=85e28ecc";
 
 import {
+getActiveExchangeId,
 loadMarketHistory
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=a6e17a78";
+
+import {
+chartHistoryNeedsReload
+} from "./kline-history-pages.js?v=6406aee5";
 
 import {
 subscribeKline,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "./market-ws.js?v=48fca60e";
+} from "./market-ws.js?v=9bc365bd";
 
 import {
 applyLiveOhlcBar,
@@ -46,7 +55,7 @@ applyLiveSeriesUpdate,
 ensureOhlcRollover,
 liveBarPeriodSec,
 paintCatchupLiveSeries
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 subscribeOhlcSecondTick
@@ -58,11 +67,11 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=838f46ce";
+} from "./chart-widget-host.js?v=bb56840c";
 
 import {
 createCellLowerPanes
-} from "./terminal-cell-lower-panes.js?v=a90885fe";
+} from "./terminal-cell-lower-panes.js?v=58175b3f";
 
 function buildBodyHtml(
 showRsi
@@ -829,7 +838,7 @@ for(
 let i =
 0;
 i <
-12;
+60;
 i++
 ){
 
@@ -1005,9 +1014,34 @@ return 0;
 
 }
 
+let chartLoadAttempts =
+0;
+let loading =
+false;
+
 const resizeObserver =
 new ResizeObserver(
 ()=>{
+if(
+!chart
+){
+if(
+ensureChart() &&
+symbol &&
+!candles.length &&
+!loading &&
+chartLoadAttempts <
+3
+){
+chartLoadAttempts +=
+1;
+void load(
+symbol,
+tf
+);
+}
+return;
+}
 syncChartSize();
 }
 );
@@ -1269,21 +1303,13 @@ return;
 }
 
 const incoming =
-String(
-event?.detail?.symbol ||
-""
-).replace(
-/\.P$/i,
-""
-).trim().toUpperCase();
+stripTerminalSymbol(
+event?.detail?.symbol
+);
 const mine =
-String(
-symbol ||
-""
-).replace(
-/\.P$/i,
-""
-).trim().toUpperCase();
+stripTerminalSymbol(
+symbol
+);
 
 if(
 !incoming ||
@@ -1557,6 +1583,10 @@ nextTf ||
 loadSeq++;
 const seq =
 loadSeq;
+loading =
+true;
+
+try{
 
 userAdjustedZoom =
 false;
@@ -1603,12 +1633,67 @@ loadSeq
 return;
 }
 
-const loaded =
+let loaded =
 Array.isArray(
 raw
 )
 ? raw
 : [];
+
+const historyGaps =
+String(
+getActiveExchangeId() ||
+""
+).toLowerCase() !==
+"moex" &&
+!String(
+symbol
+).toUpperCase().endsWith(
+".D"
+);
+
+if(
+chartHistoryNeedsReload(
+loaded,
+tf,
+{
+gaps:
+historyGaps
+}
+)
+){
+const again =
+await loadMarketHistory(
+symbol,
+tf,
+historyRequests,
+{
+parallel:
+true,
+batchGapMs:
+viewportMode ===
+"coins"
+? 0
+: undefined
+}
+);
+if(
+!alive ||
+seq !==
+loadSeq
+){
+return;
+}
+if(
+Array.isArray(
+again
+) &&
+again.length
+){
+loaded =
+again;
+}
+}
 
 candles =
 loaded.length >
@@ -1651,6 +1736,18 @@ console.warn(
 "Terminal screener chart pane:",
 err
 );
+
+}
+
+}finally{
+
+if(
+seq ===
+loadSeq
+){
+loading =
+false;
+}
 
 }
 

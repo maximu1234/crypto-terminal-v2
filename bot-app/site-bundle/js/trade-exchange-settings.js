@@ -7,18 +7,18 @@ EXCHANGE_DEFINITIONS,
 getActiveExchangeId,
 setActiveExchangeId,
 pingActiveExchangePublic
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 readExchangeCredentials,
 writeExchangeCredentials,
 clearExchangeCredentials,
 getExchangeSecretForSave
-} from "./exchange-credentials.js?v=2";
+} from "./exchange-credentials.js?v=f7618ef5";
 
 import {
 getLoadedTradeExchangeModules
-} from "./trade/module-router.js?v=49d6b8a9";
+} from "./trade/module-router.js?v=506651d0";
 
 import {
 maskTradeDisplay

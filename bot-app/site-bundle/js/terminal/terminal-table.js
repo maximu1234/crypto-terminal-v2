@@ -6,8 +6,18 @@ isTerminalPage
 } from "./terminal-state.js?v=4747a92f";
 
 import {
+dominanceListRows,
+isDominanceSymbol,
+watchDominanceList
+} from "../dominance-charts.js?v=5a91a116";
+
+import {
+dominanceSymbolOrder
+} from "../dominance-series.js?v=bcc36c21";
+
+import {
 consumeTerminalGridCoin
-} from "../terminal-multi-chart.js?v=9b7b069c";
+} from "../terminal-multi-chart.js?v=c7259470";
 
 import {
 isTerminalReplayActive
@@ -22,18 +32,18 @@ import {
 isActiveRealtimeMarketDataset,
 isExchangeTradingEnabled,
 peekMarketQuote
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=a6e17a78";
 
 import {
 connectKlineStream,
 subscribeTicker,
 bindLiveCandleCatchup
-} from "../market-ws.js?v=48fca60e";
+} from "../market-ws.js?v=9bc365bd";
 
 import {
 connectTickerStream,
 fetchTickersInto
-} from "../tickers.js?v=783adc86";
+} from "../tickers.js?v=c7141190";
 
 import {
 createTickerUiBatcher
@@ -41,7 +51,7 @@ createTickerUiBatcher
 
 import {
 processAlertCandle
-} from "../alert-monitor.js?v=fe659ba9";
+} from "../alert-monitor.js?v=66976b0a";
 
 import {
 getFavoriteGroup,
@@ -58,7 +68,7 @@ applyLiveOhlcBar,
 ensureOhlcRollover,
 liveBarPeriodSec,
 paintCatchupLiveSeries
-} from "../chart/live-bar-roll.js?v=b31f3797";
+} from "../chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 alignCandlesToTradePrice
@@ -67,7 +77,7 @@ alignCandlesToTradePrice
 import {
 canonicalChartSymbol,
 shouldApplyLivePriceToChart
-} from "./chart-live-guard.js?v=91dbce1f";
+} from "./chart-live-guard.js?v=596569fd";
 
 /** Desktop /trade only — не тянем trade-open-positions в открытый web /coins. */
 function escapeHtml(
@@ -104,7 +114,7 @@ isTradePage
 ){
 const tradePositions =
 await import(
-"../trade-open-positions.js?v=4174990e"
+"../trade-open-positions.js?v=b873c0cb"
 );
 hasOpenPosition =
 tradePositions.hasOpenPosition;
@@ -136,7 +146,7 @@ const hooks = {};
 
 /** Virtual window for #coins-body (large markets). */
 const COIN_ROW_HEIGHT_PX =
-28;
+24;
 const COIN_ROW_OVERSCAN =
 14;
 
@@ -1140,6 +1150,15 @@ pendingLiveRsiMode =
 export function startRealtime(){
 
 if(
+isDominanceSymbol(
+coinsState().currentSymbol
+)
+){
+stopLivePriceFallbacks();
+return;
+}
+
+if(
 !isActiveRealtimeMarketDataset(
 coinsState().currentDataset
 )
@@ -1355,6 +1374,28 @@ data =
 filterMarketItemsByMinVolume(
 data,
 coinsState().minVolumeFilter
+);
+const pins =
+dominanceListRows(
+query
+);
+const pinSymbols =
+new Set(
+pins.map(
+item=>
+item.symbol
+)
+);
+data =
+data.filter(
+item=>
+!pinSymbols.has(
+item.symbol
+)
+);
+data =
+pins.concat(
+data
 );
 }
 
@@ -2051,6 +2092,7 @@ change24El.innerText =
 `${item.change24.toFixed(2)}%`;
 
 volume24El.innerText =
+item.levelText ||
 formatCoinVolume24(
 item.volume24
 );
@@ -2347,6 +2389,27 @@ return coinsState().sortAsc
 export function sortData(a,b){
 
 if(
+a.listPin ||
+b.listPin
+){
+if(
+a.listPin &&
+b.listPin
+){
+return dominanceSymbolOrder(
+a.symbol
+) -
+dominanceSymbolOrder(
+b.symbol
+);
+}
+
+return a.listPin
+? -1
+: 1;
+}
+
+if(
 positionPinEnabled
 ){
 const aPos =
@@ -2400,4 +2463,14 @@ return ar - br;
 
 return compareInnerSort(a, b);
 
+}
+
+if(
+isTerminalPage
+){
+watchDominanceList(
+()=>{
+renderList();
+}
+);
 }

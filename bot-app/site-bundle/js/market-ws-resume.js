@@ -5,23 +5,23 @@
  */
 import {
 forceReconnectPublicSocket
-} from "./ws.js?v=0bcf7091";
+} from "./ws.js?v=8f406e5c";
 
 import {
 resetBingxWs
-} from "./exchanges/bingx/ws.js?v=7e674a03";
+} from "./exchanges/bingx/ws.js?v=bb53c7ab";
 
 import {
 getActiveExchangeId,
 loadMarketHistory
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 lastOhlcBar,
 liveBarPeriodSec,
 mergeCatchupOhlcBars,
 paintCatchupLiveSeries
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 import {
 catchupHistoryPages,

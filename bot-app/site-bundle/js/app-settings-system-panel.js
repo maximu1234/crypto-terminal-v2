@@ -43,7 +43,7 @@ SCREENER_WIDGET_OSCILLATOR_MACD,
 SCREENER_WIDGET_OSCILLATOR_RSI,
 getScreenerWidgetOscillator,
 setScreenerWidgetOscillator
-} from "./screener-widget-oscillator.js?v=b189da16";
+} from "./screener-widget-oscillator.js?v=b2613957";
 
 import {
 CANDLE_COLOR_CLASSIC,
@@ -54,7 +54,7 @@ setCandleColorMode
 
 import {
 renderHeaderNav
-} from "./site-header-nav.js?v=53ad5018";
+} from "./site-header-nav.js?v=92df70e8";
 
 const APP_HEADER_NAV_ID =
 "app-header-nav";

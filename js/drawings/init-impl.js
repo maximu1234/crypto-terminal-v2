@@ -169,11 +169,11 @@ createDrawingsPersist
 
 import {
 createDrawStyleBar
-} from "./draw-style-bar.js?v=51c0023a";
+} from "./draw-style-bar.js?v=f4b2f884";
 
 import {
 createDrawAlertsChart
-} from "./draw-alerts-chart.js?v=205dac00";
+} from "./draw-alerts-chart.js?v=dde89238";
 
 import {
 createDrawPlacement
@@ -225,104 +225,104 @@ isAlgoReducedCloudClient
 } from "../page-routes.js?v=1eaaaf64";
 
 import {
-timeFromX as timeFromXMoved,
-manualPriceToCoordinate as manualPriceToCoordinateMoved,
-plotCoordinateToPrice as plotCoordinateToPriceMoved,
-resolvePointFromPlotXY as resolvePointFromPlotXYMoved,
-hitTest as hitTestMoved
+timeFromX,
+manualPriceToCoordinate,
+plotCoordinateToPrice,
+resolvePointFromPlotXY,
+hitTest
 } from "./draw-plot-hit.js?v=91840008";
 import {
-setupTabletNativeSelectionBlock as setupTabletNativeSelectionBlockMoved,
-drawBrushPlacementPreview as drawBrushPlacementPreviewMoved,
-drawChartRulerOverlay as drawChartRulerOverlayMoved,
-setTool as setToolMoved,
-pickDrawTool as pickDrawToolMoved,
-deleteSelected as deleteSelectedMoved,
-handleChartRulerClick as handleChartRulerClickMoved,
-clearAllDrawingsOnChart as clearAllDrawingsOnChartMoved,
-bindClearAllToolbarButtons as bindClearAllToolbarButtonsMoved,
-setDrawingsHidden as setDrawingsHiddenMoved,
-handleToolbarToolPick as handleToolbarToolPickMoved
+setupTabletNativeSelectionBlock,
+drawBrushPlacementPreview,
+drawChartRulerOverlay,
+setTool,
+pickDrawTool,
+deleteSelected,
+handleChartRulerClick,
+clearAllDrawingsOnChart,
+bindClearAllToolbarButtons,
+setDrawingsHidden,
+handleToolbarToolPick
 } from "./draw-tool-actions.js?v=c37a8c1c";
 import {
-notifyTabletChartGestureAbort as notifyTabletChartGestureAbortMoved,
-selectedIdsList as selectedIdsListMoved,
-isIdSelected as isIdSelectedMoved,
-applyPrimarySelectedId as applyPrimarySelectedIdMoved,
-applySelectedIds as applySelectedIdsMoved,
-toggleIdInSelection as toggleIdInSelectionMoved,
-refreshDrawToolsAccessUi as refreshDrawToolsAccessUiMoved,
-getDrawToolsContainers as getDrawToolsContainersMoved,
-isDrawingInteractionLocked as isDrawingInteractionLockedMoved,
-shouldSuppressNativeSelection as shouldSuppressNativeSelectionMoved,
-blocksDrawPaneSwitch as blocksDrawPaneSwitchMoved,
-shouldDeferExternalDrawingsSync as shouldDeferExternalDrawingsSyncMoved,
-flushDeferredFibSettingsSync as flushDeferredFibSettingsSyncMoved,
-notifyAfterRedraw as notifyAfterRedrawMoved,
-normalizeTime as normalizeTimeMoved,
-candleSeries as candleSeriesMoved,
-segmentX as segmentXMoved,
-xFromTime as xFromTimeMoved,
-resetDrawUndoHistory as resetDrawUndoHistoryMoved,
-syncDrawUndoBaseline as syncDrawUndoBaselineMoved,
-applyDrawingsUndoSnapshot as applyDrawingsUndoSnapshotMoved,
-undoLastDrawingChange as undoLastDrawingChangeMoved,
-getSelected as getSelectedMoved,
-chartScrollWhenUnlocked as chartScrollWhenUnlockedMoved,
-syncChartTouchPan as syncChartTouchPanMoved,
-isTouchDrawTablet as isTouchDrawTabletMoved,
-isTouchDrawPlacement as isTouchDrawPlacementMoved,
-beginTouchPlacementSession as beginTouchPlacementSessionMoved,
-useChartProbeCrosshair as useChartProbeCrosshairMoved,
-initTouchDrawCrosshair as initTouchDrawCrosshairMoved,
-syncTouchDrawCrosshairPreview as syncTouchDrawCrosshairPreviewMoved,
-showStandardChartCrosshair as showStandardChartCrosshairMoved,
-hideStandardChartCrosshair as hideStandardChartCrosshairMoved,
-suppressChartCrosshairForDrag as suppressChartCrosshairForDragMoved,
-syncEditDragCrosshair as syncEditDragCrosshairMoved,
-beginEditDragCrosshair as beginEditDragCrosshairMoved,
-clearEditDragCrosshair as clearEditDragCrosshairMoved,
-placementPointsNeeded as placementPointsNeededMoved,
-clearTouchDrawState as clearTouchDrawStateMoved,
-getTouchDrawCrosshair as getTouchDrawCrosshairMoved,
-getTouchPlaceTrack as getTouchPlaceTrackMoved,
-pointFromParam as pointFromParamMoved,
-clearChartRuler as clearChartRulerMoved,
-syncChartRulerLayerClass as syncChartRulerLayerClassMoved,
-scheduleChartRulerRedraw as scheduleChartRulerRedrawMoved,
-isChartRulerShiftActive as isChartRulerShiftActiveMoved,
-syncChartRulerShiftFromEvent as syncChartRulerShiftFromEventMoved,
-syncChartRulerEndFromPlot as syncChartRulerEndFromPlotMoved,
-readChartScaleMargins as readChartScaleMarginsMoved,
-isPriceScaleInverted as isPriceScaleInvertedMoved,
-pointFromXY as pointFromXYMoved,
-plotPriceToCoordinate as plotPriceToCoordinateMoved,
-toXY as toXYMoved,
-isEphemeralDrawingShape as isEphemeralDrawingShapeMoved,
-reapplyEphemeralDrawings as reapplyEphemeralDrawingsMoved,
-setEphemeralDrawings as setEphemeralDrawingsMoved,
-clearEphemeralDrawings as clearEphemeralDrawingsMoved,
-chartSize as chartSizeMoved,
-resizeCanvas as resizeCanvasMoved,
-shapeStyle as shapeStyleMoved,
-anchorCircleRadius as anchorCircleRadiusMoved,
-anchorSquareHalfSize as anchorSquareHalfSizeMoved,
-drawAnchorCircle as drawAnchorCircleMoved,
-drawAnchorSquare as drawAnchorSquareMoved,
-listHandles as listHandlesMoved,
-pointerFromEvent as pointerFromEventMoved,
-chartCanvasEl as chartCanvasElMoved,
-onTextDblClick as onTextDblClickMoved,
-syncDrawingsHiddenButton as syncDrawingsHiddenButtonMoved,
-bindHideDrawingsToolbarButtons as bindHideDrawingsToolbarButtonsMoved,
-bindMagnetToolbarButtons as bindMagnetToolbarButtonsMoved,
-syncDrawMagnetButton as syncDrawMagnetButtonMoved,
-touchStorageSnap as touchStorageSnapMoved,
-syncDrawingsFromStorageIfChanged as syncDrawingsFromStorageIfChangedMoved,
-startCoordRetryBurst as startCoordRetryBurstMoved,
-applyRemoteDrawingsToChart as applyRemoteDrawingsToChartMoved,
-syncDrawingsFromStorageNow as syncDrawingsFromStorageNowMoved,
-defaultHrayAnchorTime as defaultHrayAnchorTimeMoved
+notifyTabletChartGestureAbort,
+selectedIdsList,
+isIdSelected,
+applyPrimarySelectedId,
+applySelectedIds,
+toggleIdInSelection,
+refreshDrawToolsAccessUi,
+getDrawToolsContainers,
+isDrawingInteractionLocked,
+shouldSuppressNativeSelection,
+blocksDrawPaneSwitch,
+shouldDeferExternalDrawingsSync,
+flushDeferredFibSettingsSync,
+notifyAfterRedraw,
+normalizeTime,
+candleSeries,
+segmentX,
+xFromTime,
+resetDrawUndoHistory,
+syncDrawUndoBaseline,
+applyDrawingsUndoSnapshot,
+undoLastDrawingChange,
+getSelected,
+chartScrollWhenUnlocked,
+syncChartTouchPan,
+isTouchDrawTablet,
+isTouchDrawPlacement,
+beginTouchPlacementSession,
+useChartProbeCrosshair,
+initTouchDrawCrosshair,
+syncTouchDrawCrosshairPreview,
+showStandardChartCrosshair,
+hideStandardChartCrosshair,
+suppressChartCrosshairForDrag,
+syncEditDragCrosshair,
+beginEditDragCrosshair,
+clearEditDragCrosshair,
+placementPointsNeeded,
+clearTouchDrawState,
+getTouchDrawCrosshair,
+getTouchPlaceTrack,
+pointFromParam,
+clearChartRuler,
+syncChartRulerLayerClass,
+scheduleChartRulerRedraw,
+isChartRulerShiftActive,
+syncChartRulerShiftFromEvent,
+syncChartRulerEndFromPlot,
+readChartScaleMargins,
+isPriceScaleInverted,
+pointFromXY,
+plotPriceToCoordinate,
+toXY,
+isEphemeralDrawingShape,
+reapplyEphemeralDrawings,
+setEphemeralDrawings,
+clearEphemeralDrawings,
+chartSize,
+resizeCanvas,
+shapeStyle,
+anchorCircleRadius,
+anchorSquareHalfSize,
+drawAnchorCircle,
+drawAnchorSquare,
+listHandles,
+pointerFromEvent,
+chartCanvasEl,
+onTextDblClick,
+syncDrawingsHiddenButton,
+bindHideDrawingsToolbarButtons,
+bindMagnetToolbarButtons,
+syncDrawMagnetButton,
+touchStorageSnap,
+syncDrawingsFromStorageIfChanged,
+startCoordRetryBurst,
+applyRemoteDrawingsToChart,
+syncDrawingsFromStorageNow,
+defaultHrayAnchorTime
 } from "./draw-session.js?v=355b92f5";
 let drawingsOwnerSeq =
 0;
@@ -378,9 +378,7 @@ chart;
 const tools =
 toolsRoot || document;
 
-function drawSessionHost(){
-if(!drawSessionHost.current){
-drawSessionHost.current = {
+const drawSession = {
 get CHART_SCROLL_DEFAULT(){ return CHART_SCROLL_DEFAULT; },
 get CHART_SCROLL_DRAW_TOOL(){ return CHART_SCROLL_DRAW_TOOL; },
 get CHART_SCROLL_LOCKED(){ return CHART_SCROLL_LOCKED; },
@@ -426,7 +424,7 @@ get getCandles(){ return getCandles; },
 get getSymbol(){ return getSymbol; },
 get hasAnyFinePointer(){ return hasAnyFinePointer; },
 get hideChartRulerLabelEl(){ return hideChartRulerLabelEl; },
-get hitTest(){ return hitTest; },
+get hitTest(){ return ((...args)=>hitTest(plotHit, ...args)); },
 get isActive(){ return isActive; },
 get isCoarseTouchViewport(){ return isCoarseTouchViewport; },
 get isElliottType(){ return isElliottType; },
@@ -439,10 +437,10 @@ get isTextTool(){ return isTextTool; },
 get listElliottHandles(){ return listElliottHandles; },
 get loadDrawings(){ return loadDrawings; },
 get manualPriceScaleDrag(){ return manualPriceScaleDrag; },
-get manualPriceToCoordinate(){ return manualPriceToCoordinate; },
+get manualPriceToCoordinate(){ return ((...args)=>manualPriceToCoordinate(plotHit, ...args)); },
 get normalizeDrawingShape(){ return normalizeDrawingShape; },
 get placement(){ return placement; },
-get plotCoordinateToPrice(){ return plotCoordinateToPrice; },
+get plotCoordinateToPrice(){ return ((...args)=>plotCoordinateToPrice(plotHit, ...args)); },
 get positionEntryPrice(){ return positionEntryPrice; },
 get priceScaleDragActive(){ return priceScaleDragActive; },
 get redraw(){ return redraw; },
@@ -453,7 +451,7 @@ get selectedId(){ return selectedId; },
 set selectedId(value){ selectedId = value; },
 get selectedIds(){ return selectedIds; },
 get series(){ return series; },
-get setDrawingsHidden(){ return setDrawingsHidden; },
+get setDrawingsHidden(){ return ((...args)=>setDrawingsHidden(drawTool, ...args)); },
 get shapeCoordsReady(){ return shapeCoordsReady; },
 get sharedDrawUndo(){ return sharedDrawUndo; },
 get storageKey(){ return storageKey; },
@@ -462,23 +460,13 @@ get styleBarCtl(){ return styleBarCtl; },
 get tabletCustomPanHooked(){ return tabletCustomPanHooked; },
 get tabletDrawInput(){ return tabletDrawInput; },
 get textEditor(){ return textEditor; },
-get timeFromX(){ return timeFromX; },
+get timeFromX(){ return ((...args)=>timeFromX(plotHit, ...args)); },
 get tool(){ return tool; },
 get tools(){ return tools; },
 get touchDrawingsStorageSnap(){ return touchDrawingsStorageSnap; },
 get updateStyleBar(){ return updateStyleBar; },
 get wrapEl(){ return wrapEl; }
 };
-}
-return drawSessionHost.current;
-}
-
-function notifyTabletChartGestureAbort(){
-return notifyTabletChartGestureAbortMoved(
-drawSessionHost(),
-...arguments
-);
-}
 
 let alive = true;
 
@@ -568,42 +556,6 @@ let selectedId = null;
 const selectedIds =
 new Set();
 
-function selectedIdsList(){
-return selectedIdsListMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function isIdSelected(id){
-return isIdSelectedMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function applyPrimarySelectedId(id){
-return applyPrimarySelectedIdMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function applySelectedIds(ids,
-primaryId){
-return applySelectedIdsMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function toggleIdInSelection(id){
-return toggleIdInSelectionMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
 let textEditor =
 null;
 let drawingsHidden =
@@ -668,7 +620,7 @@ drawMagnetSticky
 /* ignore */
 }
 
-syncDrawMagnetButton();
+syncDrawMagnetButton(drawSession);
 
 if(
 placement &&
@@ -712,20 +664,6 @@ let rangeHandlerCoordSub =
 null;
 let rangeHandlerPriceSub =
 false;
-
-function refreshDrawToolsAccessUi(){
-return refreshDrawToolsAccessUiMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function getDrawToolsContainers(){
-return getDrawToolsContainersMoved(
-drawSessionHost(),
-...arguments
-);
-}
 
 let fibSettingsSyncDeferred = false;
 
@@ -863,41 +801,6 @@ let chartPanSettleTimer =
 
 
 
-function isDrawingInteractionLocked(){
-return isDrawingInteractionLockedMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function shouldSuppressNativeSelection(){
-return shouldSuppressNativeSelectionMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function blocksDrawPaneSwitch(){
-return blocksDrawPaneSwitchMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function shouldDeferExternalDrawingsSync(){
-return shouldDeferExternalDrawingsSyncMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function flushDeferredFibSettingsSync(){
-return flushDeferredFibSettingsSyncMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
 let chartApplyPatchRestore = null;
 
 let dragRedrawRaf = 0;
@@ -909,15 +812,6 @@ let manualPriceScaleDrag = null;
 /** @type {Set<() => void>} */
 const afterRedrawListeners =
 new Set();
-
-function notifyAfterRedraw(ctx,
-plotW,
-h){
-return notifyAfterRedrawMoved(
-drawSessionHost(),
-...arguments
-);
-}
 
 let priceScaleApplyPatchRestore = null;
 
@@ -933,39 +827,9 @@ getToolDefaults
 } =
 createDrawPrefs();
 
-function normalizeTime(time){
-return normalizeTimeMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function candleSeries(){
-return candleSeriesMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function segmentX(ts, t0, t1){
-return segmentXMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function xFromTime(time){
-return xFromTimeMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function plotHitHost(){
-if(!plotHitHost.current){
-plotHitHost.current = {
+const plotHit = {
 get brushBodyDist(){ return brushBodyDist; },
-get candleSeries(){ return candleSeries; },
+get candleSeries(){ return ((...args)=>candleSeries(drawSession, ...args)); },
 get channelBodyDist(){ return channelBodyDist; },
 get coordChart(){ return coordChart; },
 get distToSegment(){ return distToSegment; },
@@ -990,70 +854,24 @@ get isHorizPriceTool(){ return isHorizPriceTool; },
 get isPositionType(){ return isPositionType; },
 get isTextTool(){ return isTextTool; },
 get manualPriceScaleDrag(){ return manualPriceScaleDrag; },
-get normalizeTime(){ return normalizeTime; },
-get plotPriceToCoordinate(){ return plotPriceToCoordinate; },
+get normalizeTime(){ return ((...args)=>normalizeTime(drawSession, ...args)); },
+get plotPriceToCoordinate(){ return ((...args)=>plotPriceToCoordinate(drawSession, ...args)); },
 get positionBodyDist(){ return positionBodyDist; },
 get priceScaleDragActive(){ return priceScaleDragActive; },
 get rectangleBodyDist(){ return rectangleBodyDist; },
-get segmentX(){ return segmentX; },
+get segmentX(){ return ((...args)=>segmentX(drawSession, ...args)); },
 get series(){ return series; },
 get snapPlotToCandleWick(){ return snapPlotToCandleWick; },
-get toXY(){ return toXY; },
+get toXY(){ return ((...args)=>toXY(drawSession, ...args)); },
 get trendlineBodyDist(){ return trendlineBodyDist; },
-get xFromTime(){ return xFromTime; }
+get xFromTime(){ return ((...args)=>xFromTime(drawSession, ...args)); }
 };
-}
-return plotHitHost.current;
-}
-
-function timeFromX(x){
-return timeFromXMoved(
-plotHitHost(),
-...arguments
-);
-}
 
 let storageKey;
 let normalizeDrawingShape;
 let loadDrawings;
 let saveDrawings;
 let persistDrawingsForSymbol;
-
-function resetDrawUndoHistory(){
-return resetDrawUndoHistoryMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncDrawUndoBaseline(){
-return syncDrawUndoBaselineMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function applyDrawingsUndoSnapshot(prev){
-return applyDrawingsUndoSnapshotMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function undoLastDrawingChange(){
-return undoLastDrawingChangeMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function getSelected(){
-return getSelectedMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
 
 const CHART_SCROLL_DEFAULT = {
 mouseWheel:true,
@@ -1084,205 +902,26 @@ horzTouchDrag:false,
 vertTouchDrag:false
 };
 
-function chartScrollWhenUnlocked(){
-return chartScrollWhenUnlockedMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncChartTouchPan(){
-return syncChartTouchPanMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-
-function isTouchDrawTablet(){
-return isTouchDrawTabletMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function isTouchDrawPlacement(){
-return isTouchDrawPlacementMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function beginTouchPlacementSession(pointerType){
-return beginTouchPlacementSessionMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function useChartProbeCrosshair(){
-return useChartProbeCrosshairMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function initTouchDrawCrosshair(){
-return initTouchDrawCrosshairMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncTouchDrawCrosshairPreview(){
-return syncTouchDrawCrosshairPreviewMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function showStandardChartCrosshair(e,
-localX,
-localY){
-return showStandardChartCrosshairMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function hideStandardChartCrosshair(){
-return hideStandardChartCrosshairMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function suppressChartCrosshairForDrag(){
-return suppressChartCrosshairForDragMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncEditDragCrosshair(e,
-localX,
-localY){
-return syncEditDragCrosshairMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function beginEditDragCrosshair(e,
-localX,
-localY){
-return beginEditDragCrosshairMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function clearEditDragCrosshair(){
-return clearEditDragCrosshairMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function placementPointsNeeded(type){
-return placementPointsNeededMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function clearTouchDrawState(){
-return clearTouchDrawStateMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function getTouchDrawCrosshair(){
-return getTouchDrawCrosshairMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function getTouchPlaceTrack(){
-return getTouchPlaceTrackMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-
-
-function pointFromParam(param){
-return pointFromParamMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function clearChartRuler(){
-return clearChartRulerMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncChartRulerLayerClass(){
-return syncChartRulerLayerClassMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function scheduleChartRulerRedraw(){
-return scheduleChartRulerRedrawMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function isChartRulerShiftActive(optEvent){
-return isChartRulerShiftActiveMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncChartRulerShiftFromEvent(optEvent){
-return syncChartRulerShiftFromEventMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function drawToolHost(){
-if(!drawToolHost.current){
-drawToolHost.current = {
+const drawTool = {
 get alive(){ return alive; },
-get applyPrimarySelectedId(){ return applyPrimarySelectedId; },
+get applyPrimarySelectedId(){ return ((...args)=>applyPrimarySelectedId(drawSession, ...args)); },
 get baseDefaultStyle(){ return baseDefaultStyle; },
 get brushPlacementCtl(){ return brushPlacementCtl; },
 get cancelPlacement(){ return cancelPlacement; },
-get candleSeries(){ return candleSeries; },
+get candleSeries(){ return ((...args)=>candleSeries(drawSession, ...args)); },
 get chartRulerEndPlot(){ return chartRulerEndPlot; },
 set chartRulerEndPlot(value){ chartRulerEndPlot = value; },
 get chartRulerLabelEl(){ return chartRulerLabelEl; },
 get chartRulerStart(){ return chartRulerStart; },
 set chartRulerStart(value){ chartRulerStart = value; },
 get clearAllPeers(){ return clearAllPeers; },
-get clearChartRuler(){ return clearChartRuler; },
+get clearChartRuler(){ return ((...args)=>clearChartRuler(drawSession, ...args)); },
 get closeAllWidgetDrawToolsMenus(){ return closeAllWidgetDrawToolsMenus; },
 get closeElliottFlyout(){ return closeElliottFlyout; },
 get closeFibFlyout(){ return closeFibFlyout; },
 get computeChartRulerMetrics(){ return computeChartRulerMetrics; },
 get desktopEdit(){ return desktopEdit; },
-get drawAnchorCircle(){ return drawAnchorCircle; },
+get drawAnchorCircle(){ return ((...args)=>drawAnchorCircle(drawSession, ...args)); },
 get drawChartRuler(){ return drawChartRuler; },
 get drawShape(){ return drawShape; },
 get drawings(){ return drawings; },
@@ -1292,29 +931,29 @@ set drawingsHidden(value){ drawingsHidden = value; },
 get getSymbol(){ return getSymbol; },
 get isActive(){ return isActive; },
 get isChartRulerGoingDown(){ return isChartRulerGoingDown; },
-get isChartRulerShiftActive(){ return isChartRulerShiftActive; },
+get isChartRulerShiftActive(){ return ((...args)=>isChartRulerShiftActive(drawSession, ...args)); },
 get isCoarseTouchViewport(){ return isCoarseTouchViewport; },
 get isTabletChartViewport(){ return isTabletChartViewport; },
 get lastToolPickStamp(){ return lastToolPickStamp; },
 set lastToolPickStamp(value){ lastToolPickStamp = value; },
-get notifyTabletChartGestureAbort(){ return notifyTabletChartGestureAbort; },
-get pointFromXY(){ return pointFromXY; },
+get notifyTabletChartGestureAbort(){ return ((...args)=>notifyTabletChartGestureAbort(drawSession, ...args)); },
+get pointFromXY(){ return ((...args)=>pointFromXY(drawSession, ...args)); },
 get recordDrawingTombstone(){ return recordDrawingTombstone; },
 get redraw(){ return redraw; },
 get saveDrawings(){ return saveDrawings; },
 get scheduleRedraw(){ return scheduleRedraw; },
 get selectedId(){ return selectedId; },
 get selectedIds(){ return selectedIds; },
-get selectedIdsList(){ return selectedIdsList; },
-get shouldSuppressNativeSelection(){ return shouldSuppressNativeSelection; },
+get selectedIdsList(){ return ((...args)=>selectedIdsList(drawSession, ...args)); },
+get shouldSuppressNativeSelection(){ return ((...args)=>shouldSuppressNativeSelection(drawSession, ...args)); },
 get startPlacement(){ return startPlacement; },
 get styleBar(){ return styleBar; },
-get syncChartRulerLayerClass(){ return syncChartRulerLayerClass; },
-get syncDrawingsHiddenButton(){ return syncDrawingsHiddenButton; },
+get syncChartRulerLayerClass(){ return ((...args)=>syncChartRulerLayerClass(drawSession, ...args)); },
+get syncDrawingsHiddenButton(){ return ((...args)=>syncDrawingsHiddenButton(drawSession, ...args)); },
 get syncElliottGroupActive(){ return syncElliottGroupActive; },
 get syncFibGroupActive(){ return syncFibGroupActive; },
 get textEditor(){ return textEditor; },
-get toXY(){ return toXY; },
+get toXY(){ return ((...args)=>toXY(drawSession, ...args)); },
 get tool(){ return tool; },
 set tool(value){ tool = value; },
 get tools(){ return tools; },
@@ -1322,102 +961,13 @@ get updateChartRulerLabelEl(){ return updateChartRulerLabelEl; },
 get updateStyleBar(){ return updateStyleBar; },
 get wrapEl(){ return wrapEl; }
 };
-}
-return drawToolHost.current;
-}
-
-function drawChartRulerOverlay(ctx,
-plotW,
-plotH){
-return drawChartRulerOverlayMoved(
-drawToolHost(),
-...arguments
-);
-}
-
-function syncChartRulerEndFromPlot(rawX,
-rawY){
-return syncChartRulerEndFromPlotMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function handleChartRulerClick(point,
-param){
-return handleChartRulerClickMoved(
-drawToolHost(),
-...arguments
-);
-}
-
-
-
-function readChartScaleMargins(){
-return readChartScaleMarginsMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function isPriceScaleInverted(){
-return isPriceScaleInvertedMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function manualPriceToCoordinate(price){
-return manualPriceToCoordinateMoved(
-plotHitHost(),
-...arguments
-);
-}
-
-function plotCoordinateToPrice(py){
-return plotCoordinateToPriceMoved(
-plotHitHost(),
-...arguments
-);
-}
-
-function pointFromXY(px, py){
-return pointFromXYMoved(
-drawSessionHost(),
-...arguments
-);
-}
 
 /** Не сбрасывать якорь при кратком сбое time/price (зум, скролл, redraw). */
-function resolvePointFromPlotXY(px,
-py,
-prev = null,
-optEvent = null){
-return resolvePointFromPlotXYMoved(
-plotHitHost(),
-...arguments
-);
-}
-
-function plotPriceToCoordinate(price){
-return plotPriceToCoordinateMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function toXY(point){
-return toXYMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
 const positionXBounds =
 shape =>
 resolvePositionXBounds(
 shape,
-toXY
+((...args)=>toXY(drawSession, ...args))
 );
 
 const positionBodyDist =
@@ -1426,16 +976,16 @@ resolvePositionBodyDist(
 px,
 py,
 shape,
-toXY,
-plotPriceToCoordinate
+((...args)=>toXY(drawSession, ...args)),
+((...args)=>plotPriceToCoordinate(drawSession, ...args))
 );
 
 const getPositionHandleScreens =
 shape =>
 resolvePositionHandleScreens(
 shape,
-toXY,
-plotPriceToCoordinate
+((...args)=>toXY(drawSession, ...args)),
+((...args)=>plotPriceToCoordinate(drawSession, ...args))
 );
 
 const {
@@ -1448,10 +998,10 @@ drawPositionAnchor
 createPositionDraw({
 canvas,
 series,
-toXY,
-plotPriceToCoordinate,
-candleSeries,
-normalizeTime,
+toXY: (...args)=>toXY(drawSession, ...args),
+plotPriceToCoordinate: (...args)=>plotPriceToCoordinate(drawSession, ...args),
+candleSeries: (...args)=>candleSeries(drawSession, ...args),
+normalizeTime: (...args)=>normalizeTime(drawSession, ...args),
 chartSize: () => ({
 w: wrapEl.clientWidth,
 h: wrapEl.clientHeight
@@ -1472,8 +1022,8 @@ setDrawings: next=>{
 drawings = next;
 },
 getSelectedId: ()=>selectedId,
-setSelectedId: applyPrimarySelectedId,
-syncDrawUndoBaseline,
+setSelectedId: ((...args)=>applyPrimarySelectedId(drawSession, ...args)),
+syncDrawUndoBaseline: (...args)=>syncDrawUndoBaseline(drawSession, ...args),
 drawUndo,
 cloneDrawingsForUndo,
 onDrawUndoPush:
@@ -1481,7 +1031,7 @@ sharedDrawUndo
 ? baseline=>{
 sharedDrawUndo.push(
 ()=>{
-applyDrawingsUndoSnapshot(
+applyDrawingsUndoSnapshot(drawSession, 
 baseline
 );
 }
@@ -1489,7 +1039,7 @@ baseline
 }
 : null,
 initialPositionTpSl,
-touchStorageSnap,
+touchStorageSnap: (...args)=>touchStorageSnap(drawSession, ...args),
 storageKeySuffix,
 ownerId:
 drawingsOwnerId
@@ -1508,25 +1058,11 @@ const EPHEMERAL_DRAWING_FLAGS =
 "algoPatternEntry"
 ];
 
-function isEphemeralDrawingShape(shape){
-return isEphemeralDrawingShapeMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
 const loadDrawingsFromStorage =
 loadDrawings;
 
 const saveDrawingsToStorage =
 saveDrawings;
-
-function reapplyEphemeralDrawings(){
-return reapplyEphemeralDrawingsMoved(
-drawSessionHost(),
-...arguments
-);
-}
 
 loadDrawings =
 ()=>{
@@ -1538,7 +1074,7 @@ drawings.length;
 drawings =
 drawings.filter(
 shape=>
-!isEphemeralDrawingShape(
+!isEphemeralDrawingShape(drawSession, 
 shape
 )
 );
@@ -1556,7 +1092,7 @@ true
 );
 }
 
-reapplyEphemeralDrawings();
+reapplyEphemeralDrawings(drawSession);
 };
 
 void import("../drawings-kv.js?v=50d8da18").then(
@@ -1611,7 +1147,7 @@ drawings;
 drawings =
 full.filter(
 shape=>
-!isEphemeralDrawingShape(
+!isEphemeralDrawingShape(drawSession, 
 shape
 )
 );
@@ -1623,86 +1159,10 @@ opts
 }finally{
 drawings =
 full;
-reapplyEphemeralDrawings();
+reapplyEphemeralDrawings(drawSession);
 }
 
 };
-
-function setEphemeralDrawings(flag,
-shapes){
-return setEphemeralDrawingsMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function clearEphemeralDrawings(){
-return clearEphemeralDrawingsMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function chartSize(){
-return chartSizeMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-
-function resizeCanvas(){
-return resizeCanvasMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function shapeStyle(shape){
-return shapeStyleMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-
-function anchorCircleRadius(){
-return anchorCircleRadiusMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function anchorSquareHalfSize(){
-return anchorSquareHalfSizeMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-
-function drawAnchorCircle(ctx, x, y){
-return drawAnchorCircleMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function drawAnchorSquare(ctx, x, y){
-return drawAnchorSquareMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function listHandles(shape){
-return listHandlesMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-
 
 priceScaleCtl =
 createDrawPriceScale({
@@ -1710,8 +1170,8 @@ getAlive:()=>alive,
 chart,
 series,
 wrapEl,
-chartSize,
-pointerFromEvent,
+chartSize: (...args)=>chartSize(drawSession, ...args),
+pointerFromEvent: (...args)=>pointerFromEvent(drawSession, ...args),
 holdChartPanRedraw:()=>
 holdChartPanRedraw(),
 bumpChartPanRedraw:()=>
@@ -1720,10 +1180,10 @@ getDrawings:()=>drawings,
 getDrawingsHidden:()=>
 drawingsHidden,
 getSelectedId:()=>selectedId,
-getSelectedIds: selectedIdsList,
-listHandles,
-toXY,
-shapeStyle,
+getSelectedIds: ((...args)=>selectedIdsList(drawSession, ...args)),
+listHandles: (...args)=>listHandles(drawSession, ...args),
+toXY: (...args)=>toXY(drawSession, ...args),
+shapeStyle: (...args)=>shapeStyle(drawSession, ...args),
 formatScalePrice:(
 price
 )=>{
@@ -1744,9 +1204,9 @@ ref
 );
 
 },
-readChartScaleMargins,
-isPriceScaleInverted,
-manualPriceToCoordinate,
+readChartScaleMargins: (...args)=>readChartScaleMargins(drawSession, ...args),
+isPriceScaleInverted: (...args)=>isPriceScaleInverted(drawSession, ...args),
+manualPriceToCoordinate: (...args)=>manualPriceToCoordinate(plotHit, ...args),
 getPriceScaleDragActive:()=>priceScaleDragActive,
 setPriceScaleDragActive:v=>{
 priceScaleDragActive = v;
@@ -1779,20 +1239,6 @@ priceScaleCtl);
 
 
 
-function pointerFromEvent(e){
-return pointerFromEventMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function chartCanvasEl(){
-return chartCanvasElMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
 const {
 hrayLineDist,
 hitTestHrayLine,
@@ -1814,14 +1260,14 @@ drawBodyHitThreshold,
 drawingsIntersectingRect
 } =
 createDrawHitTester({
-toXY,
+toXY: (...args)=>toXY(drawSession, ...args),
 getPlotWidth,
 series,
-pointFromXY,
+pointFromXY: (...args)=>pointFromXY(drawSession, ...args),
 getCandles:()=>
 getCandles?.() ||
 [],
-plotPriceToCoordinate
+plotPriceToCoordinate: (...args)=>plotPriceToCoordinate(drawSession, ...args)
 });
 
 const {
@@ -1830,23 +1276,23 @@ drawShape,
 drawPlacementPreview
 } =
 createDrawRenderer({
-toXY,
-plotPriceToCoordinate,
+toXY: (...args)=>toXY(drawSession, ...args),
+plotPriceToCoordinate: (...args)=>plotPriceToCoordinate(drawSession, ...args),
 series,
-shapeStyle,
+shapeStyle: (...args)=>shapeStyle(drawSession, ...args),
 drawPosition,
 baseDefaultStyle,
 defaultPositionP2,
 initialPositionTpSl,
-pointFromXY,
-drawAnchorCircle,
+pointFromXY: (...args)=>pointFromXY(drawSession, ...args),
+drawAnchorCircle: (...args)=>drawAnchorCircle(drawSession, ...args),
 drawPositionAnchor,
 getPositionHandleScreens,
 getPlacement:()=>placement,
 getPreviewPoint:()=>previewPoint,
 getPreviewXY:()=>previewXY,
 getSelectedId:()=>selectedId,
-getIsIdSelected: isIdSelected,
+getIsIdSelected: ((...args)=>isIdSelected(drawSession, ...args)),
 getEditingTextId:()=>
 textEditor?.editingId?.() ||
 null,
@@ -1920,44 +1366,34 @@ alertsChart);
 }
 
 
-function drawBrushPlacementPreview(ctx,
-plotW,
-h){
-return drawBrushPlacementPreviewMoved(
-drawToolHost(),
-...arguments
-);
-}
-
-
 redrawLoopCtl =
 createDrawRedrawLoop({
 canvas,
-chartSize,
+chartSize: (...args)=>chartSize(drawSession, ...args),
 getPlotWidth,
 getChartPanActive:()=>chartPanActive,
 getDrawings:()=>drawings,
 getDrawingsHidden:()=>
 drawingsHidden,
 getSelectedId:()=>selectedId,
-getIsIdSelected: isIdSelected,
+getIsIdSelected: ((...args)=>isIdSelected(drawSession, ...args)),
 getDragState:()=>dragState,
 getPlacement:()=>placement,
 removePriceGutterOverlay,
-toXY,
+toXY: (...args)=>toXY(drawSession, ...args),
 series,
 channelScreenGeometry,
-drawAnchorCircle,
-drawAnchorSquare,
+drawAnchorCircle: (...args)=>drawAnchorCircle(drawSession, ...args),
+drawAnchorSquare: (...args)=>drawAnchorSquare(drawSession, ...args),
 getPositionHandleScreens,
 drawPositionAnchor,
 drawShape,
 drawPlacementPreview,
-drawBrushPlacementPreview,
-drawChartRulerOverlay,
+drawBrushPlacementPreview: (...args)=>drawBrushPlacementPreview(drawTool, ...args),
+drawChartRulerOverlay: (...args)=>drawChartRulerOverlay(drawTool, ...args),
 drawRegistryPriceAlerts,
 drawPriceScaleLabels,
-onAfterRedraw:notifyAfterRedraw,
+onAfterRedraw:((...args)=>notifyAfterRedraw(drawSession, ...args)),
 getCandles:()=>
 getCandles?.() ||
 [],
@@ -2008,7 +1444,7 @@ createDrawPlacement({
 getAlive:()=>alive,
 isActive,
 getTool:()=>tool,
-setTool,
+setTool: (...args)=>setTool(drawTool, ...args),
 getPlacement:()=>placement,
 setPlacement:v=>{
 placement = v;
@@ -2041,7 +1477,7 @@ setDrawings:v=>{
 drawings = v;
 },
 getSelectedId:()=>selectedId,
-setSelectedId: applyPrimarySelectedId,
+setSelectedId: ((...args)=>applyPrimarySelectedId(drawSession, ...args)),
 getBlockChartClick:()=>blockChartClick,
 setBlockChartClick:v=>{
 blockChartClick = v;
@@ -2049,16 +1485,16 @@ blockChartClick = v;
 chart,
 series,
 wrapEl,
-chartSize,
+chartSize: (...args)=>chartSize(drawSession, ...args),
 getPlotWidth,
-candleSeries,
-xFromTime,
-timeFromX,
-pointFromXY,
-resolvePointFromPlotXY,
-pointFromParam,
-plotPriceToCoordinate,
-hitTest,
+candleSeries: (...args)=>candleSeries(drawSession, ...args),
+xFromTime: (...args)=>xFromTime(drawSession, ...args),
+timeFromX: (...args)=>timeFromX(plotHit, ...args),
+pointFromXY: (...args)=>pointFromXY(drawSession, ...args),
+resolvePointFromPlotXY: (...args)=>resolvePointFromPlotXY(plotHit, ...args),
+pointFromParam: (...args)=>pointFromParam(drawSession, ...args),
+plotPriceToCoordinate: (...args)=>plotPriceToCoordinate(drawSession, ...args),
+hitTest: (...args)=>hitTest(plotHit, ...args),
 desktopEdit,
 redraw,
 saveDrawings,
@@ -2067,21 +1503,21 @@ normalizeDrawingShape,
 baseDefaultStyle,
 defaultPositionP2,
 initialPositionTpSl,
-isTouchDrawPlacement,
-useChartProbeCrosshair,
-initTouchDrawCrosshair,
-clearTouchDrawState,
-placementPointsNeeded,
-getTouchDrawCrosshair,
-pointerFromEvent,
-chartCanvasEl,
-handleChartRulerClick,
-syncChartRulerShiftFromEvent,
-syncChartRulerEndFromPlot,
+isTouchDrawPlacement: (...args)=>isTouchDrawPlacement(drawSession, ...args),
+useChartProbeCrosshair: (...args)=>useChartProbeCrosshair(drawSession, ...args),
+initTouchDrawCrosshair: (...args)=>initTouchDrawCrosshair(drawSession, ...args),
+clearTouchDrawState: (...args)=>clearTouchDrawState(drawSession, ...args),
+placementPointsNeeded: (...args)=>placementPointsNeeded(drawSession, ...args),
+getTouchDrawCrosshair: (...args)=>getTouchDrawCrosshair(drawSession, ...args),
+pointerFromEvent: (...args)=>pointerFromEvent(drawSession, ...args),
+chartCanvasEl: (...args)=>chartCanvasEl(drawSession, ...args),
+handleChartRulerClick: (...args)=>handleChartRulerClick(drawTool, ...args),
+syncChartRulerShiftFromEvent: (...args)=>syncChartRulerShiftFromEvent(drawSession, ...args),
+syncChartRulerEndFromPlot: (...args)=>syncChartRulerEndFromPlot(drawSession, ...args),
 getChartRulerStart:()=>chartRulerStart,
-showStandardChartCrosshair,
-hideStandardChartCrosshair,
-syncChartTouchPan,
+showStandardChartCrosshair: (...args)=>showStandardChartCrosshair(drawSession, ...args),
+hideStandardChartCrosshair: (...args)=>hideStandardChartCrosshair(drawSession, ...args),
+syncChartTouchPan: (...args)=>syncChartTouchPan(drawSession, ...args),
 onTextPlaced(
 shape
 ){
@@ -2100,7 +1536,7 @@ shape
 );
 
 },
-beginTouchPlacementSession
+beginTouchPlacementSession: (...args)=>beginTouchPlacementSession(drawSession, ...args)
 });
 
 ({
@@ -2124,29 +1560,14 @@ placementCtl);
 
 
 
-function hitTest(px, py){
-return hitTestMoved(
-plotHitHost(),
-...arguments
-);
-}
-
-function setTool(next,
-pointerType){
-return setToolMoved(
-drawToolHost(),
-...arguments
-);
-}
-
 tabletDrawInput =
 mountTabletDrawInput({
 wrapEl,
 chart,
 series,
-chartSize,
-pointFromXY,
-pointerFromEvent,
+chartSize: (...args)=>chartSize(drawSession, ...args),
+pointFromXY: (...args)=>pointFromXY(drawSession, ...args),
+pointerFromEvent: (...args)=>pointerFromEvent(drawSession, ...args),
 isDrawChromePointerEvent:
 e=>
 desktopEdit.isDrawChromePointerEvent(
@@ -2178,25 +1599,10 @@ name: "",
 at: 0
 };
 
-function pickDrawTool(next,
-pointerType){
-return pickDrawToolMoved(
-drawToolHost(),
-...arguments
-);
-}
-
-function deleteSelected(){
-return deleteSelectedMoved(
-drawToolHost(),
-...arguments
-);
-}
-
 textEditor =
 createDrawTextEditor({
 wrapEl,
-toXY,
+toXY: (...args)=>toXY(drawSession, ...args),
 getDrawings:()=>
 drawings,
 saveDrawings,
@@ -2205,71 +1611,17 @@ touchShapeRevision,
 onEmptyDelete(
 id
 ){
-applyPrimarySelectedId(
+applyPrimarySelectedId(drawSession, 
 id
 );
-deleteSelected();
+deleteSelected(drawTool);
 }
 });
 
-function onTextDblClick(e){
-return onTextDblClickMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
 wrapEl.addEventListener(
 "dblclick",
-onTextDblClick
+((...args)=>onTextDblClick(drawSession, ...args))
 );
-
-function clearAllDrawingsOnChart(){
-return clearAllDrawingsOnChartMoved(
-drawToolHost(),
-...arguments
-);
-}
-
-function syncDrawingsHiddenButton(){
-return syncDrawingsHiddenButtonMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function setDrawingsHidden(next){
-return setDrawingsHiddenMoved(
-drawToolHost(),
-...arguments
-);
-}
-
-function bindHideDrawingsToolbarButtons(){
-return bindHideDrawingsToolbarButtonsMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncDrawMagnetButton(){
-return syncDrawMagnetButtonMoved(
-drawSessionHost()
-);
-}
-
-function bindMagnetToolbarButtons(){
-return bindMagnetToolbarButtonsMoved(
-drawSessionHost()
-);
-}
-
-function bindClearAllToolbarButtons(){
-return bindClearAllToolbarButtonsMoved(
-drawToolHost(),
-...arguments
-);
-}
 
 clickHandler = param=>{
 
@@ -2291,7 +1643,7 @@ tool !==
 "cursor" &&
 drawingsHidden
 ){
-setDrawingsHidden(
+setDrawingsHidden(drawTool, 
 false
 );
 }
@@ -2309,7 +1661,7 @@ chartRulerStart &&
 param?.point
 ){
 
-syncChartRulerEndFromPlot(
+syncChartRulerEndFromPlot(drawSession, 
 param.point.x,
 param.point.y
 );
@@ -2331,7 +1683,7 @@ param?.point
 ){
 
 if(
-!isTouchDrawPlacement()
+!isTouchDrawPlacement(drawSession)
 ){
 
 const rawX =
@@ -2353,9 +1705,9 @@ return;
 }
 
 if(
-getTouchDrawCrosshair()
+getTouchDrawCrosshair(drawSession)
 ){
-syncTouchDrawCrosshairPreview();
+syncTouchDrawCrosshairPreview(drawSession);
 
 if(
 isPositionType(placement.type) &&
@@ -2367,13 +1719,13 @@ previewPoint.price = placement.points[0].price;
 
 }else{
 
-showStandardChartCrosshair(
+showStandardChartCrosshair(drawSession, 
 null,
 param.point.x,
 param.point.y
 );
 
-previewPoint = pointFromParam(param);
+previewPoint = pointFromParam(drawSession, param);
 
 if(
 isPositionType(placement.type) &&
@@ -2613,7 +1965,7 @@ closeFibFlyout();
 if(
 chartRulerStart
 ){
-clearChartRuler();
+clearChartRuler(drawSession);
 redraw();
 return;
 
@@ -2634,7 +1986,7 @@ placement ||
 tool !==
 "cursor"
 ){
-setTool(
+setTool(drawTool, 
 "cursor"
 );
 return;
@@ -2713,7 +2065,7 @@ tag !==
 ){
 
 if(
-undoLastDrawingChange()
+undoLastDrawingChange(drawSession)
 ){
 e.preventDefault();
 }
@@ -2753,7 +2105,7 @@ tag !==
 ){
 
 e.preventDefault();
-clearAllDrawingsOnChart();
+clearAllDrawingsOnChart(drawTool);
 
 }
 
@@ -2784,7 +2136,7 @@ typeof delegatedDelete ===
 ){
 delegatedDelete();
 }else{
-deleteSelected();
+deleteSelected(drawTool);
 }
 }
 
@@ -2815,7 +2167,7 @@ e
 if(
 chartRulerStart
 ){
-clearChartRuler();
+clearChartRuler(drawSession);
 redraw();
 }
 
@@ -2880,20 +2232,13 @@ refreshPlacementPreviewFromPointer();
 if(
 chartRulerStart
 ){
-clearChartRuler();
+clearChartRuler(drawSession);
 redraw();
 }
 
 };
 
 window.addEventListener("blur", onWindowBlur);
-
-function handleToolbarToolPick(e){
-return handleToolbarToolPickMoved(
-drawToolHost(),
-...arguments
-);
-}
 
 const onToolsPointerDown =
 e=>{
@@ -2912,7 +2257,7 @@ e.target.closest?.(
 return;
 }
 
-handleToolbarToolPick(
+handleToolbarToolPick(drawTool, 
 e
 );
 
@@ -2934,7 +2279,7 @@ clearBtn
 ){
 e.preventDefault();
 e.stopPropagation();
-clearAllDrawingsOnChart();
+clearAllDrawingsOnChart(drawTool);
 return;
 }
 
@@ -2966,7 +2311,7 @@ magnetBtn
 return;
 }
 
-handleToolbarToolPick(
+handleToolbarToolPick(drawTool, 
 e
 );
 
@@ -2998,7 +2343,7 @@ e.detail?.tool;
 if(
 next
 ){
-pickDrawTool(
+pickDrawTool(drawTool, 
 next,
 e.detail?.pointerType
 );
@@ -3007,9 +2352,9 @@ e.detail?.pointerType
 }
 );
 
-bindClearAllToolbarButtons();
-bindHideDrawingsToolbarButtons();
-bindMagnetToolbarButtons();
+bindClearAllToolbarButtons(drawTool);
+bindHideDrawingsToolbarButtons(drawSession);
+bindMagnetToolbarButtons(drawSession);
 
 }
 
@@ -3023,9 +2368,9 @@ getAlive:()=>alive,
 isActive,
 getTool:()=>tool,
 getSelectedId:()=>selectedId,
-setSelectedId: applyPrimarySelectedId,
-getSelectedIds: selectedIdsList,
-getSelected,
+setSelectedId: ((...args)=>applyPrimarySelectedId(drawSession, ...args)),
+getSelectedIds: ((...args)=>selectedIdsList(drawSession, ...args)),
+getSelected: (...args)=>getSelected(drawSession, ...args),
 getPlacement:()=>placement,
 getDrawings:()=>drawings,
 wrapEl,
@@ -3050,7 +2395,7 @@ positionRiskInput,
 dragHandle,
 templateBtn,
 templateMenu,
-syncChartTouchPan,
+syncChartTouchPan: (...args)=>syncChartTouchPan(drawSession, ...args),
 saveDrawings,
 redraw,
 saveToolDefaults,
@@ -3059,8 +2404,8 @@ baseDefaultStyle,
 loadUserPrefs,
 saveUserPrefs,
 getToolDefaults,
-deleteSelected,
-flushDeferredFibSettingsSync,
+deleteSelected: (...args)=>deleteSelected(drawTool, ...args),
+flushDeferredFibSettingsSync: (...args)=>flushDeferredFibSettingsSync(drawSession, ...args),
 getDesktopEdit:()=>desktopEdit,
 getSymbol,
 getCandles:()=>
@@ -3097,16 +2442,16 @@ getTool:()=>tool,
 getPlacement:()=>placement,
 getDragState:()=>dragState,
 getSelectedId:()=>selectedId,
-setSelectedId: applyPrimarySelectedId,
-getSelectedIds: selectedIdsList,
-getSelected,
+setSelectedId: ((...args)=>applyPrimarySelectedId(drawSession, ...args)),
+getSelectedIds: ((...args)=>selectedIdsList(drawSession, ...args)),
+getSelected: (...args)=>getSelected(drawSession, ...args),
 setFibSettingsShapeId:id=>{
 styleBarCtl?.setFibSettingsShapeId?.(
 id
 );
 },
-hitTest,
-pointerFromEvent,
+hitTest: (...args)=>hitTest(plotHit, ...args),
+pointerFromEvent: (...args)=>pointerFromEvent(drawSession, ...args),
 updateStyleBar,
 redraw,
 getChromePortal:()=>
@@ -3132,9 +2477,9 @@ getAlive:()=>alive,
 isActive,
 getTool:()=>tool,
 wrapEl,
-toXY,
-pointerFromEvent,
-pointFromXY,
+toXY: (...args)=>toXY(drawSession, ...args),
+pointerFromEvent: (...args)=>pointerFromEvent(drawSession, ...args),
+pointFromXY: (...args)=>pointFromXY(drawSession, ...args),
 desktopEdit,
 setBlockChartClick:v=>{
 blockChartClick =
@@ -3142,18 +2487,18 @@ v;
 },
 makeShape,
 getDrawings:()=>drawings,
-setSelectedId: applyPrimarySelectedId,
+setSelectedId: ((...args)=>applyPrimarySelectedId(drawSession, ...args)),
 saveDrawings,
 updateStyleBar,
 redraw,
-abortTabletChartGesture:notifyTabletChartGestureAbort
+abortTabletChartGesture:((...args)=>notifyTabletChartGestureAbort(drawSession, ...args))
 });
 
 teardownBrushPlacement =
 brushPlacementCtl.dispose;
 
 if(
-!useChartProbeCrosshair()
+!useChartProbeCrosshair(drawSession)
 ){
 ensureDomChartCrosshair(
 wrapEl
@@ -3171,12 +2516,12 @@ setDragState:v=>{
 dragState = v;
 },
 getSelectedId:()=>selectedId,
-setSelectedId: applyPrimarySelectedId,
-getSelectedIds: selectedIdsList,
-toggleSelectedId: toggleIdInSelection,
-setSelectedIds: applySelectedIds,
-isIdSelected,
-getSelected,
+setSelectedId: ((...args)=>applyPrimarySelectedId(drawSession, ...args)),
+getSelectedIds: ((...args)=>selectedIdsList(drawSession, ...args)),
+toggleSelectedId: ((...args)=>toggleIdInSelection(drawSession, ...args)),
+setSelectedIds: ((...args)=>applySelectedIds(drawSession, ...args)),
+isIdSelected: (...args)=>isIdSelected(drawSession, ...args),
+getSelected: (...args)=>getSelected(drawSession, ...args),
 getDrawings:()=>drawings,
 setBlockChartClick:v=>{
 blockChartClick = v;
@@ -3188,29 +2533,29 @@ dragRedrawRaf = v;
 },
 wrapEl,
 series,
-toXY,
-pointFromXY,
-resolvePointFromPlotXY,
-timeFromX,
-listHandles,
+toXY: (...args)=>toXY(drawSession, ...args),
+pointFromXY: (...args)=>pointFromXY(drawSession, ...args),
+resolvePointFromPlotXY: (...args)=>resolvePointFromPlotXY(plotHit, ...args),
+timeFromX: (...args)=>timeFromX(plotHit, ...args),
+listHandles: (...args)=>listHandles(drawSession, ...args),
 getPositionHandleScreens,
 positionBodyDist,
 clampPositionPrices,
 desktopEdit,
 styleBarCtl,
-pointerFromEvent,
+pointerFromEvent: (...args)=>pointerFromEvent(drawSession, ...args),
 isPointerInPriceGutter,
-hitTest,
-isTouchDrawTablet,
+hitTest: (...args)=>hitTest(plotHit, ...args),
+isTouchDrawTablet: (...args)=>isTouchDrawTablet(drawSession, ...args),
 updateStyleBar,
 redraw,
 saveDrawings,
-notifyTabletChartGestureAbort,
-beginEditDragCrosshair,
-clearEditDragCrosshair,
-syncEditDragCrosshair,
-flushDeferredFibSettingsSync,
-syncChartTouchPan,
+notifyTabletChartGestureAbort: (...args)=>notifyTabletChartGestureAbort(drawSession, ...args),
+beginEditDragCrosshair: (...args)=>beginEditDragCrosshair(drawSession, ...args),
+clearEditDragCrosshair: (...args)=>clearEditDragCrosshair(drawSession, ...args),
+syncEditDragCrosshair: (...args)=>syncEditDragCrosshair(drawSession, ...args),
+flushDeferredFibSettingsSync: (...args)=>flushDeferredFibSettingsSync(drawSession, ...args),
+syncChartTouchPan: (...args)=>syncChartTouchPan(drawSession, ...args),
 hitTestTrendlineBody,
 hitTestFibBody,
 hitTestChannelBody,
@@ -3261,19 +2606,19 @@ getAlive:()=>alive,
 isActive,
 getTool:()=>tool,
 getDragState:()=>dragState,
-getSelected,
+getSelected: (...args)=>getSelected(drawSession, ...args),
 setBlockChartClick:v=>{
 blockChartClick = v;
 },
 wrapEl,
 desktopEdit,
-pointerFromEvent,
+pointerFromEvent: (...args)=>pointerFromEvent(drawSession, ...args),
 handleToolClick,
-isTouchDrawPlacement,
-hitTest,
+isTouchDrawPlacement: (...args)=>isTouchDrawPlacement(drawSession, ...args),
+hitTest: (...args)=>hitTest(plotHit, ...args),
 hitTestHandle,
 hitTestShapeBody,
-syncChartTouchPan,
+syncChartTouchPan: (...args)=>syncChartTouchPan(drawSession, ...args),
 getDragHandle:()=>dragHandle,
 getChartPanActive:()=>chartPanActive,
 setChartPanActive:v=>{
@@ -3349,15 +2694,8 @@ setupFinePointerChartClicks();
 const teardownPlacementPreview =
 setupPlacementPointerPreview();
 
-function setupTabletNativeSelectionBlock(){
-return setupTabletNativeSelectionBlockMoved(
-drawToolHost(),
-...arguments
-);
-}
-
 const teardownTabletNativeSelectionBlock =
-setupTabletNativeSelectionBlock();
+setupTabletNativeSelectionBlock(drawTool);
 
 const teardownChartPanRedraw =
 setupChartPanRedraw();
@@ -3386,7 +2724,7 @@ return;
 if(e.detail?.cleared){
 
 drawings = [];
-applyPrimarySelectedId(
+applyPrimarySelectedId(drawSession, 
 null
 );
 cancelPlacement();
@@ -3409,7 +2747,7 @@ loadDrawings();
 updateStyleBar();
 }
 
-touchStorageSnap();
+touchStorageSnap(drawSession);
 scheduleRedraw();
 return;
 
@@ -3420,7 +2758,7 @@ placement &&
 !e.detail?.remote &&
 !e.detail?.cleared
 ){
-touchStorageSnap();
+touchStorageSnap(drawSession);
 scheduleRedraw();
 return;
 
@@ -3434,7 +2772,7 @@ return;
 }
 
 if(
-shouldDeferExternalDrawingsSync()
+shouldDeferExternalDrawingsSync(drawSession)
 ){
 fibSettingsSyncDeferred = true;
 return;
@@ -3443,52 +2781,16 @@ return;
 if(
 !e.detail?.local
 ){
-resetDrawUndoHistory();
+resetDrawUndoHistory(drawSession);
 }
 
 loadDrawings();
 stripOrphanAlertDrawings();
 scheduleRedraw();
 updateStyleBar();
-touchStorageSnap();
+touchStorageSnap(drawSession);
 
 };
-
-function touchStorageSnap(){
-return touchStorageSnapMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncDrawingsFromStorageIfChanged(){
-return syncDrawingsFromStorageIfChangedMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function startCoordRetryBurst(){
-return startCoordRetryBurstMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function applyRemoteDrawingsToChart(symbols,
-options = {}){
-return applyRemoteDrawingsToChartMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-function syncDrawingsFromStorageNow(){
-return syncDrawingsFromStorageNowMoved(
-drawSessionHost(),
-...arguments
-);
-}
 
 const refreshDrawingsOnTabWake = ()=>{
 
@@ -3498,7 +2800,7 @@ if(
 return;
 }
 
-syncDrawingsFromStorageNow();
+syncDrawingsFromStorageNow(drawSession);
 
 };
 
@@ -3529,7 +2831,7 @@ loadDrawings();
 stripOrphanAlertDrawings();
 scheduleRedraw();
 updateStyleBar();
-touchStorageSnap();
+touchStorageSnap(drawSession);
 
 };
 
@@ -3592,7 +2894,7 @@ lastChartAlertsPullMs =
 Date.now();
 
 void import(
-"../alerts-cloud-sync.js?v=7b2a0cbb"
+"../alerts-cloud-sync.js?v=1585c794"
 ).then(
 ({ pullRegistryFromCloudNow })=>
 pullRegistryFromCloudNow({
@@ -3638,7 +2940,7 @@ return;
 
 scheduleChartAlertsPull();
 
-applyRemoteDrawingsToChart(
+applyRemoteDrawingsToChart(drawSession, 
 null,
 {
 reload:
@@ -3668,8 +2970,8 @@ registerDrawingsStoragePoller({
 getKey: storageKey,
 shouldRun: ()=>
 alive &&
-!isDrawingInteractionLocked(),
-onChanged: syncDrawingsFromStorageIfChanged
+!isDrawingInteractionLocked(drawSession),
+onChanged: ((...args)=>syncDrawingsFromStorageIfChanged(drawSession, ...args))
 });
 
 const onPriceAlertsChanged =
@@ -3717,14 +3019,6 @@ onPriceAlertsChanged
 
 }
 
-function defaultHrayAnchorTime(){
-return defaultHrayAnchorTimeMoved(
-drawSessionHost(),
-...arguments
-);
-}
-
-
 const onAlertsChanged = ()=>{
 
 if(!alive){
@@ -3757,10 +3051,10 @@ window.addEventListener(
 onAlertsRegistryPulled
 );
 
-touchStorageSnap();
+touchStorageSnap(drawSession);
 
 const onDrawToolsAccessChanged = ()=>{
-refreshDrawToolsAccessUi();
+refreshDrawToolsAccessUi(drawSession);
 };
 
 window.addEventListener(
@@ -3784,7 +3078,7 @@ if(!alive){
 return;
 }
 
-resetDrawUndoHistory();
+resetDrawUndoHistory(drawSession);
 
 if(
 drawings.length
@@ -3813,7 +3107,7 @@ document.visibilityState !==
 return;
 }
 
-touchStorageSnap();
+touchStorageSnap(drawSession);
 
 if(
 drawings.length
@@ -3864,23 +3158,23 @@ saveUserPrefs(legacyPrefs);
 loadDrawings();
 stripOrphanAlertDrawings();
 lastLoadedSymbol = getSymbol();
-refreshDrawToolsAccessUi();
-resizeCanvas();
+refreshDrawToolsAccessUi(drawSession);
+resizeCanvas(drawSession);
 updateStyleBar();
 scheduleRedraw();
 
 return {
 
 getTool: ()=> tool,
-setTool,
-pickDrawTool,
+setTool: (...args)=>setTool(drawTool, ...args),
+pickDrawTool: (...args)=>pickDrawTool(drawTool, ...args),
 getStyleBarDelegate(){
 
 return {
 getTool: ()=> tool,
 getSelectedId: ()=> selectedId,
-getSelectedIds: selectedIdsList,
-getSelected,
+getSelectedIds: ((...args)=>selectedIdsList(drawSession, ...args)),
+getSelected: (...args)=>getSelected(drawSession, ...args),
 getSymbol,
 getPlacement: ()=> placement,
 getDrawings: ()=> drawings,
@@ -3890,7 +3184,7 @@ redraw,
 saveToolDefaults,
 saveGlobalStyle,
 baseDefaultStyle,
-deleteSelected,
+deleteSelected: (...args)=>deleteSelected(drawTool, ...args),
 getCandles: ()=>
 getCandles?.() ||
 [],
@@ -3899,8 +3193,8 @@ getTf
 };
 
 },
-setEphemeralDrawings,
-clearEphemeralDrawings,
+setEphemeralDrawings: (...args)=>setEphemeralDrawings(drawSession, ...args),
+clearEphemeralDrawings: (...args)=>clearEphemeralDrawings(drawSession, ...args),
 syncStyleBar: ()=>{
 updateStyleBar();
 },
@@ -3944,7 +3238,7 @@ rect.height
 return null;
 }
 
-return hitTest(
+return hitTest(plotHit, 
 x,
 y
 ) ||
@@ -4003,7 +3297,7 @@ rect.height
 return null;
 }
 
-return hitTest(
+return hitTest(plotHit, 
 x,
 y
 ) ||
@@ -4022,10 +3316,10 @@ false
 );
 
 },
-refreshDrawToolsAccessUi,
+refreshDrawToolsAccessUi: (...args)=>refreshDrawToolsAccessUi(drawSession, ...args),
 clearAllDrawings:
-clearAllDrawingsOnChart,
-setDrawingsHidden,
+((...args)=>clearAllDrawingsOnChart(drawTool, ...args)),
+setDrawingsHidden: (...args)=>setDrawingsHidden(drawTool, ...args),
 setDrawMagnetSticky,
 getDrawingsHidden:()=>
 drawingsHidden,
@@ -4046,7 +3340,7 @@ schedulePriceScaleSyncedRedraw,
 beginPriceScaleDragRedraw,
 applyPriceScaleFrame,
 endPriceScaleDragRedraw,
-plotPriceToCoordinate,
+plotPriceToCoordinate: (...args)=>plotPriceToCoordinate(drawSession, ...args),
 isPriceScaleDragActive:()=>
 priceScaleDragActive,
 addAfterRedrawListener(
@@ -4073,10 +3367,10 @@ fn
 },
 
 hasActiveDrawInteraction: ()=>
-isDrawingInteractionLocked(),
+isDrawingInteractionLocked(drawSession),
 
 blocksDrawPaneSwitch: ()=>
-blocksDrawPaneSwitch(),
+blocksDrawPaneSwitch(drawSession),
 
 blocksTabletChartPan(){
 
@@ -4096,7 +3390,7 @@ tool ===
 
 },
 
-shouldSuppressNativeSelection,
+shouldSuppressNativeSelection: (...args)=>shouldSuppressNativeSelection(drawSession, ...args),
 
 blocksTabletChartGestures(
 clientX,
@@ -4112,7 +3406,7 @@ return false;
 
 if(
 dragState ||
-getTouchPlaceTrack() ||
+getTouchPlaceTrack(drawSession) ||
 placement ||
 tool !==
 "cursor"
@@ -4121,7 +3415,7 @@ return true;
 }
 
 if(
-!isTouchDrawTablet() &&
+!isTouchDrawTablet(drawSession) &&
 !(
 hasAnyFinePointer() &&
 isTabletChartViewport()
@@ -4149,7 +3443,7 @@ const y =
 clientY - rect.top;
 
 const sel =
-getSelected();
+getSelected(drawSession);
 
 if(
 sel &&
@@ -4169,7 +3463,7 @@ sel
 return true;
 }
 
-return !!hitTest(
+return !!hitTest(plotHit, 
 x,
 y
 );
@@ -4196,7 +3490,7 @@ if(
 return false;
 }
 
-return !!hitTest(
+return !!hitTest(plotHit, 
 x,
 y
 );
@@ -4221,15 +3515,15 @@ clearFvpLtfCache();
 
 lastLoadedSymbol = next;
 
-clearEphemeralDrawings();
-resetDrawUndoHistory();
+clearEphemeralDrawings(drawSession);
+resetDrawUndoHistory(drawSession);
 
 scheduleChartAlertsPull();
 loadDrawings();
 stripOrphanAlertDrawings();
 desktopEdit.clearDrawingSelection();
 cancelPlacement();
-clearChartRuler();
+clearChartRuler(drawSession);
 
 updateStyleBar();
 
@@ -4241,7 +3535,7 @@ scheduleRedraw();
 
 },
 
-resize: resizeCanvas,
+resize: ((...args)=>resizeCanvas(drawSession, ...args)),
 
 destroy(){
 
@@ -4266,16 +3560,16 @@ textEditor =
 null;
 wrapEl.removeEventListener(
 "dblclick",
-onTextDblClick
+((...args)=>onTextDblClick(drawSession, ...args))
 );
-resetDrawUndoHistory();
-applyPrimarySelectedId(
+resetDrawUndoHistory(drawSession);
+applyPrimarySelectedId(drawSession, 
 null
 );
 hideDomChartCrosshair(
 wrapEl
 );
-syncChartTouchPan();
+syncChartTouchPan(drawSession);
 setFibPanelCommitHook(null);
 
 teardownStyleBar?.();

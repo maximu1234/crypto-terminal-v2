@@ -21,8 +21,18 @@ match: /^\/diary(?:\/|$)/i
 }
 ];
 
+const BOOKS_NAV_ITEM =
+{
+href: "/books.html",
+label: "Стаканы",
+match: /^\/books(?:\.html)?\/?$/i
+};
+
 export const DESKTOP_HEADER_NAV_ITEMS =
 [
-...WEB_HEADER_NAV_ITEMS,
+WEB_HEADER_NAV_ITEMS[0],
+WEB_HEADER_NAV_ITEMS[1],
+BOOKS_NAV_ITEM,
+...WEB_HEADER_NAV_ITEMS.slice(2),
 ...DESKTOP_EXTRA_ITEMS
 ];

@@ -3,11 +3,11 @@
  */
 import {
 toMoexSymbol
-} from "./exchanges/symbol.js?v=b2916b67";
+} from "./exchanges/symbol.js?v=8c599f1d";
 
 import {
 liveBarPeriodSec
-} from "./chart/live-bar-roll.js?v=b31f3797";
+} from "./chart/live-bar-roll.js?v=fa7fb451";
 
 export const MOEX_POLL_MS =
 8000;
@@ -467,7 +467,7 @@ const {
 refreshMoexMarketdata
 } =
 await import(
-"./exchanges/moex/public.js?v=042981d5"
+"./exchanges/moex/public.js?v=2569cc82"
 );
 
 return refreshMoexMarketdata();

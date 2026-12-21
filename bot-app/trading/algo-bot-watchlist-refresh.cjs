@@ -1489,7 +1489,7 @@ undefined
 undefined
 ? strategy.maxPt1Pt4Bars
 : st1.maxPt1Pt4Bars;
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 const pullbackBeforeArm =
 opts.pullbackBeforeArm !=
 null
@@ -1648,7 +1648,7 @@ scene?.setups,
 {
 timeoutBars,
 maxPt1Pt4Bars,
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm,
 pullbackBeforeArmPct,
 reverseLogic:

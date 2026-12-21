@@ -7,11 +7,11 @@ waitForSiteCssReady
 
 import {
 jsImport
-} from "./asset-manifest.js?v=25aa1aa1";
+} from "./asset-manifest.js?v=a30cdf8e";
 
 import {
 isAlgoBotLiteShell
-} from "./page-routes.js?v=e66023a9";
+} from "./page-routes.js?v=1eaaaf64";
 
 import {
 isAlgoTradingNavEnabled
@@ -64,20 +64,6 @@ jsImport(
 )
 );
 return;
-}
-
-if(
-!isAlgoBotLiteShell()
-){
-const {
-loadLightweightCharts
-} =
-await import(
-jsImport(
-"charts-lib-boot.js"
-)
-);
-await loadLightweightCharts();
 }
 
 await import(

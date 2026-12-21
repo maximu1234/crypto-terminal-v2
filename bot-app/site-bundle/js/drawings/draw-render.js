@@ -26,12 +26,12 @@ drawRectangleShape
 
 import {
 drawFvpShape
-} from "./fixed-volume-profile-draw.js?v=2751cacb";
+} from "./fixed-volume-profile-draw.js?v=af921fa6";
 
 import {
 isFvpType,
 copyFvpStyleToShape
-} from "./fixed-volume-profile.js?v=427f4fff";
+} from "./fixed-volume-profile.js?v=ae8ed8f6";
 
 import {
 drawBrushPath

@@ -20,7 +20,7 @@ import {
 fvpBodyDist,
 fvpScreenBox,
 isFvpType
-} from "./fixed-volume-profile.js?v=427f4fff";
+} from "./fixed-volume-profile.js?v=ae8ed8f6";
 
 import {
 isPositionType,
@@ -49,7 +49,7 @@ horizPriceLineX1
 
 import {
 isCoarseTouchViewport
-} from "../chart/chart-options.js?v=ccf11c66";
+} from "../chart/chart-options.js?v=39a91135";
 
 import {
 hitTestTextBody,

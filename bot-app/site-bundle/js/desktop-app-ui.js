@@ -3,11 +3,11 @@
  */
 import {
 isScreenerPage
-} from "./page-routes.js?v=e66023a9";
+} from "./page-routes.js?v=1eaaaf64";
 
 import {
 mountReleaseMarker
-} from "./release-marker.js?v=5dea00d1";
+} from "./release-marker.js?v=a003698a";
 
 export function initDesktopAppUi(){
 

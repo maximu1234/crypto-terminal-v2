@@ -13,25 +13,25 @@ completeAuthFromCallbackUrl,
 hasAuthCallbackInUrl,
 exportAuthSessionTransferString,
 importAuthSessionTransferString
-} from "./cloud-sync.js?v=0b238f60";
+} from "./cloud-sync.js?v=7cba0aff";
 
 import {
 isSupabaseConfigured
-} from "./supabase-client.js?v=79a67314";
+} from "./supabase-client.js?v=b450c426";
 
 import {
 readAlertTokenSync
-} from "./alert-auth-cache.js?v=8f63cc55";
+} from "./alert-auth-cache.js?v=5e90d574";
 
 import {
 isAlertsPage
-} from "./cloud-sync-throttle.js?v=9c6598be";
+} from "./cloud-sync-throttle.js?v=84ac968b";
 
 import {
 initAppSettingsWindow,
 refreshAppSettingsAdminNav,
 openAppSettingsWindow
-} from "./app-settings-window.js?v=5b4afa75";
+} from "./app-settings-window.js?v=124b0c31";
 
 import {
 ensureHeaderSettingsShell
@@ -41,6 +41,18 @@ import {
 openChromeSurface,
 closeChromeSurface
 } from "./chrome-motion.js?v=bb1d8933";
+
+import {
+ensureCloudReady
+} from "./cloud-ready.js?v=b8ade041";
+
+import {
+isAlgoBotLiteShell
+} from "./page-routes.js?v=1eaaaf64";
+
+export {
+ensureCloudReady
+};
 
 let cloudEnvConfigured = false;
 let cloudSdkError = "";
@@ -60,39 +72,7 @@ if(
 return false;
 }
 
-if(
-document.body?.classList?.contains(
-"algo-bot-lite-layout"
-)
-){
-return true;
-}
-
-if(
-/\bbotLite=1\b/i.test(
-location.search ||
-""
-)
-){
-return true;
-}
-
-const desktop =
-window.cryptoTerminalDesktop;
-
-if(
-/algo-bot/i.test(
-String(
-desktop?.appId ||
-desktop?.productName ||
-""
-)
-)
-){
-return true;
-}
-
-return false;
+return isAlgoBotLiteShell();
 
 }
 
@@ -902,26 +882,6 @@ refreshSettingsAuthUi();
 if(
 isAlgoBotShell()
 ){
-void import(
-"./algo-trading/bot-session-log-server-ui.js?v=124b9945"
-).then(
-mod=>{
-mod.mountSessionLogServerSettings(
-dropdown.querySelector(
-"#algo-session-log-server-mount"
-) ||
-wrap.querySelector(
-"#algo-session-log-server-mount"
-) ||
-document.getElementById(
-"algo-session-log-server-mount"
-)
-);
-}
-).catch(
-()=>{}
-);
-
 portalDropdownToBody(
 dropdown,
 wrap
@@ -1764,7 +1724,7 @@ const {
 getTelegramChatId
 } =
 await import(
-"./alerts-cloud/telegram-id.js?v=52f1a88c"
+"./alerts-cloud/telegram-id.js?v=2b872a64"
 );
 const chatId =
 await getTelegramChatId();
@@ -1961,7 +1921,6 @@ return refreshAll;
 }
 
 let refreshAuthUi = ()=>{};
-let initPromise = null;
 let authUiMounted = false;
 
 async function initAuthUiInternal(){
@@ -2035,35 +1994,9 @@ await refreshAppSettingsAdminNav();
 
 }
 
-export function ensureCloudReady(){
+export async function startAuthUiInit(){
 
-if(!initPromise){
-initPromise = Promise.race([
-initAuthUiInternal(),
-new Promise(resolve=>{
-setTimeout(
-()=>{
-
-if(
-!isCloudLoggedIn() &&
-!readAlertTokenSync()?.user
-){
-console.warn(
-"[Multichart] cloud init timeout — страница продолжит без ожидания"
-);
-}else{
-/* cloud sync continues in background */
-}
-
-resolve();
-},
-8000
-);
-})
-]);
-}
-
-return initPromise;
+return initAuthUiInternal();
 
 }
 

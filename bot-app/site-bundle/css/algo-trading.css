@@ -3045,7 +3045,7 @@ font-size:12px;
 color:#9ca3af;
 }
 
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 body.algo-trading-page .algo-stats-row--pullback-arm .algo-stats-input{
 width:56px;
 }

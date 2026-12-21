@@ -13,7 +13,7 @@ setAlgoTradingMode
 import {
 fetchAlgoBotStatus,
 isAlgoBotDesktop
-} from "./bot-bridge.js?v=8eddd983";
+} from "./bot-bridge.js?v=1bebfae5";
 
 const SECRET_SAVED_PLACEHOLDER =
 "••••••••••••••••";

@@ -3,7 +3,7 @@
  */
 import {
 TERMINAL_ENTRY
-} from "./asset-manifest.js?v=2edd7e97";
+} from "./asset-manifest.js?v=a30cdf8e";
 
 await import(
 TERMINAL_ENTRY

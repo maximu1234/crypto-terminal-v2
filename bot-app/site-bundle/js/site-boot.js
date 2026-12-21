@@ -2,56 +2,56 @@ import "./appearance-theme.js?v=ac275520";
 
 import {
 initAlertMonitor
-} from "./alert-monitor.js?v=fe659ba9";
+} from "./alert-monitor.js?v=66976b0a";
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=016fd2ac";
+} from "./auth-ui.js?v=40c8d698";
 
 import {
 isAlertsPage
-} from "./cloud-sync-throttle.js?v=9c6598be";
+} from "./cloud-sync-throttle.js?v=84ac968b";
 
 import {
 isAlgoReducedCloudClient,
 isAlgoBotLiteShell,
 isAlgoTradingPage,
 isScriptPage
-} from "./page-routes.js?v=e66023a9";
+} from "./page-routes.js?v=1eaaaf64";
 
 import {
 initAlertsCloudSync,
 scheduleRegistryCloudSync
-} from "./alerts-cloud-sync.js?v=07f0feeb";
+} from "./alerts-cloud-sync.js?v=1585c794";
 
 import {
 stripAlertFlagsNotInRegistry
-} from "./alerts.js?v=832c1bea";
+} from "./alerts.js?v=3f923ae8";
 
 import {
 isCloudLoggedIn,
 isCloudLoggedInEffective,
 isCloudSyncEnabled,
 onCloudSyncChange
-} from "./cloud-sync.js?v=0b238f60";
+} from "./cloud-sync.js?v=7cba0aff";
 
 import {
 isSupabaseConfigured
-} from "./supabase-client.js?v=79a67314";
+} from "./supabase-client.js?v=b450c426";
 
 import {
 initExchangeContext
-} from "./market-api.js?v=e0ff532c";
+} from "./market-api.js?v=a6e17a78";
 
 import {
 initBybitNetworkUi
-} from "./bybit-network-ui.js?v=8fc8c1a7";
+} from "./bybit-network-ui.js?v=5624dda3";
 
 import {
 resetBybitEndpoints,
 preloadBybitProxyConfig,
 warmBybitWorkerProxy
-} from "./bybit-fetch.js?v=b74a9d79";
+} from "./bybit-fetch.js?v=05561226";
 
 import {
 ensureDrawToolsVisible
@@ -67,12 +67,12 @@ initFocusBlurAfterPick
 
 import {
 initDesktopAppUi
-} from "./desktop-app-ui.js?v=7d4a9471";
+} from "./desktop-app-ui.js?v=b9e2bf07";
 
 import {
 initSiteHeader,
 enforceSiteHeaderAfterBoot
-} from "./site-header.js?v=cbf74be6";
+} from "./site-header.js?v=d9fca73f";
 
 import {
 FEATURE_NAV_PREF_EVENT,
@@ -82,7 +82,7 @@ shouldRunScriptBackgroundJobs
 
 import {
 installWebTradingShell
-} from "./trade-web/client.js?v=4050e4f8";
+} from "./trade-web/client.js?v=0026ba55";
 
 if(
 !window.cryptoTerminalDesktop?.isDesktop
@@ -132,7 +132,7 @@ return;
 }
 
 void import(
-"./statistics-background.js?v=40649b74"
+"./statistics-background.js?v=c800f889"
 ).then(
 m=>
 m.resumeStatsBackgroundJob?.()
@@ -156,7 +156,7 @@ return;
 }
 
 void import(
-"./script-scan-background.js?v=5d8ddf29"
+"./script-scan-background.js?v=73187e10"
 ).then(
 m=>
 m.resumeScriptScanBackgroundJob?.()
@@ -174,7 +174,7 @@ err
 function stopScriptScanBackgroundFromBoot(){
 
 return import(
-"./script-scan-background.js?v=5d8ddf29"
+"./script-scan-background.js?v=73187e10"
 ).then(
 m=>
 m.stopScriptScanBackground?.()
@@ -182,6 +182,54 @@ m.stopScriptScanBackground?.()
 err=>{
 console.warn(
 "[site-boot] stop script scan background:",
+err
+);
+}
+);
+
+}
+
+function bootAlgoLanSessionPush(){
+
+if(
+!window.cryptoTerminalDesktop?.isDesktop
+){
+return;
+}
+
+void import(
+"./algo-trading/lan-session-push.js?v=20254b48"
+).then(
+m=>
+m.bootLanSessionPushListener?.()
+).catch(
+err=>{
+console.warn(
+"[site-boot] algo lan session push:",
+err
+);
+}
+);
+
+}
+
+function bootAlgoSessionLogSettings(){
+
+if(
+!isAlgoBotLiteShell()
+){
+return;
+}
+
+void import(
+"./algo-trading/bot-session-log-server-ui.js?v=f3fde656"
+).then(
+m=>
+m.bootSessionLogServerSettings?.()
+).catch(
+err=>{
+console.warn(
+"[site-boot] algo session log settings:",
 err
 );
 }
@@ -204,7 +252,7 @@ return;
 }
 
 void import(
-"./algo-trading/desktop-site-boot.js?v=99a2a52c"
+"./algo-trading/desktop-site-boot.js?v=97f7ea7b"
 ).then(
 m=>
 m.bootAlgoDesktopBackgroundJobs?.()
@@ -228,7 +276,7 @@ return Promise.resolve();
 }
 
 return import(
-"./algo-trading/desktop-site-boot.js?v=99a2a52c"
+"./algo-trading/desktop-site-boot.js?v=97f7ea7b"
 ).then(
 m=>
 m.stopAlgoDesktopBackgroundJobs?.()
@@ -325,6 +373,8 @@ feature
 
 bootScriptScanBackground();
 bootAlgoDesktopBackgroundJobs();
+bootAlgoLanSessionPush();
+bootAlgoSessionLogSettings();
 resumeStatsBackground();
 
 if(
@@ -566,7 +616,7 @@ isAlgoReducedCloudClient();
 if(
 !algoCloudLite
 ){
-import("./favorites-cloud-sync.js?v=709b2be0").then(
+import("./favorites-cloud-sync.js?v=b6b9c293").then(
 ({ initFavoritesCloudSync })=>{
 initFavoritesCloudSync();
 }

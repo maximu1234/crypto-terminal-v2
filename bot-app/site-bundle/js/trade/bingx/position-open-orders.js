@@ -5,7 +5,7 @@
  */
 import {
 getTradeConfig
-} from "./config.js?v=ddb85880";
+} from "./config.js?v=ad19dcdb";
 
 function normalizeSymbol(
 symbol

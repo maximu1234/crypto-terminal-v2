@@ -9,7 +9,7 @@ isActiveAnalysisBot
 } from "./active-analysis-bot.js?v=c1b8293b";
 import {
 loadMarketHistory
-} from "../market-api.js?v=e0ff532c";
+} from "../market-api.js?v=a6e17a78";
 import {
 MACD_FLIP_TOUCH_SIZE_AVERAGE,
 loadMacdFlipTouchPrefs,
@@ -42,7 +42,7 @@ macdFlipTouchChartDays
 } from "./macd-flip-touch-mtf.js?v=f7dfda1e";
 import {
 mountMacdFlipTouchOverlay
-} from "./macd-flip-touch-overlay.js?v=d943e13d";
+} from "./macd-flip-touch-overlay.js?v=a144f388";
 import {
 mountMacdFlipTouchFit,
 loadMacdFlipTouchFitRowForSymbol
@@ -468,7 +468,7 @@ if(
 ){
 equityChartMod =
 await import(
-"./macd-flip-touch-equity-chart.js?v=7710f3c9"
+"./macd-flip-touch-equity-chart.js?v=006676f0"
 );
 }
 

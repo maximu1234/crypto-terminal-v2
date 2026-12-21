@@ -4,11 +4,11 @@
  */
 import {
 listCachedPositionsForSymbol
-} from "../trade-positions-cache.js?v=c8211df2";
+} from "../trade-positions-cache.js?v=78a98226";
 
 import {
 listCachedOpenOrders
-} from "../trade-chart-orders.js?v=cc9bd878";
+} from "../trade-chart-orders.js?v=1689be3a";
 
 import {
 formatTradePnl,
@@ -27,7 +27,7 @@ import {
 isStopFlipArmed,
 isStopFlipAvailable,
 toggleStopFlip
-} from "../trade/bybit/stop-flip.js?v=bfd5f0b5";
+} from "../trade/bybit/stop-flip.js?v=4629fdf0";
 
 function isBuySide(
 side

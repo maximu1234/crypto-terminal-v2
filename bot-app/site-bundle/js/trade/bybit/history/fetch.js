@@ -193,7 +193,6 @@ export async function fetchTradeHistoryForSymbol(symbol, chartStartSec) {
        */
       skipExecutions: true,
       parallelChunks: true,
-      forceRefresh: false,
       exchangeId: "bybit"
     });
   } catch (err) {

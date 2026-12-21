@@ -4,20 +4,20 @@
  * отмена = ниже pt3 до входа, либо окно > 300 баров.
  * Short — зеркально.
  *
- * TEMP: optional pullback-before-arm gate — see temp-pullback-before-arm.js
+ * Pullback-before-arm gate. See pullback-before-arm.js
  */
 import {
 computePattern12Scene,
 defaultPattern12Settings
-} from "./pattern-12-math.js?v=d408e1df";
+} from "./pattern-12-math.js?v=b3d87156";
 import {
-TEMP_PULLBACK_BEFORE_ARM,
+PULLBACK_BEFORE_ARM,
 clampPullbackBeforeArmPct,
 computePullbackArmLevel,
 candleTouchesPullbackLevel,
 candlePiercesPt4BeforeArm,
 normalizePullbackBeforeArmEnabled
-} from "./temp-pullback-before-arm.js?v=f6ddff7a";
+} from "./pullback-before-arm.js?v=3af7ff79";
 
 export {
 evaluatePullbackArmGate,
@@ -25,7 +25,7 @@ isPullbackReadyToArm,
 clampPullbackBeforeArmPct,
 normalizePullbackBeforeArmEnabled,
 DEFAULT_PULLBACK_BEFORE_ARM_PCT
-} from "./temp-pullback-before-arm.js?v=f6ddff7a";
+} from "./pullback-before-arm.js?v=3af7ff79";
 
 export const ENTRY_TIMEOUT_BARS =
 300;
@@ -500,9 +500,9 @@ last,
 deadline
 );
 
-/* TEMP_PULLBACK_BEFORE_ARM — remove with temp-pullback-before-arm.js */
+/* PULLBACK_BEFORE_ARM */
 const pullbackBeforeArm =
-TEMP_PULLBACK_BEFORE_ARM &&
+PULLBACK_BEFORE_ARM &&
 normalizePullbackBeforeArmEnabled(
 opts.pullbackBeforeArm
 );

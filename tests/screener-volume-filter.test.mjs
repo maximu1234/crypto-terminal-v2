@@ -129,11 +129,11 @@ test("terminal restores and flushes the volume filter with coins prefs", () => {
     new URL("../js/terminal.js", import.meta.url),
     "utf8"
   );
-  assert.match(src, /bootstrapCoinsPageState\(\);\s*syncCoinVolumeFilterInput\(terminalPage\)/);
-  assert.match(src, /applyCoinsPrefs\(\);\s*mountCoinVolumeFilter\(terminalPage\)/);
+  assert.match(src, /bootstrapCoinsPageState\(\);\s*syncCoinVolumeFilterInput\(terminalCoinsHost\)/);
+  assert.match(src, /applyCoinsPrefs\(\);\s*mountCoinVolumeFilter\(terminalCoinsHost\)/);
   assert.match(
     src,
-    /function flushCoinsPrefs\(\)\s*\{\s*commitCoinVolumeFilterFromInput\(terminalPage\)/
+    /function flushCoinsPrefs\(\)\s*\{\s*commitCoinVolumeFilterFromInput\(terminalCoinsHost\)/
   );
 });
 

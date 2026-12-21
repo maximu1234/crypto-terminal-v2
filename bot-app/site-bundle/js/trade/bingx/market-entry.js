@@ -6,18 +6,18 @@ getCachedPosition,
 listCachedPositionsForSymbol,
 removeTradePositionFromCache,
 upsertTradePositionInCache
-} from "./positions-cache.js?v=3657a75e";
+} from "./positions-cache.js?v=35e2c8d2";
 
 import {
 getActiveTradeVolumeUsdt
-} from "./volume-presets.js?v=8ef98341";
+} from "./volume-presets.js?v=df2d1a48";
 
 import {
 applyAutoStopsAfterEntry,
 calcStopPriceFromUsd,
 getAutoStopSettings,
 markAutoStopsHandled
-} from "./auto-stops.js?v=6cae43e5";
+} from "./auto-stops.js?v=30c8a41d";
 
 import {
 peekDrawingStopsPendingForSide,
@@ -30,12 +30,16 @@ marketMap
 } from "../../terminal/terminal-state.js?v=4747a92f";
 
 import {
+isDominanceSymbol
+} from "../../dominance-series.js?v=bcc36c21";
+
+import {
 getTradeConfig
-} from "./config.js?v=ddb85880";
+} from "./config.js?v=ad19dcdb";
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=e83a3b5b";
+} from "./chart-execution-markers.js?v=7bb09774";
 
 const REFRESH_MS =
 1500;
@@ -262,6 +266,14 @@ if(
 window.alert(
 "Символ не выбран."
 );
+return;
+}
+
+if(
+isDominanceSymbol(
+symbol
+)
+){
 return;
 }
 
@@ -690,6 +702,14 @@ window.alert(
 return;
 }
 
+if(
+isDominanceSymbol(
+symbol
+)
+){
+return;
+}
+
 closeBusy =
 true;
 
@@ -804,6 +824,14 @@ return;
 
 if(
 event.isComposing
+){
+return;
+}
+
+if(
+isDominanceSymbol(
+getCurrentSymbol()
+)
 ){
 return;
 }
@@ -989,6 +1017,20 @@ true
 );
 
 function refreshPrices(){
+
+const chartOnly =
+isDominanceSymbol(
+getCurrentSymbol()
+);
+
+entry.hidden =
+chartOnly;
+
+if(
+chartOnly
+){
+return;
+}
 
 const tick =
 marketMap.get(

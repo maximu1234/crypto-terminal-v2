@@ -8,25 +8,31 @@ syncTradePositionsCache,
 upsertTradePositionInCache,
 markTradePositionRecentlyClosed,
 isTradePositionRecentlyClosed
-} from "./positions-cache.js?v=bb80aa1a";
+} from "./positions-cache.js?v=4622e53a";
 
 import {
 markStopDismissed,
 clearDismissedStops
-} from "./auto-stops.js?v=e9ae48ec";
+} from "./auto-stops.js?v=65ce828f";
+
+import {
+isStopFlipArmed,
+isStopFlipAvailable,
+toggleStopFlip
+} from "./stop-flip.js?v=4629fdf0";
 
 import {
 isExchangeTradingEnabled
-} from "../../market-api.js?v=e0ff532c";
+} from "../../market-api.js?v=a6e17a78";
 
 import {
 seriesPriceToUsdt,
 usdtPriceToSeries
-} from "../../chart/btc-quote.js?v=27041f2c";
+} from "../../chart/btc-quote.js?v=138019fd";
 
 import {
 getTradeConfig
-} from "./config.js?v=8396b3fd";
+} from "./config.js?v=a3ae74b7";
 
 import {
 formatTradePnl,
@@ -1520,7 +1526,7 @@ return;
 
 const actionBtn =
 e.target.closest(
-".seg-close[data-action]"
+"[data-action]"
 );
 
 if(
@@ -1780,6 +1786,7 @@ className:
 "trade-pos-badge--sl",
 html:
 `
+${isStopFlipAvailable() ? `<button type="button" class="seg seg-flip${isStopFlipArmed(activePosition.symbol) ? " is-on" : ""}" data-action="stop-flip" title="Разворот по стопу" aria-label="Разворот по стопу" aria-pressed="${isStopFlipArmed(activePosition.symbol) ? "true" : "false"}">R</button>` : ""}
 <span class="seg seg-tag">SL</span>
 <span class="seg seg-amt">${displayStopAmount(slUsd)}</span>
 <button type="button" class="seg seg-close" data-action="cancel-sl" title="Убрать стоп-лосс" aria-label="Убрать SL">×</button>
@@ -2839,6 +2846,20 @@ new CustomEvent(
 
 }
 )();
+return;
+}
+
+if(
+action ===
+"stop-flip"
+){
+toggleStopFlip(
+position.symbol
+);
+invalidateBadgeLayoutCache();
+scheduleDraw(
+true
+);
 return;
 }
 
@@ -4300,7 +4321,7 @@ host?.getSymbol?.()
 
 if(
 !sym ||
-!position
+dragStop
 ){
 return;
 }
@@ -4312,10 +4333,25 @@ tradePositionIpcOptions(
 position
 )
 );
+const live =
+cached &&
+Number(
+cached.size
+) >
+0
+? cached
+: null;
 
 if(
-!cached
+!live
 ){
+
+if(
+!position
+){
+return;
+}
+
 position =
 null;
 pendingStopPrice =
@@ -4327,7 +4363,14 @@ invalidateBadgeLayoutCache();
 scheduleDraw(
 true
 );
+return;
 }
+
+position =
+cached;
+scheduleDraw(
+true
+);
 
 },
 {

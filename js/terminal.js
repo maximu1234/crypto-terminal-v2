@@ -1,4 +1,24 @@
 const terminalPage = {};
+function bindTerminalHostSlice(page, keys){
+const slice = {};
+for (const key of keys){
+Object.defineProperty(slice, key, {
+enumerable: true,
+configurable: true,
+get(){
+return page[key];
+},
+set(value){
+page[key] = value;
+}
+});
+}
+return slice;
+}
+
+const terminalCoinsHost = bindTerminalHostSlice(terminalPage, ["COINS_POSITION_DRAW_HOTKEYS","COINS_TF_HOTKEYS","COINS_TF_VALUES","TERMINAL_VISIBLE_BARS","activeDrawPane","allBybitSymbols","allListings","aoDrawingTools","aoSetDrawTool","aoWrapEl","appendFutureWhitespaceBars","applyChartPriceFormat","applyChartPriceScaleMode","applyCoinsListRefreshInterval","applyMergedTerminalCandles","applyRsiFixedPriceScale","applyRsiSeriesColorMode","applySortForCurrentMarket","buildChartDisplayCandles","buildChartRsiPoints","buildMarketLists","candleSeries","candles","chart","chartIndicators","chartWrapEl","coinElements","coinVolumeFilterMounted","coinsFutureTimeAnchorSeries","coinsPriceScaleMode","coinsState","coinsTabletCtrl","computeChartFutureMarginBars","currentDataset","currentSymbol","currentTF","disconnectKlineStream","displaySymbol","drawingTools","ensureActiveCoinVisible","favorites","flagSortActive","formatExchangeDisplayLabel","generateMarketData","getActiveAlerts","getActiveCoinsMarkets","getActiveExchangeId","getActiveExchangeMarkets","getCurrentSymbols","getExtraCoinMarkets","getFavoriteGroup","getTerminalHistoryDepth","getVisibleSymbolList","hasUrlSymbol","highlightActiveSymbol","historyExhausted","historyRangeUnsub","isActiveRealtimeMarketDataset","isAlgoTradingNavEnabled","isCoinsAoInverted","isCoinsChartInverted","isCoinsMacdInverted","isCoinsRsiInverted","isExtraCoinMarket","isMacdAlert","isRsiAlert","isTabletChartViewport","isTerminalPage","liveRsiPaintAt","loadFavoritesGroups","loadMarketHistory","loadMarketSymbols","loadSymbol","lwPriceScaleModeId","macdDrawingTools","macdSetDrawTool","macdWrapEl","mainSetDrawTool","marketMap","mergeCandleRows","mountChartPriceHud","mountMinVolumeFilterInput","normalizeChartPriceScaleMode","normalizeMinVolume","normalizeRsiPaneSettings","onMacdSeriesUpdate","onRsiSeriesUpdate","openChromeSurface","parseMinVolumeFilter","peekMarketSymbolsCache","persistCoinsPrefs","persistFavoritesToCloud","placeCoinsTabletListNav","priceHudCtrl","priceScaleTouchHooks","primeTickerSnapshots","pulsePriceScaleAutoscale","putHistoryCache","readCoinsPrefs","rebuildRsiFromCandles","renderList","resizeCharts","resolveInitialSymbolAndTf","resolveSymbolForExchange","rsiChart","rsiDrawingTools","rsiHudPeriodEl","rsiHudValue","rsiPaneActive","rsiPaneSettings","rsiPointsCache","rsiRebuildSeq","rsiSeries","rsiSetDrawTool","rsiWrapEl","saveChartDisplayStyle","saveFavoritesGroups","saveLastViewForExchange","searchQuery","seedWatchlistTfOnBlueFlag","setChartLayoutReady","setFavoriteGroup","sharedDrawUndo","shouldIgnoreTypingHotkey","startTickerStream","stopTickerStream","symbolLoadSeq","syncCoinListFreezeFromFlagMenus","syncLinkedChartTimescales","syncMinVolumeFilterInput","syncPrimaryTfToLayout","tabletPriceScaleCtrl","terminalAlgoEarlyT3ListMod","terminalBybitReloading","terminalHistoryInitialRequests","terminalSharedDrawUndoMounted","terminalVisibleBars","tfPeriodSec","updateRsiBandLayout","updateRsiLevelLinesLayout","writeCoinsPrefs"]);
+const terminalHistoryHost = bindTerminalHostSlice(terminalPage, ["TERMINAL_HISTORY_INITIAL_BARS","TERMINAL_HISTORY_LAZY_BATCH_BARS","TERMINAL_VISIBLE_BARS","applyChartPriceFormat","applyDefaultZoom","buildChartDisplayCandles","candleSeries","candles","chart","chartCrosshairLink","chartIndicators","chartSwitchVeil","clearBybitNetworkIssue","coinsDrawOnSymbolChange","coinsState","currentDataset","currentSymbol","currentTF","disconnectKlineStream","dispatchChartCandlesLoaded","dispatchChartSwitchCandlesApply","dispatchChartSwitchStart","formatCoinsSymbolLabel","getActiveExchangeDefinition","getActiveExchangeId","getTerminalHistoryDepth","highlightActiveSymbol","historyExhausted","historyLazyLeftEdgeHits","historyLazyTimer","historyLoadingOlder","historyRangeUnsub","historyRepairing","initialHistoryReady","isActiveRealtimeMarketDataset","isSlowHistoryLink","isTradePage","loadMarketHistory","logicalIndexShift","markTerminalRsiPending","mergeCandleRows","noteTerminalRsiViewportReady","peekHistoryCache","persistCoinsPrefs","putHistoryCache","rebuildRsiFromCandles","refreshCoinsChartBarSpacing","refreshTerminalHistoryTail","rememberTerminalHistory","replaceCoinsChartCandles","resetCoinsChartPriceScale","revealTerminalRsiPane","rsiChart","scheduleChartLayoutSettled","scheduleCoinsDrawRedraw","setChartLayoutReady","setCoinsChartStatus","setCoinsChartSymbol","settleCoinsChartViewport","slowHistoryPageLimit","startPriceHud","startRealtime","stopLivePriceFallbacks","symbolLoadSeq","syncBackgroundAlertStreams","syncCoinsChartLinkedViewports","syncCoinsChartTurnover24","terminalHistoryInitialRequests","terminalMultiChartApi","unbindTerminalHistoryLazyLoad","viewportSettleRaf"]);
+
 /**
  * Terminal page (/terminal.html) — main chart app implementation.
  *
@@ -45,7 +65,7 @@ openChromeSurface
 
 import {
 resolveUrlExchangeDeepLink
-} from "./alert-deep-link-exchange.js?v=26102dce";
+} from "./alert-deep-link-exchange.js?v=61e84c4b";
 
 import {
 defaultRsiPaneSettings,
@@ -71,18 +91,18 @@ seedWatchlistTfOnBlueFlag
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=57bbbb9c";
+} from "./auth-ui.js?v=40c8d698";
 
 import {
 getActiveAlerts,
 isMacdAlert,
 isRsiAlert
-} from "./alerts.js?v=9623ec1e";
+} from "./alerts.js?v=3f923ae8";
 
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=59113971";
+} from "./cloud-sync.js?v=7cba0aff";
 
 import {
 createCandlestickChart,
@@ -137,7 +157,7 @@ import {
 syncBackgroundAlertStreams,
 onMacdSeriesUpdate,
 onRsiSeriesUpdate
-} from "./alert-monitor.js?v=3efe46cc";
+} from "./alert-monitor.js?v=66976b0a";
 
 import {
 createSharedDrawUndoStack
@@ -209,7 +229,7 @@ mountCoinsScaleInvertMenu
 
 import {
 mountTerminalDrawChrome
-} from "./terminal/terminal-draw-chrome.js?v=c8ad6316";
+} from "./terminal/terminal-draw-chrome.js?v=b639c75c";
 
 
 
@@ -220,7 +240,7 @@ stopTickerStream
 import {
 mountCoinsListRefreshControls,
 applyCoinsListRefreshInterval
-} from "./terminal-list-refresh.js?v=272de7fd";
+} from "./terminal-list-refresh.js?v=4e0117a5";
 
 import {
 readCoinsPrefs,
@@ -234,7 +254,7 @@ applyCoinsPrefs,
 applySortForCurrentMarket,
 readUrlParams,
 readLastViewForExchange
-} from "./terminal/terminal-prefs.js?v=b4976b92";
+} from "./terminal/terminal-prefs.js?v=00389ce1";
 
 import {
 mountDesktopOpenChartHandler
@@ -256,7 +276,7 @@ setCoinsTableHooks,
 syncCoinListFreezeFromFlagMenus,
 getExtraCoinMarkets,
 isExtraCoinMarket
-} from "./terminal/terminal-table.js?v=cf8eb2b3";
+} from "./terminal/terminal-table.js?v=eb5441d9";
 
 import {
 createCoinsChartSwitchVeil
@@ -287,7 +307,7 @@ import {
 initTerminalMultiChart,
 syncPrimaryTfToLayout,
 isTerminalMultiChartLayout
-} from "./terminal-multi-chart.js?v=12d069d6";
+} from "./terminal-multi-chart.js?v=c7259470";
 
 import {
 mountTerminalLayoutPicker
@@ -334,7 +354,7 @@ loadVisibleTerminalHistory,
 applyMergedTerminalCandles,
 settleTerminalHistoryAfterPaint,
 bindTerminalHistoryLazyLoad
-} from "./terminal/terminal-history.js?v=50ef5eb5";
+} from "./terminal/terminal-history.js?v=5b9d5a8b";
 import {
 allCoinsDrawTools,
 scheduleCoinsDrawRedraw,
@@ -435,93 +455,93 @@ syncCoinsMarketFilterOptions,
 handleExchangeChanged,
 refreshCoinsMarketUi,
 syncTerminalAlgoEarlyT3List
-} from "./terminal/terminal-coins-page.js?v=509fced0";
+} from "./terminal/terminal-coins-page.js?v=3408fe30";
 
 /* Bind module methods before page startup calls. */
-terminalPage.allCoinsDrawTools = (...args) => allCoinsDrawTools(terminalPage, ...args);
-terminalPage.applyCoinFavoriteGroup = (...args) => applyCoinFavoriteGroup(terminalPage, ...args);
-terminalPage.applyCoinsAoInversion = (...args) => applyCoinsAoInversion(terminalPage, ...args);
-terminalPage.applyCoinsChartDisplayStyle = (...args) => applyCoinsChartDisplayStyle(terminalPage, ...args);
-terminalPage.applyCoinsChartInversion = (...args) => applyCoinsChartInversion(terminalPage, ...args);
-terminalPage.applyCoinsChartPriceScaleMode = (...args) => applyCoinsChartPriceScaleMode(terminalPage, ...args);
-terminalPage.applyCoinsMacdInversion = (...args) => applyCoinsMacdInversion(terminalPage, ...args);
-terminalPage.applyCoinsRsiInversion = (...args) => applyCoinsRsiInversion(terminalPage, ...args);
-terminalPage.applyInstrumentLists = (...args) => applyInstrumentLists(terminalPage, ...args);
-terminalPage.applyUrlTimeframe = (...args) => applyUrlTimeframe(terminalPage, ...args);
-terminalPage.bindCoinsPositionDrawHotkeys = (...args) => bindCoinsPositionDrawHotkeys(terminalPage, ...args);
-terminalPage.bindCoinsTfHotkeys = (...args) => bindCoinsTfHotkeys(terminalPage, ...args);
-terminalPage.bindTerminalHistoryLazyLoad = (...args) => bindTerminalHistoryLazyLoad(terminalPage, ...args);
-terminalPage.buildRsiDisplayPoints = (...args) => buildRsiDisplayPoints(terminalPage, ...args);
-terminalPage.candleCloseAtOrBefore = (...args) => candleCloseAtOrBefore(terminalPage, ...args);
-terminalPage.closeAllCoinFlagMenus = (...args) => closeAllCoinFlagMenus(terminalPage, ...args);
-terminalPage.coinsDrawHasActiveInteraction = (...args) => coinsDrawHasActiveInteraction(terminalPage, ...args);
-terminalPage.coinsMarketHasSymbols = (...args) => coinsMarketHasSymbols(terminalPage, ...args);
-terminalPage.commitCoinVolumeFilterFromInput = (...args) => commitCoinVolumeFilterFromInput(terminalPage, ...args);
-terminalPage.drawToolsForPane = (...args) => drawToolsForPane(terminalPage, ...args);
-terminalPage.extraIndicatorCrosshairPanes = (...args) => extraIndicatorCrosshairPanes(terminalPage, ...args);
-terminalPage.formatRsiHud = (...args) => formatRsiHud(terminalPage, ...args);
-terminalPage.formatTurnover24Label = (...args) => formatTurnover24Label(terminalPage, ...args);
-terminalPage.getCoinsChartHeaderFlagBtn = (...args) => getCoinsChartHeaderFlagBtn(terminalPage, ...args);
-terminalPage.getRsiCandlesForDraw = (...args) => getRsiCandlesForDraw(terminalPage, ...args);
-terminalPage.handleExchangeChanged = (...args) => handleExchangeChanged(terminalPage, ...args);
-terminalPage.initSymbols = (...args) => initSymbols(terminalPage, ...args);
-terminalPage.isSelectableCoinsMarket = (...args) => isSelectableCoinsMarket(terminalPage, ...args);
-terminalPage.isTabletCrosshairProbeLocked = (...args) => isTabletCrosshairProbeLocked(terminalPage, ...args);
-terminalPage.isVisibleDrawWrap = (...args) => isVisibleDrawWrap(terminalPage, ...args);
-terminalPage.layoutRsiBand = (...args) => layoutRsiBand(terminalPage, ...args);
-terminalPage.loadRsiHtfHistory = (...args) => loadRsiHtfHistory(terminalPage, ...args);
-terminalPage.loadVisibleTerminalHistory = (...args) => loadVisibleTerminalHistory(terminalPage, ...args);
-terminalPage.maybeLoadOlderTerminalHistory = (...args) => maybeLoadOlderTerminalHistory(terminalPage, ...args);
-terminalPage.mountCoinVolumeFilter = (...args) => mountCoinVolumeFilter(terminalPage, ...args);
-terminalPage.mountCoinsChartHeaderFlag = (...args) => mountCoinsChartHeaderFlag(terminalPage, ...args);
-terminalPage.mountSharedDrawSelectionDismiss = (...args) => mountSharedDrawSelectionDismiss(terminalPage, ...args);
-terminalPage.mountTerminalSharedDrawUndoKeyboard = (...args) => mountTerminalSharedDrawUndoKeyboard(terminalPage, ...args);
-terminalPage.navigateCoinsList = (...args) => navigateCoinsList(terminalPage, ...args);
-terminalPage.normalizeChartEventSymbol = (...args) => normalizeChartEventSymbol(terminalPage, ...args);
-terminalPage.onRsiSettingsChange = (...args) => onRsiSettingsChange(terminalPage, ...args);
-terminalPage.overlayStyleBarDelegateIfNeeded = (...args) => overlayStyleBarDelegateIfNeeded(terminalPage, ...args);
-terminalPage.persistCoinsAoInversion = (...args) => persistCoinsAoInversion(terminalPage, ...args);
-terminalPage.persistCoinsChartInversion = (...args) => persistCoinsChartInversion(terminalPage, ...args);
-terminalPage.persistCoinsChartPriceScaleMode = (...args) => persistCoinsChartPriceScaleMode(terminalPage, ...args);
-terminalPage.persistCoinsMacdInversion = (...args) => persistCoinsMacdInversion(terminalPage, ...args);
-terminalPage.persistCoinsRsiInversion = (...args) => persistCoinsRsiInversion(terminalPage, ...args);
-terminalPage.publishMacdAlertValue = (...args) => publishMacdAlertValue(terminalPage, ...args);
-terminalPage.publishRsiAlertValue = (...args) => publishRsiAlertValue(terminalPage, ...args);
-terminalPage.refreshCoinsMarketUi = (...args) => refreshCoinsMarketUi(terminalPage, ...args);
-terminalPage.reloadTerminalBybitData = (...args) => reloadTerminalBybitData(terminalPage, ...args);
-terminalPage.resolveCoinsDrawPaneFromPointer = (...args) => resolveCoinsDrawPaneFromPointer(terminalPage, ...args);
-terminalPage.restoreSymbolsFromStaleCache = (...args) => restoreSymbolsFromStaleCache(terminalPage, ...args);
-terminalPage.rsiCrosshairUnix = (...args) => rsiCrosshairUnix(terminalPage, ...args);
-terminalPage.rsiLookupAtOrBefore = (...args) => rsiLookupAtOrBefore(terminalPage, ...args);
-terminalPage.setActiveDrawPane = (...args) => setActiveDrawPane(terminalPage, ...args);
-terminalPage.setCoinsChartPriceScaleMode = (...args) => setCoinsChartPriceScaleMode(terminalPage, ...args);
-terminalPage.setCoinsTimeframe = (...args) => setCoinsTimeframe(terminalPage, ...args);
-terminalPage.setRsiHudValue = (...args) => setRsiHudValue(terminalPage, ...args);
-terminalPage.setRsiPaneActive = (...args) => setRsiPaneActive(terminalPage, ...args);
-terminalPage.settleTerminalHistoryAfterPaint = (...args) => settleTerminalHistoryAfterPaint(terminalPage, ...args);
-terminalPage.shouldIgnoreListKeyNav = (...args) => shouldIgnoreListKeyNav(terminalPage, ...args);
-terminalPage.switchCoinsMarket = (...args) => switchCoinsMarket(terminalPage, ...args);
-terminalPage.symbolHasMacdAlerts = (...args) => symbolHasMacdAlerts(terminalPage, ...args);
-terminalPage.symbolHasRsiAlerts = (...args) => symbolHasRsiAlerts(terminalPage, ...args);
-terminalPage.syncCoinVolumeFilterInput = (...args) => syncCoinVolumeFilterInput(terminalPage, ...args);
-terminalPage.syncCoinsFutureTimeAnchorSeries = (...args) => syncCoinsFutureTimeAnchorSeries(terminalPage, ...args);
-terminalPage.syncCoinsMarketFilterOptions = (...args) => syncCoinsMarketFilterOptions(terminalPage, ...args);
-terminalPage.syncCoinsPageTitle = (...args) => syncCoinsPageTitle(terminalPage, ...args);
-terminalPage.syncCoinsSymbolLabel = (...args) => syncCoinsSymbolLabel(terminalPage, ...args);
-terminalPage.syncCoinsTabletListNav = (...args) => syncCoinsTabletListNav(terminalPage, ...args);
-terminalPage.syncFavoriteButtonsFromStorage = (...args) => syncFavoriteButtonsFromStorage(terminalPage, ...args);
-terminalPage.syncLinkedChartsLayout = (...args) => syncLinkedChartsLayout(terminalPage, ...args);
-terminalPage.syncRsiHudPeriod = (...args) => syncRsiHudPeriod(terminalPage, ...args);
-terminalPage.syncRsiLevelDom = (...args) => syncRsiLevelDom(terminalPage, ...args);
-terminalPage.syncTerminalAlgoEarlyT3List = (...args) => syncTerminalAlgoEarlyT3List(terminalPage, ...args);
-terminalPage.toggleCoinsAoInversion = (...args) => toggleCoinsAoInversion(terminalPage, ...args);
-terminalPage.toggleCoinsChartInversion = (...args) => toggleCoinsChartInversion(terminalPage, ...args);
-terminalPage.toggleCoinsMacdInversion = (...args) => toggleCoinsMacdInversion(terminalPage, ...args);
-terminalPage.toggleCoinsRsiInversion = (...args) => toggleCoinsRsiInversion(terminalPage, ...args);
-terminalPage.updateCoinFlagButton = (...args) => updateCoinFlagButton(terminalPage, ...args);
-terminalPage.updateCoinsChartHeaderFlag = (...args) => updateCoinsChartHeaderFlag(terminalPage, ...args);
-terminalPage.updateRsiHudFromCrosshairTime = (...args) => updateRsiHudFromCrosshairTime(terminalPage, ...args);
-terminalPage.wireCoinsLinkedDrawPanRedraw = (...args) => wireCoinsLinkedDrawPanRedraw(terminalPage, ...args);
+terminalPage.allCoinsDrawTools = (...args) => allCoinsDrawTools(terminalCoinsHost, ...args);
+terminalPage.applyCoinFavoriteGroup = (...args) => applyCoinFavoriteGroup(terminalCoinsHost, ...args);
+terminalPage.applyCoinsAoInversion = (...args) => applyCoinsAoInversion(terminalCoinsHost, ...args);
+terminalPage.applyCoinsChartDisplayStyle = (...args) => applyCoinsChartDisplayStyle(terminalCoinsHost, ...args);
+terminalPage.applyCoinsChartInversion = (...args) => applyCoinsChartInversion(terminalCoinsHost, ...args);
+terminalPage.applyCoinsChartPriceScaleMode = (...args) => applyCoinsChartPriceScaleMode(terminalCoinsHost, ...args);
+terminalPage.applyCoinsMacdInversion = (...args) => applyCoinsMacdInversion(terminalCoinsHost, ...args);
+terminalPage.applyCoinsRsiInversion = (...args) => applyCoinsRsiInversion(terminalCoinsHost, ...args);
+terminalPage.applyInstrumentLists = (...args) => applyInstrumentLists(terminalCoinsHost, ...args);
+terminalPage.applyUrlTimeframe = (...args) => applyUrlTimeframe(terminalCoinsHost, ...args);
+terminalPage.bindCoinsPositionDrawHotkeys = (...args) => bindCoinsPositionDrawHotkeys(terminalCoinsHost, ...args);
+terminalPage.bindCoinsTfHotkeys = (...args) => bindCoinsTfHotkeys(terminalCoinsHost, ...args);
+terminalPage.bindTerminalHistoryLazyLoad = (...args) => bindTerminalHistoryLazyLoad(terminalHistoryHost, ...args);
+terminalPage.buildRsiDisplayPoints = (...args) => buildRsiDisplayPoints(terminalCoinsHost, ...args);
+terminalPage.candleCloseAtOrBefore = (...args) => candleCloseAtOrBefore(terminalCoinsHost, ...args);
+terminalPage.closeAllCoinFlagMenus = (...args) => closeAllCoinFlagMenus(terminalCoinsHost, ...args);
+terminalPage.coinsDrawHasActiveInteraction = (...args) => coinsDrawHasActiveInteraction(terminalCoinsHost, ...args);
+terminalPage.coinsMarketHasSymbols = (...args) => coinsMarketHasSymbols(terminalCoinsHost, ...args);
+terminalPage.commitCoinVolumeFilterFromInput = (...args) => commitCoinVolumeFilterFromInput(terminalCoinsHost, ...args);
+terminalPage.drawToolsForPane = (...args) => drawToolsForPane(terminalCoinsHost, ...args);
+terminalPage.extraIndicatorCrosshairPanes = (...args) => extraIndicatorCrosshairPanes(terminalCoinsHost, ...args);
+terminalPage.formatRsiHud = (...args) => formatRsiHud(terminalCoinsHost, ...args);
+terminalPage.formatTurnover24Label = (...args) => formatTurnover24Label(terminalCoinsHost, ...args);
+terminalPage.getCoinsChartHeaderFlagBtn = (...args) => getCoinsChartHeaderFlagBtn(terminalCoinsHost, ...args);
+terminalPage.getRsiCandlesForDraw = (...args) => getRsiCandlesForDraw(terminalCoinsHost, ...args);
+terminalPage.handleExchangeChanged = (...args) => handleExchangeChanged(terminalCoinsHost, ...args);
+terminalPage.initSymbols = (...args) => initSymbols(terminalCoinsHost, ...args);
+terminalPage.isSelectableCoinsMarket = (...args) => isSelectableCoinsMarket(terminalCoinsHost, ...args);
+terminalPage.isTabletCrosshairProbeLocked = (...args) => isTabletCrosshairProbeLocked(terminalCoinsHost, ...args);
+terminalPage.isVisibleDrawWrap = (...args) => isVisibleDrawWrap(terminalCoinsHost, ...args);
+terminalPage.layoutRsiBand = (...args) => layoutRsiBand(terminalCoinsHost, ...args);
+terminalPage.loadRsiHtfHistory = (...args) => loadRsiHtfHistory(terminalCoinsHost, ...args);
+terminalPage.loadVisibleTerminalHistory = (...args) => loadVisibleTerminalHistory(terminalHistoryHost, ...args);
+terminalPage.maybeLoadOlderTerminalHistory = (...args) => maybeLoadOlderTerminalHistory(terminalHistoryHost, ...args);
+terminalPage.mountCoinVolumeFilter = (...args) => mountCoinVolumeFilter(terminalCoinsHost, ...args);
+terminalPage.mountCoinsChartHeaderFlag = (...args) => mountCoinsChartHeaderFlag(terminalCoinsHost, ...args);
+terminalPage.mountSharedDrawSelectionDismiss = (...args) => mountSharedDrawSelectionDismiss(terminalCoinsHost, ...args);
+terminalPage.mountTerminalSharedDrawUndoKeyboard = (...args) => mountTerminalSharedDrawUndoKeyboard(terminalCoinsHost, ...args);
+terminalPage.navigateCoinsList = (...args) => navigateCoinsList(terminalCoinsHost, ...args);
+terminalPage.normalizeChartEventSymbol = (...args) => normalizeChartEventSymbol(terminalCoinsHost, ...args);
+terminalPage.onRsiSettingsChange = (...args) => onRsiSettingsChange(terminalCoinsHost, ...args);
+terminalPage.overlayStyleBarDelegateIfNeeded = (...args) => overlayStyleBarDelegateIfNeeded(terminalCoinsHost, ...args);
+terminalPage.persistCoinsAoInversion = (...args) => persistCoinsAoInversion(terminalCoinsHost, ...args);
+terminalPage.persistCoinsChartInversion = (...args) => persistCoinsChartInversion(terminalCoinsHost, ...args);
+terminalPage.persistCoinsChartPriceScaleMode = (...args) => persistCoinsChartPriceScaleMode(terminalCoinsHost, ...args);
+terminalPage.persistCoinsMacdInversion = (...args) => persistCoinsMacdInversion(terminalCoinsHost, ...args);
+terminalPage.persistCoinsRsiInversion = (...args) => persistCoinsRsiInversion(terminalCoinsHost, ...args);
+terminalPage.publishMacdAlertValue = (...args) => publishMacdAlertValue(terminalCoinsHost, ...args);
+terminalPage.publishRsiAlertValue = (...args) => publishRsiAlertValue(terminalCoinsHost, ...args);
+terminalPage.refreshCoinsMarketUi = (...args) => refreshCoinsMarketUi(terminalCoinsHost, ...args);
+terminalPage.reloadTerminalBybitData = (...args) => reloadTerminalBybitData(terminalCoinsHost, ...args);
+terminalPage.resolveCoinsDrawPaneFromPointer = (...args) => resolveCoinsDrawPaneFromPointer(terminalCoinsHost, ...args);
+terminalPage.restoreSymbolsFromStaleCache = (...args) => restoreSymbolsFromStaleCache(terminalCoinsHost, ...args);
+terminalPage.rsiCrosshairUnix = (...args) => rsiCrosshairUnix(terminalCoinsHost, ...args);
+terminalPage.rsiLookupAtOrBefore = (...args) => rsiLookupAtOrBefore(terminalCoinsHost, ...args);
+terminalPage.setActiveDrawPane = (...args) => setActiveDrawPane(terminalCoinsHost, ...args);
+terminalPage.setCoinsChartPriceScaleMode = (...args) => setCoinsChartPriceScaleMode(terminalCoinsHost, ...args);
+terminalPage.setCoinsTimeframe = (...args) => setCoinsTimeframe(terminalCoinsHost, ...args);
+terminalPage.setRsiHudValue = (...args) => setRsiHudValue(terminalCoinsHost, ...args);
+terminalPage.setRsiPaneActive = (...args) => setRsiPaneActive(terminalCoinsHost, ...args);
+terminalPage.settleTerminalHistoryAfterPaint = (...args) => settleTerminalHistoryAfterPaint(terminalHistoryHost, ...args);
+terminalPage.shouldIgnoreListKeyNav = (...args) => shouldIgnoreListKeyNav(terminalCoinsHost, ...args);
+terminalPage.switchCoinsMarket = (...args) => switchCoinsMarket(terminalCoinsHost, ...args);
+terminalPage.symbolHasMacdAlerts = (...args) => symbolHasMacdAlerts(terminalCoinsHost, ...args);
+terminalPage.symbolHasRsiAlerts = (...args) => symbolHasRsiAlerts(terminalCoinsHost, ...args);
+terminalPage.syncCoinVolumeFilterInput = (...args) => syncCoinVolumeFilterInput(terminalCoinsHost, ...args);
+terminalPage.syncCoinsFutureTimeAnchorSeries = (...args) => syncCoinsFutureTimeAnchorSeries(terminalCoinsHost, ...args);
+terminalPage.syncCoinsMarketFilterOptions = (...args) => syncCoinsMarketFilterOptions(terminalCoinsHost, ...args);
+terminalPage.syncCoinsPageTitle = (...args) => syncCoinsPageTitle(terminalCoinsHost, ...args);
+terminalPage.syncCoinsSymbolLabel = (...args) => syncCoinsSymbolLabel(terminalCoinsHost, ...args);
+terminalPage.syncCoinsTabletListNav = (...args) => syncCoinsTabletListNav(terminalCoinsHost, ...args);
+terminalPage.syncFavoriteButtonsFromStorage = (...args) => syncFavoriteButtonsFromStorage(terminalCoinsHost, ...args);
+terminalPage.syncLinkedChartsLayout = (...args) => syncLinkedChartsLayout(terminalCoinsHost, ...args);
+terminalPage.syncRsiHudPeriod = (...args) => syncRsiHudPeriod(terminalCoinsHost, ...args);
+terminalPage.syncRsiLevelDom = (...args) => syncRsiLevelDom(terminalCoinsHost, ...args);
+terminalPage.syncTerminalAlgoEarlyT3List = (...args) => syncTerminalAlgoEarlyT3List(terminalCoinsHost, ...args);
+terminalPage.toggleCoinsAoInversion = (...args) => toggleCoinsAoInversion(terminalCoinsHost, ...args);
+terminalPage.toggleCoinsChartInversion = (...args) => toggleCoinsChartInversion(terminalCoinsHost, ...args);
+terminalPage.toggleCoinsMacdInversion = (...args) => toggleCoinsMacdInversion(terminalCoinsHost, ...args);
+terminalPage.toggleCoinsRsiInversion = (...args) => toggleCoinsRsiInversion(terminalCoinsHost, ...args);
+terminalPage.updateCoinFlagButton = (...args) => updateCoinFlagButton(terminalCoinsHost, ...args);
+terminalPage.updateCoinsChartHeaderFlag = (...args) => updateCoinsChartHeaderFlag(terminalCoinsHost, ...args);
+terminalPage.updateRsiHudFromCrosshairTime = (...args) => updateRsiHudFromCrosshairTime(terminalCoinsHost, ...args);
+terminalPage.wireCoinsLinkedDrawPanRedraw = (...args) => wireCoinsLinkedDrawPanRedraw(terminalCoinsHost, ...args);
 terminalPage.COINS_TF_HOTKEYS = COINS_TF_HOTKEYS;
 terminalPage.COINS_TF_VALUES = COINS_TF_VALUES;
 terminalPage.TERMINAL_VISIBLE_BARS = TERMINAL_VISIBLE_BARS;
@@ -530,7 +550,7 @@ terminalPage.applyChartPriceFormat = applyChartPriceFormat;
 terminalPage.buildChartDisplayCandles = buildChartDisplayCandles;
 terminalPage.applyChartPriceScaleMode = applyChartPriceScaleMode;
 terminalPage.applyCoinsListRefreshInterval = applyCoinsListRefreshInterval;
-terminalPage.applyMergedTerminalCandles = (...args) => applyMergedTerminalCandles(terminalPage, ...args);
+terminalPage.applyMergedTerminalCandles = (...args) => applyMergedTerminalCandles(terminalHistoryHost, ...args);
 terminalPage.applyRsiFixedPriceScale = applyRsiFixedPriceScale;
 terminalPage.applyRsiSeriesColorMode = applyRsiSeriesColorMode;
 terminalPage.applySortForCurrentMarket = applySortForCurrentMarket;
@@ -563,7 +583,7 @@ terminalPage.isTerminalPage = isTerminalPage;
 terminalPage.loadFavoritesGroups = loadFavoritesGroups;
 terminalPage.loadMarketHistory = loadMarketHistory;
 terminalPage.loadMarketSymbols = loadMarketSymbols;
-terminalPage.loadSymbol = (...args) => loadSymbol(terminalPage, ...args);
+terminalPage.loadSymbol = (...args) => loadSymbol(terminalHistoryHost, ...args);
 terminalPage.lwPriceScaleModeId = lwPriceScaleModeId;
 terminalPage.marketMap = marketMap;
 terminalPage.mergeCandleRows = mergeCandleRows;
@@ -584,7 +604,7 @@ terminalPage.primeTickerSnapshots = primeTickerSnapshots;
 terminalPage.pulsePriceScaleAutoscale = pulsePriceScaleAutoscale;
 terminalPage.putHistoryCache = putHistoryCache;
 terminalPage.readCoinsPrefs = readCoinsPrefs;
-terminalPage.rebuildRsiFromCandles = (...args) => rebuildRsiFromCandles(terminalPage, ...args);
+terminalPage.rebuildRsiFromCandles = (...args) => rebuildRsiFromCandles(terminalCoinsHost, ...args);
 terminalPage.renderList = renderList;
 terminalPage.resizeCharts = resizeCharts;
 terminalPage.resolveInitialSymbolAndTf = resolveInitialSymbolAndTf;
@@ -612,11 +632,11 @@ terminalPage.TERMINAL_HISTORY_INITIAL_BARS = TERMINAL_HISTORY_INITIAL_BARS;
 terminalPage.TERMINAL_HISTORY_LAZY_BATCH_BARS = TERMINAL_HISTORY_LAZY_BATCH_BARS;
 terminalPage.applyDefaultZoom = applyDefaultZoom;
 terminalPage.clearBybitNetworkIssue = clearBybitNetworkIssue;
-terminalPage.coinsDrawOnSymbolChange = (...args) => coinsDrawOnSymbolChange(terminalPage, ...args);
-terminalPage.dispatchChartCandlesLoaded = (...args) => dispatchChartCandlesLoaded(terminalPage, ...args);
-terminalPage.dispatchChartSwitchCandlesApply = (...args) => dispatchChartSwitchCandlesApply(terminalPage, ...args);
-terminalPage.dispatchChartSwitchStart = (...args) => dispatchChartSwitchStart(terminalPage, ...args);
-terminalPage.formatCoinsSymbolLabel = (...args) => formatCoinsSymbolLabel(terminalPage, ...args);
+terminalPage.coinsDrawOnSymbolChange = (...args) => coinsDrawOnSymbolChange(terminalCoinsHost, ...args);
+terminalPage.dispatchChartCandlesLoaded = (...args) => dispatchChartCandlesLoaded(terminalCoinsHost, ...args);
+terminalPage.dispatchChartSwitchCandlesApply = (...args) => dispatchChartSwitchCandlesApply(terminalCoinsHost, ...args);
+terminalPage.dispatchChartSwitchStart = (...args) => dispatchChartSwitchStart(terminalCoinsHost, ...args);
+terminalPage.formatCoinsSymbolLabel = (...args) => formatCoinsSymbolLabel(terminalCoinsHost, ...args);
 terminalPage.getActiveExchangeDefinition = getActiveExchangeDefinition;
 terminalPage.isSlowHistoryLink = isSlowHistoryLink;
 terminalPage.isTradePage = isTradePage;
@@ -626,23 +646,23 @@ terminalPage.markTerminalRsiPending = markTerminalRsiPending;
 terminalPage.noteTerminalRsiViewportReady = noteTerminalRsiViewportReady;
 terminalPage.revealTerminalRsiPane = revealTerminalRsiPane;
 terminalPage.refreshCoinsChartBarSpacing = refreshCoinsChartBarSpacing;
-terminalPage.refreshTerminalHistoryTail = (...args) => refreshTerminalHistoryTail(terminalPage, ...args);
-terminalPage.rememberTerminalHistory = (...args) => rememberTerminalHistory(terminalPage, ...args);
+terminalPage.refreshTerminalHistoryTail = (...args) => refreshTerminalHistoryTail(terminalCoinsHost, ...args);
+terminalPage.rememberTerminalHistory = (...args) => rememberTerminalHistory(terminalCoinsHost, ...args);
 terminalPage.replaceCoinsChartCandles = replaceCoinsChartCandles;
-terminalPage.resetCoinsChartPriceScale = (...args) => resetCoinsChartPriceScale(terminalPage, ...args);
-terminalPage.scheduleChartLayoutSettled = (...args) => scheduleChartLayoutSettled(terminalPage, ...args);
-terminalPage.scheduleCoinsDrawRedraw = (...args) => scheduleCoinsDrawRedraw(terminalPage, ...args);
-terminalPage.setCoinsChartStatus = (...args) => setCoinsChartStatus(terminalPage, ...args);
-terminalPage.setCoinsChartSymbol = (...args) => setCoinsChartSymbol(terminalPage, ...args);
+terminalPage.resetCoinsChartPriceScale = (...args) => resetCoinsChartPriceScale(terminalCoinsHost, ...args);
+terminalPage.scheduleChartLayoutSettled = (...args) => scheduleChartLayoutSettled(terminalCoinsHost, ...args);
+terminalPage.scheduleCoinsDrawRedraw = (...args) => scheduleCoinsDrawRedraw(terminalCoinsHost, ...args);
+terminalPage.setCoinsChartStatus = (...args) => setCoinsChartStatus(terminalCoinsHost, ...args);
+terminalPage.setCoinsChartSymbol = (...args) => setCoinsChartSymbol(terminalCoinsHost, ...args);
 terminalPage.settleCoinsChartViewport = settleCoinsChartViewport;
 terminalPage.slowHistoryPageLimit = slowHistoryPageLimit;
-terminalPage.startPriceHud = (...args) => startPriceHud(terminalPage, ...args);
+terminalPage.startPriceHud = (...args) => startPriceHud(terminalCoinsHost, ...args);
 terminalPage.startRealtime = startRealtime;
 terminalPage.stopLivePriceFallbacks = stopLivePriceFallbacks;
 terminalPage.syncBackgroundAlertStreams = syncBackgroundAlertStreams;
 terminalPage.syncCoinsChartLinkedViewports = syncCoinsChartLinkedViewports;
-terminalPage.syncCoinsChartTurnover24 = (...args) => syncCoinsChartTurnover24(terminalPage, ...args);
-terminalPage.unbindTerminalHistoryLazyLoad = (...args) => unbindTerminalHistoryLazyLoad(terminalPage, ...args);
+terminalPage.syncCoinsChartTurnover24 = (...args) => syncCoinsChartTurnover24(terminalCoinsHost, ...args);
+terminalPage.unbindTerminalHistoryLazyLoad = (...args) => unbindTerminalHistoryLazyLoad(terminalCoinsHost, ...args);
 Object.defineProperty(terminalPage, 'COINS_POSITION_DRAW_HOTKEYS', {enumerable:true, configurable:true, get(){ return COINS_POSITION_DRAW_HOTKEYS; }});
 Object.defineProperty(terminalPage, 'chartWrapEl', {enumerable:true, configurable:true, get(){ return chartWrapEl; }});
 Object.defineProperty(terminalPage, 'macdWrapEl', {enumerable:true, configurable:true, get(){ return macdWrapEl; }});
@@ -1037,7 +1057,7 @@ loadChartDisplayStyle()
 
 
 
-bindTerminalHistoryLazyLoad(terminalPage);
+bindTerminalHistoryLazyLoad(terminalHistoryHost);
 
 window.addEventListener(
 TERMINAL_HISTORY_DEPTH_EVENT,
@@ -1144,16 +1164,16 @@ if(
 isTerminalPage
 ){
 applyCoinsChartInversion(
-terminalPage, readCoinsPrefs().invertChart === true
+terminalCoinsHost, readCoinsPrefs().invertChart === true
 );
 applyCoinsAoInversion(
-terminalPage, readCoinsPrefs().invertAoChart === true
+terminalCoinsHost, readCoinsPrefs().invertAoChart === true
 );
 applyCoinsMacdInversion(
-terminalPage, readCoinsPrefs().invertMacdChart === true
+terminalCoinsHost, readCoinsPrefs().invertMacdChart === true
 );
 applyCoinsChartPriceScaleMode(
-terminalPage, readCoinsPrefs().priceScaleMode,
+terminalCoinsHost, readCoinsPrefs().priceScaleMode,
 {
 recalc:
 false
@@ -1283,7 +1303,7 @@ terminalPage.rsiChart =
 rsi.chart;
 
 applyCoinsRsiInversion(
-terminalPage, readCoinsPrefs().invertRsiChart === true
+terminalCoinsHost, readCoinsPrefs().invertRsiChart === true
 );
 
 const rsiSeries =
@@ -1370,8 +1390,8 @@ defaultRsiPaneSettings()
 
 
 
-syncRsiHudPeriod(terminalPage);
-syncRsiLevelDom(terminalPage);
+syncRsiHudPeriod(terminalCoinsHost);
+syncRsiLevelDom(terminalCoinsHost);
 
 
 
@@ -1444,13 +1464,13 @@ terminalPage.rsiPointsCache.length -
 ];
 
 setRsiHudValue(
-terminalPage, last?.value ??
+terminalCoinsHost, last?.value ??
 null
 );
 },
 getLinkedValueAtTime(time){
 const ts =
-rsiCrosshairUnix(terminalPage, time);
+rsiCrosshairUnix(terminalCoinsHost, time);
 
 if(
 ts === null
@@ -1458,11 +1478,11 @@ ts === null
 return null;
 }
 
-return rsiLookupAtOrBefore(terminalPage, ts);
+return rsiLookupAtOrBefore(terminalCoinsHost, ts);
 },
 getMainValueAtTime(time){
 const ts =
-rsiCrosshairUnix(terminalPage, time);
+rsiCrosshairUnix(terminalCoinsHost, time);
 
 if(
 ts === null
@@ -1470,7 +1490,7 @@ ts === null
 return null;
 }
 
-return candleCloseAtOrBefore(terminalPage, ts);
+return candleCloseAtOrBefore(terminalCoinsHost, ts);
 },
 getExtraPanes:
 terminalPage.extraIndicatorCrosshairPanes
@@ -1484,7 +1504,7 @@ isUserCrosshairEvent(param)
 return;
 }
 
-updateRsiHudFromCrosshairTime(terminalPage, param.time);
+updateRsiHudFromCrosshairTime(terminalCoinsHost, param.time);
 
 });
 
@@ -1567,14 +1587,14 @@ e=>{
 
 const pane =
 resolveCoinsDrawPaneFromPointer(
-terminalPage, e.clientY
+terminalCoinsHost, e.clientY
 );
 
 if(
 pane
 ){
 setActiveDrawPane(
-terminalPage, pane
+terminalCoinsHost, pane
 );
 }
 
@@ -1586,7 +1606,7 @@ chartWrapEl?.addEventListener(
 "pointerenter",
 ()=>
 setActiveDrawPane(
-terminalPage, "chart"
+terminalCoinsHost, "chart"
 ),
 true
 );
@@ -1595,7 +1615,7 @@ rsiWrapEl?.addEventListener(
 "pointerenter",
 ()=>
 setActiveDrawPane(
-terminalPage, "rsi"
+terminalCoinsHost, "rsi"
 ),
 true
 );
@@ -1604,7 +1624,7 @@ macdWrapEl?.addEventListener(
 "pointerenter",
 ()=>
 setActiveDrawPane(
-terminalPage, "macd"
+terminalCoinsHost, "macd"
 ),
 true
 );
@@ -1613,7 +1633,7 @@ aoWrapEl?.addEventListener(
 "pointerenter",
 ()=>
 setActiveDrawPane(
-terminalPage, "ao"
+terminalCoinsHost, "ao"
 ),
 true
 );
@@ -1758,7 +1778,7 @@ isActiveRealtimeMarketDataset(
 terminalPage.currentDataset
 )
 ){
-void reloadTerminalBybitData(terminalPage);
+void reloadTerminalBybitData(terminalCoinsHost);
 }
 
 }
@@ -1786,7 +1806,7 @@ return;
 }
 
 void loadSymbol(
-terminalPage, symbol
+terminalHistoryHost, symbol
 );
 
 if(
@@ -1796,7 +1816,7 @@ tf
 )
 ){
 void setCoinsTimeframe(
-terminalPage, tf
+terminalCoinsHost, tf
 );
 }
 
@@ -1818,7 +1838,7 @@ return;
 }
 
 applyInstrumentLists(
-terminalPage, symbols
+terminalCoinsHost, symbols
 );
 
 generateMarketData();
@@ -1986,8 +2006,8 @@ mountAxisDoubleTapReset(
 rsiChartEl,
 ()=>{
 applyDefaultZoom();
-layoutRsiBand(terminalPage);
-scheduleCoinsDrawRedraw(terminalPage);
+layoutRsiBand(terminalCoinsHost);
+scheduleCoinsDrawRedraw(terminalCoinsHost);
 }
 );
 
@@ -2053,10 +2073,10 @@ nextSym !==
 terminalPage.currentSymbol
 ){
 setCoinsChartSymbol(
-terminalPage, nextSym
+terminalCoinsHost, nextSym
 );
 await loadSymbol(
-terminalPage, nextSym
+terminalHistoryHost, nextSym
 );
 return;
 }
@@ -2066,7 +2086,7 @@ tfChanged &&
 terminalPage.currentSymbol
 ){
 await loadSymbol(
-terminalPage, terminalPage.currentSymbol
+terminalHistoryHost, terminalPage.currentSymbol
 );
 }
 
@@ -2124,14 +2144,14 @@ btn.dataset.tf
 btn.blur();
 return;
 }
-await setCoinsTimeframe(terminalPage, btn.dataset.tf);
+await setCoinsTimeframe(terminalCoinsHost, btn.dataset.tf);
 btn.blur();
 };
 
 });
 
-bindCoinsTfHotkeys(terminalPage);
-bindCoinsPositionDrawHotkeys(terminalPage);
+bindCoinsTfHotkeys(terminalCoinsHost);
+bindCoinsPositionDrawHotkeys(terminalCoinsHost);
 
 mountChartDisplayStyleUi({
 root:
@@ -2159,7 +2179,7 @@ marketFilterEl?.addEventListener(
 async e=>{
 
 await switchCoinsMarket(
-terminalPage, e.target.value
+terminalCoinsHost, e.target.value
 );
 e.target.blur();
 
@@ -2188,7 +2208,7 @@ e.target.blur();
 
 onFavoritesRemoteUpdate(()=>{
 
-syncFavoriteButtonsFromStorage(terminalPage);
+syncFavoriteButtonsFromStorage(terminalCoinsHost);
 
 if(terminalPage.flagSortActive){
 renderList();
@@ -2199,7 +2219,7 @@ renderList();
 window.addEventListener(
 "favorites-local-changed",
 ()=>{
-syncFavoriteButtonsFromStorage(terminalPage);
+syncFavoriteButtonsFromStorage(terminalCoinsHost);
 if(terminalPage.flagSortActive){
 renderList();
 }
@@ -2307,7 +2327,7 @@ document.addEventListener(
 "keydown",
 async e=>{
 
-if(shouldIgnoreListKeyNav(terminalPage, e)){
+if(shouldIgnoreListKeyNav(terminalCoinsHost, e)){
 return;
 }
 
@@ -2325,7 +2345,7 @@ return;
 
 e.preventDefault();
 await navigateCoinsList(
-terminalPage, goDown ? 1 : -1
+terminalCoinsHost, goDown ? 1 : -1
 );
 
 });
@@ -2372,7 +2392,7 @@ e.target.closest(".coin-flag-wrap")
 return;
 }
 
-closeAllCoinFlagMenus(terminalPage);
+closeAllCoinFlagMenus(terminalCoinsHost);
 
 });
 
@@ -2384,7 +2404,7 @@ window.addEventListener(
 EXCHANGE_CHANGED_EVENT,
 e=>{
 void handleExchangeChanged(
-terminalPage, e
+terminalCoinsHost, e
 );
 }
 );
@@ -2420,7 +2440,7 @@ return;
 }
 
 applyInstrumentLists(
-terminalPage, symbols
+terminalCoinsHost, symbols
 );
 generateMarketData();
 renderList();
@@ -2439,7 +2459,7 @@ if(
 terminalPage.currentSymbol
 ){
 void loadSymbol(
-terminalPage, terminalPage.currentSymbol
+terminalHistoryHost, terminalPage.currentSymbol
 );
 }
 
@@ -2463,7 +2483,7 @@ const viewingExtra =
 isExtraCoinMarket(
 terminalPage.currentDataset
 );
-await syncTerminalAlgoEarlyT3List(terminalPage);
+await syncTerminalAlgoEarlyT3List(terminalCoinsHost);
 const marketFilter =
 document.getElementById(
 "market-filter"
@@ -2481,7 +2501,7 @@ terminalPage.currentDataset
 )
 ){
 await switchCoinsMarket(
-terminalPage, "all"
+terminalCoinsHost, "all"
 );
 }else if(
 isExtraCoinMarket(
@@ -2503,7 +2523,7 @@ highlightActiveSymbol();
 
 async function init(){
 
-await syncTerminalAlgoEarlyT3List(terminalPage);
+await syncTerminalAlgoEarlyT3List(terminalCoinsHost);
 
 const chromeP =
 mountTerminalDrawChrome({
@@ -2571,7 +2591,7 @@ void terminalPage.drawingTools?.refreshDrawToolsAccessUi?.();
 });
 
 applyCoinsPrefs();
-mountCoinVolumeFilter(terminalPage);
+mountCoinVolumeFilter(terminalCoinsHost);
 
 const urlExchangeAllowed =
 await resolveUrlExchangeDeepLink({
@@ -2636,7 +2656,7 @@ null,
 
 mountCoinsListRefreshControls();
 
-mountCoinsChartHeaderFlag(terminalPage);
+mountCoinsChartHeaderFlag(terminalCoinsHost);
 
 terminalPage.terminalMultiChartApi =
 initTerminalMultiChart({
@@ -2722,7 +2742,7 @@ loadFavoritesGroups();
 const marketFilter =
 document.getElementById("market-filter");
 
-syncCoinsMarketFilterOptions(terminalPage);
+syncCoinsMarketFilterOptions(terminalCoinsHost);
 
 if(marketFilter){
 marketFilter.value = terminalPage.currentDataset;
@@ -2737,12 +2757,12 @@ terminalPage.currentTF = "60";
 }
 
 setCoinsChartSymbol(
-terminalPage, terminalPage.currentSymbol || terminalPage.displaySymbol
+terminalCoinsHost, terminalPage.currentSymbol || terminalPage.displaySymbol
 );
 
-applyUrlTimeframe(terminalPage);
+applyUrlTimeframe(terminalCoinsHost);
 
-await refreshCoinsMarketUi(terminalPage).catch(
+await refreshCoinsMarketUi(terminalCoinsHost).catch(
 err=>{
 console.warn(
 "Terminal market ui:",
@@ -2771,11 +2791,11 @@ getActiveExchangeId()
 }
 
 setCoinsChartSymbol(
-terminalPage, terminalPage.currentSymbol || terminalPage.displaySymbol
+terminalCoinsHost, terminalPage.currentSymbol || terminalPage.displaySymbol
 );
 
 await loadSymbol(
-terminalPage, terminalPage.currentSymbol || terminalPage.displaySymbol || "BTCUSDT"
+terminalHistoryHost, terminalPage.currentSymbol || terminalPage.displaySymbol || "BTCUSDT"
 );
 
 await chromeP;
@@ -2783,19 +2803,19 @@ await chromeP;
 if(
 terminalPage.candles.length
 ){
-coinsDrawOnSymbolChange(terminalPage, {
+coinsDrawOnSymbolChange(terminalCoinsHost, {
 skipRedraw:
 true
 });
 terminalPage.chartIndicators?.notifySymbolChange?.();
 terminalPage.chartIndicators?.flushIndicatorDataRefreshNow?.();
 terminalPage.chartIndicators?.notifyMainChartOverlaysSync?.();
-scheduleCoinsDrawRedraw(terminalPage);
+scheduleCoinsDrawRedraw(terminalCoinsHost);
 }
 
 void terminalPage.drawingTools?.refreshDrawToolsAccessUi?.();
 
-syncCoinsTabletListNav(terminalPage);
+syncCoinsTabletListNav(terminalCoinsHost);
 
 mountDesktopOpenChartHandler(
 {
@@ -2827,9 +2847,9 @@ buildChartDisplayCandles()
 );
 },
 rebuild(){
-void rebuildRsiFromCandles(terminalPage);
+void rebuildRsiFromCandles(terminalCoinsHost);
 terminalPage.chartIndicators?.notifyCandlesUpdate?.();
-scheduleCoinsDrawRedraw(terminalPage);
+scheduleCoinsDrawRedraw(terminalCoinsHost);
 }
 });
 
@@ -2837,7 +2857,7 @@ scheduleCoinsDrawRedraw(terminalPage);
 
 function flushCoinsPrefs(){
 
-commitCoinVolumeFilterFromInput(terminalPage);
+commitCoinVolumeFilterFromInput(terminalCoinsHost);
 
 /* Do not write lastViewByExchange here: on exchange switch the page reloads
  * after activeExchangeId already flipped, while currentSymbol is still the
@@ -2881,7 +2901,7 @@ flushCoinsPrefs();
 );
 
 bootstrapCoinsPageState();
-syncCoinVolumeFilterInput(terminalPage);
+syncCoinVolumeFilterInput(terminalCoinsHost);
 
 let liveOverlaySyncAt =
 0;
@@ -2945,7 +2965,7 @@ return;
 }
 
 syncCoinsChartTurnover24(
-terminalPage, item.symbol
+terminalCoinsHost, item.symbol
 );
 },
 repaintScaledCandles(){
@@ -2976,7 +2996,7 @@ terminalPage.candleSeries,
 last?.close ??
 1
 );
-rebuildRsiFromCandles(terminalPage);
+rebuildRsiFromCandles(terminalCoinsHost);
 terminalPage.chartIndicators?.notifyCandlesUpdate?.();
 syncLiveChartOverlays(
 last
@@ -3035,9 +3055,9 @@ terminalPage.priceHudCtrl.refresh?.();
 });
 
 setCoinsChartSymbol(
-terminalPage, terminalPage.currentSymbol
+terminalCoinsHost, terminalPage.currentSymbol
 );
 
-applyUrlTimeframe(terminalPage);
+applyUrlTimeframe(terminalCoinsHost);
 
 init();

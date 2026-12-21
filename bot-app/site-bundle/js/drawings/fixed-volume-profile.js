@@ -2,11 +2,11 @@
 
 import {
 klineTfToMs
-} from "../kline-history-pages.js?v=af559daa";
+} from "../kline-history-pages.js?v=6406aee5";
 
 import {
 priceFormatForValue
-} from "../chart/chart-options.js?v=ccf11c66";
+} from "../chart/chart-options.js?v=39a91135";
 
 export const FVP_TYPE =
 "fvp";

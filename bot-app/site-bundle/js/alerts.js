@@ -4,7 +4,7 @@ getActiveExchangeId
 
 import {
 readAlertTokenSync
-} from "./alert-auth-cache.js?v=8f63cc55";
+} from "./alert-auth-cache.js?v=5e90d574";
 
 import {
 withTimeout
@@ -13,7 +13,11 @@ withTimeout
 import {
 pauseRegistryCloudSync,
 scheduleRemoteRegistrySync
-} from "./alerts-cloud-sync.js?v=07f0feeb";
+} from "./alerts-cloud-sync.js?v=1585c794";
+
+import {
+bindAlertsRegistryApi
+} from "./alerts-cloud/registry-api.js?v=350b649b";
 
 import {
 drawingsStorageKey as exchangeDrawingsStorageKey,
@@ -22,19 +26,19 @@ symbolFromDrawingsKey,
 parseDrawingsStorageKey,
 exchangeFromDrawingsKey,
 migrateLegacyDrawingsStorage
-} from "./drawings-exchange-key.js?v=5";
+} from "./drawings-exchange-key.js?v=5890447f";
 
 import {
 drawingsKvGet,
 drawingsKvSet,
 drawingsKvRemove,
 drawingsKvListKeys
-} from "./drawings-kv.js?v=fc0e52d7";
+} from "./drawings-kv.js?v=50d8da18";
 
 export {
 isDrawingsStorageKey,
 symbolFromDrawingsKey
-} from "./drawings-exchange-key.js?v=5";
+} from "./drawings-exchange-key.js?v=5890447f";
 
 const STORAGE_KEY = "price_alerts_v1";
 
@@ -150,7 +154,7 @@ return job;
 
 function queueAlertsCloud(fn){
 
-import("./alerts-cloud-sync.js?v=07f0feeb")
+import("./alerts-cloud-sync.js?v=1585c794")
 .then(m=>fn(m))
 .catch(err=>{
 console.warn("alerts cloud:", err);
@@ -158,18 +162,9 @@ console.warn("alerts cloud:", err);
 
 }
 
-export function normalizeAlertTf(tf){
-
-if(
-tf == null ||
-tf === ""
-){
-return "60";
-}
-
-return String(tf);
-
-}
+export {
+normalizeAlertTf
+} from "./alert-tf.js?v=feca5c55";
 
 export const ALERT_LINE_COLOR = "#facc15";
 
@@ -1454,7 +1449,7 @@ opts =
 ){
 
 const { isCloudLoggedIn } =
-await import("./cloud-sync.js?v=0b238f60");
+await import("./cloud-sync.js?v=7cba0aff");
 
 if(
 !isCloudLoggedIn()
@@ -1463,7 +1458,7 @@ return null;
 }
 
 const { getTelegramChatId } =
-await import("./alerts-cloud-sync.js?v=07f0feeb");
+await import("./alerts-cloud-sync.js?v=1585c794");
 
 if(
 await getTelegramChatId() == null
@@ -1551,12 +1546,12 @@ sym
 );
 
 const { ensureCloudReady } =
-await import("./auth-ui.js?v=016fd2ac");
+await import("./auth-ui.js?v=40c8d698");
 
 await ensureCloudReady();
 
 const m =
-await import("./alerts-cloud-sync.js?v=07f0feeb");
+await import("./alerts-cloud-sync.js?v=1585c794");
 
 const pushed =
 await m.pushOneAlertRow(
@@ -1648,14 +1643,14 @@ list.push(row);
 saveAlerts(list);
 
 const { ensureCloudReady } =
-await import("./auth-ui.js?v=016fd2ac");
+await import("./auth-ui.js?v=40c8d698");
 
 await ensureCloudReady();
 
 mergeRegistryFromChartDrawings();
 
 const m =
-await import("./alerts-cloud-sync.js?v=07f0feeb");
+await import("./alerts-cloud-sync.js?v=1585c794");
 
 const pushed =
 await m.pushOneAlertRow(
@@ -1793,7 +1788,7 @@ dispatchPriceAlertsChanged(
 sym
 );
 
-void import("./alerts-cloud-sync.js?v=07f0feeb").then(async m=>{
+void import("./alerts-cloud-sync.js?v=1585c794").then(async m=>{
 
 const ok =
 await m.flushAlertCloudPush(
@@ -1824,7 +1819,7 @@ pauseRegistryCloudSync(
 );
 });
 
-void import("./alert-monitor.js?v=fe659ba9").then(m=>{
+void import("./alert-monitor.js?v=66976b0a").then(m=>{
 m.armAlertQuietAfterDrag(
 sym,
 sid
@@ -2614,7 +2609,7 @@ sym
 );
 
 if(existing){
-void import("./alert-monitor.js?v=fe659ba9").then(m=>{
+void import("./alert-monitor.js?v=66976b0a").then(m=>{
 m.notifyAlertTriggered({
 symbol: sym,
 shapeId: sid,
@@ -2885,7 +2880,7 @@ dispatchPriceAlertsChanged(
 sym
 );
 
-void import("./alert-monitor.js?v=fe659ba9").then(m=>{
+void import("./alert-monitor.js?v=66976b0a").then(m=>{
 m.notifyAlertTriggered({
 symbol: sym,
 shapeId: sid,
@@ -2895,7 +2890,7 @@ source: existing?.source
 });
 });
 
-void import("./alerts-cloud-sync.js?v=07f0feeb").then(m=>{
+void import("./alerts-cloud-sync.js?v=1585c794").then(m=>{
 m.fireAlertCloudTrigger(
 sym,
 sid,
@@ -2989,7 +2984,7 @@ remaining
 );
 stripAlertFlagsNotInRegistry();
 
-void import("./alerts-cloud-sync.js?v=07f0feeb").then(m=>{
+void import("./alerts-cloud-sync.js?v=1585c794").then(m=>{
 m.runCloudOp(()=>
 m.removeAllAlertsEverywhere()
 ).then(ok=>{
@@ -3422,14 +3417,14 @@ export async function clearAllDrawings(){
 const {
 ensureDrawingsKvReady
 } =
-await import("./drawings-kv.js?v=fc0e52d7");
+await import("./drawings-kv.js?v=50d8da18");
 
 await ensureDrawingsKvReady();
 
 const {
 purgeExchangeLocalDrawingsStorage
 } =
-await import("./drawings-storage.js?v=c2e9af64");
+await import("./drawings-storage.js?v=3f961bf0");
 
 const symbols =
 purgeExchangeLocalDrawingsStorage(
@@ -3479,3 +3474,18 @@ n=>String(n).padStart(2, "0");
 return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${pad(d.getFullYear() % 100)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 
 }
+
+bindAlertsRegistryApi({
+markAlertCloudSynced,
+markAlertCloudId,
+stripAlertFlagsNotInRegistry,
+getActiveAlerts,
+countAlertsOnChart,
+saveAlertsFromCloudMerge,
+alertEntryKey,
+loadAllAlerts,
+isAlertDeleted,
+forgetAlertDeleted,
+applyRemoteAlertRemoved,
+mergeAlertHistoryFromCloudEvents
+});

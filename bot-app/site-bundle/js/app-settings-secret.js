@@ -4,23 +4,23 @@
 import {
 isSystemAdminUser,
 getSystemAdminEmails
-} from "./system-admin-access.js?v=34ddbb13";
+} from "./system-admin-access.js?v=5872d121";
 
 import {
 getEffectiveCloudUserEmail
-} from "./cloud-sync.js?v=0b238f60";
+} from "./cloud-sync.js?v=7cba0aff";
 
 import {
 bindSupabaseUsagePrefsForm
-} from "./system-admin-supabase-prefs.js?v=6f5f73ca";
+} from "./system-admin-supabase-prefs.js?v=0996909c";
 
 import {
 bindAlertsGarbagePurge
-} from "./system-admin-alerts-purge.js?v=3fb53a0d";
+} from "./system-admin-alerts-purge.js?v=ffd83476";
 
 import {
 bindWorkerReloadMsSettings
-} from "./system-admin-worker-reload-ms.js?v=fde7554b";
+} from "./system-admin-worker-reload-ms.js?v=00a5b443";
 
 export async function mountSecretSettingsPanel(
 host

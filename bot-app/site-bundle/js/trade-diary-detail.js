@@ -1,7 +1,7 @@
 import {
 destroyDiaryTradeChart,
 mountDiaryTradeChart
-} from "./trade-diary-chart.js?v=61e962e5";
+} from "./trade-diary-chart.js?v=8305a368";
 
 import {
 formatDiaryDuration,
@@ -12,12 +12,12 @@ sideToneClass
 import {
 escapeHtml,
 renderDetailShell
-} from "./trade-diary-detail-view.js?v=1";
+} from "./trade-diary-detail-view.js?v=c06e3d30";
 
 import {
 getLoadedTradeExchangeModules,
 loadTradeExchangeModules
-} from "./trade/module-router.js?v=49d6b8a9";
+} from "./trade/module-router.js?v=506651d0";
 
 function diaryMod() {
   return getLoadedTradeExchangeModules();

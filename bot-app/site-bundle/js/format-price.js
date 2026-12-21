@@ -5,4 +5,4 @@ export {
 formatPrice,
 formatPriceWithDecimals,
 priceDecimalPlaces
-} from "./chart/chart-options.js?v=ccf11c66";
+} from "./chart/chart-options.js?v=39a91135";

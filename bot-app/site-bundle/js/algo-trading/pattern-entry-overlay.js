@@ -3,7 +3,7 @@
  */
 import {
 detectPatternEntryEvents
-} from "./pattern-entry-logic.js?v=516b2a3a";
+} from "./pattern-entry-logic.js?v=7037b25d";
 
 import {
 clearAlgoEntryPositions,
@@ -181,7 +181,7 @@ n
 ? n
 : undefined;
 })(),
-/* TEMP_PULLBACK_BEFORE_ARM */
+/* PULLBACK_BEFORE_ARM */
 pullbackBeforeArm:
 !!host?.getPullbackBeforeArm?.(),
 pullbackBeforeArmPct:

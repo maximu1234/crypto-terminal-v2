@@ -3,4 +3,4 @@
  */
 export {
 mountAlgoBotStrategyUi
-} from "./bot-strategy-ui-mount.js?v=7c2e55f6";
+} from "./bot-strategy-ui-mount.js?v=6d1946c0";

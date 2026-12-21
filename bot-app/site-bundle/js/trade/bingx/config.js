@@ -62,10 +62,6 @@ const BINGX_TRADE = {
   emptyCredentialsHint: "Подключите BingX в шапке",
   rateLimitedMessage:
     "Превышен лимит запросов BingX. Подождите немного.",
-  /* Terminal markers: closed PnL already carries open/close + side. */
-  fetchClosedPnlTradeDetails: false,
-  closedPnlForceRefresh: true,
-  closedPnlEnrichOnFetch: true,
   positionMapKey,
   keysMatchSymbol
 };

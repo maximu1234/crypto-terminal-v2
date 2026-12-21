@@ -4,4 +4,4 @@
  */
 export {
 initDrawings
-} from "./drawings/init.js?v=076fcb1c";
+} from "./drawings/init.js?v=4f81e301";
