@@ -10,7 +10,7 @@ isCloudLoggedIn,
 isCloudLoggedInEffective,
 onCloudSyncChange,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=7cba0aff";
+} from "../cloud-sync.js?v=9d709c2a";
 
 import {
 getCachedAlertAuth,
@@ -33,6 +33,8 @@ isDrawingsUiPage
 
 
 const IS_YANDEX =
+typeof navigator !==
+"undefined" &&
 /YaBrowser|Yandex/i.test(
 navigator.userAgent ||
 ""

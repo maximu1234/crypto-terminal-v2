@@ -8,7 +8,7 @@ isCloudLoggedIn,
 isCloudLoggedInEffective,
 onCloudSyncChange,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=7cba0aff";
+} from "../cloud-sync.js?v=9d709c2a";
 
 import {
 clearAlertAuthCache,
@@ -34,12 +34,12 @@ isAlertsPullInBackoff,
 broadcastAlertsRegistrySync,
 setAlertsRealtimeChannel,
 setAlertsRealtimeUserId
-} from "./debug.js?v=fabcdbb5";
+} from "./debug.js?v=2a02cb7a";
 
 import {
 getAuthed,
 runCloudOp
-} from "./worker-client.js?v=e34f5c49";
+} from "./worker-client.js?v=4b00eec0";
 
 import {
 pullRegistryFromCloudNow,
@@ -47,26 +47,33 @@ pushUnsyncedAlerts,
 scheduleRegistryCloudSync,
 isRegistryCloudSyncPaused,
 syncAllLocalAlertsToCloud
-} from "./registry-sync.js?v=9acf9944";
+} from "./registry-sync.js?v=465eebe1";
 
 import {
 isAlertsCloudDisabled,
 syncAlertsCloudPauseToServer
-} from "../supabase-usage-prefs.js?v=e787c025";
+} from "../supabase-usage-prefs.js?v=f4f0c67b";
 
 import {
 isAlgoReducedCloudClient
 } from "../page-routes.js?v=1eaaaf64";
 
+const NAV_UA =
+typeof navigator !==
+"undefined"
+? navigator.userAgent ||
+""
+: "";
+
 const IS_IOS_SAFARI =
 /iP(hone|ad|od)/i.test(
-navigator.userAgent || ""
+NAV_UA
 ) &&
 /Safari/i.test(
-navigator.userAgent || ""
+NAV_UA
 ) &&
 !/CriOS|FxiOS|EdgiOS|YaBrowser|Yowser|OPiOS/i.test(
-navigator.userAgent || ""
+NAV_UA
 );
 
 let refreshAlertModeTimer =
@@ -220,7 +227,7 @@ immediate: true
 async n=>{
 
 const { stripAlertFlagsNotInRegistry } =
-await import("../alerts.js?v=3f923ae8");
+await import("../alerts.js?v=b39aaee0");
 
 stripAlertFlagsNotInRegistry({
 emitDrawingsEvents: false
@@ -258,7 +265,7 @@ oldRow
 ){
 
 const { applyRemoteAlertFired } =
-await import("../alerts.js?v=3f923ae8");
+await import("../alerts.js?v=b39aaee0");
 
 applyRemoteAlertFired(
 oldRow
@@ -300,7 +307,7 @@ row?.deleted_at &&
 row.symbol &&
 row.shape_id
 ){
-void import("../alerts.js?v=3f923ae8").then(
+void import("../alerts.js?v=b39aaee0").then(
 ({ applyRemoteAlertRemoved })=>{
 applyRemoteAlertRemoved(row);
 }
@@ -322,7 +329,7 @@ row?.symbol &&
 row?.shape_id &&
 triggered
 ){
-void import("../alerts.js?v=3f923ae8").then(
+void import("../alerts.js?v=b39aaee0").then(
 ({ applyRemoteAlertFired })=>{
 applyRemoteAlertFired(row);
 }
@@ -338,7 +345,7 @@ row.symbol &&
 row.shape_id
 ){
 
-void import("../alerts.js?v=3f923ae8").then(
+void import("../alerts.js?v=b39aaee0").then(
 ({ applyRemoteAlertUpsert })=>{
 
 if(
@@ -384,7 +391,7 @@ if(
 return;
 }
 
-void import("../alerts.js?v=3f923ae8").then(
+void import("../alerts.js?v=b39aaee0").then(
 ({ applyRemoteAlertFired })=>{
 applyRemoteAlertFired(
 row
@@ -963,7 +970,7 @@ isAlgoReducedCloudClient()
 /* История без reconcile Active — closed-app fires на странице Алго. */
 try{
 const { pullAlertHistoryFromCloud } =
-await import("./registry-sync.js?v=9acf9944");
+await import("./registry-sync.js?v=465eebe1");
 
 await pullAlertHistoryFromCloud({
 force: true
@@ -1027,7 +1034,7 @@ if(
 !isAlertsPage()
 ){
 const { mergeRegistryFromChartDrawings } =
-await import("../alerts.js?v=3f923ae8");
+await import("../alerts.js?v=b39aaee0");
 
 mergeRegistryFromChartDrawings({
 stripFlags: stripOpts
@@ -1040,7 +1047,7 @@ await pushUnsyncedAlerts();
  * сработавших в воркере (пока приложение было закрыто). */
 {
 const { pullAlertHistoryFromCloud } =
-await import("./registry-sync.js?v=9acf9944");
+await import("./registry-sync.js?v=465eebe1");
 
 await pullAlertHistoryFromCloud({
 force: !!opts.force
@@ -1052,7 +1059,7 @@ immediate: true
 });
 
 const { stripAlertFlagsNotInRegistry } =
-await import("../alerts.js?v=3f923ae8");
+await import("../alerts.js?v=b39aaee0");
 
 stripAlertFlagsNotInRegistry(
 stripOpts
@@ -1303,7 +1310,7 @@ void ensureCloudLoginResolved(8000)
 .then(async()=>{
 
 const { pullAlertHistoryFromCloud } =
-await import("./registry-sync.js?v=9acf9944");
+await import("./registry-sync.js?v=465eebe1");
 
 await pullAlertHistoryFromCloud();
 await pullRegistryFromCloudNow({

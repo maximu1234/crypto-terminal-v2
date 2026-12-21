@@ -9,13 +9,13 @@ isCloudApiUsable,
 isCloudAuthError,
 reportCloudAuthFailure,
 tryCloudAuthRecovery
-} from "./cloud-sync.js?v=7cba0aff";
+} from "./cloud-sync.js?v=9d709c2a";
 
 import {
 isFavoritesCloudDisabled,
 isFavoritesAutoCloudDisabled,
 isSupabaseRealtimeDisabled
-} from "./supabase-usage-prefs.js?v=e787c025";
+} from "./supabase-usage-prefs.js?v=f4f0c67b";
 
 import {
 getActiveExchangeId

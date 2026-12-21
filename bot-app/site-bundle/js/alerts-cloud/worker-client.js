@@ -5,7 +5,7 @@ SUPABASE_AUTH_STORAGE_KEY
 import {
 waitForCloudAuth,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=7cba0aff";
+} from "../cloud-sync.js?v=9d709c2a";
 
 import {
 getCachedAlertAuth,
@@ -23,11 +23,11 @@ import {
 alertsDebugLog,
 broadcastAlertsRegistrySync,
 lastSeenCloudAlerts
-} from "./debug.js?v=fabcdbb5";
+} from "./debug.js?v=2a02cb7a";
 
 import {
 isAlertsCloudDisabled
-} from "../supabase-usage-prefs.js?v=e787c025";
+} from "../supabase-usage-prefs.js?v=f4f0c67b";
 
 import {
 normalizeAlertTf
@@ -1053,7 +1053,7 @@ return false;
 }
 
 const { forgetAlertDeleted } =
-await import("../alerts.js?v=3f923ae8");
+await import("../alerts.js?v=b39aaee0");
 
 forgetAlertDeleted(
 sym,
@@ -2345,7 +2345,7 @@ null;
 
 if(cloudId){
 const { markAlertCloudId } =
-await import("../alerts.js?v=3f923ae8");
+await import("../alerts.js?v=b39aaee0");
 
 markAlertCloudId(
 symbol,

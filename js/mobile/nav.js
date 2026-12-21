@@ -4,7 +4,7 @@
  */
 import {
   mountMobileAccountButton
-} from "./account.js?v=f6f5f63b";
+} from "./account.js?v=19a0f848";
 
 export function mountMobileNav(active) {
   document.getElementById("mobile-bottom-nav")?.remove();
