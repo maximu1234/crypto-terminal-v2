@@ -141,7 +141,7 @@ path.join(root, "js/terminal.js"),
 );
 
 const ui = fs.readFileSync(
-path.join(root, "js/algo-trading/bot-strategy-ui.js"),
+path.join(root, "js/algo-trading/bot-strategy-ui-mount.js"),
 "utf8"
 );
 const html = fs.readFileSync(
@@ -257,7 +257,7 @@ test("algo RSI Flip column drives the chart RSI pane and lists OB before OS", ()
 
 test("RSI live bot is not stopped on Algo page mount", () => {
 const ui = fs.readFileSync(
-path.join(root, "js/algo-trading/bot-strategy-ui.js"),
+path.join(root, "js/algo-trading/bot-strategy-ui-mount.js"),
 "utf8"
 );
 const start = ui.indexOf("Live-бот живёт в main");

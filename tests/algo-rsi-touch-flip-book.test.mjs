@@ -256,7 +256,7 @@ test("live engine and LAN accept a full RSI book replace without restart", () =>
 
 test("RSI leverage change is stored even while the bot is stopped", () => {
   const ui = fs.readFileSync(
-    path.join(root, "js/algo-trading/bot-strategy-ui.js"),
+    path.join(root, "js/algo-trading/bot-strategy-ui-mount.js"),
     "utf8"
   );
   const id = '"algo-bot-rsi-flip-leverage"';
@@ -271,7 +271,7 @@ test("RSI leverage change is stored even while the bot is stopped", () => {
 
 test("changing live % gates share and reverts a rejected book apply", () => {
   const ui = fs.readFileSync(
-    path.join(root, "js/algo-trading/bot-strategy-ui.js"),
+    path.join(root, "js/algo-trading/bot-strategy-ui-mount.js"),
     "utf8"
   );
   const id = '"algo-bot-rsi-flip-balance-pct"';
@@ -301,7 +301,7 @@ test("RSI auto-fit period is 24h, 3d or 1w", () => {
   assert.equal(rsiTouchFlipAutoFitPeriodMs("1w"), 7 * 24 * 60 * 60 * 1000);
   assert.equal(rsiTouchFlipAutoFitPeriodMs(""), 0);
   const ui = fs.readFileSync(
-    path.join(root, "js/algo-trading/bot-strategy-ui.js"),
+    path.join(root, "js/algo-trading/bot-strategy-ui-mount.js"),
     "utf8"
   );
   const html = fs.readFileSync(path.join(root, "algo-trading.html"), "utf8");

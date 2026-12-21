@@ -117,7 +117,7 @@ test("session log server and viewer modules are wired", () => {
     );
   }
   const strategyUi = fs.readFileSync(
-    path.join(root, "js/algo-trading/bot-strategy-ui.js"),
+    path.join(root, "js/algo-trading/bot-strategy-ui-mount.js"),
     "utf8"
   );
   assert.ok(strategyUi.includes("mountRemoteSessionLogsEntry"));

@@ -13,7 +13,7 @@ completeAuthFromCallbackUrl,
 hasAuthCallbackInUrl,
 exportAuthSessionTransferString,
 importAuthSessionTransferString
-} from "./cloud-sync.js?v=c667a7cd";
+} from "./cloud-sync.js?v=38b284f5";
 
 import {
 isSupabaseConfigured
@@ -31,7 +31,7 @@ import {
 initAppSettingsWindow,
 refreshAppSettingsAdminNav,
 openAppSettingsWindow
-} from "./app-settings-window.js?v=58a19349";
+} from "./app-settings-window.js?v=9d8a1850";
 
 import {
 ensureHeaderSettingsShell
@@ -41,6 +41,14 @@ import {
 openChromeSurface,
 closeChromeSurface
 } from "./chrome-motion.js?v=bb1d8933";
+
+import {
+ensureCloudReady
+} from "./cloud-ready.js?v=edeefeed";
+
+export {
+ensureCloudReady
+};
 
 let cloudEnvConfigured = false;
 let cloudSdkError = "";
@@ -902,26 +910,6 @@ refreshSettingsAuthUi();
 if(
 isAlgoBotShell()
 ){
-void import(
-"./algo-trading/bot-session-log-server-ui.js?v=e146e7e9"
-).then(
-mod=>{
-mod.mountSessionLogServerSettings(
-dropdown.querySelector(
-"#algo-session-log-server-mount"
-) ||
-wrap.querySelector(
-"#algo-session-log-server-mount"
-) ||
-document.getElementById(
-"algo-session-log-server-mount"
-)
-);
-}
-).catch(
-()=>{}
-);
-
 portalDropdownToBody(
 dropdown,
 wrap
@@ -1764,7 +1752,7 @@ const {
 getTelegramChatId
 } =
 await import(
-"./alerts-cloud/telegram-id.js?v=49898b63"
+"./alerts-cloud/telegram-id.js?v=31918cbe"
 );
 const chatId =
 await getTelegramChatId();
@@ -1961,7 +1949,6 @@ return refreshAll;
 }
 
 let refreshAuthUi = ()=>{};
-let initPromise = null;
 let authUiMounted = false;
 
 async function initAuthUiInternal(){
@@ -2035,35 +2022,9 @@ await refreshAppSettingsAdminNav();
 
 }
 
-export function ensureCloudReady(){
+export async function startAuthUiInit(){
 
-if(!initPromise){
-initPromise = Promise.race([
-initAuthUiInternal(),
-new Promise(resolve=>{
-setTimeout(
-()=>{
-
-if(
-!isCloudLoggedIn() &&
-!readAlertTokenSync()?.user
-){
-console.warn(
-"[Multichart] cloud init timeout — страница продолжит без ожидания"
-);
-}else{
-/* cloud sync continues in background */
-}
-
-resolve();
-},
-8000
-);
-})
-]);
-}
-
-return initPromise;
+return initAuthUiInternal();
 
 }
 

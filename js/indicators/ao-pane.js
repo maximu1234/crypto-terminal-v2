@@ -8,7 +8,7 @@ linkPairedChartTimeScales,
 appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars
-} from "../chart-import.js?v=eb08df3c";
+} from "../chart-import.js?v=7dc02ddf";
 
 import {
 calculateAwesomeOscillator,
@@ -31,7 +31,7 @@ isCoinsPaneHeightDrag
 
 import {
 syncPaneViewportAfterData
-} from "./indicator-pane-viewport.js?v=cd6a5758";
+} from "./indicator-pane-viewport.js?v=bbc5447c";
 
 export const AO_PANE_ID =
 "ao";

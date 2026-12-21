@@ -65,7 +65,7 @@ void stopPatternOptimizeJob();
 }
 
 void import(
-"./bot-alert-bridge.js?v=ad2ae964"
+"./bot-alert-bridge.js?v=c8ebeec8"
 ).then(
 m=>
 m.mountAlgoBotAlertBridge?.()
@@ -98,7 +98,7 @@ err
 }
 ),
 import(
-"./bot-alert-bridge.js?v=ad2ae964"
+"./bot-alert-bridge.js?v=c8ebeec8"
 ).then(
 m=>
 m.unmountAlgoBotAlertBridge?.()

@@ -10,7 +10,7 @@ isKnownExchangeId
 
 import {
 cssUrl
-} from "./asset-manifest.js?v=e1305c2b";
+} from "./asset-manifest.js?v=61fc2200";
 
 import {
 ALERT_DEEP_LINK_EXCHANGE_PARAM,

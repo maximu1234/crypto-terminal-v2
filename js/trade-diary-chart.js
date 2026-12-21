@@ -31,7 +31,7 @@ diaryChartTfLabel,
 DIARY_CHART_TFS,
 linearSymbol,
 loadCandlesAroundTrade
-} from "./trade-diary-chart-data.js?v=490cd216";
+} from "./trade-diary-chart-data.js?v=d0e3c27d";
 
 export {
 DEFAULT_DIARY_CHART_TF,

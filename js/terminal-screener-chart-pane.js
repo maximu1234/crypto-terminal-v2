@@ -19,11 +19,11 @@ appendFutureWhitespaceBars,
 computeChartFutureMarginBars,
 coinsTfVisibleBars,
 linkChartsCrosshair
-} from "./chart-import.js?v=eb08df3c";
+} from "./chart-import.js?v=7dc02ddf";
 
 import {
 readCoinsPrefs
-} from "./terminal/terminal-prefs.js?v=f27c37b4";
+} from "./terminal/terminal-prefs.js?v=cd81b476";
 
 import {
 stripTerminalSymbol
@@ -67,11 +67,11 @@ alignCandlesToTradePrice
 
 import {
 mountWidgetDomCrosshair
-} from "./chart-widget-host.js?v=8fe12dea";
+} from "./chart-widget-host.js?v=0915fcbd";
 
 import {
 createCellLowerPanes
-} from "./terminal-cell-lower-panes.js?v=26b1f0e3";
+} from "./terminal-cell-lower-panes.js?v=58175b3f";
 
 function buildBodyHtml(
 showRsi

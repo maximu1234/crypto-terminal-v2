@@ -9,14 +9,14 @@ import {
 createVolumeChart,
 linkPairedChartTimeScales,
 syncLinkedChartTimescales
-} from "./chart-import.js?v=eb08df3c";
+} from "./chart-import.js?v=7dc02ddf";
 
 import {
 createScreenerAoChart,
 createScreenerMacdChart,
 setScreenerAoData,
 setScreenerMacdData
-} from "./screener-widget-oscillator.js?v=d93ce1d4";
+} from "./screener-widget-oscillator.js?v=b2613957";
 
 const VOLUME_SCALE_ID =
 "volume-overlay";

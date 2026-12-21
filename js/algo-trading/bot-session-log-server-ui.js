@@ -9,7 +9,7 @@ import {
 applyPersistedAuthSessionNow,
 clearCloudAuthProblem,
 importAuthSessionTransferString
-} from "../cloud-sync.js?v=c667a7cd";
+} from "../cloud-sync.js?v=38b284f5";
 import {
 forceRestoreDesktopAuthSession
 } from "../auth-storage.js?v=67aa0041";
@@ -451,5 +451,65 @@ statusEl,
 );
 
 void refresh();
+
+}
+
+let sessionLogSettingsBooted =
+false;
+
+export function bootSessionLogServerSettings(){
+
+if(
+sessionLogSettingsBooted ||
+typeof document ===
+"undefined" ||
+!isAlgoBotLiteShell()
+){
+return;
+}
+
+sessionLogSettingsBooted =
+true;
+
+const mountNow =
+()=>{
+mountSessionLogServerSettings(
+document.getElementById(
+"algo-session-log-server-mount"
+)
+);
+};
+
+document.addEventListener(
+"click",
+event=>{
+const btn =
+event.target?.closest?.(
+"#header-settings-btn"
+);
+if(
+btn
+){
+mountNow();
+}
+},
+true
+);
+
+if(
+document.readyState ===
+"loading"
+){
+document.addEventListener(
+"DOMContentLoaded",
+mountNow,
+{
+once:
+true
+}
+);
+}else{
+mountNow();
+}
 
 }

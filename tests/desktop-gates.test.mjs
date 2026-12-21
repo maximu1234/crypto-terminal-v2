@@ -238,7 +238,7 @@ test("terminal Early T3 list and script status require desktop shell", () => {
   assert.match(earlyT3, /cryptoTerminalDesktop\?\.isDesktop/);
   assert.match(earlyT3, /isAlgoTradingNavEnabled/);
   assert.match(coins, /algo-trading\/terminal-early-t3-list\.js/);
-  assert.match(source, /syncTerminalAlgoEarlyT3ListMoved/);
+  assert.match(source, /syncTerminalAlgoEarlyT3List/);
   assert.doesNotMatch(source, /from\s+"\.\/script-terminal-status/);
   assert.match(source, /import\(\s*\n"\.\/script-terminal-status\.js/);
 });

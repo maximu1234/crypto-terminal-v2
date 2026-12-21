@@ -10,7 +10,7 @@ alignRsiWithCandleTimes
 import {
 updateRsiBandLayout,
 updateRsiLevelLinesLayout
-} from "../chart-import.js?v=eb08df3c";
+} from "../chart-import.js?v=7dc02ddf";
 
 export function syncRsiHudPeriod(
 el,

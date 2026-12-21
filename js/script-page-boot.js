@@ -7,7 +7,7 @@ waitForSiteCssReady
 
 import {
 jsImport
-} from "./asset-manifest.js?v=e1305c2b";
+} from "./asset-manifest.js?v=61fc2200";
 
 import {
 isScriptNavEnabled

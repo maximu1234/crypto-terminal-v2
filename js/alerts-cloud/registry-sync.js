@@ -1,7 +1,26 @@
 import {
+ensureCloudReady
+} from "../cloud-ready.js?v=edeefeed";
+
+import {
+markAlertCloudSynced,
+markAlertCloudId,
+stripAlertFlagsNotInRegistry,
+getActiveAlerts,
+countAlertsOnChart,
+saveAlertsFromCloudMerge,
+alertEntryKey,
+loadAllAlerts,
+isAlertDeleted,
+forgetAlertDeleted,
+applyRemoteAlertRemoved,
+mergeAlertHistoryFromCloudEvents
+} from "./registry-api.js?v=350b649b";
+
+import {
 isCloudLoggedInEffective,
 ensureCloudLoginResolved
-} from "../cloud-sync.js?v=c667a7cd";
+} from "../cloud-sync.js?v=38b284f5";
 
 import {
 resolveAlertAuthFast,
@@ -30,7 +49,7 @@ markAlertsPullSuccess,
 warnAlertsPullThrottled,
 isAlertsPullInBackoff,
 broadcastAlertsRegistrySync
-} from "./debug.js?v=c72cd658";
+} from "./debug.js?v=dee533c2";
 
 import {
 runCloudOp,
@@ -46,11 +65,11 @@ clearAllAlertsFromCloud,
 fetchWithTimeout,
 softDeleteAlertViaRest,
 hintWorkerReloadAlerts
-} from "./worker-client.js?v=cd210745";
+} from "./worker-client.js?v=df446388";
 
 import {
 isAlertsCloudDisabled
-} from "../supabase-usage-prefs.js?v=b3772aac";
+} from "../supabase-usage-prefs.js?v=b3e12fad";
 
 function resolveAlertExchangeId(
 entry
@@ -129,9 +148,6 @@ symbol,
 shapeId,
 cloudId
 ){
-
-const { markAlertCloudSynced, markAlertCloudId } =
-await import("../alerts.js?v=045fade8");
 
 const ok =
 await verifyAlertActiveInCloud(
@@ -397,9 +413,6 @@ null;
 }
 
 if(cloudId){
-const { markAlertCloudId } =
-await import("../alerts.js?v=045fade8");
-
 markAlertCloudId(
 symbol,
 shapeId,
@@ -621,9 +634,6 @@ clearTimeout(registrySyncTimer);
 registrySyncTimer = null;
 }
 
-const { stripAlertFlagsNotInRegistry } =
-await import("../alerts.js?v=045fade8");
-
 const ok =
 await clearAllAlertsFromCloud();
 
@@ -656,9 +666,6 @@ const ctx = await getAuthed();
 if(!ctx){
 return 0;
 }
-
-const { getActiveAlerts } =
-await import("../alerts.js?v=045fade8");
 
 const localKeys =
 new Set(
@@ -757,9 +764,6 @@ row
 return false;
 }
 
-const { ensureCloudReady } =
-await import("../auth-ui.js?v=3bb2163d");
-
 await ensureCloudReady();
 
 let auth =
@@ -788,9 +792,6 @@ attempt++
 
 if(await pushAlertViaWorker(row)){
 
-const { markAlertCloudSynced } =
-await import("../alerts.js?v=045fade8");
-
 /* Worker пишет service role — не ждём SELECT по JWT пользователя */
 markAlertCloudSynced(
 row.symbol,
@@ -818,9 +819,6 @@ row,
 ctx
 )
 ){
-
-const { markAlertCloudSynced } =
-await import("../alerts.js?v=045fade8");
 
 if(
 await markRowSyncedAfterVerify(
@@ -914,9 +912,6 @@ isRegistryCloudSyncPaused()
 return 0;
 }
 
-const { getActiveAlerts, countAlertsOnChart } =
-await import("../alerts.js?v=045fade8");
-
 const onChart =
 countAlertsOnChart();
 
@@ -989,9 +984,6 @@ return ok;
 
 async function syncAllLocalAlertsToCloudImpl(){
 
-const { ensureCloudReady } =
-await import("../auth-ui.js?v=3bb2163d");
-
 await ensureCloudReady();
 
 const ctx =
@@ -1003,9 +995,6 @@ console.warn(
 );
 return 0;
 }
-
-const { getActiveAlerts } =
-await import("../alerts.js?v=045fade8");
 
 const list =
 getActiveAlerts();
@@ -1443,16 +1432,6 @@ result.data;
 
 }
 
-const {
-saveAlertsFromCloudMerge,
-alertEntryKey,
-loadAllAlerts,
-normalizeAlertTf,
-isAlertDeleted,
-forgetAlertDeleted
-} =
-await import("../alerts.js?v=045fade8");
-
 const cloudByKey =
 new Map();
 const removedRows =
@@ -1567,9 +1546,6 @@ tf: row.tf || "60"
 }
 
 if(removedRows.length){
-
-const { applyRemoteAlertRemoved } =
-await import("../alerts.js?v=045fade8");
 
 for(const row of removedRows){
 
@@ -2095,11 +2071,6 @@ return 0;
 }
 
 const {
-mergeAlertHistoryFromCloudEvents
-} =
-await import("../alerts.js?v=045fade8");
-
-const {
 getActiveExchangeId
 } =
 await import("../market-api.js?v=a6e17a78");
@@ -2143,9 +2114,6 @@ return runCloudOp(async()=>{
 
 const n =
 await reconcileLocalRegistryWithCloud();
-
-const { stripAlertFlagsNotInRegistry } =
-await import("../alerts.js?v=045fade8");
 
 stripAlertFlagsNotInRegistry(
 isAlertsPage()
@@ -2195,7 +2163,7 @@ return 0;
 
 try{
 const { ensureCloudLoginResolved } =
-await import("../cloud-sync.js?v=c667a7cd");
+await import("../cloud-sync.js?v=38b284f5");
 
 await ensureCloudLoginResolved(
 8000
@@ -2221,9 +2189,6 @@ err?.message || err
 );
 return 0;
 }
-
-const { stripAlertFlagsNotInRegistry } =
-await import("../alerts.js?v=045fade8");
 
 stripAlertFlagsNotInRegistry(
 isAlertsPage()

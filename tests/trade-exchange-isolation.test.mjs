@@ -42,6 +42,9 @@ test("renderer exchange modules do not import each other", () => {
 test("main-process exchange adapters do not import each other", () => {
   for (const file of [
     "desktop/trading/bybit-rest.cjs",
+    "desktop/trading/bybit-rest-http.cjs",
+    "desktop/trading/bybit-rest-history.cjs",
+    "desktop/trading/bybit-rest-symbol.cjs",
     "desktop/trading/bybit-private-ws.cjs",
     "desktop/trading/bybit-public-ws.cjs",
     "desktop/trading/bybit-trading-stream.cjs"
@@ -116,6 +119,8 @@ test("BingX request scheduler stays BingX-only", () => {
 
   for (const file of [
     "desktop/trading/bybit-rest.cjs",
+    "desktop/trading/bybit-rest-http.cjs",
+    "desktop/trading/bybit-rest-history.cjs",
     "desktop/trading/bybit-trading-stream.cjs",
     "desktop/trading/bybit-private-ws.cjs",
     "desktop/trading/bybit-public-ws.cjs"

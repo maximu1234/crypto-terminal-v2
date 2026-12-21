@@ -3,27 +3,27 @@
  */
 import {
 getActiveTradeVolumeUsdt
-} from "./trade-volume-presets.js?v=65a5eb60";
+} from "./trade-volume-presets.js?v=2dd6e97c";
 
 import {
 formatPrice
-} from "./chart-import.js?v=eb08df3c";
+} from "./chart-import.js?v=7dc02ddf";
 
 import {
 createPriceAlert
-} from "./alerts.js?v=045fade8";
+} from "./alerts.js?v=685029a0";
 
 import {
 isCloudLoggedInEffective
-} from "./cloud-sync.js?v=c667a7cd";
+} from "./cloud-sync.js?v=38b284f5";
 
 import {
 getTelegramChatId
-} from "./alerts-cloud-sync.js?v=14a6f57a";
+} from "./alerts-cloud-sync.js?v=b750c964";
 
 import {
 getActiveTradeConfig
-} from "./trade/module-router.js?v=612b3731";
+} from "./trade/module-router.js?v=a7c3ab57";
 
 import {
 computePlusMenuPosition

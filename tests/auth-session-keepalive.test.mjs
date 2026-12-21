@@ -31,10 +31,10 @@ test("auth refresh block does not strip refresh_token unless fatal", () => {
 });
 
 test("cloud-sync refreshes near expiry and keeps Multichart keepalive", () => {
-  const src = fs.readFileSync(
-    path.join(root, "js/cloud-sync.js"),
-    "utf8"
-  );
+  const src = [
+    fs.readFileSync(path.join(root, "js/cloud-sync.js"), "utf8"),
+    fs.readFileSync(path.join(root, "js/cloud-sync-auth-problem.js"), "utf8")
+  ].join("\n");
   assert.ok(src.includes("isAccessTokenNearExpiry"));
   assert.ok(src.includes("Standalone Algo Bot lite only"));
   assert.ok(
@@ -103,17 +103,23 @@ test("noteAuthRefreshHttpStatus never clears refresh_token", () => {
 });
 
 test("cloud-sync circuit-breaks auth refresh and surfaces problem UI", () => {
-  const src = fs.readFileSync(
-    path.join(root, "js/cloud-sync.js"),
-    "utf8"
-  );
+  const src = [
+    fs.readFileSync(path.join(root, "js/cloud-sync.js"), "utf8"),
+    fs.readFileSync(path.join(root, "js/cloud-sync-auth-problem.js"), "utf8")
+  ].join("\n");
   assert.ok(src.includes("classifyAndBlockAuthRefreshFailure"));
   assert.ok(src.includes("mountCloudAuthProblemBanner"));
   assert.ok(src.includes("bindAlgoBotLiteAuthWatch"));
   assert.ok(src.includes("rateLimited"));
   assert.ok(src.includes("cloud-auth-problem-banner"));
   assert.ok(src.includes("isLocalAuthRefreshBlockError"));
-  assert.ok(src.includes("maybeAutoPushSessionToLanBot"));
+  assert.ok(src.includes("multichart-auth-session-refreshed"));
+  assert.equal(src.includes("algo-trading/"), false);
+  const pushSrc = fs.readFileSync(
+    path.join(root, "js/algo-trading/lan-session-push.js"),
+    "utf8"
+  );
+  assert.ok(pushSrc.includes("maybeAutoPushSessionToLanBot"));
   assert.ok(
     src.includes("Intentionally no refreshSessionDirect") ||
       src.includes("Bot does NOT refresh JWT"),
@@ -173,10 +179,10 @@ test("supabase-client skips Auth client on Algo Bot lite", () => {
 });
 
 test("cloud-auth problem banner is Algo Bot lite only", () => {
-  const src = fs.readFileSync(
-    path.join(root, "js/cloud-sync.js"),
-    "utf8"
-  );
+  const src = [
+    fs.readFileSync(path.join(root, "js/cloud-sync.js"), "utf8"),
+    fs.readFileSync(path.join(root, "js/cloud-sync-auth-problem.js"), "utf8")
+  ].join("\n");
   const start = src.indexOf("export function mountCloudAuthProblemBanner(");
   const body = src.slice(start, start + 700);
   assert.ok(body.includes("isAlgoBotLiteShell"));

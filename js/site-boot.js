@@ -2,11 +2,11 @@ import "./appearance-theme.js?v=ac275520";
 
 import {
 initAlertMonitor
-} from "./alert-monitor.js?v=1e15a1d2";
+} from "./alert-monitor.js?v=d1429833";
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=3bb2163d";
+} from "./auth-ui.js?v=b5e28a86";
 
 import {
 isAlertsPage
@@ -22,18 +22,18 @@ isScriptPage
 import {
 initAlertsCloudSync,
 scheduleRegistryCloudSync
-} from "./alerts-cloud-sync.js?v=14a6f57a";
+} from "./alerts-cloud-sync.js?v=b750c964";
 
 import {
 stripAlertFlagsNotInRegistry
-} from "./alerts.js?v=045fade8";
+} from "./alerts.js?v=685029a0";
 
 import {
 isCloudLoggedIn,
 isCloudLoggedInEffective,
 isCloudSyncEnabled,
 onCloudSyncChange
-} from "./cloud-sync.js?v=c667a7cd";
+} from "./cloud-sync.js?v=38b284f5";
 
 import {
 isSupabaseConfigured
@@ -189,6 +189,54 @@ err
 
 }
 
+function bootAlgoLanSessionPush(){
+
+if(
+!window.cryptoTerminalDesktop?.isDesktop
+){
+return;
+}
+
+void import(
+"./algo-trading/lan-session-push.js?v=6ee9f05d"
+).then(
+m=>
+m.bootLanSessionPushListener?.()
+).catch(
+err=>{
+console.warn(
+"[site-boot] algo lan session push:",
+err
+);
+}
+);
+
+}
+
+function bootAlgoSessionLogSettings(){
+
+if(
+!isAlgoBotLiteShell()
+){
+return;
+}
+
+void import(
+"./algo-trading/bot-session-log-server-ui.js?v=a982b4b8"
+).then(
+m=>
+m.bootSessionLogServerSettings?.()
+).catch(
+err=>{
+console.warn(
+"[site-boot] algo session log settings:",
+err
+);
+}
+);
+
+}
+
 function bootAlgoDesktopBackgroundJobs(){
 
 if(
@@ -204,7 +252,7 @@ return;
 }
 
 void import(
-"./algo-trading/desktop-site-boot.js?v=d47fc0c3"
+"./algo-trading/desktop-site-boot.js?v=d06e49b1"
 ).then(
 m=>
 m.bootAlgoDesktopBackgroundJobs?.()
@@ -228,7 +276,7 @@ return Promise.resolve();
 }
 
 return import(
-"./algo-trading/desktop-site-boot.js?v=d47fc0c3"
+"./algo-trading/desktop-site-boot.js?v=d06e49b1"
 ).then(
 m=>
 m.stopAlgoDesktopBackgroundJobs?.()
@@ -325,6 +373,8 @@ feature
 
 bootScriptScanBackground();
 bootAlgoDesktopBackgroundJobs();
+bootAlgoLanSessionPush();
+bootAlgoSessionLogSettings();
 resumeStatsBackground();
 
 if(
@@ -566,7 +616,7 @@ isAlgoReducedCloudClient();
 if(
 !algoCloudLite
 ){
-import("./favorites-cloud-sync.js?v=c1f74cd8").then(
+import("./favorites-cloud-sync.js?v=621bb1ce").then(
 ({ initFavoritesCloudSync })=>{
 initFavoritesCloudSync();
 }

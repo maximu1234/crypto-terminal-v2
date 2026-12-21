@@ -1,7 +1,6 @@
 import {
 CHART_SCALE_TEXT_COLOR,
 CHART_SCALE_FONT_FAMILY,
-CHART_TIME_SCALE_HEIGHT,
 effectiveChartPriceScaleWidth,
 effectiveChartScaleFontSize,
 mainChartCrosshairOptions,
@@ -39,6 +38,10 @@ attachChartWheelDeadband
 import {
 createCanvasLwChart
 } from "./canvas-lw-host.js?v=e3002ee7";
+
+import {
+isClientOnChartPriceScale
+} from "./chart-plot-metrics.js?v=f31520f2";
 
 /* time-axis: stable ticks + crisp labels (timefix4) */
 
@@ -1334,148 +1337,10 @@ syncTabletFinePointerClass();
 
 }
 
-function readChartScaleStripWidthPx(
-chartEl
-){
-
-const wrap =
-chartEl?.closest?.(
-"#chart-wrap"
-);
-
-if(
-wrap
-){
-
-const raw =
-getComputedStyle(
-wrap
-).getPropertyValue(
-"--chart-scale-width"
-);
-
-const n =
-parseFloat(
-raw
-);
-
-if(
-Number.isFinite(
-n
-) &&
-n >
-0
-){
-return n;
-}
-
-}
-
-return effectiveChartPriceScaleWidth();
-
-}
-
-export function chartPlotMetrics(
-chartEl,
-chart
-){
-
-const chartR =
-chartEl.getBoundingClientRect();
-
-let scaleW =
-readChartScaleStripWidthPx(
-chartEl
-);
-
-try{
-scaleW =
-chart?.priceScale?.(
-"right"
-)?.width?.() ||
-scaleW;
-}catch{
-/* ignore */
-}
-
-scaleW =
-Math.max(
-40,
-Math.min(
-Math.round(
-scaleW
-),
-Math.round(
-chartR.width * 0.35
-)
-)
-);
-
-const plotW =
-Math.max(
-0,
-chartR.width - scaleW
-);
-
-return {
-chartR,
-scaleW,
-plotW
-};
-
-}
-
-/** Курсор над правой ценовой шкалой (не нижняя ось времени). */
-export function isClientOnChartPriceScale(
-chartEl,
-chart,
-clientX,
-clientY
-){
-
-if(
-!chartEl ||
-clientX ==
-null ||
-clientY ==
-null
-){
-return false;
-}
-
-const {
-chartR,
-scaleW
-} =
-chartPlotMetrics(
-chartEl,
-chart
-);
-
-const scaleVisible =
-chart?.timeScale?.().options?.().visible;
-const timeH =
-scaleVisible === false
-? 0
-: readChartTimeScaleHeightPx(
-chartEl
-);
-
-if(
-clientY <
-chartR.top ||
-clientY >
-chartR.bottom - timeH
-){
-return false;
-}
-
-return clientX >=
-chartR.right - scaleW - 0.5 &&
-clientX <=
-chartR.right + 0.5;
-
-}
+export {
+chartPlotMetrics,
+isClientOnChartPriceScale
+} from "./chart-plot-metrics.js?v=f31520f2";
 
 export function isTabletEventOnPriceScale(
 chartEl,
@@ -1508,47 +1373,6 @@ chart,
 x,
 y
 );
-
-}
-
-function readChartTimeScaleHeightPx(
-chartEl
-){
-
-const wrap =
-chartEl?.closest?.(
-"#chart-wrap"
-);
-
-if(
-wrap
-){
-
-const raw =
-getComputedStyle(
-wrap
-).getPropertyValue(
-"--chart-time-scale-height"
-);
-
-const n =
-parseFloat(
-raw
-);
-
-if(
-Number.isFinite(
-n
-) &&
-n >=
-0
-){
-return n;
-}
-
-}
-
-return CHART_TIME_SCALE_HEIGHT;
 
 }
 
@@ -1760,7 +1584,7 @@ lineEl.classList.remove(
 export {
 linkChartsCrosshair,
 mountWidgetStackCrosshair
-} from "./chart-crosshair-link.js?v=a977a26c";
+} from "./chart-crosshair-link.js?v=1af61f9b";
 
 
 

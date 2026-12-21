@@ -254,16 +254,16 @@ createIndicatorSettingsDialog
 await Promise.all(
 [
 import(
-"./indicators/rsi-pane.js?v=2cd74ab2"
+"./indicators/rsi-pane.js?v=f56fc0a4"
 ),
 import(
 "./indicators/volume-pane.js?v=373ca7d3"
 ),
 import(
-"./indicators/ao-pane.js?v=3c4f564b"
+"./indicators/ao-pane.js?v=cd1f3380"
 ),
 import(
-"./indicators/macd-pane.js?v=5ed31ce9"
+"./indicators/macd-pane.js?v=561930f7"
 ),
 import(
 "./indicators/moving-average.js?v=20ab4a92"
