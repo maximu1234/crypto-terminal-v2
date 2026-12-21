@@ -7,7 +7,7 @@ export {
   diaryLoadPeriod,
   diaryCollectCachedTrades,
   diaryAfterListPaint
-} from "./list.js?v=ffbd7f43";
+} from "./list.js?v=88564b99";
 
 export {
   diaryBuildDetailRequest,

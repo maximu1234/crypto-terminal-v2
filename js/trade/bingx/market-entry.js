@@ -6,7 +6,7 @@ getCachedPosition,
 listCachedPositionsForSymbol,
 removeTradePositionFromCache,
 upsertTradePositionInCache
-} from "./positions-cache.js?v=3657a75e";
+} from "./positions-cache.js?v=35e2c8d2";
 
 import {
 getActiveTradeVolumeUsdt
@@ -17,7 +17,7 @@ applyAutoStopsAfterEntry,
 calcStopPriceFromUsd,
 getAutoStopSettings,
 markAutoStopsHandled
-} from "./auto-stops.js?v=6cae43e5";
+} from "./auto-stops.js?v=30c8a41d";
 
 import {
 peekDrawingStopsPendingForSide,
@@ -35,11 +35,11 @@ isDominanceSymbol
 
 import {
 getTradeConfig
-} from "./config.js?v=ddb85880";
+} from "./config.js?v=ad19dcdb";
 
 import {
 mountTradeChartMarkersToggle
-} from "./chart-execution-markers.js?v=a1a417b2";
+} from "./chart-execution-markers.js?v=65e090cc";
 
 const REFRESH_MS =
 1500;

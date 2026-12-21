@@ -41,9 +41,6 @@ const BYBIT_TRADE = {
   emptyCredentialsHint: "Подключите Bybit в шапке",
   rateLimitedMessage:
     "Превышен лимит запросов Bybit. Подождите немного.",
-  fetchClosedPnlTradeDetails: true,
-  closedPnlForceRefresh: false,
-  closedPnlEnrichOnFetch: false,
   positionMapKey,
   keysMatchSymbol
 };

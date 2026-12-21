@@ -39,16 +39,8 @@ renderScreenerPagination
 } from "./screener-pagination.js?v=6470ffba";
 
 import {
-createScreenerChart,
-createRSIChart,
-applyChartPriceFormat,
-applyScreenerZoom,
-restoreScreenerViewport,
 updateRsiBandLayout,
-updateRsiLevelLinesLayout,
-linkPairedChartTimeScales,
-SCREENER_VISIBLE_BARS,
-SCREENER_MAX_BARS
+updateRsiLevelLinesLayout
 } from "./chart-import.js?v=783a3d94";
 
 import {
@@ -104,7 +96,7 @@ FAVORITES_BY_EXCHANGE_KEY
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=ea7e90b1";
+} from "./auth-ui.js?v=51eee506";
 
 import {
 ensureSettled,
@@ -114,7 +106,7 @@ withTimeout
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=84fd61b9";
+} from "./cloud-sync.js?v=6725b6a2";
 
 import {
 attachSymbolAutocomplete,
@@ -1449,7 +1441,7 @@ applyScreenerGridAxis,
 screenerGridAxisPx,
 observeWidgetKlineVisibility,
 updateWidgetMeta
-} from "./screener-widgets.js?v=7b36a10c";
+} from "./screener-widgets.js?v=913484ac";
 
 import {
 startMarketDensitySnapshot

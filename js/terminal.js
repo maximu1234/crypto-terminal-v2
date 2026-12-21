@@ -44,7 +44,7 @@ openChromeSurface
 
 import {
 resolveUrlExchangeDeepLink
-} from "./alert-deep-link-exchange.js?v=47db976f";
+} from "./alert-deep-link-exchange.js?v=44b4c8cf";
 
 import {
 defaultRsiPaneSettings,
@@ -70,18 +70,18 @@ seedWatchlistTfOnBlueFlag
 
 import {
 ensureCloudReady
-} from "./auth-ui.js?v=ea7e90b1";
+} from "./auth-ui.js?v=51eee506";
 
 import {
 getActiveAlerts,
 isMacdAlert,
 isRsiAlert
-} from "./alerts.js?v=be285b2c";
+} from "./alerts.js?v=327c35c6";
 
 import {
 persistFavoritesToCloud,
 onFavoritesRemoteUpdate
-} from "./cloud-sync.js?v=84fd61b9";
+} from "./cloud-sync.js?v=6725b6a2";
 
 import {
 createCandlestickChart,
@@ -136,7 +136,7 @@ import {
 syncBackgroundAlertStreams,
 onMacdSeriesUpdate,
 onRsiSeriesUpdate
-} from "./alert-monitor.js?v=70bafceb";
+} from "./alert-monitor.js?v=31707a99";
 
 import {
 createSharedDrawUndoStack
@@ -208,7 +208,7 @@ mountCoinsScaleInvertMenu
 
 import {
 mountTerminalDrawChrome
-} from "./terminal/terminal-draw-chrome.js?v=50ab7ec6";
+} from "./terminal/terminal-draw-chrome.js?v=2b9b87d1";
 
 
 
@@ -219,7 +219,7 @@ stopTickerStream
 import {
 mountCoinsListRefreshControls,
 applyCoinsListRefreshInterval
-} from "./terminal-list-refresh.js?v=97a92fe0";
+} from "./terminal-list-refresh.js?v=c2df23eb";
 
 import {
 readCoinsPrefs,
@@ -233,7 +233,7 @@ applyCoinsPrefs,
 applySortForCurrentMarket,
 readUrlParams,
 readLastViewForExchange
-} from "./terminal/terminal-prefs.js?v=b5a88004";
+} from "./terminal/terminal-prefs.js?v=0bf44eca";
 
 import {
 mountDesktopOpenChartHandler
@@ -255,7 +255,7 @@ setCoinsTableHooks,
 syncCoinListFreezeFromFlagMenus,
 getExtraCoinMarkets,
 isExtraCoinMarket
-} from "./terminal/terminal-table.js?v=c87c062f";
+} from "./terminal/terminal-table.js?v=329886ec";
 
 import {
 createCoinsChartSwitchVeil
@@ -286,7 +286,7 @@ import {
 initTerminalMultiChart,
 syncPrimaryTfToLayout,
 isTerminalMultiChartLayout
-} from "./terminal-multi-chart.js?v=904e35a4";
+} from "./terminal-multi-chart.js?v=de49d764";
 
 import {
 mountTerminalLayoutPicker
@@ -326,7 +326,6 @@ isAlgoTradingNavEnabled,
 FEATURE_NAV_PREF_EVENT
 } from "./desktop-feature-nav-prefs.js?v=0fd2425e";
 
-/** @type {typeof import("./algo-trading/terminal-early-t3-list.js")|null} */
 import {
 loadSymbol as loadSymbolMoved,
 maybeLoadOlderTerminalHistory as maybeLoadOlderTerminalHistoryMoved,
@@ -334,7 +333,7 @@ loadVisibleTerminalHistory as loadVisibleTerminalHistoryMoved,
 applyMergedTerminalCandles as applyMergedTerminalCandlesMoved,
 settleTerminalHistoryAfterPaint as settleTerminalHistoryAfterPaintMoved,
 bindTerminalHistoryLazyLoad as bindTerminalHistoryLazyLoadMoved
-} from "./terminal/terminal-history.js?v=41042f2f";
+} from "./terminal/terminal-history.js?v=a0c9b403";
 import {
 allCoinsDrawTools as allCoinsDrawToolsMoved,
 scheduleCoinsDrawRedraw as scheduleCoinsDrawRedrawMoved,
@@ -435,7 +434,8 @@ syncCoinsMarketFilterOptions as syncCoinsMarketFilterOptionsMoved,
 handleExchangeChanged as handleExchangeChangedMoved,
 refreshCoinsMarketUi as refreshCoinsMarketUiMoved,
 syncTerminalAlgoEarlyT3List as syncTerminalAlgoEarlyT3ListMoved
-} from "./terminal/terminal-coins-page.js?v=f1300b50";
+} from "./terminal/terminal-coins-page.js?v=58869ca2";
+/** @type {typeof import("./algo-trading/terminal-early-t3-list.js")|null} */
 let terminalAlgoEarlyT3ListMod =
 null;
 
@@ -1765,10 +1765,6 @@ return;
 updateRsiHudFromCrosshairTime(param.time);
 
 });
-
-document.body.classList.remove(
-"drawings-tablet-test-off"
-);
 
 if(
 isTerminalMultiChartLayout()
@@ -3469,102 +3465,6 @@ flushCoinsPrefs();
 
 bootstrapCoinsPageState();
 syncCoinVolumeFilterInput();
-
-window.__coinsChartDebug =
-function(){
-
-const lastIdx =
-Math.max(
-0,
-(candles?.length ||
-1) -
-1
-);
-
-const lastBarX =
-chart?.timeScale?.()?.logicalToCoordinate?.(
-lastIdx
-);
-
-const chartW =
-chartEl?.clientWidth ||
-0;
-
-const plotW =
-chart?.timeScale?.()?.width?.() ||
-0;
-
-const rsiPlotW =
-rsiChart?.timeScale?.()?.width?.() ||
-0;
-
-const rsiLastBarX =
-rsiChart?.timeScale?.()?.logicalToCoordinate?.(
-lastIdx
-);
-
-return {
-build:
-"20260609-future-timescale-v10",
-priceScaleMode:
-chart?.priceScale?.(
-"right"
-)?.options?.()?.mode,
-priceScaleInvert:
-chart?.priceScale?.(
-"right"
-)?.options?.()?.invertScale,
-candles:
-candles?.length ||
-0,
-mainRange:
-chart?.timeScale?.()?.getVisibleLogicalRange?.(),
-rsiRange:
-rsiChart?.timeScale?.()?.getVisibleLogicalRange?.(),
-mainRightOffset:
-chart?.timeScale?.()?.options?.()?.rightOffset,
-rsiRightOffset:
-rsiChart?.timeScale?.()?.options?.()?.rightOffset,
-mainBarSpacing:
-chart?.timeScale?.()?.options?.()?.barSpacing,
-lastBarX,
-chartW,
-plotW,
-mainFutureGapPx:
-Number.isFinite(
-lastBarX
-) &&
-Number.isFinite(
-plotW
-) &&
-plotW >
-0
-? plotW -
-lastBarX
-: (
-Number.isFinite(
-lastBarX
-) &&
-Number.isFinite(
-chartW
-)
-? chartW -
-lastBarX
-: null
-),
-rsiFutureGapPx:
-Number.isFinite(
-rsiLastBarX
-) &&
-Number.isFinite(
-rsiPlotW
-)
-? rsiPlotW -
-rsiLastBarX
-: null
-};
-
-};
 
 let liveOverlaySyncAt =
 0;

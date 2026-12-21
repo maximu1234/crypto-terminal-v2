@@ -37,7 +37,6 @@ pingBybit,
 getClosedPnlHistory,
 enrichClosedPnlTrades,
 getTradeDiaryDetail,
-getSymbolExecutionHistory,
 getSymbolPositionSettings,
 applySymbolPositionSettings,
 getRateLimitBackoffMs
@@ -1119,38 +1118,6 @@ err
 ){
 log.warn(
 "trading:enrichClosedPnlTrades:",
-err.message
-);
-return {
-ok:
-false,
-message:
-err.message
-};
-}
-
-}
-);
-
-handleTrustedDesktopUi(
-ipcMain,
-
-"trading:getSymbolExecutions",
-async(
-_event,
-payload
-)=>{
-
-try{
-return await getSymbolExecutionHistory(
-payload ||
-{}
-);
-}catch(
-err
-){
-log.warn(
-"trading:getSymbolExecutions:",
 err.message
 );
 return {

@@ -3,7 +3,7 @@
  */
 import {
 screenerGridAxisPx
-} from "./screener-widgets.js?v=7b36a10c";
+} from "./screener-widgets.js?v=913484ac";
 
 import {
 createScreenerChart,
@@ -65,7 +65,7 @@ getWidgetFlagHtml,
 wireWidgetFlagUi,
 updateWidgetFlagUi,
 bindWidgetFlagGlobalListeners
-} from "./widget-favorite-flag.js?v=4986d662";
+} from "./widget-favorite-flag.js?v=e1a1fd8b";
 
 const SCRIPT_MAX_CONCURRENT_CHART_LOADS =
 4;

@@ -5,7 +5,7 @@ import {
 maybeApplyAutoStopsForNewPosition,
 clearDismissedStops,
 isStopDismissed
-} from "./auto-stops.js?v=6cae43e5";
+} from "./auto-stops.js?v=30c8a41d";
 
 import {
 tryApplyDrawingStopsPending,
@@ -14,7 +14,7 @@ wasDrawingStopsJustApplied
 
 import {
 maybeReconcileOrdersOnPositionOpen
-} from "./position-open-orders.js?v=2798fa2e";
+} from "./position-open-orders.js?v=f49cc453";
 
 import {
 maybeReconcileOrdersOnPositionClose
@@ -29,7 +29,7 @@ resetTradePositionSoundBaseline
 
 import {
 getTradeConfig
-} from "./config.js?v=ddb85880";
+} from "./config.js?v=ad19dcdb";
 
 import {
 gateCachedStopsWithPendingAmends

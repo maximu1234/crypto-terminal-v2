@@ -11,11 +11,11 @@ getAllCachedPositions,
 isTradePositionRecentlyClosed,
 removeTradePositionFromCache,
 syncTradePositionsCache
-} from "./positions-cache.js?v=3657a75e";
+} from "./positions-cache.js?v=35e2c8d2";
 
 import {
 getTradeConfig
-} from "./config.js?v=ddb85880";
+} from "./config.js?v=ad19dcdb";
 
 import {
 applyPositionColumnLayout,
@@ -43,7 +43,7 @@ getAlertsSorted,
 getAlertsHistorySorted,
 removeAlert,
 removeAlertHistoryEntry
-} from "../../alerts.js?v=be285b2c";
+} from "../../alerts.js?v=327c35c6";
 
 const SHARE_ICON_V =
 2;

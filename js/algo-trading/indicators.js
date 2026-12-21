@@ -10,7 +10,7 @@ initChartIndicators
 
 import {
 createPattern12Indicator
-} from "./pattern-12.js?v=45709983";
+} from "./pattern-12.js?v=861eae29";
 
 import {
 createPattern12EarlyT3Indicator

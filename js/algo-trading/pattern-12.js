@@ -669,12 +669,12 @@ settings.reverseLogic,
 "Точки 1–4 как есть. Лонг-сетап открывает шорт, шорт-сетап — лонг."
 )}
 ${fieldCheck(
-"Confirm макро (временно)",
+"Confirm макро",
 "showMacroConfirmMarks",
 settings.showMacroConfirmMarks
 )}
 ${fieldCheckWithNumber(
-"pt4 без ожидания RSI (врем.)",
+"pt4 без ожидания RSI",
 "tempFastPt4",
 settings.tempFastPt4,
 "tempFastPt4Bars",

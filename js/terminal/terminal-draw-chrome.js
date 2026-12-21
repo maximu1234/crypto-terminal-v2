@@ -20,7 +20,7 @@ quoteCandlesToBtc
 
 import {
 isTerminalPrimaryCellActive
-} from "../terminal-multi-chart.js?v=904e35a4";
+} from "../terminal-multi-chart.js?v=de49d764";
 
 import {
 mountChartSymbolFullName
@@ -37,7 +37,7 @@ isTradePage
 
 import {
 attachTerminalChartDrawings
-} from "../terminal-dom/chart-levels.js?v=ffdee72f";
+} from "../terminal-dom/chart-levels.js?v=51c41547";
 
 import {
 buildChartDisplayCandles,
@@ -68,7 +68,7 @@ const {
 initWidgetDrawings
 } =
 await import(
-"../chart-widget-host.js?v=9582748a"
+"../chart-widget-host.js?v=52ae14c7"
 );
 const {
 initChartIndicators
@@ -227,7 +227,7 @@ deps.drawingTools?.getTool?.() ??
 );
 
 void import(
-"../price-alert-ui.js?v=93a1461a"
+"../price-alert-ui.js?v=1f1b4d48"
 ).then(
 ({
 mountPriceAlertUi
@@ -1094,7 +1094,7 @@ const {
 createTradePlusMenuHandler
 } =
 await import(
-"../trade-order-plus-ui.js?v=e59a3682"
+"../trade-order-plus-ui.js?v=e7543c99"
 );
 
 tradePlusHandler =
@@ -1125,7 +1125,7 @@ const {
 mountPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=93a1461a"
+"../price-alert-ui.js?v=1f1b4d48"
 );
 
 let disposeAlertUi =
@@ -1185,7 +1185,7 @@ const {
 mountPriceAlertUi: mountRsiPriceAlertUi
 } =
 await import(
-"../price-alert-ui.js?v=93a1461a"
+"../price-alert-ui.js?v=1f1b4d48"
 );
 
 mountRsiPriceAlertUi(

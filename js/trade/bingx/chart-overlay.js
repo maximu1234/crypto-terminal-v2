@@ -8,12 +8,12 @@ syncTradePositionsCache,
 upsertTradePositionInCache,
 markTradePositionRecentlyClosed,
 isTradePositionRecentlyClosed
-} from "./positions-cache.js?v=3657a75e";
+} from "./positions-cache.js?v=35e2c8d2";
 
 import {
 markStopDismissed,
 clearDismissedStops
-} from "./auto-stops.js?v=6cae43e5";
+} from "./auto-stops.js?v=30c8a41d";
 
 import {
 isExchangeTradingEnabled
@@ -26,7 +26,7 @@ usdtPriceToSeries
 
 import {
 getTradeConfig
-} from "./config.js?v=ddb85880";
+} from "./config.js?v=ad19dcdb";
 
 import {
 setPendingStopAmend,

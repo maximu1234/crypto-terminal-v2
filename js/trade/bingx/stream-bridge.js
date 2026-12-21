@@ -5,7 +5,7 @@
 import {
 applyTradePositionsStream,
 syncTradePositionsCache
-} from "./positions-cache.js?v=3657a75e";
+} from "./positions-cache.js?v=35e2c8d2";
 
 import {
 isExchangeTradingEnabled

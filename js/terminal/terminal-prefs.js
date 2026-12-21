@@ -20,7 +20,7 @@ import {
 getCurrentSymbols,
 getFirstVisibleSymbol,
 getExtraCoinMarkets
-} from "./terminal-table.js?v=c87c062f";
+} from "./terminal-table.js?v=329886ec";
 
 import {
 parseAlertDeepLinkExchange

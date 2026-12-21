@@ -5,7 +5,7 @@ import {
 maybeApplyAutoStopsForNewPosition,
 clearDismissedStops,
 isStopDismissed
-} from "./auto-stops.js?v=e9ae48ec";
+} from "./auto-stops.js?v=65ce828f";
 
 import {
 tryApplyDrawingStopsPending,
@@ -14,7 +14,7 @@ wasDrawingStopsJustApplied
 
 import {
 maybeReconcileOrdersOnPositionOpen
-} from "./position-open-orders.js?v=e3894b33";
+} from "./position-open-orders.js?v=9a0bd03d";
 
 import {
 maybeReconcileOrdersOnPositionClose
@@ -29,7 +29,7 @@ resetTradePositionSoundBaseline
 
 import {
 getTradeConfig
-} from "./config.js?v=8396b3fd";
+} from "./config.js?v=a3ae74b7";
 
 const cacheBySymbol =
 new Map();
